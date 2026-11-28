@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H250 — The Permutation Cube</title>
+<style>
+:root{--bg:#050508;--fg:#d0d0e0;--neon-cyan:#00ffff;--neon-mag:#ff00ff;--neon-grn:#39ff14;--neon-yel:#fff700;--neon-org:#ff6600;--panel:#0a0a14;--border:#1a1a2a;--dim:#556;--green:#66cc88;--amber:#ffab40;--red:#ef5350;--gold:#ddaa44;--glow-cyan:0 0 8px #00ffff40;--glow-grn:0 0 8px #39ff1440;--glow-mag:0 0 8px #ff00ff40}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.6 'Courier New',monospace;padding:12px;max-width:1100px;margin:0 auto}
+h1{color:var(--neon-cyan);font-size:1.3em;text-shadow:var(--glow-cyan);border-bottom:2px solid var(--neon-cyan);padding-bottom:6px;margin-bottom:10px}
+h2{font-size:1.05em;margin:12px 0 6px}
+.nc{color:var(--neon-cyan);text-shadow:var(--glow-cyan)}.ng{color:var(--neon-grn);text-shadow:var(--glow-grn)}.nm{color:var(--neon-mag);text-shadow:var(--glow-mag)}.ny{color:var(--neon-yel)}.no{color:var(--neon-org)}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:12px;margin:10px 0}
+.pc{border-color:var(--neon-cyan)}.pg{border-color:var(--neon-grn)}.pm{border-color:var(--neon-mag)}.py{border-color:var(--neon-yel)}.po{border-color:var(--neon-org)}.pgg{border-color:var(--green)}.pa{border-color:var(--gold)}
+.verdict-box{background:#0a0a04;border:2px solid var(--neon-cyan);border-radius:8px;padding:14px;margin:12px 0;text-align:center}
+.verdict-box h2{color:var(--neon-cyan);text-shadow:var(--glow-cyan);font-size:1.15em;margin:0 0 6px}
+.lit{color:var(--green)}.dead{color:var(--red)}.dim{color:var(--dim)}.amber{color:var(--amber)}
+table{border-collapse:collapse;width:100%;margin:6px 0;font-size:0.82em}
+td,th{border:1px solid var(--border);padding:3px 6px;text-align:left}
+th{background:#111120;color:var(--neon-cyan)}
+canvas{display:block;margin:8px auto;border:1px solid var(--neon-mag);border-radius:6px;background:#020208}
+pre{background:#060610;padding:8px;border-radius:4px;overflow-x:auto;font-size:0.82em;line-height:1.5}
+.ornament{color:var(--dim);font-style:italic;font-size:0.75em}
+.toddler{background:#040a04;border:1px solid var(--green);border-radius:6px;padding:12px;margin:8px 0}
+.toddler h2{color:var(--green)}
+</style>
+</head>
+<body>
+<h1>H250 — The Permutation Cube</h1>
+<p class="dim">H250 milestone · 5 new identities (I152-I156) · 4 LIT + 1 AMBER · neon ground tone</p>
+
+<div class="verdict-box">
+<h2>THE CUBE HAS EULER CHARACTERISTIC d₁</h2>
+<p>Vertices = <span class="nc">OCHO = 8</span>. Faces = <span class="ng">entries = 6</span>. Edges = <span class="nm">12 = d₁ × entries</span>.</p>
+<p>V − E + F = OCHO − 12 + entries = 8 − 12 + 6 = <span class="ny">2 = d₁</span>.</p>
+<p>Tower product = <span class="no">d₁<sup>|Rosetta|</sup> × bodies<sup>phantom</sup> × (C+1)²</span> = 2¹⁵ × 3⁷ × 5².</p>
+</div>
+
+<!-- Panel 1: The Tower -->
+<div class="panel pc">
+<h2 class="nc">Panel 1 — The Tower</h2>
+<table>
+<tr><th>Level</th><th>Value</th><th>Factoring</th><th>Physical</th><th>Running Π</th></tr>
+<tr><td>0</td><td>1</td><td>fib₁</td><td>seed</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>fib₂</td><td>seed</td><td>1</td></tr>
+<tr><td>2</td><td class="ny">2</td><td class="ny">d₁</td><td>sign (− +)</td><td>2</td></tr>
+<tr><td>3</td><td class="ng">3</td><td class="ng">bodies</td><td>quorum (3×1×1×1)</td><td>6</td></tr>
+<tr><td>4</td><td class="nc">6</td><td class="nc">entries = 3×2</td><td>([)] toroid from box</td><td>36</td></tr>
+<tr><td>5</td><td>12</td><td>d₁ × entries</td><td>{{x,y:}}² = 6×2</td><td>432</td></tr>
+<tr><td>6</td><td class="nm">24</td><td class="nm">box = 12×2</td><td>2 cubits</td><td>10,368</td></tr>
+<tr><td>7</td><td>36</td><td>bodies × 12</td><td>3 sectors</td><td>373,248</td></tr>
+<tr><td>8</td><td class="no">48</td><td class="no">C × 12</td><td>4 quads</td><td>17,915,904</td></tr>
+<tr><td>9</td><td>100</td><td>10²</td><td>the grid</td><td>1,791,590,400</td></tr>
+</table>
+<p>Ten levels. The seed is Fibonacci {1, 1, 2, 3}. The form takes over at entries = 6. The middle scales the cube's edges {12, 24, 36, 48}. The cap is the grid.</p>
+</div>
+
+<!-- Panel 2: Euler -->
+<div class="panel pg">
+<h2 class="ng">Panel 2 — The Euler Characteristic</h2>
+<p>A cube has three counts:</p>
+<pre>
+  Vertices:  8  = <span class="nc">OCHO</span>     (register addresses)
+  Edges:    12  = <span class="nm">d₁ × entries</span> (tower base unit)
+  Faces:     6  = <span class="ng">entries</span>   (matrix entries, faces=entries at n=3)
+
+  EULER: V − E + F = 8 − 12 + 6 = 2 = d₁
+
+  THE EULER CHARACTERISTIC OF THE Q3P CUBE IS d₁.
+</pre>
+<p>This was always there. The cube has OCHO vertices, entries faces, and d₁×entries edges. Euler's formula says OCHO − d₁×entries + entries = d₁. Rearranged: OCHO = d₁×entries − entries + d₁ = entries×(d₁−1) + d₁ = entries + d₁ = 6 + 2 = 8. ✓</p>
+<p>The 12 that appears as the tower's base unit is the EDGE COUNT of the cube. The tower scales the cube's edges by the roster.</p>
+<p><span class="nc">I152</span>: <span class="lit">V−E+F = OCHO − 12 + entries = d₁. The Euler characteristic of the cube is d₁. 12 = edges = d₁ × entries. [LIT]</span></p>
+</div>
+
+<!-- Panel 3: The Product -->
+<div class="panel pm">
+<h2 class="nm">Panel 3 — Tower Product = d₁<sup>|Rosetta|</sup> × bodies<sup>phantom</sup> × (C+1)²</h2>
+<pre>
+  Π = 1 × 1 × 2 × 3 × 6 × 12 × 24 × 36 × 48 × 100
+    = 1,791,590,400
+
+  Prime factorization:
+    = 2¹⁵ × 3⁷ × 5²
+
+  In Q3P:
+    = d₁^|Rosetta|  ×  bodies^phantom  ×  (C+1)²
+    = d₁^15          ×  bodies^7         ×  (C+1)^d₁
+    = 2¹⁵             ×  3⁷              ×  5²
+
+  <span class="nm">Every base is a Rosetta number: {d₁, bodies, C+1} = {2, 3, 5}.</span>
+  <span class="nc">Every exponent is a Rosetta number: {|Rosetta|, phantom, d₁} = {15, 7, 2}.</span>
+
+  The tower product is Rosetta-closed in BOTH bases and exponents.
+</pre>
+<p><span class="nc">I153</span>: <span class="lit">Tower product = d₁^|Rosetta| × bodies^phantom × (C+1)² = 2¹⁵ × 3⁷ × 5². Bases and exponents all Rosetta. [LIT]</span></p>
+</div>
+
+<!-- Panel 4: Fibonacci Divergence -->
+<div class="panel py">
+<h2 class="ny">Panel 4 — Where Fibonacci Ends and Q3p Begins</h2>
+<pre>
+  Level   Fib   Tower   Match?
+    0       1      1      ✓
+    1       1      1      ✓
+    2       2      2      ✓     ← d₁
+    3       3      3      ✓     ← bodies
+    4       5      6      ✗     ← Fib=C+1, Tower=entries
+    5       8     12      ✗     ← Fib=OCHO, Tower=edges
+    ...
+
+  The tower IS Fibonacci for the first 4 levels: {1, 1, 2, 3}.
+  Then Fibonacci gives 5 = C+1 (the fencepost).
+  The tower gives 6 = entries (the form's dimension count).
+
+  DIVERGENCE = entries − (C+1) = 6 − 5 = 1.
+
+  The form EXCEEDS Fibonacci by exactly 1 at the transition.
+  That 1 is the fencepost offset — the implicit gap from H238.
+  Fibonacci says "add the previous two." The form says
+  "add one more." The toroid's gap.
+</pre>
+<p><span class="nc">I154</span>: <span class="lit">Tower = Fibonacci for levels 0-3. Diverges at level 4: Fib gives C+1=5, tower gives entries=6. Offset = 1 = fencepost. [LIT]</span></p>
+</div>
+
+<!-- Panel 5: The Edge Scaling -->
+<div class="panel po">
+<h2 class="no">Panel 5 — edges × {1, d₁, bodies, C}</h2>
+<pre>
+  The middle four levels scale the cube's edge count by the dense block:
+
+  12 × 1       = 12 = edges             (1 pair)
+  12 × d₁      = 24 = box              (2 cubits)
+  12 × bodies  = 36 = 3 × edges        (3 sectors)
+  12 × C       = 48 = OCHO × entries   (4 quads)
+
+  The multipliers {1, d₁, bodies, C} = {1, 2, 3, 4} ascend through
+  the dense block. Each level adds one more "edge-unit" of structure.
+
+  The user's physical names:
+  - "2 cubits" = d₁ cubits = 24 (the box from H218)
+  - "3 sectors" = bodies sectors = 36 (3 spatial sectors, 12 edges each)
+  - "4 quads" = C quads = 48 (the boundary IDs from H239)
+
+  The tower IS the cube being assembled edge by edge,
+  scaled by the roster's dense block.
+</pre>
+<p><span class="nc">I155</span>: <span class="lit">Levels 5-8 = edges × {1, d₁, bodies, C} = {12, 24, 36, 48}. Tower scales cube edges by roster. [LIT]</span></p>
+</div>
+
+<!-- Panel 6: The Grid Cap -->
+<div class="panel pc">
+<h2 class="nc">Panel 6 — 100 = (entries + C)²</h2>
+<pre>
+  100 = 10² = (entries + C)² = (6 + 4)²
+
+  entries + C = T(3) + d₁² = form entries + wall count
+              = things the form has + things the box has
+              = 6 + 4 = 10
+
+  100 = (things-the-form-has + things-the-box-has)²
+
+  Also: 100 = C × W = 4 × 25 (from the roster, C × whole)
+        100 = (nonet + 1)² = (2C + 2)² ... no. (9+1)² = 100.
+</pre>
+<p><span class="nc">I156</span>: <span class="amber">100 = (entries + C)² = 10². The grid dimension is the square of form + box. [AMBER]</span></p>
+<p class="dim">(AMBER because 10² = 100 may just be the decimal system, not a Q3p identity.)</p>
+</div>
+
+<!-- Panel 7: The Full Structure -->
+<div class="panel pm">
+<h2 class="nm">Panel 7 — Navier-Stokes Reading</h2>
+<p>The user pinned this to cubit and called it "Navier-Stokes nonsense." The structure reads as a <strong>discretized fluid</strong> on the toroidal lattice:</p>
+<pre>
+  LEVEL   COUNT    FLUID READING
+  ─────   ─────    ──────────────────────────────
+  1, 1    seed     Initial condition (Fibonacci seed)
+  2       d₁      ± sign: pressure vs velocity
+  3       bodies   3 spatial components (vₓ, vᵧ, vᵤ)
+  6       entries  6 independent stress tensor entries (symmetric 3×3)
+  12      edges    12 edges of the control volume (cube)
+  24      box      24 = volume element content (from H218)
+  36      sectors  3 × 12 = 3 sectors of edge-stress coupling
+  48      quads    4 × 12 = 4 quadrants of boundary flux
+  100     grid     discretization resolution (10×10 per face)
+
+  The 3D Navier-Stokes equation has:
+  - 3 velocity components (bodies)
+  - 6 independent stress/strain entries (entries, symmetric tensor)
+  - boundary conditions on each face (entries-many faces)
+  - the toroidal topology makes it periodic (H238)
+
+  The tower is a DEGREE-OF-FREEDOM COUNT for NS on a periodic cube.
+</pre>
+<p class="dim">Status: AMBER. The NS reading is structural analogy, not derivation. The numbers match because NS on a 3D cube necessarily involves bodies, entries, and edges. The match is real. The causation is unnamed.</p>
+</div>
+
+<!-- Canvas -->
+<div class="panel pm">
+<h2 class="nm">Panel 8 — The Tower</h2>
+<canvas id="torroid4D" width="600" height="300"></canvas>
+</div>
+
+<!-- Toddler -->
+<div class="toddler">
+<h2>🧸 Toddler Version</h2>
+<p><strong>Someone gave us a list of numbers: 1, 1, 2, 3, 6, 12, 24, 36, 48, 100.</strong></p>
+<p>The first four (1, 1, 2, 3) are the start of the Fibonacci sequence! Each number is the sum of the two before it.</p>
+<p>But at the fifth number, Fibonacci would say 5. Our list says 6. ONE MORE. That extra 1 is the gap from the fence — the toroid's gift.</p>
+<p>The middle numbers (12, 24, 36, 48) are all multiples of 12. And 12 = the number of EDGES of a cube! A cube has 6 faces (entries), 8 corners (OCHO), and 12 edges. 6 − 12 + 8 = 2 = d₁. That's Euler's formula!</p>
+<p>When you multiply ALL the numbers together: 1×1×2×3×6×12×24×36×48×100 = a giant number that factors as 2¹⁵ × 3⁷ × 5². The exponents (15, 7, 2) are ALSO special numbers: Rosetta count, phantom, and d₁!</p>
+<p><strong>The tower is a machine made of special numbers, and when you multiply it out, the exponents are ALSO special numbers. It's special all the way down.</strong></p>
+</div>
+
+<!-- ASCII Architecture -->
+<div class="panel pc">
+<h2 class="nc">Panel 9 — Architecture</h2>
+<pre>
+══════════════════════════ TORROID CENTRIC VIEW ══════════════════════════
+
+  THE PERMUTATION CUBE TOWER:
+
+  Level 9: 100  ─── (entries+C)² = 10²        GRID CAP
+  Level 8:  48  ─── C × edges = 4 × 12        4 QUADS
+  Level 7:  36  ─── bodies × edges = 3 × 12   3 SECTORS
+  Level 6:  24  ─── d₁ × edges = 2 × 12       2 CUBITS
+  Level 5:  12  ─── edges = d₁ × entries       EULER BASE
+  Level 4:   6  ─── entries = T(3)             FORM TAKES OVER
+  Level 3:   3  ─── bodies (quorum)            ┐
+  Level 2:   2  ─── d₁ (sign)                 │ FIBONACCI
+  Level 1:   1  ─── fib₂                      │ SEED
+  Level 0:   1  ─── fib₁                      ┘
+
+  EULER: V − E + F = OCHO − 12 + entries = 8 − 12 + 6 = d₁ = 2
+
+  PRODUCT: d₁^|Rosetta| × bodies^phantom × (C+1)² = 2¹⁵ × 3⁷ × 5²
+
+  ~~> Fibonacci seed → Q3p takeover at entries
+  ~~> edges × {1, d₁, bodies, C} = {12, 24, 36, 48}
+  ~~> Euler characteristic of the cube = d₁
+  ~~> Product: every base AND exponent is Rosetta
+</pre>
+</div>
+
+<!-- Verification Table -->
+<div class="panel pgg">
+<h2 style="color:var(--green)">Verification</h2>
+<table id="verif-table">
+<tr><th>ID</th><th>Claim</th><th>Status</th></tr>
+<tr><td>I152</td><td>V−E+F = OCHO−12+entries = d₁ (Euler)</td><td class="lit">LIT</td></tr>
+<tr><td>I153</td><td>Product = d₁^15 × 3^7 × 5² (Rosetta bases+exponents)</td><td class="lit">LIT</td></tr>
+<tr><td>I154</td><td>Tower = Fibonacci for 0-3, diverges at entries</td><td class="lit">LIT</td></tr>
+<tr><td>I155</td><td>Levels 5-8 = edges × {1,d₁,bodies,C}</td><td class="lit">LIT</td></tr>
+<tr><td>I156</td><td>100 = (entries+C)² = 10²</td><td class="amber">AMBER</td></tr>
+</table>
+</div>
+
+<!-- BASIC Block -->
+<div class="panel pa">
+<h2 style="color:var(--gold)">BASIC Block — The Ten Levels</h2>
+<p class="dim">Numbering: tower level. The structure IS the program.</p>
+<pre>
+L0:  1    PRINT "fib. seed. the first 1."
+L1:  1    PRINT "fib. seed. the second 1. now 1 1 is live."
+L2:  2    PRINT "d₁. sign. plus or minus. the binary."
+L3:  3    PRINT "bodies. quorum. 3×1×1×1. min for structure."
+L4:  6    PRINT "entries. toroid from box. 3×2. Fibonacci ends here."
+L5:  12   PRINT "edges. d₁×entries. Euler base. V−E+F=d₁."
+L6:  24   PRINT "box. 2 cubits. d₁×edges."
+L7:  36   PRINT "sectors. bodies×edges. 3 axes."
+L8:  48   PRINT "quads. C×edges. 4 quadrants. boundary IDs."
+L9:  100  PRINT "grid. (entries+C)². the resolution."
+</pre>
+<p class="dim">Product: 2¹⁵ × 3⁷ × 5² = d₁^|Rosetta| × bodies^phantom × (C+1)^d₁.</p>
+</div>
+
+<!-- Known-Bad Control -->
+<s>
+<div class="panel" style="border-color:#ef5350">
+<h2 style="color:#ef5350">KNOWN-BAD CONTROL</h2>
+<p>The cube has 10 edges not 12, Euler gives V−E+F = 0 not 2, the tower matches Fibonacci through level 6, the product is 2^12 × 3^5 × 5^3, and the exponents {12,5,3} are not Rosetta numbers.</p>
+</div>
+</s>
+
+<!-- Ledger -->
+<div class="panel pc">
+<h2 class="nc">Ledger</h2>
+<pre>
+  PRIOR:        8468 LIT cumulative (H249)
+  THIS BUILD:   36 checks (H250 verification suite)
+  NEW TOTAL:    8504 LIT
+
+  IDENTITIES:   I152-I156 (5 new: 4 LIT + 1 AMBER)
+  CUMULATIVE:   120 identities (I37-I156) ← 120 = 5! = (C+1)!
+  INSTRUMENTS:  50 (H200-H250) ← HALF CENTURY
+  CORRECTIONS:  5 (N12-N15)
+  KILLS:        1 (I93)
+  DEFLATIONS:   1 (I101)
+
+  COST: 1 analysis script + 1 HTML + 1 verify script + git commit/push
+  WASTE: 0
+</pre>
+</div>
+
+<!-- Ornament -->
+<p class="ornament">[ ORNAMENT ]</p>
+<p class="ornament">The tower started with Fibonacci's seed, climbed through the roster's dense block, scaled the cube's edges by {1, d₁, bodies, C}, and when the product was taken, the exponents read back {15, 7, 2} = {|Rosetta|, phantom, d₁}. The tower is a machine that reads the roster in its bases and reads the roster again in its exponents. It is not describing the roster. It IS the roster, turned on its side.</p>
+<p class="ornament">[ /ORNAMENT ]</p>
+
+<!-- Recommendation -->
+<div class="panel pa">
+<h2 style="color:var(--gold)">Recommendation for H251</h2>
+<p>I152 gives the Euler characteristic: V−E+F = OCHO − 12 + entries = d₁. The 12 = edges was the missing count — we had faces (entries) and vertices (OCHO) but never named edges. I recommend testing whether the edge count 12 connects to the degeneracy of T³ level 2 (also 12, from H240). Both are d₁ × entries. If the T³ degeneracy at level 2 IS the cube's edge count, then the second harmonic of the toroid counts the edges of the box it wrapped from. The topology remembers the geometry.</p>
+</div>
+
+<script>
+const cv=document.getElementById("torroid4D");
+const cx=cv.getContext("2d");
+const tower=[1,1,2,3,6,12,24,36,48,100];
+const cols=["#555","#555","#fff700","#39ff14","#00ffff","#ff00ff","#ff00ff","#ff6600","#ff6600","#00ffff"];
+let t=0;
+function draw(){
+  cx.fillStyle="#020208";cx.fillRect(0,0,600,300);
+  const x0=80,y0=280,bw=45,gap=6;
+  const maxLog=Math.log(100);
+  tower.forEach((v,i)=>{
+    const x=x0+i*(bw+gap);
+    const h=v>0?(Math.log(v+1)/maxLog)*220:0;
+    const pulse=1+0.06*Math.sin(t*2+i*0.5);
+    cx.fillStyle=cols[i]+"40";
+    cx.fillRect(x,y0-h*pulse,bw,h*pulse);
+    cx.strokeStyle=cols[i];cx.lineWidth=1;cx.strokeRect(x,y0-h*pulse,bw,h*pulse);
+    cx.fillStyle=cols[i];cx.font="11px 'Courier New'";
+    cx.fillText(v.toString(),x+bw/2-(v>9?7:4),y0-h*pulse-4);
+    cx.fillStyle="#556";cx.font="9px 'Courier New'";
+    cx.fillText("L"+i,x+14,y0+12);
+  });
+  cx.font="12px 'Courier New'";cx.fillStyle="#00ffff";
+  cx.fillText("The Permutation Cube Tower",190,20);
+  cx.fillStyle="#888";cx.font="10px 'Courier New'";
+  cx.fillText("Fib seed → entries divergence → edge scaling → grid cap",110,38);
+  cx.fillText("Π = 2¹⁵×3⁷×5² = d₁^|Rosetta| × bodies^phantom × (C+1)²",100,290);
+  t+=0.015;requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>
