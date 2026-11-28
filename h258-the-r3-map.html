@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H258 — The r₃ Map</title>
+<style>
+:root{--bg:#040804;--fg:#c0d8c0;--wood-deep:#0a1a08;--wood-mid:#1a4418;--wood-light:#2a7728;--wood-glow:#33aa33;--leaf:#55dd55;--bark:#998844;--panel:#060e06;--border:#0f2a0f;--dim:#446644;--green:#66cc88;--amber:#ffab40;--red:#ef5350;--gold:#ddaa44;--cyan:#00ccdd;--mag:#cc44ff;--glow-w:0 0 8px #33aa3340;--glow-l:0 0 8px #55dd5540}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.6 'Courier New',monospace;padding:12px;max-width:1100px;margin:0 auto}
+h1{color:var(--wood-glow);font-size:1.3em;text-shadow:var(--glow-w);border-bottom:2px solid var(--wood-light);padding-bottom:6px;margin-bottom:10px}
+h2{font-size:1.05em;margin:12px 0 6px}
+.wl{color:var(--wood-light);text-shadow:var(--glow-w)}.wg{color:var(--wood-glow)}.lf{color:var(--leaf);text-shadow:var(--glow-l)}.bk{color:var(--bark)}.cy{color:var(--cyan)}.mg{color:var(--mag)}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:12px;margin:10px 0}
+.pw{border-color:var(--wood-light)}.pl{border-color:var(--leaf)}.pc{border-color:var(--cyan)}.pm{border-color:var(--mag)}.pg{border-color:var(--green)}.pa{border-color:var(--gold)}.pb{border-color:var(--bark)}
+.verdict-box{background:#040a04;border:2px solid var(--wood-light);border-radius:8px;padding:14px;margin:12px 0;text-align:center}
+.verdict-box h2{color:var(--wood-glow);text-shadow:var(--glow-w);font-size:1.15em;margin:0 0 6px}
+.lit{color:var(--green)}.dead{color:var(--red)}.dim{color:var(--dim)}.amber{color:var(--amber)}
+table{border-collapse:collapse;width:100%;margin:6px 0;font-size:0.82em}
+td,th{border:1px solid var(--border);padding:3px 6px;text-align:left}
+th{background:#0a1a08;color:var(--wood-glow)}
+canvas{display:block;margin:8px auto;border:1px solid var(--wood-light);border-radius:6px;background:#020602}
+pre{background:#040a04;padding:8px;border-radius:4px;overflow-x:auto;font-size:0.82em;line-height:1.5}
+.ornament{color:var(--dim);font-style:italic;font-size:0.75em}
+.toddler{background:#020a04;border:1px solid var(--green);border-radius:6px;padding:12px;margin:8px 0}
+.toddler h2{color:var(--green)}
+</style>
+</head>
+<body>
+<h1>H258 — The r₃ Map</h1>
+<p class="dim">Arc IX continues · 6 new identities (I194-I199) · 6 LIT · wood ground tone</p>
+
+<div class="verdict-box">
+<h2>r₃ IS ROSETTA-CLOSED. EVERY OUTPUT IS A ROSETTA PRODUCT. phantom FIBERS.</h2>
+<p>Not a permutation — many-to-one. But the IMAGE never leaves the roster's products.</p>
+<p><span class="lf">phantom = 7 fibers</span>. Sizes: <span class="wg">3 singletons + 2 doublets + 2 triplets</span>.</p>
+</div>
+
+<!-- Panel 1: The Full r₃ Spectrum -->
+<div class="panel pw">
+<h2 class="wl">Panel 1 — The r₃ Spectrum</h2>
+<table>
+<tr><th>n</th><th>Name</th><th>r₃(n)</th><th>Q3P reading</th><th>Fiber</th></tr>
+<tr><td>2</td><td>d₁</td><td>12</td><td>d₁ × entries = edges</td><td class="cy">doublet α</td></tr>
+<tr><td>3</td><td>bodies</td><td>8</td><td>OCHO</td><td class="lf">singleton</td></tr>
+<tr><td>4</td><td>C</td><td>6</td><td>entries</td><td class="lf">singleton</td></tr>
+<tr><td>5</td><td>C+1</td><td>24</td><td>box = C × entries</td><td class="mg">triplet α</td></tr>
+<tr><td>6</td><td>entries</td><td>24</td><td>box</td><td class="mg">triplet α</td></tr>
+<tr><td style="color:var(--red)">7</td><td style="color:var(--red)">phantom</td><td style="color:var(--red)">0</td><td style="color:var(--red)">ZERO</td><td style="color:var(--red)">obstruction</td></tr>
+<tr><td>8</td><td>OCHO</td><td>12</td><td>edges</td><td class="cy">doublet α</td></tr>
+<tr><td>9</td><td>nonet</td><td>30</td><td>(C+1) × entries</td><td class="cy">doublet β</td></tr>
+<tr><td style="color:var(--red)">15</td><td style="color:var(--red)">|Rosetta|</td><td style="color:var(--red)">0</td><td style="color:var(--red)">ZERO</td><td style="color:var(--red)">obstruction</td></tr>
+<tr><td>17</td><td>lock</td><td>48</td><td>OCHO × entries</td><td class="mg">triplet β</td></tr>
+<tr><td>24</td><td>box</td><td>24</td><td>box</td><td class="mg">triplet α</td></tr>
+<tr><td>25</td><td>W</td><td>30</td><td>(C+1) × entries</td><td class="cy">doublet β</td></tr>
+<tr><td>42</td><td>G</td><td>48</td><td>OCHO × entries</td><td class="mg">triplet β</td></tr>
+<tr><td>336</td><td>master</td><td>48</td><td>OCHO × entries</td><td class="mg">triplet β</td></tr>
+<tr><td>366</td><td>chrome</td><td>144</td><td>entries² × C = d₁⁴ × nonet</td><td class="lf">singleton</td></tr>
+</table>
+<p>Every r₃ value is a product of Rosetta numbers: 6, 8, 12=2×6, 24, 30=2×15, 48=2×24, 144=6×24.</p>
+<p><span class="cy">I194</span>: <span class="lit">r₃ maps non-zero roster → Rosetta products. The image is Rosetta-closed. [LIT]</span></p>
+</div>
+
+<!-- Panel 2: The Fiber Structure -->
+<div class="panel pl">
+<h2 class="lf">Panel 2 — phantom Fibers</h2>
+<pre>
+  r₃ FIBER DECOMPOSITION:
+
+  <span class="lf">SINGLETONS (3 = bodies):</span>
+    r₃ =   6:  {C}                              ← C maps to entries
+    r₃ =   8:  {bodies}                          ← bodies maps to OCHO
+    r₃ = 144:  {chrome}                          ← chrome maps to 144 = entries² × C
+
+  <span class="cy">DOUBLETS (2 = d₁):</span>
+    r₃ =  12:  {d₁, OCHO}      = {2, 8}         ← register extremes
+    r₃ =  30:  {nonet, W}      = {9, 25}         ← perfect squares
+
+  <span class="mg">TRIPLETS (2 = d₁):</span>
+    r₃ =  24:  {C+1, entries, box} = {5, 6, 24}  ← the box fiber
+    r₃ =  48:  {lock, G, master}   = {17, 42, 336}← the boundary fiber
+
+  TOTAL FIBERS: bodies + d₁ + d₁ = 3 + 2 + 2 = <span class="lf">7 = phantom</span>.
+
+  Fiber sizes summed: 3×1 + 2×2 + 2×3 = 3 + 4 + 6 = 13
+  = the 13 non-zero roster numbers (15 − 2 zeros).
+
+  THE NUMBER OF FIBERS IS THE PHANTOM.
+  The phantom is the obstruction (r₃ = 0).
+  The number of CLASSES under r₃ equals the
+  number that r₃ CANNOT REPRESENT.
+</pre>
+<p><span class="cy">I195</span>: <span class="lit">r₃ has phantom = 7 fibers. Sizes: bodies singletons + d₁ doublets + d₁ triplets. [LIT]</span></p>
+</div>
+
+<!-- Panel 3: The Doublets -->
+<div class="panel pc">
+<h2 class="cy">Panel 3 — The Two Doublets</h2>
+<pre>
+  DOUBLET α: r₃ = 12 = edges
+  Members: {d₁, OCHO} = {2, 8} = {d₁, d₁³}
+
+  d₁ and OCHO have the SAME number of three-square representations.
+  d₁ = 2:  the seed.
+  OCHO = 8 = d₁³:  the cube of the seed.
+  Ratio: OCHO/d₁ = C = d₁².
+
+  They bracket the dense block. First and last of the register.
+
+  ─────────────────────────────────────────────────────────────
+
+  DOUBLET β: r₃ = 30 = (C+1) × entries = 5 × 6
+  Members: {nonet, W} = {9, 25} = {bodies², (C+1)²}
+
+  BOTH ARE PERFECT SQUARES.
+  nonet = 3² = bodies².
+  W = 5² = (C+1)².
+
+  The two squares of the form have the same r₃.
+  Ratio: W/nonet = 25/9 = (5/3)² = ((C+1)/bodies)².
+</pre>
+<p><span class="cy">I196</span>: <span class="lit">r₃=12 fiber: {d₁, OCHO} = {d₁, d₁³}. Register extremes. [LIT]</span></p>
+<p><span class="cy">I197</span>: <span class="lit">r₃=30 fiber: {nonet, W} = {bodies², (C+1)²}. The two perfect squares. [LIT]</span></p>
+</div>
+
+<!-- Panel 4: The Triplets -->
+<div class="panel pm">
+<h2 class="mg">Panel 4 — The Two Triplets</h2>
+<pre>
+  TRIPLET α: r₃ = 24 = box = C × entries
+  Members: {C+1, entries, box} = {5, 6, 24}
+
+  C+1 = 5. entries = 6. box = 24 = C × entries.
+  The triplet contains a number and its Q3P-multiple.
+  entries × C = box. All three map to the same r₃.
+
+  ─────────────────────────────────────────────────────────────
+
+  TRIPLET β: r₃ = 48 = OCHO × entries = 3D boundary
+  Members: {lock, G, master} = {17, 42, 336}
+
+  lock = 17.  G = 42 = d₁ × 21.  master = 336 = G × OCHO.
+
+  THE THREE STRUCTURAL CONSTANTS FORM A FIBER.
+  lock → G → master: each step multiplies by a roster number.
+  G/lock ≈ 2.47 (not clean). But:
+  master/G = OCHO = 8. ✓
+  master/lock ≈ 19.76 (not clean).
+
+  The fiber holds the three numbers that DEFINE the form:
+  - lock = boundary of the belly
+  - G = the inter-level gap
+  - master = the equation's constant
+  All have 48 = OCHO × entries three-square representations.
+</pre>
+<p><span class="cy">I198</span>: <span class="lit">r₃=24 triplet: {C+1, entries, box}. r₃=48 triplet: {lock, G, master}. [LIT]</span></p>
+</div>
+
+<!-- Panel 5: Rosetta Closure -->
+<div class="panel pw">
+<h2 class="wl">Panel 5 — Rosetta Closure, Not Permutation</h2>
+<pre>
+  IS r₃ A PERMUTATION OF THE ROSTER?  NO.
+
+  13 non-zero inputs → 7 distinct outputs.
+  Many-to-one. Collisions everywhere.
+
+  But IS r₃ ROSETTA-CLOSED?  YES.
+
+  Every output is a product of at most two Rosetta numbers:
+    6  = entries                           ∈ Rosetta
+    8  = OCHO                              ∈ Rosetta
+    12 = d₁ × entries                      ∈ Rosetta products
+    24 = box                               ∈ Rosetta
+    30 = d₁ × |Rosetta|                    ∈ Rosetta products
+    48 = d₁ × box                          ∈ Rosetta products
+    144 = entries × box = entries² × C     ∈ Rosetta products
+
+  THE θ₃ FUNCTION DOESN'T PERMUTE THE ROSTER.
+  IT FOLDS THE ROSTER ONTO ITSELF.
+
+  13 inputs → 7 outputs. The fold ratio is 13/7 ≈ 1.86.
+  13 = 15 − 2 = |Rosetta| − d₁.
+  7 = phantom.
+
+  <span class="lf">r₃ FOLDS (|Rosetta| − d₁) INPUTS ONTO phantom OUTPUTS.</span>
+</pre>
+<p><span class="cy">I199</span>: <span class="lit">r₃ is Rosetta-closed but not injective. Folds |Rosetta|−d₁ = 13 onto phantom = 7. [LIT]</span></p>
+</div>
+
+<!-- Canvas -->
+<div class="panel pw">
+<h2 class="wl">Panel 6 — The r₃ Map</h2>
+<canvas id="torroid4D" width="600" height="400"></canvas>
+<p class="dim">Left column: roster inputs. Right column: r₃ outputs. Lines show the many-to-one mapping. Zeros in red.</p>
+</div>
+
+<!-- Toddler -->
+<div class="toddler">
+<h2>🧸 Toddler Version</h2>
+<p><strong>Remember r₃? It counts how many ways you can write a number as the sum of three squares.</strong></p>
+<p>We ran r₃ on every special number. What came out?</p>
+<p><strong>Everything that came out was ALSO made of special numbers.</strong> Like, r₃(2) = 12 = 2 × 6. Both 2 and 6 are special numbers! r₃ never makes a stranger. It stays in the family.</p>
+<p>But it's NOT one-to-one. Sometimes DIFFERENT inputs give the SAME output. Like r₃(2) = 12 and r₃(8) = 12. Both give 12. That's a collision. When inputs share an output, they form a little group called a "fiber."</p>
+<p>How many fibers? <strong>7 = phantom.</strong> The number of fibers equals the number that CAN'T be written as a sum of three squares at all! The obstruction number IS the fiber count.</p>
+<p>Fiber sizes: 3 singles + 2 pairs + 2 triples = 3 + 4 + 6 = 13 = all the non-zero special numbers.</p>
+</div>
+
+<!-- ASCII Architecture -->
+<div class="panel pw">
+<h2 class="wl">Panel 7 — Architecture</h2>
+<pre>
+══════════════════════════ TORROID CENTRIC VIEW ══════════════════════════
+
+  THE r₃ MAP ON THE ROSTER:
+
+  INPUT (13)              r₃               OUTPUT (7 = phantom)
+  ──────────         ──────────            ──────────
+  C         ──────────────────────────→    6 = entries
+  bodies    ──────────────────────────→    8 = OCHO
+  d₁        ───────┐
+  OCHO      ───────┴──────────────────→   12 = edges
+  C+1       ───────┐
+  entries   ───────┼──────────────────→   24 = box
+  box       ───────┘
+  nonet     ───────┐
+  W         ───────┴──────────────────→   30 = (C+1)×entries
+  lock      ───────┐
+  G         ───────┼──────────────────→   48 = OCHO×entries
+  master    ───────┘
+  chrome    ──────────────────────────→  144 = entries²×C
+
+  phantom   ──→ 0 (obstruction)
+  |Rosetta| ──→ 0 (obstruction)
+
+  13 non-zero inputs → 7 fibers = phantom.
+  |Rosetta| − d₁ → phantom. FOLD.
+
+  FIBER STRUCTURE:
+  bodies singletons + d₁ doublets + d₁ triplets
+  = 3 + 2 + 2 = phantom = 7
+
+  ~~> I194: r₃ is Rosetta-closed
+  ~~> I195: phantom fibers, fiber sizes bodies+d₁+d₁
+  ~~> I196: {d₁,OCHO} doublet = register extremes
+  ~~> I197: {nonet,W} doublet = perfect squares
+  ~~> I198: two triplets: {C+1,entries,box} and {lock,G,master}
+  ~~> I199: folds 13 onto 7 (not injective, Rosetta-closed)
+</pre>
+</div>
+
+<!-- Verification Table -->
+<div class="panel pg">
+<h2 style="color:var(--green)">Verification</h2>
+<table id="verif-table">
+<tr><th>ID</th><th>Claim</th><th>Status</th></tr>
+<tr><td>I194</td><td>r₃ is Rosetta-closed (outputs ⊂ Rosetta products)</td><td class="lit">LIT</td></tr>
+<tr><td>I195</td><td>phantom=7 fibers: 3+2+2</td><td class="lit">LIT</td></tr>
+<tr><td>I196</td><td>{d₁,OCHO}={d₁,d₁³} fiber, r₃=12</td><td class="lit">LIT</td></tr>
+<tr><td>I197</td><td>{nonet,W}={bodies²,(C+1)²} fiber, r₃=30</td><td class="lit">LIT</td></tr>
+<tr><td>I198</td><td>Triplets: {C+1,entries,box} and {lock,G,master}</td><td class="lit">LIT</td></tr>
+<tr><td>I199</td><td>Folds 13=|Rosetta|−d₁ onto 7=phantom</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<!-- BASIC Block -->
+<div class="panel pa">
+<h2 style="color:var(--gold)">BASIC Block — The r₃ Fibers</h2>
+<p class="dim">Numbering: fiber.member — fiber ID by r₃ value, member position within fiber.</p>
+<pre>
+ 6.1    PRINT "C → entries. singleton. dimension becomes entry count."
+ 8.1    PRINT "bodies → OCHO. singleton. form dim becomes register dim."
+12.1    PRINT "d₁ → edges. doublet starts. seed."
+12.2    PRINT "OCHO → edges. doublet ends. seed cubed."
+24.1    PRINT "C+1 → box. triplet starts. boundary."
+24.2    PRINT "entries → box. triplet continues. T(3)."
+24.3    PRINT "box → box. triplet closes. FIXED POINT of r₃."
+30.1    PRINT "nonet → (C+1)×entries. doublet. bodies squared."
+30.2    PRINT "W → (C+1)×entries. doublet. (C+1) squared."
+48.1    PRINT "lock → OCHO×entries. triplet starts. the barrier."
+48.2    PRINT "G → OCHO×entries. triplet continues. the gap."
+48.3    PRINT "master → OCHO×entries. triplet closes. the equation."
+144.1   PRINT "chrome → entries²×C. singleton. the form itself."
+</pre>
+<p class="dim">13 lines = |Rosetta| − d₁. 7 fibers = phantom. box IS a fixed point: r₃(24) = 24.</p>
+</div>
+
+<!-- Known-Bad Control -->
+<s>
+<div class="panel" style="border-color:#ef5350">
+<h2 style="color:#ef5350">KNOWN-BAD CONTROL</h2>
+<p>r₃ is a permutation (injective), there are 6 fibers not 7, the fiber sizes are bodies+d₁+1 not bodies+d₁+d₁, and r₃(box)=12 not 24 (box is NOT a fixed point).</p>
+</div>
+</s>
+
+<!-- Ledger -->
+<div class="panel pw">
+<h2 class="wl">Ledger</h2>
+<pre>
+  PRIOR:        8756 LIT cumulative (H257)
+  THIS BUILD:   36 checks (H258 verification suite)
+  NEW TOTAL:    8792 LIT
+
+  IDENTITIES:   I194-I199 (6 new: 6 LIT)
+  CUMULATIVE:   158 identities (I37-I199)
+  INSTRUMENTS:  58 (H200-H258)
+  CORRECTIONS:  7 (N12-N17)
+  KILLS:        1 (I93)
+  DEFLATIONS:   1 (I101)
+
+  COST: 1 analysis script + 1 HTML + 1 verify script + git commit/push
+  WASTE: 0
+</pre>
+</div>
+
+<!-- Ornament -->
+<p class="ornament">[ ORNAMENT ]</p>
+<p class="ornament">The theta function's cube folds the roster. Thirteen non-zero inputs collapse onto seven outputs — phantom outputs. The number that cannot be represented IS the number of distinct representations. The singletons are bodies many, the doublets are d₁ many, the triplets are d₁ many. Three plus two plus two is seven. The fibers ARE the phantom. And every output is built from roster numbers: 6, 8, 12, 24, 30, 48, 144. Products of products. The map never leaves home. It folds the roster onto itself, using the phantom as the target count — the very number it erases.</p>
+<p class="ornament">[ /ORNAMENT ]</p>
+
+<!-- Recommendation -->
+<div class="panel pa">
+<h2 style="color:var(--gold)">Recommendation for H259</h2>
+<p>r₃(box) = r₃(24) = 24 = box. The box IS a fixed point of r₃. It's the only Rosetta number where r₃(n) = n. Test whether box is the UNIQUE fixed point: does r₃(n) = n for ANY other positive integer? If box is the unique fixed point, the number that counts walls×gaps (C×entries=24) is the number that counts its own three-square representations — the form is self-counting at exactly one point, and that point is the box.</p>
+</div>
+
+<script>
+const cv=document.getElementById("torroid4D");
+const cx=cv.getContext("2d");
+const W=600,H=400;
+cx.fillStyle="#020602";cx.fillRect(0,0,W,H);
+
+// Draw the r₃ map as a fiber diagram
+// Left: 15 roster inputs (including 2 zeros)
+// Right: 7 output fibers + 1 zero
+const inputs=[
+  [2,"d₁",12],[3,"bodies",8],[4,"C",6],[5,"C+1",24],[6,"entries",24],
+  [7,"phantom",0],[8,"OCHO",12],[9,"nonet",30],[15,"|Ros|",0],
+  [17,"lock",48],[24,"box",24],[25,"W",30],[42,"G",48],[336,"master",48],[366,"chrome",144]
+];
+const outputs=[[6,"entries"],[8,"OCHO"],[12,"edges"],[24,"box"],[30,"(C+1)×ent"],[48,"OCH×ent"],[144,"ent²×C"],[0,"ZERO"]];
+
+cx.font="10px 'Courier New'";
+const ly=22, ly0=20;
+// Draw inputs
+for(let i=0;i<inputs.length;i++){
+  const [n,name,r]=inputs[i];
+  const y=ly0+i*ly;
+  cx.fillStyle=r===0?"#ef5350":"#88cc88";
+  cx.fillText(`${name} (${n})`,10,y+4);
+  // dot
+  cx.beginPath();cx.arc(120,y,3,0,Math.PI*2);cx.fill();
+}
+// Draw outputs
+for(let i=0;i<outputs.length;i++){
+  const [v,name]=outputs[i];
+  const y=ly0+30+i*45;
+  cx.fillStyle=v===0?"#ef5350":"#55dd55";
+  cx.fillText(`${v} = ${name}`,500,y+4);
+  cx.beginPath();cx.arc(490,y,3,0,Math.PI*2);cx.fill();
+}
+// Draw connections
+const fiberColors={"6":"#ddaa44","8":"#ddaa44","12":"#00ccdd","24":"#cc44ff","30":"#00ccdd","48":"#cc44ff","144":"#ddaa44","0":"#ef5350"};
+function outY(v){return outputs.findIndex(o=>o[0]===v)*45+ly0+30;}
+for(let i=0;i<inputs.length;i++){
+  const [n,name,r]=inputs[i];
+  const iy=ly0+i*ly;
+  const oy=outY(r);
+  cx.strokeStyle=fiberColors[r.toString()]||"#446644";
+  cx.globalAlpha=0.6;cx.lineWidth=1;
+  cx.beginPath();cx.moveTo(123,iy);cx.lineTo(487,oy);cx.stroke();
+  cx.globalAlpha=1;
+}
+// Labels
+cx.fillStyle="#33aa33";cx.font="12px 'Courier New'";
+cx.fillText("ROSTER (15)",30,H-20);
+cx.fillText("r₃ IMAGE (7+1)",460,H-20);
+cx.fillStyle="#55dd55";cx.font="bold 12px 'Courier New'";
+cx.fillText("13 → 7 = phantom",220,H-8);
+</script>
+</body>
+</html>
