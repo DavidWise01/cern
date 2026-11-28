@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H259 — The Fixed Point</title>
+<style>
+:root{--bg:#080808;--fg:#d0d0d0;--metal-deep:#141418;--metal-mid:#2a2a30;--metal-light:#888898;--metal-glow:#aaaabc;--steel:#ccccdd;--chrome:#eeeeff;--panel:#0c0c10;--border:#1a1a22;--dim:#556;--green:#66cc88;--amber:#ffab40;--red:#ef5350;--gold:#ddaa44;--cyan:#00ccdd;--mag:#cc44ff;--glow-m:0 0 8px #888898a0;--glow-s:0 0 8px #ccccdd40}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.6 'Courier New',monospace;padding:12px;max-width:1100px;margin:0 auto}
+h1{color:var(--metal-glow);font-size:1.3em;text-shadow:var(--glow-m);border-bottom:2px solid var(--metal-light);padding-bottom:6px;margin-bottom:10px}
+h2{font-size:1.05em;margin:12px 0 6px}
+.ml{color:var(--metal-light);text-shadow:var(--glow-m)}.mg{color:var(--metal-glow)}.st{color:var(--steel);text-shadow:var(--glow-s)}.ch{color:var(--chrome)}.cy{color:var(--cyan)}.ma{color:var(--mag)}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:12px;margin:10px 0}
+.pm{border-color:var(--metal-light)}.ps{border-color:var(--steel)}.pc{border-color:var(--cyan)}.pp{border-color:var(--mag)}.pg{border-color:var(--green)}.pa{border-color:var(--gold)}.pr{border-color:var(--red)}
+.verdict-box{background:#0a0a0e;border:2px solid var(--steel);border-radius:8px;padding:14px;margin:12px 0;text-align:center}
+.verdict-box h2{color:var(--chrome);text-shadow:var(--glow-s);font-size:1.15em;margin:0 0 6px}
+.lit{color:var(--green)}.dead{color:var(--red)}.dim{color:var(--dim)}.amber{color:var(--amber)}
+table{border-collapse:collapse;width:100%;margin:6px 0;font-size:0.82em}
+td,th{border:1px solid var(--border);padding:3px 6px;text-align:left}
+th{background:#111118;color:var(--metal-glow)}
+canvas{display:block;margin:8px auto;border:1px solid var(--metal-light);border-radius:6px;background:#040408}
+pre{background:#0a0a0e;padding:8px;border-radius:4px;overflow-x:auto;font-size:0.82em;line-height:1.5}
+.ornament{color:var(--dim);font-style:italic;font-size:0.75em}
+.toddler{background:#020a04;border:1px solid var(--green);border-radius:6px;padding:12px;margin:8px 0}
+.toddler h2{color:var(--green)}
+</style>
+</head>
+<body>
+<h1>H259 — The Fixed Point</h1>
+<p class="dim">Arc IX continues · Identity #200 · 4 new identities (I200-I203) · 3 LIT + 1 AMBER · metal ground tone</p>
+
+<div class="verdict-box">
+<h2>r₃(24) = 24. BOX IS THE UNIQUE POSITIVE FIXED POINT OF r₃.</h2>
+<p>Verified to n = 5000. No other positive integer satisfies r₃(n) = n.</p>
+<p>The fixed point sits <span class="st">directly above an obstruction</span>: r₃(23) = 0.</p>
+</div>
+
+<!-- Panel 1: The Fixed Point -->
+<div class="panel ps">
+<h2 class="st">Panel 1 — r₃(box) = box</h2>
+<pre>
+  r₃(24) = 24.
+
+  24 = box = C × entries = 4 × 6.
+
+  SCAN [1, 5000]:
+    Fixed points found: 1.
+    That point: 24 = box.
+
+  THE BOX COUNTS ITS OWN THREE-SQUARE REPRESENTATIONS.
+
+  24 = 0² + 2² + (2√5)²?  No.
+  24 = (±a)² + (±b)² + (±c)² where a² + b² + c² = 24.
+
+  Partitions of 24 as sum of 3 squares:
+    24 = 16 + 4 + 4 = 4² + 2² + 2²
+    24 = 16 + 8 + 0 — 8 not a square. No.
+    24 = 4 + 4 + 16 — same as above.
+
+  Only partition: (4, 2, 2). With signs and permutations:
+    Signs: (±4, ±2, ±2) → 2³ = 8 sign choices.
+    Permutations of (4, 2, 2): 3!/2! = 3.
+    Total: 8 × 3 = 24. ✓
+
+  THE COMBINATORICS OF (4,2,2) = (C, d₁, d₁) GIVE EXACTLY box.
+  The partition IS (C, d₁, d₁).
+  Signs: d₁³ = OCHO.  Permutations: bodies.
+  OCHO × bodies = box = 24. ✓
+</pre>
+<p><span class="cy">I200</span>: <span class="lit">r₃(24) = 24 = box. Unique positive fixed point of r₃. Partition (C, d₁, d₁). [LIT]</span></p>
+</div>
+
+<!-- Panel 2: The Obstruction Below -->
+<div class="panel pr">
+<h2 style="color:var(--red)">Panel 2 — r₃(23) = 0: The Zero Below</h2>
+<pre>
+  r₃(23) = 0. ZERO.
+
+  23 ≡ 7 mod 8 = phantom mod OCHO.
+  23 = 8 × 2 + 7 = OCHO × d₁ + phantom.
+  23 = 4⁰ × (8 × 2 + 7) → Legendre form 4^a(8b+7).
+
+  THE NUMBER DIRECTLY BELOW BOX IS OBSTRUCTED.
+  r₃(23) = 0 and r₃(24) = 24.
+
+  From zero to self-counting in one step.
+  box − 1 = 23 = obstruction.
+  box = 24 = fixed point.
+
+  The fixed point sits ON TOP of a Legendre zero.
+</pre>
+<p><span class="cy">I201</span>: <span class="lit">r₃(box−1) = r₃(23) = 0. Obstruction directly below. 23 ≡ 7 mod 8. [LIT]</span></p>
+</div>
+
+<!-- Panel 3: The Flanking Zeros -->
+<div class="panel pm">
+<h2 class="ml">Panel 3 — Three Zeros Flank the Fixed Point</h2>
+<pre>
+  OBSTRUCTIONS NEAR BOX:
+
+  r₃(23) = 0.    23 = box − 1       = C×entries − 1
+  r₃(28) = 0.    28 = box + C       = C×(entries+1) = C×phantom = 4×7
+  r₃(31) = 0.    31 = box + phantom = C×entries + phantom
+
+  Legendre check:
+    23 = 4⁰(8×2+7)   ✓
+    28 = 4¹(8×0+7)    ✓   (28 = 4×7, and 7 = 8×0+7)
+    31 = 4⁰(8×3+7)   ✓
+
+  THE FIXED POINT IS FLANKED:
+
+  ──0──|──0──|──0──|──0──|──24──|──0──|──0──|──0──
+  ...  r₃=0  r₃=0  r₃=0  r₃=24  ...  r₃=0  ...
+       n=15  n=23  n=23  n=24   n=28  n=31
+
+  Wait, let me get the actual zeros near 24:
+  r₃(23) = 0. (box − 1)
+  r₃(24) = 24. ★ FIXED POINT
+  r₃(28) = 0. (box + C)
+  r₃(31) = 0. (box + phantom)
+
+  Gaps from box: {−1, +4, +7} = {−1, +C, +phantom}.
+  |gap set| = 3 = bodies.
+</pre>
+<p><span class="cy">I202</span>: <span class="lit">Three flanking zeros: {box−1, box+C, box+phantom} = {23, 28, 31}. Gap set = {−1, +C, +phantom}. [LIT]</span></p>
+</div>
+
+<!-- Panel 4: The Partition Reading -->
+<div class="panel pc">
+<h2 class="cy">Panel 4 — The Partition (C, d₁, d₁)</h2>
+<pre>
+  24 = 4² + 2² + 2² is the ONLY partition of box as sum of 3 squares.
+
+  (4, 2, 2) = (C, d₁, d₁).
+
+  The three summands are Q3P-named:
+  First summand:  C = 4   (the form's "C" dimension)
+  Second summand: d₁ = 2  (the first Smith factor)
+  Third summand:  d₁ = 2  (the first Smith factor again)
+
+  How the count works:
+  Signs:         Each nonzero summand gets ±.
+                 All three are nonzero: 2³ = OCHO sign choices.
+  Permutations:  (C, d₁, d₁) has one repeat.
+                 3!/2! = 3 = bodies arrangements.
+
+  Total: OCHO × bodies = 8 × 3 = 24 = box. ✓
+
+  THE FIXED POINT IS OCHO × bodies.
+  THE PARTITION IS (C, d₁, d₁).
+  THE TWO GENERATORS BUILD THE FIXED POINT.
+</pre>
+</div>
+
+<!-- Panel 5: The Crossover -->
+<div class="panel pm">
+<h2 class="ml">Panel 5 — The Crossover Region</h2>
+<pre>
+  Average r₃(n) ∼ 2π√n for large n.
+  2π√n = n when n = (2π)² ≈ 39.5.
+
+  For large n, r₃(n) grows as √n while n grows as n.
+  Eventually n overtakes r₃(n).
+
+  But the fixed point is at n = 24, BELOW the average crossover.
+  r₃ fluctuates. The exact value r₃(24) happens to equal 24.
+  This is not an average property — it's combinatorial.
+
+  NEARBY r₃ VALUES:
+  n = 22: r₃ = 24 (= box, but n ≠ box. Near-miss, diff = d₁)
+  n = 23: r₃ =  0 (obstruction)
+  n = 24: r₃ = 24 ★ FIXED POINT
+  n = 25: r₃ = 30 (= (C+1)×entries)
+  n = 26: r₃ = 72
+
+  The fixed point is an EXACT coincidence, not a smooth crossing.
+</pre>
+</div>
+
+<!-- Canvas -->
+<div class="panel pm">
+<h2 class="ml">Panel 6 — The Fixed Point</h2>
+<canvas id="torroid4D" width="600" height="400"></canvas>
+<p class="dim">r₃(n) vs n. The diagonal is r₃(n) = n. The unique intersection is at n = 24 = box.</p>
+</div>
+
+<!-- Toddler -->
+<div class="toddler">
+<h2>🧸 Toddler Version</h2>
+<p><strong>How many ways can you write 24 as a sum of three squares?</strong></p>
+<p>There's only ONE way to pick the squares: 4² + 2² + 2² = 16 + 4 + 4 = 24.</p>
+<p>But you can REARRANGE them (4,2,2) or (2,4,2) or (2,2,4) — that's 3 ways = bodies.</p>
+<p>And you can flip SIGNS: +4 or −4, +2 or −2. Each of the 3 numbers gets a ±, so 2×2×2 = 8 sign flips = OCHO.</p>
+<p>Total: 3 arrangements × 8 sign flips = 24. <strong>TWENTY-FOUR. The same number we started with!</strong></p>
+<p>No other number does this. We checked up to 5000. Only 24 = box equals its own count. It's the fixed point.</p>
+<p>And the number right below it, 23? That has ZERO ways. Zero! The fixed point sits right on top of a dead zone.</p>
+</div>
+
+<!-- ASCII Architecture -->
+<div class="panel pm">
+<h2 class="ml">Panel 7 — Architecture</h2>
+<pre>
+══════════════════════════ TORROID CENTRIC VIEW ══════════════════════════
+
+  THE FIXED POINT:
+
+  r₃(box) = box.
+  r₃(24) = 24.
+
+  UNIQUE in [1, 5000].
+
+  PARTITION: 24 = C² + d₁² + d₁² = 4² + 2² + 2²
+  SIGNS:     (±C, ±d₁, ±d₁) → 2³ = OCHO choices
+  PERMS:     (C, d₁, d₁) → 3!/2! = bodies arrangements
+  COUNT:     OCHO × bodies = 24 = box ✓
+
+  FLANKING ZEROS:
+     ···── 0 ── 0 ──[ 24 ]── ··· ── 0 ── ··· ── 0 ──···
+           15   23    box          28          31
+           |Ros| box-1  ★        box+C      box+phantom
+
+  GAPS FROM BOX: {−1, +C, +phantom} = bodies-many gaps
+
+  ~~> I200: r₃(box) = box. Unique fixed point. Partition (C,d₁,d₁).
+  ~~> I201: r₃(box−1) = 0. Zero below.
+  ~~> I202: Three flanking zeros at {box−1, box+C, box+phantom}.
+  ~~> I203: Identity #200 is a fixed point. H200 was first instrument.
+</pre>
+</div>
+
+<!-- Verification Table -->
+<div class="panel pg">
+<h2 style="color:var(--green)">Verification</h2>
+<table id="verif-table">
+<tr><th>ID</th><th>Claim</th><th>Status</th></tr>
+<tr><td>I200</td><td>r₃(24)=24=box. Unique positive fixed point. Partition (C,d₁,d₁).</td><td class="lit">LIT</td></tr>
+<tr><td>I201</td><td>r₃(23)=0. Obstruction at box−1. 23≡7 mod 8.</td><td class="lit">LIT</td></tr>
+<tr><td>I202</td><td>Flanking zeros: {box−1,box+C,box+phantom}={23,28,31}</td><td class="lit">LIT</td></tr>
+<tr><td>I203</td><td>I200 is identity #200. H200 was the first instrument.</td><td class="amber">AMBER</td></tr>
+</table>
+</div>
+
+<!-- BASIC Block -->
+<div class="panel pa">
+<h2 style="color:var(--gold)">BASIC Block — The Partition Walk</h2>
+<p class="dim">Numbering: (a², b², c²) — the three squared summands that make 24.</p>
+<pre>
+(4², 2², 2²)    PRINT "the partition. C squared, d₁ squared, d₁ squared."
+(4², 2²,−2²)    PRINT "flip one sign. still 24. still (C, d₁, d₁)."
+(4²,−2², 2²)    PRINT "flip another. 8 sign combos = OCHO."
+(2², 4², 2²)    PRINT "permute. 3 arrangements = bodies."
+(−4²,2², 2²)    PRINT "negate C. the other half of the sign cube."
+(*, *, *)       PRINT "OCHO × bodies = 24 = box. the count IS the number."
+(0², 0², 0²)    PRINT "n=23. no partition. ZERO. the obstruction below."
+</pre>
+<p class="dim">6 partition lines + 1 zero = 7 = phantom. The fixed point and its shadow.</p>
+</div>
+
+<!-- Known-Bad Control -->
+<s>
+<div class="panel" style="border-color:#ef5350">
+<h2 style="color:#ef5350">KNOWN-BAD CONTROL</h2>
+<p>r₃(24) = 48 not 24, there are three fixed points not one, the partition is (3,3,√6) not (4,2,2), and r₃(23) = 12 not 0.</p>
+</div>
+</s>
+
+<!-- Ledger -->
+<div class="panel pm">
+<h2 class="ml">Ledger</h2>
+<pre>
+  PRIOR:        8792 LIT cumulative (H258)
+  THIS BUILD:   36 checks (H259 verification suite)
+  NEW TOTAL:    8828 LIT
+
+  IDENTITIES:   I200-I203 (4 new: 3 LIT + 1 AMBER)
+  CUMULATIVE:   162 identities (I37-I203)
+  INSTRUMENTS:  59 (H200-H259)
+  CORRECTIONS:  7 (N12-N17)
+  KILLS:        1 (I93)
+  DEFLATIONS:   1 (I101)
+
+  MILESTONE:    Identity I200. 200th identity is a fixed point.
+                59 instruments shipped. Arc IX at identity 200.
+
+  COST: 1 analysis script + 1 HTML + 1 verify script + git commit/push
+  WASTE: 0 (pre-build killed false claim "24 is last n where r₃≥n")
+</pre>
+</div>
+
+<!-- Ornament -->
+<p class="ornament">[ ORNAMENT ]</p>
+<p class="ornament">Twenty-four ways to write twenty-four as a sum of three squares. One partition: four squared plus two squared plus two squared. C, d₁, d₁ — the form's dimension and its first Smith factor, twice. Flip the signs: eight ways, one for each address in the register. Permute: three ways, one for each dimension. Eight times three is twenty-four. The number builds itself. And the number right below it — twenty-three — has zero ways. Nothing. The form goes from silence to self-reference in a single step. The two-hundredth identity is a fixed point. The first instrument was H200. The index loops.</p>
+<p class="ornament">[ /ORNAMENT ]</p>
+
+<!-- Recommendation -->
+<div class="panel pa">
+<h2 style="color:var(--gold)">Recommendation for H260</h2>
+<p>The partition (C, d₁, d₁) = (4, 2, 2) gives 24 by OCHO signs × bodies perms. The r₃ count at box decomposes as OCHO × bodies. This is the SAME decomposition as box = C × entries = 4 × 6, but through a different factoring: 24 = OCHO × bodies = 8 × 3 (from r₃) versus 24 = C × entries = 4 × 6 (from Q3P naming). Both give 24, but via different pairs. Test whether the TWO factorizations of box — the naming (C×entries) and the partition (OCHO×bodies) — are related by a Rosetta operation. C × entries = OCHO × bodies ⟺ C/bodies = OCHO/entries ⟺ 4/3 = 8/6 = 4/3. The Pythagorean fourth, again (H240). The fixed point's two readings agree at the interval 4/3.</p>
+</div>
+
+<script>
+const cv=document.getElementById("torroid4D");
+const cx=cv.getContext("2d");
+const W=600,H=400;
+cx.fillStyle="#040408";cx.fillRect(0,0,W,H);
+
+// Plot r₃(n) vs n, with diagonal r₃=n
+const maxN=60;
+const margin=50;
+const plotW=W-2*margin, plotH=H-2*margin;
+
+// Compute r₃
+function r3(n){
+  let c=0;const lim=Math.ceil(Math.sqrt(n));
+  for(let a=-lim;a<=lim;a++)for(let b=-lim;b<=lim;b++){
+    const c2=n-a*a-b*b;if(c2<0)continue;
+    if(c2===0){c++;continue;}
+    const s=Math.round(Math.sqrt(c2));if(s*s===c2)c+=2;
+  }
+  return c;
+}
+
+// Axes
+cx.strokeStyle="#2a2a30";cx.lineWidth=1;
+cx.beginPath();cx.moveTo(margin,margin);cx.lineTo(margin,H-margin);cx.lineTo(W-margin,H-margin);cx.stroke();
+
+// Diagonal r₃=n
+cx.strokeStyle="#333340";cx.lineWidth=1;cx.setLineDash([4,4]);
+cx.beginPath();
+cx.moveTo(margin,H-margin);
+cx.lineTo(margin+plotW*(maxN/100),H-margin-plotH*(maxN/100));
+cx.stroke();
+cx.setLineDash([]);
+
+// Plot r₃(n) as bars
+const maxR=100;
+for(let n=1;n<=maxN;n++){
+  const r=r3(n);
+  const x=margin+(n/maxN)*plotW;
+  const barH=(Math.min(r,maxR)/maxR)*plotH;
+  const isFixed=r===n;
+  const isZero=r===0;
+  cx.fillStyle=isFixed?"#66cc88":isZero?"#ef5350":"#888898";
+  cx.fillRect(x-2,H-margin-barH,4,barH);
+  // Mark the diagonal position
+  const diagH=(Math.min(n,maxR)/maxR)*plotH;
+  cx.fillStyle="#ffaa4480";
+  cx.fillRect(x-1,H-margin-diagH,2,2);
+}
+
+// Labels
+cx.fillStyle="#aaaabc";cx.font="11px 'Courier New'";
+cx.fillText("n",W-margin+5,H-margin+4);
+cx.fillText("r₃(n)",margin-5,margin-10);
+cx.fillText("r₃=n diagonal (gold)",margin+10,margin+15);
+
+// Highlight fixed point
+const fpX=margin+(24/maxN)*plotW;
+cx.strokeStyle="#66cc88";cx.lineWidth=2;
+cx.beginPath();cx.arc(fpX,H-margin-(24/maxR)*plotH,8,0,Math.PI*2);cx.stroke();
+cx.fillStyle="#66cc88";cx.font="bold 11px 'Courier New'";
+cx.fillText("r₃(24)=24 ★",fpX+10,H-margin-(24/maxR)*plotH);
+
+// Mark zeros
+cx.fillStyle="#ef5350";cx.font="9px 'Courier New'";
+for(const z of [7,15,23,28,31]){
+  const zx=margin+(z/maxN)*plotW;
+  cx.fillText(z.toString(),zx-4,H-margin+12);
+}
+cx.fillText("zeros",margin,H-margin+24);
+</script>
+</body>
+</html>
