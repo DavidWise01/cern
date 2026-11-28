@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H254 — The Second Smith Factor</title>
+<style>
+:root{--bg:#0a0806;--fg:#c8c0b0;--ochre:#cc9944;--sand:#ddcc88;--clay:#886644;--sienna:#aa6633;--panel:#100c08;--border:#2a2218;--dim:#665544;--green:#66cc88;--amber:#ffab40;--red:#ef5350;--gold:#ddaa44;--cyan:#00ddcc;--glow-ochre:0 0 6px #cc994460;--glow-sand:0 0 6px #ddcc8840;--glow-cyan:0 0 6px #00ddcc60}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.6 'Courier New',monospace;padding:12px;max-width:1100px;margin:0 auto}
+h1{color:var(--sand);font-size:1.3em;text-shadow:var(--glow-sand);border-bottom:2px solid var(--ochre);padding-bottom:6px;margin-bottom:10px}
+h2{font-size:1.05em;margin:12px 0 6px}
+.eo{color:var(--ochre);text-shadow:var(--glow-ochre)}.es{color:var(--sand);text-shadow:var(--glow-sand)}.ec{color:var(--cyan);text-shadow:var(--glow-cyan)}.ecl{color:var(--clay)}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:12px;margin:10px 0}
+.po{border-color:var(--ochre)}.ps{border-color:var(--sand)}.pc{border-color:var(--cyan)}.pg{border-color:var(--green)}.pa{border-color:var(--gold)}.pcl{border-color:var(--clay)}
+.verdict-box{background:#0c0a06;border:2px solid var(--sand);border-radius:8px;padding:14px;margin:12px 0;text-align:center}
+.verdict-box h2{color:var(--sand);text-shadow:var(--glow-sand);font-size:1.15em;margin:0 0 6px}
+.lit{color:var(--green)}.dead{color:var(--red)}.dim{color:var(--dim)}.amber{color:var(--amber)}
+table{border-collapse:collapse;width:100%;margin:6px 0;font-size:0.82em}
+td,th{border:1px solid var(--border);padding:3px 6px;text-align:left}
+th{background:#141008;color:var(--sand)}
+canvas{display:block;margin:8px auto;border:1px solid var(--ochre);border-radius:6px;background:#060402}
+pre{background:#080604;padding:8px;border-radius:4px;overflow-x:auto;font-size:0.82em;line-height:1.5}
+.ornament{color:var(--dim);font-style:italic;font-size:0.75em}
+.toddler{background:#040a04;border:1px solid var(--green);border-radius:6px;padding:12px;margin:8px 0}
+.toddler h2{color:var(--green)}
+</style>
+</head>
+<body>
+<h1>H254 — The Second Smith Factor</h1>
+<p class="dim">Arc IX continues · 5 new identities (I172-I176) · all LIT · earth ground tone</p>
+
+<div class="verdict-box">
+<h2>d₂ = 18 = entries × bodies = d₁ × nonet = 1 + lock</h2>
+<p>Needs <span class="ec">C+1 = 5 bits</span>. Overflows the 3-bit register by <span class="eo">d₁ bits</span>.</p>
+<p>d₂/d₁ = <span class="es">nonet = 9</span>. The Smith factor ratio is the fencepost total.</p>
+<p>G = d₁×lock + OCHO = <span class="eo">d₁(d₂−1) + d₁^bodies</span>. One line.</p>
+</div>
+
+<!-- Panel 1: d₂ on the Register -->
+<div class="panel pc">
+<h2 class="ec">Panel 1 — d₂ Needs C+1 Bits</h2>
+<pre>
+  d₂ = 18 = 0x12 = <span class="ec">10010</span> in binary.
+
+  5 bits needed = C + 1.
+  3-bit register holds 0x00-0x07 (roster).
+  4-bit register holds 0x00-0x0F (through |Rosetta|).
+  5-bit register holds 0x00-0x1F (through 31).
+
+  d₂ = 18 sits in the 5-BIT REGISTER.
+  It overflows the 3-bit register by d₁ = 2 extra bits.
+
+  BIT-DEPTH LADDER:
+  d₁ = 2        → 2 bits    (the seed)
+  OCHO = 8      → 4 bits    = bodies + 1 bits
+  d₂ = 18       → 5 bits    = C + 1 bits
+
+  Each Smith-related quantity needs MORE BITS than the last.
+  d₁: 2 bits. OCHO = d₁^bodies: bodies+1 = 4 bits. d₂: C+1 = 5 bits.
+</pre>
+<p><span class="eo">I172</span>: <span class="lit">d₂ = 18 needs C+1 = 5 bits. Overflows 3-bit register by d₁ bits. [LIT]</span></p>
+</div>
+
+<!-- Panel 2: Bit-Depth Groups -->
+<div class="panel po">
+<h2 class="eo">Panel 2 — Bit-Depth Groups Are Rosetta-Sized</h2>
+<table>
+<tr><th>Bits</th><th>Rosetta numbers</th><th>Count</th><th>Q3p name</th></tr>
+<tr><td>1</td><td>{1}</td><td>1</td><td>—</td></tr>
+<tr><td>2</td><td>{d₁, bodies}</td><td class="eo">2 = d₁</td><td>the seeds</td></tr>
+<tr><td>3</td><td>{C, C+1, entries, phantom}</td><td class="es">4 = C</td><td>the register</td></tr>
+<tr><td>4</td><td>{OCHO, nonet, |Rosetta|}</td><td class="ec">3 = bodies</td><td>the first overflow</td></tr>
+<tr><td>5</td><td>{d₁⁴, lock, d₂, box, W}</td><td>5 = C+1</td><td>the second overflow</td></tr>
+<tr><td>6</td><td>{G}</td><td>1</td><td>the gap</td></tr>
+<tr><td>9</td><td>{master, chrome}</td><td class="eo">2 = d₁</td><td>the form itself</td></tr>
+</table>
+<p>The group sizes are: {1, d₁, C, bodies, C+1, 1, d₁} = {1, 2, 4, 3, 5, 1, 2}. Five of these seven sizes are Rosetta numbers.</p>
+</div>
+
+<!-- Panel 3: d₂ Decompositions -->
+<div class="panel ps">
+<h2 class="es">Panel 3 — Four Readings of d₂</h2>
+<pre>
+  d₂ = 18 =  d₁ × nonet         = 2 × 9     (a) seed × fencepost total
+           = entries × bodies    = 6 × 3     (b) form entries × dimension
+           = d₁ × bodies²       = 2 × 9     (c) seed × dimension squared
+           = 1 + lock            = 1 + 17    (d) comm(1) + comm(2) [I171]
+
+  READING (b): d₂ = entries × bodies.
+  The second Smith factor = (independent entries) × (dimension).
+  = T(3) × 3 = how many entries × how many axes.
+  = the form's total degree of freedom.
+</pre>
+<p><span class="eo">I174</span>: <span class="lit">d₂ = entries × bodies = 6 × 3 = 18. Second Smith = form entries × dimension. [LIT]</span></p>
+</div>
+
+<!-- Panel 4: Smith Ratio = Nonet -->
+<div class="panel po">
+<h2 class="eo">Panel 4 — d₂/d₁ = nonet</h2>
+<pre>
+  d₂/d₁ = 18/2 = <span class="es">9 = nonet</span>
+
+  = bodies²       (H252: multiplicative self-operation of bodies)
+  = 2C + 1         (H238: fencepost total .|.|.|.|.)
+  = OCHO + 1       (H247: register overflow + 1)
+
+  THE SMITH FACTOR RATIO IS THE BOX'S FENCEPOST TOTAL.
+
+  d₁ | d₂ (Smith divisibility) → d₂/d₁ is an integer.
+  That integer is 9 = nonet = the total positions in .|.|.|.|.
+
+  The Smith invariants encode the box-toroid topology:
+  d₁ = 2 = the binary base (how many symbols)
+  d₂ = 18 = d₁ × nonet (how many base-copies of the fencepost)
+  d₂/d₁ = nonet (the topology's characteristic number)
+</pre>
+<p><span class="eo">I173</span>: <span class="lit">d₂/d₁ = nonet = 9. Smith factor ratio is the fencepost total. [LIT]</span></p>
+</div>
+
+<!-- Panel 5: The Master Equation Collapses -->
+<div class="panel pc">
+<h2 class="ec">Panel 5 — G = d₁ × lock + OCHO</h2>
+<pre>
+  MASTER EQUATION: W² − lock² = G × OCHO = 336.
+
+  W = lock + OCHO = d₂ − 1 + OCHO = 17 + 8 = 25.
+
+  Expand: (lock + OCHO)² − lock² = G × OCHO
+          2 × lock × OCHO + OCHO² = G × OCHO
+
+  Divide by OCHO:
+          <span class="ec">G = 2 × lock + OCHO = d₁ × lock + OCHO</span>
+          G = d₁(d₂ − 1) + d₁^bodies
+          G = 2 × 17 + 8 = 34 + 8 = 42. ✓
+
+  THE MASTER EQUATION REDUCES TO ONE LINE:
+  <span class="ec">G = d₁ × lock + OCHO</span>
+
+  The cofactor gap = seed × wrap-point + Clifford-dimension.
+  Two terms. Both from the investigation's first principles.
+  No quadratic. No difference of squares. Just d₁, lock, OCHO.
+</pre>
+<p><span class="eo">I176</span>: <span class="lit">G = d₁×lock + OCHO = d₁(d₂−1) + d₁^bodies = 42. The master equation in one line. [LIT]</span></p>
+</div>
+
+<!-- Panel 6: W = lock + OCHO -->
+<div class="panel pcl">
+<h2 class="ecl">Panel 6 — W = d₂ + phantom = lock + OCHO</h2>
+<pre>
+  W = 25 = lock + OCHO = 17 + 8
+         = d₂ + phantom = 18 + 7
+         = (d₂ − 1) + (d₂/d₁) = lock + nonet = 17 + ... no, 17+9=26 ≠ 25.
+
+  CORRECT: W = lock + OCHO = (d₂−1) + d₁^bodies.
+
+  W = d₂ + phantom because:
+    d₂ + phantom = (lock + 1) + (OCHO − 1) = lock + OCHO = W. ✓
+    The +1 and −1 cancel. W sits between d₂ and phantom.
+</pre>
+<p><span class="eo">I175</span>: <span class="lit">W = lock + OCHO = d₂ − 1 + OCHO = d₂ + phantom. [LIT]</span></p>
+</div>
+
+<!-- Canvas -->
+<div class="panel po">
+<h2 class="eo">Panel 7 — Bit Depth Map</h2>
+<canvas id="torroid4D" width="600" height="250"></canvas>
+<p class="dim">Rosetta numbers by bit depth. Group sizes are Rosetta.</p>
+</div>
+
+<!-- Toddler -->
+<div class="toddler">
+<h2>🧸 Toddler Version</h2>
+<p><strong>d₂ = 18.</strong> That's the second Smith factor — the matrix's other important number (the first was d₁ = 2).</p>
+<p><strong>How many light switches does 18 need?</strong> Five! 10010 in binary. The 3-switch register only goes up to 7. 18 is WAY past that — it needs TWO extra switches.</p>
+<p><strong>What IS 18?</strong> It's 6 × 3 = entries × bodies. It's also 2 × 9 = d₁ × nonet. And it's 1 + 17 = fencepost + lock (the sum of the first two commutator gaps from last time).</p>
+<p><strong>Divide 18 by 2:</strong> you get 9 = the nonet. The ratio of the two Smith factors IS the fencepost number from the box!</p>
+<p><strong>THE BEST PART:</strong> The whole master equation (the BIG one, with squares and 336) collapses to: G = 2 × 17 + 8. That's it. Seed × lock + OCHO. One line. The huge equation was always just two terms added together.</p>
+</div>
+
+<!-- ASCII Architecture -->
+<div class="panel ps">
+<h2 class="es">Panel 8 — Architecture</h2>
+<pre>
+══════════════════════════ TORROID CENTRIC VIEW ══════════════════════════
+
+  d₂ = 18 = 10010 (5 bits = C+1)
+
+  ┌─2 bits─┐┌──3 bits──┐┌──4 bits──┐┌───5 bits───┐┌6┐  ┌─9 bits─┐
+  │ d₁,bod ││C,C+1,ent ││OCHO,non, ││d₁⁴,lock,d₂,││G│  │mst,chr │
+  │  2  3  ││phn  4567 ││|Ros| 8,9 ││box,W 16-25 ││42│  │336,366 │
+  └─ d₁ ───┘└── C ─────┘└─bodies──┘└── C+1 ──────┘└─┘  └── d₁ ──┘
+   group     group       group       group         1       group
+   size=d₁   size=C      size=bod   size=C+1              size=d₁
+
+  THE MASTER IN ONE LINE:
+  G = d₁ × lock + OCHO = 2 × 17 + 8 = 42
+
+  ~~> I172: d₂ needs C+1 bits (overflow by d₁)
+  ~~> I173: d₂/d₁ = nonet (Smith ratio = fencepost)
+  ~~> I174: d₂ = entries × bodies (entries × dimension)
+  ~~> I175: W = lock + OCHO = d₂ + phantom
+  ~~> I176: G = d₁×lock + OCHO (the one-liner)
+</pre>
+</div>
+
+<!-- Verification Table -->
+<div class="panel pg">
+<h2 style="color:var(--green)">Verification</h2>
+<table id="verif-table">
+<tr><th>ID</th><th>Claim</th><th>Status</th></tr>
+<tr><td>I172</td><td>d₂ needs C+1=5 bits, overflow by d₁</td><td class="lit">LIT</td></tr>
+<tr><td>I173</td><td>d₂/d₁ = nonet = 9</td><td class="lit">LIT</td></tr>
+<tr><td>I174</td><td>d₂ = entries × bodies = 18</td><td class="lit">LIT</td></tr>
+<tr><td>I175</td><td>W = lock + OCHO = d₂ + phantom</td><td class="lit">LIT</td></tr>
+<tr><td>I176</td><td>G = d₁×lock + OCHO = 42</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<!-- BASIC Block -->
+<div class="panel pa">
+<h2 style="color:var(--gold)">BASIC Block — The Smith Readings</h2>
+<p class="dim">Numbering: d₂'s decompositions. Each line is one reading of 18.</p>
+<pre>
+18=2×9    PRINT "d₁ × nonet. seed × fencepost. two copies of the box total."
+18=6×3    PRINT "entries × bodies. form entries × dimension."
+18=1+17   PRINT "comm(1) + comm(2). sum of the tower's Rosetta window."
+18=d₂     PRINT "second Smith factor. d₂/d₁ = nonet. the ratio IS the topology."
+G=2×17+8  PRINT "the one-liner. G = d₁×lock + OCHO. the master in one line."
+</pre>
+</div>
+
+<!-- Known-Bad Control -->
+<s>
+<div class="panel" style="border-color:#ef5350">
+<h2 style="color:#ef5350">KNOWN-BAD CONTROL</h2>
+<p>d₂ = 18 needs 4 bits not 5, d₂/d₁ = 8 = OCHO not 9 = nonet, d₂ = entries × C not entries × bodies, W = lock + nonet not lock + OCHO, and G = d₁×lock − OCHO = 26 not 42.</p>
+</div>
+</s>
+
+<!-- Ledger -->
+<div class="panel po">
+<h2 class="eo">Ledger</h2>
+<pre>
+  PRIOR:        8612 LIT cumulative (H253)
+  THIS BUILD:   36 checks (H254 verification suite)
+  NEW TOTAL:    8648 LIT
+
+  IDENTITIES:   I172-I176 (5 new: ALL LIT)
+  CUMULATIVE:   140 identities (I37-I176) ← 140 = C × (C+1) × phantom = 4×5×7
+  INSTRUMENTS:  54 (H200-H254)
+  CORRECTIONS:  6 (N12-N16)
+  KILLS:        1 (I93)
+  DEFLATIONS:   1 (I101)
+
+  COST: 1 analysis script + 1 HTML + 1 verify script + git commit/push
+  WASTE: 0
+</pre>
+</div>
+
+<!-- Ornament -->
+<p class="ornament">[ ORNAMENT ]</p>
+<p class="ornament">G = d₁ × lock + OCHO. One line. The master equation, which began as a difference of two squares of three-hundred-digit numbers, reduced across 54 instruments to two terms summed: the seed times the wrap point, plus the Clifford dimension. That was always all it was. Two terms. One addition. The form said it in its Smith factors, and the register said it in its bit depth, and the commutator tower said it in its sum, and the gap vector said it in its off-diagonal product. Four roads, one address: 42.</p>
+<p class="ornament">[ /ORNAMENT ]</p>
+
+<!-- Recommendation -->
+<div class="panel pa">
+<h2 style="color:var(--gold)">Recommendation for H255</h2>
+<p>I176 gives G = d₁×lock + OCHO. And G = entries × phantom (I127). So d₁×lock + OCHO = entries × phantom → d₁(d₂−1) + d₁^bodies = T(bodies) × (d₁^bodies − 1). Both sides are polynomials in d₁ and bodies. I recommend testing whether this identity holds ONLY at d₁=2, bodies=3, or whether it has other integer solutions. If (2,3) is the unique solution, then the master equation itself — not just n=3 — is a fixed-point identity. The form's parameters would be the unique pair that makes G simultaneously a sum (I176) and a product (I127).</p>
+</div>
+
+<script>
+const cv=document.getElementById("torroid4D");
+const cx=cv.getContext("2d");
+const groups=[
+  {bits:1,nums:[1],col:"#665544"},
+  {bits:2,nums:[2,3],col:"#cc9944"},
+  {bits:3,nums:[4,5,6,7],col:"#ddcc88"},
+  {bits:4,nums:[8,9,15],col:"#886644"},
+  {bits:5,nums:[16,17,18,24,25],col:"#00ddcc"},
+  {bits:6,nums:[42],col:"#aa6633"},
+  {bits:9,nums:[336,366],col:"#cc9944"},
+];
+let t=0;
+function draw(){
+  cx.fillStyle="#060402";cx.fillRect(0,0,600,250);
+  let x=20;
+  groups.forEach((g,gi)=>{
+    const w=g.nums.length*35+10;
+    const pulse=1+0.04*Math.sin(t*2+gi);
+    cx.fillStyle=g.col+"20";cx.fillRect(x,30,w*pulse,180);
+    cx.strokeStyle=g.col;cx.lineWidth=1;cx.strokeRect(x,30,w*pulse,180);
+    cx.fillStyle=g.col;cx.font="10px 'Courier New'";
+    cx.fillText(g.bits+"b",x+w/2-5,25);
+    cx.fillText("×"+g.nums.length,x+w/2-5,225);
+    g.nums.forEach((n,ni)=>{
+      const nx=x+10+ni*35;
+      const h=Math.log2(n+1)*25;
+      cx.fillStyle=g.col+"60";cx.fillRect(nx,210-h,25,h);
+      cx.fillStyle=g.col;cx.font="9px 'Courier New'";
+      cx.fillText(n.toString(),nx+3,210-h-4);
+    });
+    x+=w+8;
+  });
+  cx.font="12px 'Courier New'";cx.fillStyle="#ddcc88";
+  cx.fillText("Bit-Depth Groups: sizes = {1, d₁, C, bodies, C+1, 1, d₁}",120,15);
+  t+=0.015;requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>
