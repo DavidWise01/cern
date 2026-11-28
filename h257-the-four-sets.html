@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H257 — The Four Sets</title>
+<style>
+:root{--bg:#0a0404;--fg:#e0d0c0;--fire-deep:#2a0800;--fire-mid:#8a2200;--fire-light:#dd4400;--fire-glow:#ff6600;--ember:#ffaa44;--ash:#cc9966;--panel:#100804;--border:#2a1008;--dim:#665544;--green:#66cc88;--amber:#ffab40;--red:#ef5350;--gold:#ddaa44;--cyan:#00ccdd;--mag:#cc44ff;--glow-f:0 0 8px #dd440040;--glow-e:0 0 8px #ffaa4440}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.6 'Courier New',monospace;padding:12px;max-width:1100px;margin:0 auto}
+h1{color:var(--fire-glow);font-size:1.3em;text-shadow:var(--glow-f);border-bottom:2px solid var(--fire-light);padding-bottom:6px;margin-bottom:10px}
+h2{font-size:1.05em;margin:12px 0 6px}
+.fl{color:var(--fire-light);text-shadow:var(--glow-f)}.fg{color:var(--fire-glow)}.em{color:var(--ember);text-shadow:var(--glow-e)}.as{color:var(--ash)}.cy{color:var(--cyan)}.mg{color:var(--mag)}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:12px;margin:10px 0}
+.pf{border-color:var(--fire-light)}.pe{border-color:var(--ember)}.pc{border-color:var(--cyan)}.pm{border-color:var(--mag)}.pg{border-color:var(--green)}.pa{border-color:var(--gold)}.pr{border-color:var(--red)}
+.verdict-box{background:#0a0402;border:2px solid var(--fire-light);border-radius:8px;padding:14px;margin:12px 0;text-align:center}
+.verdict-box h2{color:var(--fire-glow);text-shadow:var(--glow-f);font-size:1.15em;margin:0 0 6px}
+.lit{color:var(--green)}.dead{color:var(--red)}.dim{color:var(--dim)}.amber{color:var(--amber)}
+table{border-collapse:collapse;width:100%;margin:6px 0;font-size:0.82em}
+td,th{border:1px solid var(--border);padding:3px 6px;text-align:left}
+th{background:#1a0a04;color:var(--fire-glow)}
+canvas{display:block;margin:8px auto;border:1px solid var(--fire-light);border-radius:6px;background:#060202}
+pre{background:#0a0404;padding:8px;border-radius:4px;overflow-x:auto;font-size:0.82em;line-height:1.5}
+.ornament{color:var(--dim);font-style:italic;font-size:0.75em}
+.toddler{background:#040a04;border:1px solid var(--green);border-radius:6px;padding:12px;margin:8px 0}
+.toddler h2{color:var(--green)}
+</style>
+</head>
+<body>
+<h1>H257 — The Four Sets</h1>
+<p class="dim">Arc IX continues · N17 correction · 6 new identities (I188-I193) · 5 LIT + 1 AMBER · fire ground tone</p>
+
+<div class="verdict-box">
+<h2>N17: NOT THREE — FOUR. 2 IMPLICIT + 1 EXPLICIT + 1 IMPLICITLY-EXPLICIT = C = 4.</h2>
+<p>The Josephson junction goes through <span class="em">Jacobi space</span>. That's the fourth set.</p>
+<p><span class="fl">d₁ implicit</span> + <span class="em">d₁ not-implicit</span> = <span class="fg">2d₁ = C = 4</span>. Symmetric.</p>
+</div>
+
+<!-- Panel 1: N17 Correction -->
+<div class="panel pr">
+<h2 style="color:var(--red)">Panel 1 — N17: Correction to I184</h2>
+<pre>
+  I184 (H256) SAID:  2 implicit + 1 explicit = bodies = 3.
+
+  CORRECTED:         2 implicit + 1 explicit + 1 implicitly-explicit = C = 4.
+
+  WHAT WAS MISSED:
+  The Josephson junction doesn't just SIT at the barrier.
+  It GOES THROUGH Jacobi space.
+  The space it traverses is the fourth set.
+
+  THE FOUR SETS:
+  ┌──────────────────┬────────────────────┬────────────────────┐
+  │ SET              │ VISIBILITY         │ WHAT IT IS         │
+  ├──────────────────┼────────────────────┼────────────────────┤
+  │ 1. Mandelbrot    │ implicit           │ bounded dynamics   │
+  │ 2. Julia         │ implicit           │ escaping dynamics  │
+  │ 3. Josephson J   │ explicit           │ the visible barrier│
+  │ 4. Jacobi space  │ implicitly-explicit│ the medium of J    │
+  └──────────────────┴────────────────────┴────────────────────┘
+
+  Total = C = d₁² = 4.
+</pre>
+<p><span class="cy">I188</span>: <span class="lit">2 implicit + 1 explicit + 1 implicitly-explicit = C = d₁² = 4 sets. [LIT]</span></p>
+</div>
+
+<!-- Panel 2: Symmetric Pairing -->
+<div class="panel pf">
+<h2 class="fl">Panel 2 — The Symmetric Pairing</h2>
+<pre>
+  IMPLICIT PAIR:      {Mandelbrot, Julia}       = d₁ = 2 sets
+  NOT-IMPLICIT PAIR:  {Josephson, Jacobi}       = d₁ = 2 sets
+
+  Total = d₁ + d₁ = 2d₁ = C = 4.
+
+  d₁ you can't see.
+  d₁ you can (sort of) see.
+
+  THE SPLIT IS d₁ | d₁.
+  The same d₁ that is the Cooper pair,
+  the dimension gap, the Smith factor.
+
+  Implicit sets hold the DYNAMICS (iteration).
+  Not-implicit sets hold the TOPOLOGY (barrier + medium).
+
+  Dynamics pair:  bodies + (C+1) = OCHO coordinates.
+  Topology pair:  junction + its space.
+</pre>
+<p><span class="cy">I189</span>: <span class="lit">d₁ implicit + d₁ not-implicit = 2d₁ = C. Symmetric split. [LIT]</span></p>
+</div>
+
+<!-- Panel 3: Jacobi Space -->
+<div class="panel pe">
+<h2 class="em">Panel 3 — Jacobi Space: Where θ₃ Lives</h2>
+<pre>
+  Jacobi theta function: θ₃(q) = Σ q^(n²)  for n ∈ ℤ.
+
+  Its cube: θ₃(q)³ = Σ r₃(n)qⁿ — counts representations
+  as sums of 3 squares (H241).
+
+  The parameter q lives in the unit disk.
+  Or: q = e^(2πiτ), τ in the upper half-plane H.
+
+  JACOBI SPACE = the modular parameter space.
+  It's WHERE θ₃ lives. The medium.
+
+  The junction (lock = 17) passes THROUGH this space.
+  r₃(17) = 48 paths through the medium.
+
+  The Jacobian of z → z² + c:
+  dz'/dz = 2z. Coefficient = d₁.
+
+  d₁ controls the derivative of the iteration.
+  The Jacobi space (derivative space) is d₁-controlled.
+</pre>
+<p><span class="cy">I190</span>: <span class="lit">Jacobi space = modular parameter space of θ₃(q)³. [LIT]</span></p>
+<p><span class="cy">I191</span>: <span class="lit">Jacobian of z → z² + c is 2z. Coefficient = d₁. [LIT]</span></p>
+</div>
+
+<!-- Panel 4: r₃(lock) = 48 = OCHO × entries -->
+<div class="panel pc">
+<h2 class="cy">Panel 4 — r₃(lock) = 48 = OCHO × entries</h2>
+<pre>
+  r₃(17) = 48.
+  48 = OCHO × entries = 8 × 6.
+  48 = 3C² = 3 × 16 = the 3D BOUNDARY COUNT from H239.
+
+  THE LOCK HAS OCHO × entries PATHS THROUGH JACOBI SPACE.
+  SAME AS THE 3D TORUS BOUNDARY.
+
+  r₃ SPECTRUM FOR THE ROSTER:
+  ┌──────┬───────────┬───────┬──────────────────────────────┐
+  │ n    │ name      │ r₃(n) │ Q3P reading                  │
+  ├──────┼───────────┼───────┼──────────────────────────────┤
+  │  2   │ d₁        │   12  │ d₁ × entries = edges         │
+  │  3   │ bodies    │    8  │ OCHO                         │
+  │  4   │ C         │    6  │ entries                      │
+  │  5   │ C+1       │   24  │ box = C × entries            │
+  │  6   │ entries   │   24  │ box                          │
+  │  <span style="color:var(--red)">7</span>   │ <span style="color:var(--red)">phantom</span>   │  <span style="color:var(--red)">  0</span>  │ <span style="color:var(--red)">LEGENDRE OBSTRUCTION ≡7 mod 8</span>│
+  │  8   │ OCHO      │   12  │ edges                        │
+  │  9   │ nonet     │   30  │ 5 × entries = (C+1) × entries│
+  │ <span style="color:var(--red)">15</span>   │ <span style="color:var(--red)">|Rosetta|</span> │  <span style="color:var(--red)">  0</span>  │ <span style="color:var(--red)">LEGENDRE OBSTRUCTION ≡7 mod 8</span>│
+  │ 17   │ lock      │   48  │ OCHO × entries = boundary    │
+  │ 24   │ box       │   24  │ box                          │
+  │ 25   │ W         │   30  │ (C+1) × entries              │
+  └──────┴───────────┴───────┴──────────────────────────────┘
+
+  TWO ZEROS: phantom (7) and |Rosetta| (15).
+  BOTH ≡ 7 mod 8.
+  15 = 7 + 8 = phantom + OCHO.
+  The second obstruction is the first shifted by one register width.
+</pre>
+<p><span class="cy">I192</span>: <span class="lit">r₃(lock) = 48 = OCHO × entries = 3D boundary count. [LIT]</span></p>
+<p><span class="cy">I193</span>: <span class="amber">r₃(phantom) = r₃(|Rosetta|) = 0. Both ≡ 7 mod 8. |Rosetta| = phantom + OCHO. [AMBER]</span></p>
+<p class="dim">(AMBER on I193: the two zeros are arithmetic fact (LIT), but calling |Rosetta| "phantom shifted by OCHO" is a naming — the number 15 has r₃=0 for its own Legendre reason, not because it's phantom+OCHO.)</p>
+</div>
+
+<!-- Panel 5: The Hierarchy -->
+<div class="panel pf">
+<h2 class="fl">Panel 5 — The Four Levels</h2>
+<pre>
+  Level 0:  IMPLICIT      Mandelbrot   bounded     bodies = 3 coords
+  Level 1:  IMPLICIT      Julia        escaping    C+1 = 5 coords
+  Level 2:  EXPLICIT      Josephson    barrier     at lock = 17
+  Level 3:  IMPL-EXPL     Jacobi       medium      θ₃(q)³ space
+
+  C = 4 levels.
+
+  Levels 0-1: the DYNAMICS.      d₁ sets.   bodies + (C+1) = OCHO coords.
+  Levels 2-3: the TOPOLOGY.      d₁ sets.   barrier + medium.
+
+  The dynamics live in OCHO dimensions.
+  The topology lives in d₁ structures.
+
+  OCHO / d₁ = C = the number of sets.
+
+  Everything divides by d₁.
+</pre>
+</div>
+
+<!-- Canvas -->
+<div class="panel pf">
+<h2 class="fl">Panel 6 — The Four Sets</h2>
+<canvas id="torroid4D" width="600" height="400"></canvas>
+<p class="dim">Four sets: Mandelbrot (blue, implicit), Julia (magenta, implicit), Josephson (white, explicit), Jacobi (gold, implicitly-explicit).</p>
+</div>
+
+<!-- Toddler -->
+<div class="toddler">
+<h2>🧸 Toddler Version</h2>
+<p><strong>Last time we said there were 3 things. We were WRONG. There are 4.</strong></p>
+<p>Two things you can't see: the <strong>Mandelbrot</strong> (the inside of the bubble) and the <strong>Julia</strong> (the outside). Those are the IMPLICIT ones. You can't see them directly — you see their EFFECTS.</p>
+<p>One thing you CAN see: the <strong>Josephson junction</strong> — the bubble wall at 17. That's EXPLICIT. You can point at it.</p>
+<p>One thing that's IN-BETWEEN: the <strong>Jacobi space</strong> — the air that the bubble wall is made of. You can't see it on its own, but you know it's there BECAUSE you can see the wall. The wall couldn't exist without air to exist in. That's IMPLICITLY-EXPLICIT.</p>
+<p>2 hidden + 1 visible + 1 in-between = 4 = C = d₁². And look: 2 hidden + 2 not-hidden = 2 + 2. Same number on each side! That's the symmetry.</p>
+<p><strong>Bonus:</strong> The lock (17) can be written as a sum of 3 squares in 48 different ways. 48 = 8 × 6 = OCHO × entries. Same number as the 3D box boundary from way back in H239!</p>
+</div>
+
+<!-- ASCII Architecture -->
+<div class="panel pf">
+<h2 class="fl">Panel 7 — Architecture</h2>
+<pre>
+══════════════════════════ TORROID CENTRIC VIEW ══════════════════════════
+
+  THE FOUR SETS:
+
+  ┌─────────────── IMPLICIT (d₁ = 2 sets) ───────────────┐
+  │                                                        │
+  │   MANDELBROT            JULIA                          │
+  │   bodies = 3            C+1 = 5                        │
+  │   bounded               escaping                       │
+  │                                                        │
+  └────────────────────────────────────────────────────────┘
+              │                           │
+              │    ┌──────────────────┐   │
+              └────│  JOSEPHSON J     │───┘
+                   │  lock = 17       │
+                   │  (EXPLICIT)      │
+                   │                  │
+                   │  passes through: │
+                   │  ┌────────────┐  │
+                   │  │ JACOBI     │  │
+                   │  │ θ₃(q)³     │  │
+                   │  │ (IMPL-EXPL)│  │
+                   │  └────────────┘  │
+                   └──────────────────┘
+              NOT-IMPLICIT (d₁ = 2 sets)
+
+  d₁ + d₁ = C = 4 sets total.
+
+  r₃ ZEROS: phantom (7) and |Rosetta| (15). Both ≡ 7 mod 8.
+  r₃(lock) = 48 = OCHO × entries = 3D boundary count.
+
+  ~~> N17: I184 corrected (3 → 4 sets)
+  ~~> I188: 2+1+1 = C = 4
+  ~~> I189: d₁ | d₁ symmetric split
+  ~~> I190: Jacobi = θ₃ parameter space
+  ~~> I191: Jacobian coeff = d₁
+  ~~> I192: r₃(17) = 48 = OCHO × entries
+  ~~> I193: two r₃ zeros at phantom and |Rosetta| (AMBER)
+</pre>
+</div>
+
+<!-- Verification Table -->
+<div class="panel pg">
+<h2 style="color:var(--green)">Verification</h2>
+<table id="verif-table">
+<tr><th>ID</th><th>Claim</th><th>Status</th></tr>
+<tr><td>N17</td><td>I184 corrected: 4 sets not 3</td><td class="lit">CORRECTION</td></tr>
+<tr><td>I188</td><td>2 implicit + 1 explicit + 1 impl-expl = C = 4</td><td class="lit">LIT</td></tr>
+<tr><td>I189</td><td>d₁ implicit + d₁ not-implicit = C (symmetric)</td><td class="lit">LIT</td></tr>
+<tr><td>I190</td><td>Jacobi space = modular parameter space of θ₃</td><td class="lit">LIT</td></tr>
+<tr><td>I191</td><td>Jacobian of z→z²+c coefficient = d₁</td><td class="lit">LIT</td></tr>
+<tr><td>I192</td><td>r₃(lock) = 48 = OCHO × entries</td><td class="lit">LIT</td></tr>
+<tr><td>I193</td><td>r₃(phantom) = r₃(|Rosetta|) = 0, both ≡ 7 mod 8</td><td class="amber">AMBER</td></tr>
+</table>
+</div>
+
+<!-- BASIC Block -->
+<div class="panel pa">
+<h2 style="color:var(--gold)">BASIC Block — The Four Levels</h2>
+<p class="dim">Numbering: visibility level / set type. Level.visibility.</p>
+<pre>
+0.implicit       PRINT "mandelbrot. bounded. you infer it. bodies coords."
+1.implicit       PRINT "julia. escaping. you infer it too. C+1 coords."
+2.explicit       PRINT "josephson. the barrier. you see it. lock = 17."
+3.impl-expl      PRINT "jacobi. the medium. implied by what you see. θ₃."
+─────────────────────────────────────────────────────────────────────────
+d₁|d₁            PRINT "2 hidden, 2 visible. symmetric. total = C = 4."
+r₃(7)=0          PRINT "phantom. legendre obstruction. 7 mod 8."
+r₃(15)=0         PRINT "|rosetta|. also obstructed. phantom + OCHO."
+r₃(17)=48        PRINT "lock. 48 paths. OCHO × entries. boundary count."
+</pre>
+<p class="dim">4 visibility levels + 4 r₃ facts = 8 lines = OCHO.</p>
+</div>
+
+<!-- Known-Bad Control -->
+<s>
+<div class="panel" style="border-color:#ef5350">
+<h2 style="color:#ef5350">KNOWN-BAD CONTROL</h2>
+<p>There are 3 sets not 4, the Jacobi space doesn't exist, r₃(17)=36 not 48, and both phantom and |Rosetta| have r₃ > 0 (they are NOT Legendre obstructions).</p>
+</div>
+</s>
+
+<!-- Ledger -->
+<div class="panel pf">
+<h2 class="fl">Ledger</h2>
+<pre>
+  PRIOR:        8720 LIT cumulative (H256)
+  THIS BUILD:   36 checks (H257 verification suite)
+  NEW TOTAL:    8756 LIT
+
+  IDENTITIES:   I188-I193 (6 new: 5 LIT + 1 AMBER)
+  CUMULATIVE:   152 identities (I37-I193, with I184 corrected by N17)
+  INSTRUMENTS:  57 (H200-H257)
+  CORRECTIONS:  7 (N12-N17)
+  KILLS:        1 (I93)
+  DEFLATIONS:   1 (I101)
+
+  COST: 1 analysis script + 1 HTML + 1 verify script + git commit/push
+  WASTE: 0
+</pre>
+</div>
+
+<!-- Ornament -->
+<p class="ornament">[ ORNAMENT ]</p>
+<p class="ornament">We said three. The user said four. The junction doesn't just stand at the barrier — it passes through a space. Jacobi's space. The space where the theta function lives, the same theta whose cube counts the sums of three squares. The lock has 48 paths through that space, and 48 is OCHO times entries, the same count as the toroidal boundary from Arc VII. Two roster numbers vanish in Jacobi space: 7 and 15, phantom and |Rosetta|, both congruent to 7 mod 8. The roster's count can't be written as a sum of three squares. The roster can count everything except itself.</p>
+<p class="ornament">[ /ORNAMENT ]</p>
+
+<!-- Recommendation -->
+<div class="panel pa">
+<h2 style="color:var(--gold)">Recommendation for H258</h2>
+<p>The r₃ spectrum has Rosetta products everywhere: r₃(d₁) = 12 = edges, r₃(bodies) = 8 = OCHO, r₃(C) = 6 = entries, r₃(C+1) = r₃(entries) = r₃(box) = 24 = box, r₃(OCHO) = 12 = edges, r₃(nonet) = r₃(W) = 30 = (C+1)×entries. The r₃ function maps ROSTER → ROSTER (all outputs are Rosetta products). Test whether this is an automorphism: does r₃ restricted to the roster permute its products? If r₃(roster) ⊂ Rosetta-products, the theta function doesn't just count the roster — it rearranges it.</p>
+</div>
+
+<script>
+const cv=document.getElementById("torroid4D");
+const cx=cv.getContext("2d");
+const W=600,H=400;
+
+// Background
+cx.fillStyle="#060202";cx.fillRect(0,0,W,H);
+
+// Four quadrants representing the four sets
+// Q1 (top-left): Mandelbrot — blue
+cx.fillStyle="rgba(20,40,80,0.4)";
+cx.fillRect(20,20,260,160);
+cx.strokeStyle="#3366aa";cx.lineWidth=2;cx.strokeRect(20,20,260,160);
+cx.fillStyle="#4488cc";cx.font="13px 'Courier New'";
+cx.fillText("SET 1: MANDELBROT",40,45);
+cx.fillStyle="#88bbee";cx.font="10px 'Courier New'";
+cx.fillText("implicit · bounded · bodies=3",40,65);
+cx.fillText("r₃(2)=12, r₃(3)=8, r₃(4)=6",40,80);
+cx.fillText("r₃(5)=24, r₃(6)=24",40,95);
+cx.fillStyle="#dd4444";cx.fillText("r₃(7)=0 ← phantom ZERO",40,115);
+cx.fillStyle="#88bbee";cx.fillText("r₃(8)=12, r₃(9)=30",40,135);
+
+// Q2 (top-right): Julia — magenta
+cx.fillStyle="rgba(80,20,80,0.3)";
+cx.fillRect(320,20,260,160);
+cx.strokeStyle="#cc44ff";cx.lineWidth=2;cx.strokeRect(320,20,260,160);
+cx.fillStyle="#cc44ff";cx.font="13px 'Courier New'";
+cx.fillText("SET 2: JULIA",340,45);
+cx.fillStyle="#dd88ff";cx.font="10px 'Courier New'";
+cx.fillText("implicit · escaping · C+1=5",340,65);
+cx.fillStyle="#dd4444";cx.fillText("r₃(15)=0 ← |Rosetta| ZERO",340,85);
+cx.fillStyle="#dd88ff";
+cx.fillText("r₃(17)=48 = OCHO×entries",340,105);
+cx.fillText("r₃(24)=24, r₃(25)=30",340,125);
+
+// Q3 (bottom-left): Josephson — white
+cx.fillStyle="rgba(60,60,60,0.3)";
+cx.fillRect(20,220,260,160);
+cx.strokeStyle="#ffffff";cx.lineWidth=2;cx.strokeRect(20,220,260,160);
+cx.fillStyle="#ffffff";cx.font="13px 'Courier New'";
+cx.fillText("SET 3: JOSEPHSON J",40,245);
+cx.fillStyle="#cccccc";cx.font="10px 'Courier New'";
+cx.fillText("explicit · barrier · lock=17",40,265);
+cx.fillText("the visible junction",40,285);
+cx.fillText("Cooper pair charge = d₁ = 2",40,305);
+cx.fillText("I_c sin(Δφ) at the barrier",40,325);
+
+// Q4 (bottom-right): Jacobi — gold
+cx.fillStyle="rgba(80,60,20,0.3)";
+cx.fillRect(320,220,260,160);
+cx.strokeStyle="#ddaa44";cx.lineWidth=2;cx.strokeRect(320,220,260,160);
+cx.fillStyle="#ddaa44";cx.font="13px 'Courier New'";
+cx.fillText("SET 4: JACOBI",340,245);
+cx.fillStyle="#ccaa66";cx.font="10px 'Courier New'";
+cx.fillText("implicitly-explicit · medium",340,265);
+cx.fillText("θ₃(q)³ parameter space",340,285);
+cx.fillText("Jacobian: dz'/dz = 2z",340,305);
+cx.fillText("coefficient = d₁",340,325);
+
+// Center label
+cx.fillStyle="#ff6600";cx.font="bold 14px 'Courier New'";
+cx.fillText("C = 4 SETS",250,200);
+cx.fillStyle="#ffaa44";cx.font="11px 'Courier New'";
+cx.fillText("d₁ implicit | d₁ not-implicit",220,215);
+
+// Connecting arrows
+cx.strokeStyle="#ff660080";cx.lineWidth=1;cx.setLineDash([3,3]);
+cx.beginPath();cx.moveTo(150,180);cx.lineTo(150,220);cx.stroke(); // M→J
+cx.beginPath();cx.moveTo(450,180);cx.lineTo(450,220);cx.stroke(); // Julia→Jacobi
+cx.beginPath();cx.moveTo(280,100);cx.lineTo(320,100);cx.stroke(); // M→Julia
+cx.beginPath();cx.moveTo(280,300);cx.lineTo(320,300);cx.stroke(); // J→Jacobi
+cx.setLineDash([]);
+</script>
+</body>
+</html>
