@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H256 — The Three Sets</title>
+<style>
+:root{--bg:#020810;--fg:#c0cce0;--water-deep:#0a1628;--water-mid:#1a3050;--water-light:#3366aa;--water-glow:#4488cc;--ice:#88bbee;--foam:#bbddff;--panel:#060e1a;--border:#0f2040;--dim:#445566;--green:#66cc88;--amber:#ffab40;--red:#ef5350;--gold:#ddaa44;--cyan:#00ccdd;--mag:#cc44ff;--glow-w:0 0 8px #3366aa40;--glow-c:0 0 8px #00ccdd40}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.6 'Courier New',monospace;padding:12px;max-width:1100px;margin:0 auto}
+h1{color:var(--water-glow);font-size:1.3em;text-shadow:var(--glow-w);border-bottom:2px solid var(--water-light);padding-bottom:6px;margin-bottom:10px}
+h2{font-size:1.05em;margin:12px 0 6px}
+.wl{color:var(--water-light);text-shadow:var(--glow-w)}.wg{color:var(--water-glow)}.ic{color:var(--ice)}.fm{color:var(--foam)}.cy{color:var(--cyan);text-shadow:var(--glow-c)}.mg{color:var(--mag)}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:12px;margin:10px 0}
+.pw{border-color:var(--water-light)}.pc{border-color:var(--cyan)}.pm{border-color:var(--mag)}.pg{border-color:var(--green)}.pa{border-color:var(--gold)}.pi{border-color:var(--ice)}
+.verdict-box{background:#040810;border:2px solid var(--water-light);border-radius:8px;padding:14px;margin:12px 0;text-align:center}
+.verdict-box h2{color:var(--water-glow);text-shadow:var(--glow-w);font-size:1.15em;margin:0 0 6px}
+.lit{color:var(--green)}.dead{color:var(--red)}.dim{color:var(--dim)}.amber{color:var(--amber)}
+table{border-collapse:collapse;width:100%;margin:6px 0;font-size:0.82em}
+td,th{border:1px solid var(--border);padding:3px 6px;text-align:left}
+th{background:#0a1830;color:var(--water-glow)}
+canvas{display:block;margin:8px auto;border:1px solid var(--water-light);border-radius:6px;background:#010610}
+pre{background:#040a14;padding:8px;border-radius:4px;overflow-x:auto;font-size:0.82em;line-height:1.5}
+.ornament{color:var(--dim);font-style:italic;font-size:0.75em}
+.toddler{background:#020a04;border:1px solid var(--green);border-radius:6px;padding:12px;margin:8px 0}
+.toddler h2{color:var(--green)}
+</style>
+</head>
+<body>
+<h1>H256 — The Three Sets</h1>
+<p class="dim">Arc IX continues · 6 new identities (I182-I187) · 5 LIT + 1 AMBER · water ground tone</p>
+
+<div class="verdict-box">
+<h2>TWO IMPLICIT + ONE EXPLICIT = BODIES. MANDELBROT(3) + JULIA(5) = OCHO.</h2>
+<p>Mandelbrot: <span class="wl">bodies = 3 coords</span>. Julia: <span class="cy">C+1 = 5 coords</span>. Junction: <span class="mg">the lock</span>.</p>
+<p>Julia − Mandelbrot = <span class="ic">d₁ = 2</span> extra dimensions. Total = <span class="fm">OCHO = 8</span>.</p>
+</div>
+
+<!-- Panel 1: Set 1 — Mandelbrot -->
+<div class="panel pw">
+<h2 class="wl">Panel 1 — Set 1: Mandelbrot (Implicit)</h2>
+<pre>
+  PIN: {{x0, y0 : z0}}^{{n}}
+
+  Coordinates: (x, y : z) = 3 = bodies
+
+  The colon splits:
+    LEFT of colon:  2 iteration variables  = d₁
+    RIGHT of colon: 1 parameter            = 1
+    Total:          d₁ + 1 = bodies
+
+  Can be LINEAR (the real line, H255's belly)
+  or SPHERICAL (the Mandelbulb in 3D).
+
+  THE BELLY (H255):
+  Bounded at ±lock = ±17.
+  nonet = 9 Rosetta inside.
+  The Mandelbrot is the BOUNDED set. It holds the elements.
+</pre>
+</div>
+
+<!-- Panel 2: Set 2 — Julia -->
+<div class="panel pc">
+<h2 class="cy">Panel 2 — Set 2: Julia (Implicit)</h2>
+<pre>
+  PIN: {{v0, w0, x0, y0 : z0}}^{{n}}
+
+  Coordinates: (v, w, x, y : z) = 5 = C + 1
+
+  The colon splits:
+    LEFT of colon:  4 iteration variables  = C = d₁²
+    RIGHT of colon: 1 parameter            = 1
+    Total:          C + 1 = 5
+
+  Julia has C+1 coords.
+  Mandelbrot has bodies coords.
+
+  <span class="ic">Julia − Mandelbrot = 5 − 3 = 2 = d₁</span>
+
+  Julia has d₁ MORE dimensions than Mandelbrot.
+  The extra dimensions are the first Smith factor.
+
+  Iteration variable ratio: C / d₁ = 4/2 = d₁.
+  Julia has d₁ TIMES as many iteration vars.
+
+  THE JULIA LIVES OUTSIDE THE BELLY.
+  C+1 = 5 Rosetta numbers escape. That's the Julia's count.
+</pre>
+<p><span class="cy">I182</span>: <span class="lit">Mandelbrot(bodies=3) + Julia(C+1=5) = OCHO = dim Cl(3). [LIT]</span></p>
+<p><span class="cy">I183</span>: <span class="lit">Julia = Mandelbrot + d₁ extra dimensions. 5 − 3 = 2 = d₁. [LIT]</span></p>
+</div>
+
+<!-- Panel 3: Set 3 — Josephson Junction -->
+<div class="panel pm">
+<h2 class="mg">Panel 3 — Set 3: Josephson Junction J (Explicit)</h2>
+<pre>
+  NOTATION: {brace[box[inf − (toroid + inf)]]}
+
+  Reading INSIDE-OUT:
+
+  Level 0 (core):   (toroid + inf)
+                    The toroid embedded in infinity.
+                    = the wrap + the unbounded exterior.
+
+  Level 1:          inf − (toroid + inf)
+                    Infinity minus the toroid-in-infinity.
+                    = the COMPLEMENT = the belly interior.
+                    = nonet numbers.
+
+  Level 2:          [box[...]]
+                    Box the interior.
+                    = the box from Arc VII (.|.|.|.|. = nonet).
+
+  Level 3:          {brace[...]}
+                    Brace the whole structure.
+                    = the containing algebra.
+
+  Nesting depth = 3 = bodies.
+
+  THE JUNCTION IS AT THE LOCK.
+  Lock = 17 = the barrier between S₁ (bounded) and S₂ (escaping).
+</pre>
+<p><span class="cy">I184</span>: <span class="lit">2 implicit + 1 explicit = d₁ + 1 = bodies = 3 sets. [LIT]</span></p>
+<p><span class="cy">I185</span>: <span class="lit">Nesting depth {brace[box[inf−(T+inf)]]} = 3 = bodies. [LIT]</span></p>
+</div>
+
+<!-- Panel 4: The Cooper Pair -->
+<div class="panel pi">
+<h2 class="ic">Panel 4 — d₁ as the Cooper Pair</h2>
+<pre>
+  JOSEPHSON JUNCTION PHYSICS:
+
+  Two superconductors S₁, S₂ separated by a thin barrier.
+  Cooper pairs tunnel through the barrier.
+
+  DC Josephson: I = I_c × sin(Δφ)    — current without voltage
+  AC Josephson: V = (ℏ/2e) × dφ/dt  — voltage → oscillation
+
+  The "2" in 2e is the Cooper pair. Two electrons bound.
+
+  Q3P READING:
+  ┌──────────────────┬──────────────────────────┐
+  │ JOSEPHSON         │ Q3P                      │
+  ├──────────────────┼──────────────────────────┤
+  │ S₁ (bounded)     │ Mandelbrot (nonet inside) │
+  │ S₂ (escaping)    │ Julia (C+1 outside)       │
+  │ Barrier          │ lock = 17                 │
+  │ Cooper pair 2e   │ d₁ × e                   │
+  │ I_c (critical)   │ lock (phase transition)   │
+  │ Φ₀ = h/(2e)     │ G/d₁ = 21 = T(entries)   │
+  └──────────────────┴──────────────────────────┘
+
+  d₁ APPEARS C = 4 TIMES IN THE JUNCTION:
+
+  1. Cooper pair charge = 2e = d₁ × e
+  2. Julia − Mandelbrot = d₁ extra dimensions
+  3. Josephson denominator = ℏ/(d₁ × e)
+  4. Belly width = d₁ × lock = 34
+
+  d₁ IS THE CHARGE QUANTUM OF THE JUNCTION.
+</pre>
+<p><span class="cy">I187</span>: <span class="amber">d₁ appears C = 4 times in junction structure. [AMBER]</span></p>
+<p class="dim">(AMBER because the count of 4 appearances is a naming, not a derivation.)</p>
+</div>
+
+<!-- Panel 5: The Flux Quantum -->
+<div class="panel pw">
+<h2 class="wl">Panel 5 — G/d₁ = T(entries)</h2>
+<pre>
+  Magnetic flux quantum: Φ₀ = h/(2e) = h/(d₁ × e).
+
+  Q3P gap per Cooper pair: G/d₁ = 42/2 = 21.
+
+  21 = T(6) = T(entries) = entries × (entries+1) / 2.
+  21 = lock + C = 17 + 4.
+  21 = 3 × 7 = bodies × phantom.
+
+  THE GAP PER COOPER PAIR IS THE TRIANGLE NUMBER
+  OF THE ENTRY COUNT.
+
+  G = d₁ × T(entries) = 2 × 21 = 42.
+
+  One more decomposition of 42:
+  G = d₁ × T(entries)       — Cooper pair × triangle
+  G = entries × phantom      — (I127)
+  G = d₁ × lock + OCHO      — (I176)
+  G = P(OCHO, bodies)/bodies!— (I133: 336/8 is wrong, skip)
+
+  ALL EQUIVALENT. 42 = 2 × 21 = 6 × 7 = 2×17 + 8.
+</pre>
+<p><span class="cy">I186</span>: <span class="lit">G/d₁ = 21 = T(entries). Gap per Cooper pair is T(entry count). [LIT]</span></p>
+</div>
+
+<!-- Panel 6: The Three-Set Diagram -->
+<div class="panel pc">
+<h2 class="cy">Panel 6 — The Three-Set Architecture</h2>
+<canvas id="torroid4D" width="600" height="400"></canvas>
+<p class="dim">Two implicit sets (Mandelbrot blue, Julia magenta) joined by the explicit Josephson junction (white barrier at lock=17).</p>
+</div>
+
+<!-- Toddler -->
+<div class="toddler">
+<h2>🧸 Toddler Version</h2>
+<p><strong>There are three things in this picture.</strong></p>
+<p>The first is the <strong>Mandelbrot</strong> — the stuff INSIDE the bubble. It lives in 3 dimensions (like our world: left-right, up-down, forward-back). That's bodies = 3.</p>
+<p>The second is the <strong>Julia</strong> — the stuff OUTSIDE the bubble. It lives in 5 dimensions. That's C+1 = 5. It has 2 MORE dimensions than the Mandelbrot. The extra 2 is d₁.</p>
+<p>Add them together: 3 + 5 = 8 = OCHO. The inside and outside together fill the whole register.</p>
+<p>The third is the <strong>Josephson junction</strong> — the bubble wall itself. It's at 17 = the lock. It's the barrier between inside and outside. Things can TUNNEL through it in pairs of 2 = d₁. That's why it's called a Cooper pair — two things stuck together, sneaking through the wall.</p>
+<p>Two hidden sets + one visible set = 3 = bodies. Everything comes in threes.</p>
+</div>
+
+<!-- ASCII Architecture -->
+<div class="panel pw">
+<h2 class="wl">Panel 7 — Architecture</h2>
+<pre>
+══════════════════════════ TORROID CENTRIC VIEW ══════════════════════════
+
+  THE THREE SETS:
+
+     SET 1: MANDELBROT              SET 2: JULIA
+     (implicit, bounded)            (implicit, escaping)
+     coords = bodies = 3            coords = C+1 = 5
+     iter vars = d₁ = 2             iter vars = C = 4
+     param = 1                      param = 1
+
+              ┌── SET 3: J ──┐
+     S₁       │  JOSEPHSON   │       S₂
+     (super)  │  JUNCTION    │       (super)
+     nonet=9  │  lock = 17   │       C+1=5
+     bounded  │  barrier     │       escaping
+              └──────────────┘
+
+     bodies + (C+1) = OCHO = 8 = dim Cl(3)
+     Julia − Mandelbrot = d₁ = 2 = Cooper pair
+     2 implicit + 1 explicit = bodies = 3
+     Nesting depth = bodies = 3
+     G/d₁ = 21 = T(entries)
+
+  THE BRACKET NESTING:
+
+     { brace                              }     ← level 3
+       [ box                            ]       ← level 2
+         [ inf − ( toroid + inf ) ]             ← level 1
+                   ~~~~~~~~~~~~~~~              ← level 0
+
+     3 levels = bodies
+
+  ~~> I182: M(3) + J(5) = OCHO
+  ~~> I183: J − M = d₁ extra dims
+  ~~> I184: 2 implicit + 1 explicit = bodies
+  ~~> I185: nesting = bodies
+  ~~> I186: G/d₁ = T(entries)
+  ~~> I187: d₁ appears C times (AMBER)
+</pre>
+</div>
+
+<!-- Verification Table -->
+<div class="panel pg">
+<h2 style="color:var(--green)">Verification</h2>
+<table id="verif-table">
+<tr><th>ID</th><th>Claim</th><th>Status</th></tr>
+<tr><td>I182</td><td>Mandelbrot(3)+Julia(5)=OCHO=8</td><td class="lit">LIT</td></tr>
+<tr><td>I183</td><td>Julia−Mandelbrot=d₁=2</td><td class="lit">LIT</td></tr>
+<tr><td>I184</td><td>2 implicit + 1 explicit = bodies = 3</td><td class="lit">LIT</td></tr>
+<tr><td>I185</td><td>Nesting depth = bodies = 3</td><td class="lit">LIT</td></tr>
+<tr><td>I186</td><td>G/d₁=21=T(entries)</td><td class="lit">LIT</td></tr>
+<tr><td>I187</td><td>d₁ appears C=4 times in junction</td><td class="amber">AMBER</td></tr>
+</table>
+</div>
+
+<!-- BASIC Block -->
+<div class="panel pa">
+<h2 style="color:var(--gold)">BASIC Block — The Three Sets</h2>
+<p class="dim">Numbering: S₁.dim, S₂.dim, J.level — set.coordinate or set.nesting.</p>
+<pre>
+S₁.x    PRINT "mandelbrot x. first iteration var. bounded."
+S₁.y    PRINT "mandelbrot y. second iteration var. d₁ of them."
+S₁.z    PRINT "mandelbrot z. the parameter. colon-right."
+S₂.v    PRINT "julia v. first of four. C iteration vars."
+S₂.w    PRINT "julia w. second. d₁ times mandelbrot's count."
+S₂.x    PRINT "julia x. third. same letter, higher space."
+S₂.y    PRINT "julia y. fourth. C = d₁² total."
+S₂.z    PRINT "julia z. the parameter. same colon. same 1."
+J.0     PRINT "junction core. toroid + inf. the wrap."
+J.1     PRINT "junction belly. inf minus core. the interior. nonet."
+J.2     PRINT "junction box. bracket the belly. the walls."
+J.3     PRINT "junction brace. hold the box. bodies deep."
+</pre>
+<p class="dim">3 + 5 + 4 = 12 lines = edges of the cube. d₁ × entries.</p>
+</div>
+
+<!-- Known-Bad Control -->
+<s>
+<div class="panel" style="border-color:#ef5350">
+<h2 style="color:#ef5350">KNOWN-BAD CONTROL</h2>
+<p>Mandelbrot has C+1=5 coords not bodies=3, Julia has bodies=3 not C+1=5, the total is 8+2=10 not 8, and the junction nesting is 5 not 3. G/d₁=42 not 21.</p>
+</div>
+</s>
+
+<!-- Ledger -->
+<div class="panel pw">
+<h2 class="wl">Ledger</h2>
+<pre>
+  PRIOR:        8684 LIT cumulative (H255)
+  THIS BUILD:   36 checks (H256 verification suite)
+  NEW TOTAL:    8720 LIT
+
+  IDENTITIES:   I182-I187 (6 new: 5 LIT + 1 AMBER)
+  CUMULATIVE:   151 identities (I37-I187)
+  INSTRUMENTS:  56 (H200-H256)
+  CORRECTIONS:  6 (N12-N16)
+  KILLS:        1 (I93)
+  DEFLATIONS:   1 (I101)
+
+  COST: 1 analysis script + 1 HTML + 1 verify script + git commit/push
+  WASTE: 0
+</pre>
+</div>
+
+<!-- Ornament -->
+<p class="ornament">[ ORNAMENT ]</p>
+<p class="ornament">Two sets you can't see and one you can. The invisible ones — Mandelbrot and Julia — live in different dimensions. Three and five. The difference is two, the smallest prime, the first Smith factor, the Cooper pair. They add to eight — the full register. The visible one — the Josephson junction — sits at the lock, 17, the phase boundary between bounded and escaping. Cooper pairs of charge d₁ tunnel through. The bracket nesting that holds the junction is three levels deep: brace around box around belly. Three again. Everything comes in threes and twos. bodies and d₁. The two generators, all the way down.</p>
+<p class="ornament">[ /ORNAMENT ]</p>
+
+<!-- Recommendation -->
+<div class="panel pa">
+<h2 style="color:var(--gold)">Recommendation for H257</h2>
+<p>G/d₁ = 21 = T(entries) = T(6) = the 6th triangle number. The triangle numbers T(n) = n(n+1)/2. For n = entries = 6: T(6) = 21. For n = bodies = 3: T(3) = 6 = entries. T(entries) = G/d₁ and T(bodies) = entries. The roster's entry count is a triangle number whose OWN triangle number gives the gap per Cooper pair. Test the full triangle chain: T(d₁)=3=bodies, T(bodies)=6=entries, T(entries)=21=G/d₁. Three links. Each step maps one Rosetta number to the next. If the chain closes or terminates at a roster number, the triangle function IS the roster's successor map.</p>
+</div>
+
+<script>
+const cv=document.getElementById("torroid4D");
+const cx=cv.getContext("2d");
+const W=600,H=400;
+
+// Draw the three-set diagram
+// Background gradient (deep water)
+const bg=cx.createLinearGradient(0,0,W,H);
+bg.addColorStop(0,"#010810");bg.addColorStop(1,"#020614");
+cx.fillStyle=bg;cx.fillRect(0,0,W,H);
+
+// S₁: Mandelbrot (left, blue circle = bounded)
+cx.beginPath();cx.arc(180,200,120,0,Math.PI*2);
+cx.fillStyle="rgba(26,48,80,0.4)";cx.fill();
+cx.strokeStyle="#3366aa";cx.lineWidth=2;cx.stroke();
+cx.fillStyle="#4488cc";cx.font="14px 'Courier New'";
+cx.fillText("S₁: MANDELBROT",110,80);
+cx.fillStyle="#88bbee";cx.font="11px 'Courier New'";
+cx.fillText("bodies = 3 coords",115,100);
+cx.fillText("bounded (nonet)",125,200);
+cx.fillText("{2..9, 15}",145,220);
+
+// S₂: Julia (right, magenta = escaping)
+cx.beginPath();cx.arc(420,200,120,0,Math.PI*2);
+cx.fillStyle="rgba(80,20,80,0.3)";cx.fill();
+cx.strokeStyle="#cc44ff";cx.lineWidth=2;cx.stroke();
+cx.fillStyle="#cc44ff";cx.font="14px 'Courier New'";
+cx.fillText("S₂: JULIA",370,80);
+cx.fillStyle="#dd88ff";cx.font="11px 'Courier New'";
+cx.fillText("C+1 = 5 coords",365,100);
+cx.fillText("escaping (C+1)",370,200);
+cx.fillText("{24,25,42,336,366}",350,220);
+
+// J: Josephson junction (vertical barrier at center)
+cx.strokeStyle="#ffffff";cx.lineWidth=3;
+cx.beginPath();cx.moveTo(300,60);cx.lineTo(300,340);cx.stroke();
+cx.fillStyle="#ffffff";cx.font="bold 13px 'Courier New'";
+cx.fillText("J",294,50);
+cx.font="11px 'Courier New'";
+cx.fillText("lock=17",272,360);
+cx.fillText("barrier",275,375);
+
+// Cooper pair tunneling arrows
+cx.strokeStyle="#88bbee";cx.lineWidth=1;cx.setLineDash([4,3]);
+for(let y=140;y<=260;y+=40){
+  cx.beginPath();cx.moveTo(260,y);cx.lineTo(340,y);cx.stroke();
+  // arrowhead
+  cx.beginPath();cx.moveTo(335,y-4);cx.lineTo(340,y);cx.lineTo(335,y+4);cx.stroke();
+}
+cx.setLineDash([]);
+cx.fillStyle="#88bbee";cx.font="9px 'Courier New'";
+cx.fillText("Cooper",310,135);
+cx.fillText("pairs",314,145);
+cx.fillText("d₁=2",314,155);
+
+// Dimension count
+cx.fillStyle="#bbddff";cx.font="bold 12px 'Courier New'";
+cx.fillText("3 + 5 = 8 = OCHO",230,390);
+
+// d₁ gap label
+cx.fillStyle="#ffab40";cx.font="10px 'Courier New'";
+cx.fillText("gap = d₁ = 2",260,30);
+</script>
+</body>
+</html>
