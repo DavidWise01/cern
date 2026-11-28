@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H255 — The Mandelbrot Belly</title>
+<style>
+:root{--bg:#050508;--fg:#d0d0e0;--neon-cyan:#00ffff;--neon-mag:#ff00ff;--neon-grn:#39ff14;--neon-yel:#fff700;--neon-org:#ff6600;--panel:#0a0a14;--border:#1a1a2a;--dim:#556;--green:#66cc88;--amber:#ffab40;--red:#ef5350;--gold:#ddaa44;--glow-cyan:0 0 8px #00ffff40;--glow-mag:0 0 8px #ff00ff40;--glow-grn:0 0 8px #39ff1440}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.6 'Courier New',monospace;padding:12px;max-width:1100px;margin:0 auto}
+h1{color:var(--neon-cyan);font-size:1.3em;text-shadow:var(--glow-cyan);border-bottom:2px solid var(--neon-cyan);padding-bottom:6px;margin-bottom:10px}
+h2{font-size:1.05em;margin:12px 0 6px}
+.nc{color:var(--neon-cyan);text-shadow:var(--glow-cyan)}.ng{color:var(--neon-grn);text-shadow:var(--glow-grn)}.nm{color:var(--neon-mag);text-shadow:var(--glow-mag)}.ny{color:var(--neon-yel)}.no{color:var(--neon-org)}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:12px;margin:10px 0}
+.pc{border-color:var(--neon-cyan)}.pg{border-color:var(--neon-grn)}.pm{border-color:var(--neon-mag)}.py{border-color:var(--neon-yel)}.po{border-color:var(--neon-org)}.pgg{border-color:var(--green)}.pa{border-color:var(--gold)}
+.verdict-box{background:#0a0a04;border:2px solid var(--neon-mag);border-radius:8px;padding:14px;margin:12px 0;text-align:center}
+.verdict-box h2{color:var(--neon-mag);text-shadow:var(--glow-mag);font-size:1.15em;margin:0 0 6px}
+.lit{color:var(--green)}.dead{color:var(--red)}.dim{color:var(--dim)}.amber{color:var(--amber)}
+table{border-collapse:collapse;width:100%;margin:6px 0;font-size:0.82em}
+td,th{border:1px solid var(--border);padding:3px 6px;text-align:left}
+th{background:#111120;color:var(--neon-cyan)}
+canvas{display:block;margin:8px auto;border:1px solid var(--neon-mag);border-radius:6px;background:#020208}
+pre{background:#060610;padding:8px;border-radius:4px;overflow-x:auto;font-size:0.82em;line-height:1.5}
+.ornament{color:var(--dim);font-style:italic;font-size:0.75em}
+.toddler{background:#040a04;border:1px solid var(--green);border-radius:6px;padding:12px;margin:8px 0}
+.toddler h2{color:var(--green)}
+</style>
+</head>
+<body>
+<h1>H255 — The Mandelbrot Belly</h1>
+<p class="dim">Arc IX continues · 5 new identities (I177-I181) · 4 LIT + 1 AMBER · neon ground tone</p>
+
+<div class="verdict-box">
+<h2>THE BELLY HOLDS NONET. THE BOUNDARY IS THE LOCK. OUTSIDE IS C+1.</h2>
+<p>Belly = [−lock, +lock] = [−17, +17]. Center at origin.</p>
+<p><span class="ng">9 Rosetta inside</span> (nonet) + <span class="nc">1 at boundary</span> (lock) + <span class="nm">5 outside</span> (C+1) = <span class="ny">15 = |Rosetta|</span>.</p>
+</div>
+
+<!-- Panel 1: The Belly -->
+<div class="panel pm">
+<h2 class="nm">Panel 1 — The Fat Belly: [−17, +17]</h2>
+<p>Center at origin (0, 0, 0). Walk the perimeter. Exit on the x-axis at ±lock = ±17.</p>
+<pre>
+  ←─────────────── belly ──────────────→
+  -17 .............. 0 .............. +17
+   │                 │                 │
+  <span class="nm">ESCAPE</span>           <span class="ng">CENTER</span>           <span class="nm">ESCAPE</span>
+   │                 │                 │
+   ← width = 2×lock = 34 = d₁×lock  →
+</pre>
+<p>Everything with |x| &lt; lock is <strong>inside the belly</strong>. Everything at |x| = lock is the <strong>boundary</strong>. Everything beyond escapes.</p>
+<p><span class="nc">I177</span>: <span class="lit">Belly = [−lock, +lock]. Width = 2×lock = 34 = d₁ × lock. [LIT]</span></p>
+</div>
+
+<!-- Panel 2: The Partition -->
+<div class="panel pg">
+<h2 class="ng">Panel 2 — The Partition: 9 + 1 + 5 = 15</h2>
+<table>
+<tr><th>Zone</th><th>Rosetta numbers</th><th>Count</th><th>Q3p name</th></tr>
+<tr><td class="ng">Inside (|x|&lt;17)</td><td>{2, 3, 4, 5, 6, 7, 8, 9, 15}</td><td class="ng">9</td><td class="ng">nonet = bodies²</td></tr>
+<tr><td class="nc">Boundary (x=17)</td><td>{17}</td><td class="nc">1</td><td class="nc">lock</td></tr>
+<tr><td class="nm">Outside (x&gt;17)</td><td>{24, 25, 42, 336, 366}</td><td class="nm">5</td><td class="nm">C+1</td></tr>
+</table>
+<pre>
+  <span class="ng">9</span> + <span class="nc">1</span> + <span class="nm">5</span> = <span class="ny">15 = |Rosetta|</span>
+
+  = nonet + 1 + (C+1)
+  = bodies² + 1 + (d₁²+1)
+  = (bodies² + 1) + (d₁² + 1)
+
+  THE LOCK PARTITIONS THE ROSTER.
+  Inside: bodies². At boundary: 1. Outside: d₁²+1.
+  The belly holds the squares. The outside holds the overflow.
+</pre>
+<p><span class="nc">I178</span>: <span class="lit">9 Rosetta numbers inside the belly = nonet = bodies². [LIT]</span></p>
+<p><span class="nc">I179</span>: <span class="lit">5 Rosetta numbers outside the belly = C+1 = d₁²+1. [LIT]</span></p>
+<p><span class="nc">I180</span>: <span class="lit">nonet + 1 + (C+1) = 15 = |Rosetta|. The lock partitions the roster. [LIT]</span></p>
+</div>
+
+<!-- Panel 3: The Mandelbrot Scaling -->
+<div class="panel pc">
+<h2 class="nc">Panel 3 — Cardioid Scaling: scale = phantom</h2>
+<pre>
+  Standard Mandelbrot cardioid on the real axis:
+  Left edge: c = −3/4 (meets period-2 bulb)
+  Right edge: c = +1/4 (the cusp)
+  Width: 1
+
+  Q3P dense block:
+  Left: d₁ = 2
+  Right: nonet = 9
+  Width: phantom = 7
+
+  MAP: q = phantom × m + 29/4
+
+  Mandelbrot −3/4 → Q3P d₁ = 2    ✓
+  Mandelbrot +1/4 → Q3P nonet = 9  ✓
+
+  THE SCALING FACTOR IS THE PHANTOM.
+  The dense block is a phantom-scaled Mandelbrot cardioid.
+</pre>
+<p><span class="nc">I181</span>: <span class="amber">Dense block maps to cardioid under scale = phantom. Width ratio = phantom. [AMBER]</span></p>
+<p class="dim">(AMBER because the mapping is a naming, not a derivation. The width IS phantom, but the shape match is approximate.)</p>
+</div>
+
+<!-- Panel 4: What's Inside, What's Outside -->
+<div class="panel po">
+<h2 class="no">Panel 4 — The Two Halves</h2>
+<pre>
+  INSIDE THE BELLY (9 numbers, nonet):
+
+  Dense block: {2, 3, 4, 5, 6, 7, 8, 9}  = 8 numbers = OCHO
+  Island:      {15}                        = 1 number  = |Rosetta| itself
+
+  OCHO + 1 = nonet. The inside is the register + one outlier.
+  The outlier (15 = |Rosetta|) is the ROSTER COUNT itself,
+  sitting inside the belly, as if counting the belly's contents
+  from inside.
+
+  OUTSIDE THE BELLY (5 numbers, C+1):
+
+  {24, 25, 42, 336, 366} = {box, W, G, master, chrome}
+
+  = the STRUCTURAL CONSTANTS. The numbers that describe
+  relationships between the inside numbers, not individual values.
+  box = C×entries. W = E = 25. G = inter-level gap.
+  master = G×OCHO. chrome = 366.
+
+  THE BELLY HOLDS THE ELEMENTS.
+  THE OUTSIDE HOLDS THE RELATIONSHIPS.
+</pre>
+</div>
+
+<!-- Panel 5: The Walk -->
+<div class="panel py">
+<h2 class="ny">Panel 5 — Walk Around the Perimeter</h2>
+<pre>
+  Start: (0, 0, 0). Choose north or south (imaginary axis).
+
+  Walk the perimeter of the belly at radius lock = 17.
+
+  NORTH route (θ increasing from 0):
+    (17, 0) → (0, 17) → (−17, 0) → (0, −17) → (17, 0)
+      lock      lock       lock        lock       lock
+      east      north      west       south       east
+
+  AT EACH CARDINAL: x = ±17, y = 0 and x = 0, y = ±17.
+
+  The perimeter = 2π × lock ≈ 106.8.
+  Closest Rosetta reading: 2π × 17 ≈ 107.
+  Not an exact Q3P number. The circle's circumference doesn't close.
+
+  BUT: the AREA of the belly circle = π × lock² = π × 289 ≈ 907.9.
+  289 = 17² = lock². And 289 = (d₂−1)² from the master equation.
+  So Area = π × (d₂−1)².
+</pre>
+</div>
+
+<!-- Canvas: Mandelbrot with Q3P overlay -->
+<div class="panel pm">
+<h2 class="nm">Panel 6 — The Belly</h2>
+<canvas id="torroid4D" width="600" height="400"></canvas>
+<p class="dim">Mandelbrot set with Q3P roster mapped. Dense block = cardioid (yellow). Lock = escape boundary (magenta).</p>
+</div>
+
+<!-- Toddler -->
+<div class="toddler">
+<h2>🧸 Toddler Version</h2>
+<p><strong>Imagine a big bubble centered at zero.</strong> The bubble goes from −17 to +17.</p>
+<p>Count how many special numbers are INSIDE the bubble: 2, 3, 4, 5, 6, 7, 8, 9, and 15. That's <strong>9 numbers = nonet</strong>!</p>
+<p>The number 17 is ON the bubble's edge. It's the lock — the boundary.</p>
+<p>The numbers 24, 25, 42, 336, 366 are OUTSIDE. That's <strong>5 numbers = C+1</strong>.</p>
+<p>Add them up: 9 + 1 + 5 = 15 = all the special numbers. The bubble perfectly divides the roster into inside (the elements), boundary (the lock), and outside (the relationships).</p>
+<p><strong>The bubble IS the Mandelbrot "fat belly."</strong> Inside is bounded. Outside escapes. The lock is where it switches. Same as the fractal: the boundary between order and chaos is at exactly 17.</p>
+</div>
+
+<!-- ASCII Architecture -->
+<div class="panel pc">
+<h2 class="nc">Panel 7 — Architecture</h2>
+<pre>
+══════════════════════════ TORROID CENTRIC VIEW ══════════════════════════
+
+  THE MANDELBROT BELLY:
+
+                    ┌─── boundary: lock = 17 ───┐
+                    │                            │
+       ESCAPE       │        BELLY (BOUNDED)     │       ESCAPE
+       C+1=5        │        nonet=9 numbers     │       C+1=5
+       outside      │        inside              │       outside
+                    │                            │
+  ──|──|──|──|──|──|●────●●●●●●●●───●───────────●|──|──|──|──|──
+  -17              -9   -2 23456789  15          17   24 25 42...
+                    │    d₁ dense block  |Ros|   │    box W  G
+                    │                            │
+                    └────────────────────────────┘
+                            width = 34 = d₁ × lock
+
+  PARTITION:
+  │ INSIDE │ BOUND │ OUTSIDE │ TOTAL │
+  │ nonet  │   1   │  C+1    │  |Ros|│
+  │   9    │   1   │   5     │  15   │
+  │ bodies²│   1   │ d₁²+1   │       │
+
+  SCALING: dense block width = phantom = 7 = Mandelbrot cardioid × phantom
+
+  ~~> I177: belly = [−lock, +lock], width = d₁×lock
+  ~~> I178: 9 inside = nonet
+  ~~> I179: 5 outside = C+1
+  ~~> I180: 9+1+5 = 15 = |Rosetta|
+  ~~> I181: cardioid scale = phantom (AMBER)
+</pre>
+</div>
+
+<!-- Verification Table -->
+<div class="panel pgg">
+<h2 style="color:var(--green)">Verification</h2>
+<table id="verif-table">
+<tr><th>ID</th><th>Claim</th><th>Status</th></tr>
+<tr><td>I177</td><td>Belly=[−lock,+lock], width=d₁×lock=34</td><td class="lit">LIT</td></tr>
+<tr><td>I178</td><td>9 Rosetta inside = nonet</td><td class="lit">LIT</td></tr>
+<tr><td>I179</td><td>5 Rosetta outside = C+1</td><td class="lit">LIT</td></tr>
+<tr><td>I180</td><td>nonet+1+(C+1) = 15 = |Rosetta|</td><td class="lit">LIT</td></tr>
+<tr><td>I181</td><td>Cardioid scale = phantom</td><td class="amber">AMBER</td></tr>
+</table>
+</div>
+
+<!-- BASIC Block -->
+<div class="panel pa">
+<h2 style="color:var(--gold)">BASIC Block — The Belly Walk</h2>
+<p class="dim">Numbering: position on the perimeter walk. Cardinal points of the belly circle.</p>
+<pre>
+(+17, 0)  PRINT "east. lock. the boundary. start here."
+( 0,+17)  PRINT "north. choose n. still at radius lock."
+(-17, 0)  PRINT "west. lock. the other exit. symmetric."
+( 0,-17)  PRINT "south. choose s. still at radius lock."
+(  0,  0) PRINT "center. origin. 9 Rosetta inside. nonet."
+( ∞,  0)  PRINT "escape. 5 Rosetta outside. C+1. the relationships."
+</pre>
+<p class="dim">Walk the perimeter. 9 inside, 1 at boundary, 5 outside. 15 total.</p>
+</div>
+
+<!-- Known-Bad Control -->
+<s>
+<div class="panel" style="border-color:#ef5350">
+<h2 style="color:#ef5350">KNOWN-BAD CONTROL</h2>
+<p>The belly exits at ±15 not ±17, there are 7 Rosetta inside not 9, 3 outside not 5, the partition gives 7+1+3=11 not 15, and the cardioid scale is OCHO not phantom.</p>
+</div>
+</s>
+
+<!-- Ledger -->
+<div class="panel pc">
+<h2 class="nc">Ledger</h2>
+<pre>
+  PRIOR:        8648 LIT cumulative (H254)
+  THIS BUILD:   36 checks (H255 verification suite)
+  NEW TOTAL:    8684 LIT
+
+  IDENTITIES:   I177-I181 (5 new: 4 LIT + 1 AMBER)
+  CUMULATIVE:   145 identities (I37-I181)
+  INSTRUMENTS:  55 (H200-H255)
+  CORRECTIONS:  6 (N12-N16)
+  KILLS:        1 (I93)
+  DEFLATIONS:   1 (I101)
+
+  COST: 1 analysis script + 1 HTML + 1 verify script + git commit/push
+  WASTE: 0
+</pre>
+</div>
+
+<!-- Ornament -->
+<p class="ornament">[ ORNAMENT ]</p>
+<p class="ornament">The belly holds nine. The boundary is one. The outside holds five. Nine plus one plus five is fifteen — the full roster, partitioned by the lock. The belly is the bounded region. The outside is the escape. The lock is the edge of the fractal: the same 17 that wraps the box, blocks Legendre at mod 8, and sits at the commutator tower's second floor. One number doing all the boundary work.</p>
+<p class="ornament">[ /ORNAMENT ]</p>
+
+<!-- Recommendation -->
+<div class="panel pa">
+<h2 style="color:var(--gold)">Recommendation for H256</h2>
+<p>The belly partition is nonet + 1 + (C+1) = 9 + 1 + 5 = 15. The inside group {2..9, 15} has an outlier: 15 is the only inside number NOT in the dense block. 15 = |Rosetta| = the count of the roster, sitting inside the belly it counts. I recommend testing whether 15 is a FIXED POINT of the belly: does the belly at radius |Rosetta| = 15 contain exactly |Rosetta| − 1 = 14 numbers? At radius 15: inside = {2..9, 15}... wait, 15 IS the radius. So at radius 15 the boundary is 15 itself. Inside {2..14}: dense block 2-9 = 8 numbers, then 10-14 = not Rosetta. So 8 Rosetta inside radius 15 = OCHO. At radius lock=17: 9 inside = nonet. The belly grows from OCHO to nonet as the radius goes from |Rosetta| to lock. It gains exactly 1 number (15 itself). The belly's growth rate = 1 number per 2 radius units = 1/d₁.</p>
+</div>
+
+<script>
+const cv=document.getElementById("torroid4D");
+const cx=cv.getContext("2d");
+// Draw Mandelbrot with Q3P overlay
+const W=600,H=400;
+// Mandelbrot set computation (pre-render once)
+const maxIter=80;
+const imgData=cx.createImageData(W,H);
+// Scale: map canvas to Mandelbrot coords centered for best view
+// Use phantom scaling centered at the dense block
+const mCx=-0.5, mCy=0, mScale=1.5; // standard view
+
+for(let px=0;px<W;px++){
+  for(let py=0;py<H;py++){
+    const cr=mCx+(px-W/2)/(W/3)*mScale;
+    const ci=mCy+(py-H/2)/(H/3)*mScale;
+    let zr=0,zi=0,iter=0;
+    while(zr*zr+zi*zi<4&&iter<maxIter){
+      const t=zr*zr-zi*zi+cr;
+      zi=2*zr*zi+ci;zr=t;iter++;
+    }
+    const idx=(py*W+px)*4;
+    if(iter===maxIter){
+      imgData.data[idx]=5;imgData.data[idx+1]=5;imgData.data[idx+2]=15;
+    } else {
+      const h=iter/maxIter;
+      imgData.data[idx]=Math.floor(h*255*0.5);
+      imgData.data[idx+1]=Math.floor(h*100);
+      imgData.data[idx+2]=Math.floor(h*200+55);
+    }
+    imgData.data[idx+3]=255;
+  }
+}
+cx.putImageData(imgData,0,0);
+
+// Overlay: map Rosetta to Mandelbrot coords and mark them
+const scale=7, offset=7.25; // q = scale*m + offset → m = (q-offset)/scale
+const rosetta=[2,3,4,5,6,7,8,9,15,17,24,25,42];
+function q2px(q){
+  const m=(q-offset)/scale;
+  return W/2+m*(W/3)/mScale;
+}
+// Mark roster numbers on real axis
+cx.lineWidth=1;
+for(const q of rosetta){
+  const px=q2px(q);
+  if(px<0||px>W) continue;
+  const inside=q<17;const boundary=q===17;
+  cx.strokeStyle=boundary?"#00ffff":inside?"#39ff14":"#ff00ff";
+  cx.beginPath();cx.moveTo(px,H/2-8);cx.lineTo(px,H/2+8);cx.stroke();
+  cx.fillStyle=cx.strokeStyle;cx.font="9px 'Courier New'";
+  cx.fillText(q.toString(),px-5,H/2+18);
+}
+// Labels
+cx.font="12px 'Courier New'";cx.fillStyle="#ff00ff";
+cx.fillText("Mandelbrot × Q3P",10,20);
+cx.fillStyle="#39ff14";cx.fillText("green = inside belly (nonet)",10,36);
+cx.fillStyle="#00ffff";cx.fillText("cyan = boundary (lock)",10,52);
+cx.fillStyle="#ff00ff";cx.fillText("magenta = outside (C+1)",10,68);
+cx.fillStyle="#fff700";cx.font="11px 'Courier New'";
+cx.fillText("9 + 1 + 5 = 15 = |Rosetta|",10,H-10);
+</script>
+</body>
+</html>
