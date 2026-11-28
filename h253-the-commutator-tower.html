@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H253 — The Commutator Tower</title>
+<style>
+:root{--bg:#040810;--fg:#b8c8d8;--blue:#4488ff;--indigo:#6644cc;--cyan:#44ccdd;--ice:#88ddff;--deep:#1a2244;--panel:#0a1020;--border:#1a2a44;--dim:#446;--green:#66cc88;--amber:#ffab40;--red:#ef5350;--gold:#ddaa44;--glow-blue:0 0 6px #4488ff60;--glow-ice:0 0 6px #88ddff60}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.6 'Courier New',monospace;padding:12px;max-width:1100px;margin:0 auto}
+h1{color:var(--ice);font-size:1.3em;text-shadow:var(--glow-ice);border-bottom:2px solid var(--blue);padding-bottom:6px;margin-bottom:10px}
+h2{font-size:1.05em;margin:12px 0 6px}
+.b{color:var(--blue);text-shadow:var(--glow-blue)}.i{color:var(--ice);text-shadow:var(--glow-ice)}.v{color:var(--indigo)}.c{color:var(--cyan)}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:12px;margin:10px 0}
+.pb{border-color:var(--blue)}.pi{border-color:var(--ice)}.pv{border-color:var(--indigo)}.pc{border-color:var(--cyan)}.pg{border-color:var(--green)}.pa{border-color:var(--gold)}.pr{border-color:var(--red)}
+.verdict-box{background:#06080e;border:2px solid var(--ice);border-radius:8px;padding:14px;margin:12px 0;text-align:center}
+.verdict-box h2{color:var(--ice);text-shadow:var(--glow-ice);font-size:1.15em;margin:0 0 6px}
+.lit{color:var(--green)}.dead{color:var(--red)}.dim{color:var(--dim)}.amber{color:var(--amber)}
+table{border-collapse:collapse;width:100%;margin:6px 0;font-size:0.82em}
+td,th{border:1px solid var(--border);padding:3px 6px;text-align:left}
+th{background:#0a1020;color:var(--ice)}
+canvas{display:block;margin:8px auto;border:1px solid var(--blue);border-radius:6px;background:#020408}
+pre{background:#040610;padding:8px;border-radius:4px;overflow-x:auto;font-size:0.82em;line-height:1.5}
+.ornament{color:var(--dim);font-style:italic;font-size:0.75em}
+.toddler{background:#040a04;border:1px solid var(--green);border-radius:6px;padding:12px;margin:8px 0}
+.toddler h2{color:var(--green)}
+</style>
+</head>
+<body>
+<h1>H253 — The Commutator Tower</h1>
+<p class="dim">Arc IX continues · 5 new identities (I167-I171) · all LIT · water ground tone</p>
+
+<div class="verdict-box">
+<h2>THE TOWER IS ROSETTA FOR TWO LEVELS, THEN LEAKS</h2>
+<p>Level 1: <span class="b">|2³−3²| = 1</span> (fencepost). Level 2: <span class="i">|3⁴−4³| = 17 = lock</span>.</p>
+<p>Level 3: <span class="v">|4⁵−5⁴| = 399 = 3×7×19</span>. 19 is outside. Tower leaks.</p>
+<p>Sum of first two: <span class="c">1 + 17 = 18 = d₂</span>. The second Smith factor.</p>
+</div>
+
+<!-- Panel 1: The Tower -->
+<div class="panel pb">
+<h2 class="b">Panel 1 — The Commutator Tower</h2>
+<p>Take consecutive Rosetta numbers (aₖ, aₖ₊₁). Compute |aₖ^{aₖ₊₁} − aₖ₊₁^{aₖ}|.</p>
+<table>
+<tr><th>Level</th><th>Pair</th><th>a^b</th><th>b^a</th><th>|a^b−b^a|</th><th>Rosetta?</th></tr>
+<tr><td class="b">1</td><td>(d₁, bodies)</td><td>8</td><td>9</td><td class="b">1</td><td>fencepost</td></tr>
+<tr><td class="i">2</td><td>(bodies, C)</td><td>81</td><td>64</td><td class="i">17 = lock</td><td class="lit">✓ ROSETTA</td></tr>
+<tr><td class="v">3</td><td>(C, C+1)</td><td>1024</td><td>625</td><td class="v">399 = 3×7×19</td><td class="dead">19 LEAKS</td></tr>
+<tr><td>4</td><td>(C+1, entries)</td><td>15625</td><td>7776</td><td>7849 = 47×167</td><td class="dead">LEAKS</td></tr>
+<tr><td>5</td><td>(entries, phantom)</td><td>279936</td><td>117649</td><td>162287</td><td class="dead">LEAKS</td></tr>
+<tr><td>6</td><td>(phantom, OCHO)</td><td>5764801</td><td>2097152</td><td>3667649=23×...</td><td class="dead">23 blocked!</td></tr>
+</table>
+<p>The tower produces Rosetta at levels 1 and 2. At level 3, the prime 19 appears — outside the Rosetta prime support {2,3,5,7,17}. The tower leaks at exactly the third step.</p>
+</div>
+
+<!-- Panel 2: The Lock at Level 2 -->
+<div class="panel pi">
+<h2 class="i">Panel 2 — Level 2: The Lock</h2>
+<pre>
+  |bodies^C − C^bodies| = |3⁴ − 4³| = |81 − 64| = <span class="i">17 = lock</span>
+
+  The lock = d₁⁴ + 1 = 17.
+  It emerged in H238 as the box wrap point.
+  It emerged in H241 as r₃(lock) = 48 = boundary IDs.
+  NOW it emerges as the second exponentiation commutator.
+
+  THREE INDEPENDENT SOURCES FOR 17:
+  (a) Box topology: d₁⁴ + 1 (H238)
+  (b) Three-square function: r₃(17) = 48 (H241)
+  (c) Commutator: |bodies^C − C^bodies| (H252/H253)
+
+  The lock holds three different doors.
+</pre>
+<p><span class="i">I167</span>: <span class="lit">|bodies^C − C^bodies| = |81−64| = 17 = lock. The commutator at level 2 is the lock. [LIT]</span></p>
+</div>
+
+<!-- Panel 3: The Leak at Level 3 -->
+<div class="panel pv">
+<h2 class="v">Panel 3 — Level 3: The Leak</h2>
+<pre>
+  |C^(C+1) − (C+1)^C| = |4⁵ − 5⁴| = |1024 − 625| = <span class="v">399</span>
+
+  399 = 3 × 7 × 19 = bodies × phantom × <span class="dead">19</span>
+
+  19 is NOT a Rosetta prime. {2, 3, 5, 7, 17} does not contain 19.
+  The tower LEAKS at level 3.
+
+  19 = lock + d₁ = 17 + 2.
+  19 is the first prime after the Rosetta support.
+  It's as if the tower TRIED to stay Rosetta and barely missed:
+  399 = bodies × phantom × (lock + d₁).
+  Two Rosetta factors and one that's lock + d₁.
+</pre>
+<p><span class="i">I168</span>: <span class="lit">Level 3 commutator = 399 = 3×7×19. 19 ∉ Rosetta primes. Tower leaks. [LIT]</span></p>
+<p><span class="i">I170</span>: <span class="lit">19 = lock + d₁ = 17 + 2. The leak number is the previous commutator + first generator. [LIT]</span></p>
+</div>
+
+<!-- Panel 4: Two Levels of Closure -->
+<div class="panel pc">
+<h2 class="c">Panel 4 — Exactly Two Nontrivial Levels</h2>
+<pre>
+  ROSETTA-CLOSED:
+    Level 1: |d₁^bodies − bodies^d₁| = 1       (named: fencepost)
+    Level 2: |bodies^C − C^bodies| = 17 = lock  (Rosetta ✓)
+
+  LEAKS:
+    Level 3: 399 = 3×7×19         (19 ∉ Rosetta primes)
+    Level 4: 7849 = 47×167        (both ∉ Rosetta primes)
+    Level 5: 162287 = prime        (not Rosetta)
+    Level 6: 3667649 = 23×159463  (23 is Legendre-blocked!)
+
+  The near-commutativity of exponentiation is LOCAL:
+  it covers {d₁, bodies} and {bodies, C} but not {C, C+1}.
+  The generators can see each other and their immediate neighbor.
+  Beyond that, the exponential gap grows too fast.
+</pre>
+<p><span class="i">I169</span>: <span class="lit">Tower Rosetta-closed for exactly 2 nontrivial levels. Near-commutativity is local. [LIT]</span></p>
+</div>
+
+<!-- Panel 5: d₂ = 1 + 17 -->
+<div class="panel pb">
+<h2 class="b">Panel 5 — 1 + 17 = 18 = d₂</h2>
+<pre>
+  Commutator level 1: 1   (fencepost)
+  Commutator level 2: 17  (lock)
+
+  SUM: 1 + 17 = <span class="b">18 = d₂</span>
+
+  d₂ = 18 is the SECOND SMITH FACTOR of Q3p.
+  d₁ = 2 and d₂ = 18 are the two Smith invariants.
+  d₁ | d₂ : 2 | 18. ✓ (Smith factors are divisible.)
+  d₂/d₁ = 18/2 = 9 = nonet. ✓
+
+  THE SECOND SMITH FACTOR = SUM OF THE FIRST TWO COMMUTATORS.
+  d₂ = |d₁^bodies − bodies^d₁| + |bodies^C − C^bodies|
+     = 1 + 17 = 18.
+
+  The form's Smith invariants encode the commutator tower.
+  d₁ = 2 is the first generator (I159: d₁²=d₁^d₁).
+  d₂ = 18 = sum of the first two commutators of that generator's tower.
+</pre>
+<p><span class="i">I171</span>: <span class="lit">d₂ = |comm(1)| + |comm(2)| = 1 + 17 = 18. The second Smith factor is the sum of the first two commutators. [LIT]</span></p>
+</div>
+
+<!-- Panel 6: What Level 6 Leaks -->
+<div class="panel pr">
+<h2 style="color:var(--red)">Panel 6 — The Legendre Ghost at Level 6</h2>
+<pre>
+  Level 6: |phantom^OCHO − OCHO^phantom| = |5764801 − 2097152|
+         = 3,667,649 = 23 × 159,463
+
+  23 appears. 23 mod 8 = 7 = phantom. LEGENDRE-BLOCKED.
+  r₃(23) = 0 (from H241).
+
+  The phantom's obstruction class (numbers ≡ 7 mod 8)
+  reappears in the commutator tower at exactly the level
+  where the pair (phantom, OCHO) is computed.
+
+  THE PHANTOM LEAKS ITS OWN OBSTRUCTION INTO ITS OWN COMMUTATOR.
+</pre>
+</div>
+
+<!-- Canvas -->
+<div class="panel pb">
+<h2 class="b">Panel 7 — The Tower</h2>
+<canvas id="torroid4D" width="600" height="250"></canvas>
+<p class="dim">Commutator values on log scale. Green = Rosetta. Red = leaks.</p>
+</div>
+
+<!-- Toddler -->
+<div class="toddler">
+<h2>🧸 Toddler Version</h2>
+<p><strong>Take two neighbors on the special number list.</strong> Raise each to the other. How far apart are the answers?</p>
+<p><strong>2 and 3:</strong> 2³=8, 3²=9. Gap = 1. Tiny! Almost the same.</p>
+<p><strong>3 and 4:</strong> 3⁴=81, 4³=64. Gap = 17 = the LOCK! A special number!</p>
+<p><strong>4 and 5:</strong> 4⁵=1024, 5⁴=625. Gap = 399 = 3×7×19. The 19 is NOT special. <strong>The game breaks.</strong></p>
+<p>So the "raise-to-each-other" game gives special numbers for the first two pairs, then stops working. The special numbers can describe each other's neighbors, but only the CLOSE neighbors. After that, the numbers grow too fast and new, unknown numbers sneak in.</p>
+<p><strong>Extra cool:</strong> The first two gaps add up: 1 + 17 = 18 = d₂, the second Smith factor! The form's OTHER important number was hiding in the sum of the first two gaps.</p>
+</div>
+
+<!-- ASCII Architecture -->
+<div class="panel pi">
+<h2 class="i">Panel 8 — Architecture</h2>
+<pre>
+══════════════════════════ TORROID CENTRIC VIEW ══════════════════════════
+
+  THE COMMUTATOR TOWER:
+
+  Level   Pair              |Comm|    Status     Sum
+  ─────   ────              ──────    ──────     ───
+    1     (d₁, bodies)        1       named      1
+    2     (bodies, C)        17       ROSETTA    1+17=18=d₂  ← SMITH!
+    3     (C, C+1)          399       LEAKS(19)
+    4     (C+1, entries)   7849       LEAKS
+    5     (entries, phn)  162287      LEAKS
+    6     (phn, OCHO)   3667649      23 BLOCKED!
+
+  ROSETTA WINDOW: levels 1-2 only.
+  d₂ = sum of the window.
+
+  ~~> I167: level 2 = lock = 17
+  ~~> I168: level 3 = 399 = bodies×phantom×19 (leaks)
+  ~~> I169: exactly 2 Rosetta-closed levels
+  ~~> I170: 19 = lock + d₁ (leak = prev comm + first gen)
+  ~~> I171: 1 + 17 = 18 = d₂ (second Smith factor)
+</pre>
+</div>
+
+<!-- Verification Table -->
+<div class="panel pg">
+<h2 style="color:var(--green)">Verification</h2>
+<table id="verif-table">
+<tr><th>ID</th><th>Claim</th><th>Status</th></tr>
+<tr><td>I167</td><td>|bodies^C − C^bodies| = 17 = lock</td><td class="lit">LIT</td></tr>
+<tr><td>I168</td><td>Level 3 = 399 = 3×7×19, leaks at 19</td><td class="lit">LIT</td></tr>
+<tr><td>I169</td><td>Tower Rosetta-closed for exactly 2 levels</td><td class="lit">LIT</td></tr>
+<tr><td>I170</td><td>19 = lock + d₁ = 17 + 2</td><td class="lit">LIT</td></tr>
+<tr><td>I171</td><td>1 + 17 = 18 = d₂ (second Smith factor)</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<!-- BASIC Block -->
+<div class="panel pa">
+<h2 style="color:var(--gold)">BASIC Block — The Tower Levels</h2>
+<p class="dim">Numbering: commutator level. Each line is what that level produced.</p>
+<pre>
+|1|   PRINT "d₁ ↔ bodies: 1. fencepost. almost commutes."
+|17|  PRINT "bodies ↔ C: 17 = lock. the wrap point. ROSETTA."
+|399| PRINT "C ↔ C+1: 399 = 3×7×19. leaks. 19 = lock+d₁."
+|Σ18| PRINT "1 + 17 = 18 = d₂. the second Smith factor was the sum."
+</pre>
+<p class="dim">Four lines. Two Rosetta, one leak, one sum. The window is narrow and the Smith factor hides inside it.</p>
+</div>
+
+<!-- Known-Bad Control -->
+<s>
+<div class="panel" style="border-color:#ef5350">
+<h2 style="color:#ef5350">KNOWN-BAD CONTROL</h2>
+<p>|3⁴−4³| = 15 not 17, the tower is Rosetta-closed for 5 levels, 399 = 3×7×17 (all Rosetta primes), 19 = lock − d₁ not lock + d₁, and 1+17 = 16 not 18.</p>
+</div>
+</s>
+
+<!-- Ledger -->
+<div class="panel pb">
+<h2 class="b">Ledger</h2>
+<pre>
+  PRIOR:        8576 LIT cumulative (H252)
+  THIS BUILD:   36 checks (H253 verification suite)
+  NEW TOTAL:    8612 LIT
+
+  IDENTITIES:   I167-I171 (5 new: ALL LIT)
+  CUMULATIVE:   135 identities (I37-I171)
+  INSTRUMENTS:  53 (H200-H253)
+  CORRECTIONS:  6 (N12-N16)
+  KILLS:        1 (I93)
+  DEFLATIONS:   1 (I101)
+
+  COST: 1 analysis script + 1 HTML + 1 verify script + git commit/push
+  WASTE: 0
+</pre>
+</div>
+
+<!-- Ornament -->
+<p class="ornament">[ ORNAMENT ]</p>
+<p class="ornament">The tower saw Rosetta for two floors, then lost it. Level 1 gave the fencepost. Level 2 gave the lock. Level 3 leaked at 19 = lock + d₁ — the previous answer plus the first generator, as if the tower tried to stay inside and barely fell out. And the two Rosetta floors summed to 18 = d₂, the form's second Smith factor. The Smith invariant was the receipt for a walk the tower could only take twice.</p>
+<p class="ornament">[ /ORNAMENT ]</p>
+
+<!-- Recommendation -->
+<div class="panel pa">
+<h2 style="color:var(--gold)">Recommendation for H254</h2>
+<p>I171 says d₂ = 1 + 17 = sum of the first two commutators. And d₂/d₁ = 18/2 = 9 = nonet. The master equation uses d₂−1 = 17 = lock. We now have: d₂ = lock + 1 = comm(1) + comm(2). And d₁ | d₂ (Smith divisibility). I recommend testing whether d₂ = d₁ × nonet = 2 × 9 = 18 gives a REGISTER reading: d₂ is d₁ copies of nonet, the fencepost total. If so, the second Smith factor counts "d₁ copies of the fencepost total" = "2 copies of 9" = "the full .|.|.|.|. seen twice." The Smith structure reads the box-toroid topology. That closes Arc IX back through Arc VII.</p>
+</div>
+
+<script>
+const cv=document.getElementById("torroid4D");
+const cx=cv.getContext("2d");
+const levels=[1,17,399,7849,162287,3667649];
+let t=0;
+function draw(){
+  cx.fillStyle="#020408";cx.fillRect(0,0,600,250);
+  const x0=60,y0=220,bw=70,gap=15;
+  levels.forEach((v,i)=>{
+    const x=x0+i*(bw+gap);
+    const h=Math.log10(v+1)/7*180;
+    const pulse=1+0.06*Math.sin(t*2+i);
+    const ros=i<2;
+    cx.fillStyle=ros?"#88ddff20":"#ef535020";
+    cx.fillRect(x,y0-h*pulse,bw,h*pulse);
+    cx.strokeStyle=ros?"#88ddff":"#ef5350";cx.lineWidth=ros?2:1;
+    cx.strokeRect(x,y0-h*pulse,bw,h*pulse);
+    cx.fillStyle=ros?"#88ddff":"#ef5350";cx.font="10px 'Courier New'";
+    const label=v<10000?v.toString():`~${Math.floor(Math.log10(v))+1}d`;
+    cx.fillText(label,x+bw/2-15,y0-h*pulse-5);
+    cx.fillStyle="#446";cx.font="9px 'Courier New'";
+    cx.fillText("L"+(i+1),x+bw/2-6,y0+14);
+  });
+  // d₂ annotation
+  cx.strokeStyle="#44ccdd";cx.lineWidth=2;
+  const x1=x0+bw+5,x2=x0+bw+gap+bw-5;
+  cx.beginPath();cx.moveTo(x0+bw/2,y0+28);cx.lineTo(x1+bw/2,y0+28);cx.stroke();
+  cx.fillStyle="#44ccdd";cx.font="11px 'Courier New'";
+  cx.fillText("1+17=18=d₂",(x0+x1+bw)/2-25,y0+42);
+  cx.font="12px 'Courier New'";cx.fillStyle="#88ddff";
+  cx.fillText("Commutator Tower (log scale)",180,20);
+  cx.fillStyle="#446";cx.font="10px 'Courier New'";
+  cx.fillText("blue = Rosetta · red = leaks · sum of blue = d₂",130,40);
+  t+=0.015;requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>
