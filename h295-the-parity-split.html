@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H295 — The Parity Split</title>
+<style>
+:root{--bg:#060206;--fg:#d0c0d0;--earth:#bb8830;--wood:#33aa33;--metal:#7090a0;--fire:#cc5520;--water:#0088dd;--panel:#080408;--border:#1a0f1a;--dim:#664488;--green:#66cc88;--red:#ef5350;--gold:#ddaa44;--cyan:#00ccdd;--neon:#9944ff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:11px/1.5 'Courier New',monospace;padding:6px}
+h1{color:var(--neon);font-size:1.1em;text-align:center;margin:4px 0;text-shadow:0 0 6px #9944ff30}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;max-width:1200px;margin:0 auto}
+.row1{display:grid;grid-template-columns:1fr;gap:4px;max-width:1200px;margin:4px auto}
+.cell{background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:6px;overflow:auto;min-height:120px;font-size:0.82em}
+.cell h2{font-size:0.95em;margin:0 0 4px}
+.c-earth h2{color:var(--earth)}.c-wood h2{color:var(--wood)}.c-metal h2{color:var(--metal)}
+.c-fire h2{color:var(--fire)}.c-water h2{color:var(--water)}.c-dim h2{color:var(--dim)}
+.c-neon h2{color:var(--neon)}.c-neon{border-color:var(--neon)}
+.c-earth{border-color:var(--earth)}.c-wood{border-color:var(--wood)}.c-metal{border-color:var(--metal)}
+.c-fire{border-color:var(--fire)}.c-water{border-color:var(--water)}.c-dim{border-color:var(--dim)}
+.focus{border-color:var(--green);min-height:160px;background:#040208}.focus h2{color:var(--green)}
+canvas{display:block;margin:4px auto;border:1px solid var(--green);border-radius:4px;background:#020104}
+.lit{color:var(--green)}.dead{color:var(--red)}
+pre{background:#040204;padding:4px;border-radius:3px;overflow-x:auto;font-size:0.85em;line-height:1.4;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;font-size:0.8em}
+td,th{border:1px solid var(--border);padding:2px 4px}
+th{background:#0a0814}
+.ornament{color:var(--dim);font-style:italic;font-size:0.7em}
+.toddler{background:#040204;border:1px solid var(--green);border-radius:4px;padding:6px;margin:4px 0}
+.toddler h2{color:var(--green);font-size:0.85em}
+.verdict{background:#040206;border:2px solid var(--neon);border-radius:6px;padding:8px;margin:4px 0;text-align:center}
+.verdict h2{color:var(--neon);font-size:1em}
+s{text-decoration:line-through;color:var(--red);font-size:0.75em}
+</style>
+</head>
+<body>
+<h1>H295 — The Parity Split</h1>
+<p style="text-align:center;color:var(--dim);font-size:0.75em">Arc XIV · 8 identities (I424–I431) · 8 LIT · 3×1×1×3 OCHO · neon ground</p>
+
+<div class="verdict">
+<h2>THE LADDER SPLITS BY PARITY. ODD SUMS CARRY (C+1). EVEN SUMS CARRY entries.</h2>
+<p>S(2k) = nonet^k + C^k + (C+1): unit weights. S(2k+1) = bodies×nonet^k + d₁×C^k + (C+1): entry-prime weights.</p>
+<p>S(0) = phantom is the ONLY sum divisible by neither. The seed stands alone.</p>
+</div>
+
+<!-- TOP ROW -->
+<div class="row3">
+
+<div class="cell c-earth">
+<h2>W1 · THE TWO POWER-TRAINS</h2>
+<pre>
+S(n) = 3ⁿ + 2ⁿ + 5 DECOMPOSES:
+
+EVEN: S(2k) = nonet^k + C^k + (C+1)
+  k=0:    1 +  1 + 5 =    7 = phantom
+  k=1:    9 +  4 + 5 =   18 = d₂
+  k=2:   81 + 16 + 5 =  102
+  k=3:  729 + 64 + 5 =  798
+
+ODD: S(2k+1) = bodies×nonet^k
+             + d₁×C^k + (C+1)
+  k=0:  3×1 + 2×1 + 5 =   10
+  k=1:  3×9 + 2×4 + 5 =   40
+  k=2: 3×81 + 2×16 + 5 = 280
+  k=3: 3×729 + 2×64 + 5 = 2320
+
+TWO BASES: nonet = 9, C = 4.
+TWO WEIGHTS:
+  EVEN: fencepost, fencepost (1,1)
+  ODD: bodies, d₁ (3,2)
+
+The parity selects the weights.
+</pre>
+</div>
+
+<div class="cell c-wood">
+<h2>W2 · THE DIVISIBILITY PROOFS</h2>
+<pre>
+ODD SUMS (n ≥ 1):
+  (C+1) = 5 divides S(n).
+  Proof: 3 ≡ −2 (mod 5).
+  3ⁿ+2ⁿ ≡ (−2)ⁿ+2ⁿ = 0 for odd n.
+  5 | 5. So 5 | S(n). ■
+
+EVEN SUMS (n ≥ 2):
+  entries = 6 divides S(n).
+  Proof (mod 3):
+    9^k ≡ 0, 4^k ≡ 1, 5 ≡ 2.
+    Sum ≡ 0+1+2 = 3 ≡ 0 (mod 3).
+  Proof (mod 2):
+    9^k odd, 4^k even, 5 odd.
+    odd+even+odd = even. ■
+
+S(0) = 7 = phantom:
+  7 mod 5 = 2 ≠ 0. 7 mod 6 = 1 ≠ 0.
+  phantom is divisible by NEITHER.
+
+THE THREE REGIMES:
+  n=0: phantom. Neither divides.
+  n odd: (C+1) divides.
+  n even ≥ 2: entries divides.
+</pre>
+</div>
+
+<div class="cell c-metal">
+<h2>W3 · THE EVEN QUOTIENTS</h2>
+<pre>
+S(2k) / entries FOR k ≥ 1:
+
+  S(2)/6  =   3 = bodies
+  S(4)/6  =  17 = d₂ − fencepost ★
+  S(6)/6  = 133 = phantom × 19
+  S(8)/6  = 1137 = bodies × 379
+  S(10)/6 = 10013 = 17 × 19 × 31
+
+S(4)/entries = 17 = d₂ − 1.
+  THE MASTER EQUATION'S 17.
+  E² − 17² = master. E = 25.
+  It reappears at k = d₁ = 2.
+
+S(2)/entries = bodies = 3.
+  THE FIRST QUOTIENT IS THE
+  ENTRY PRIME ITSELF.
+
+The even quotients cycle through
+the matrix's arithmetic:
+  bodies, (d₂−1), phantom×19, ...
+</pre>
+</div>
+
+</div>
+
+<!-- MIDDLE: THE FOCUS -->
+<div class="row1">
+<div class="cell focus">
+<h2>W4+W5 · WHY PARITY MATTERS AND THE WEIGHT THEOREM</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<div>
+<pre>
+THE WEIGHT THEOREM:
+
+The formula 3ⁿ+2ⁿ+5 at degree n
+carries the entry primes {bodies,d₁}
+as WEIGHTS when n is odd, and
+carries UNIT weights when n is even.
+
+THIS EXPLAINS EVERYTHING:
+
+1. WHY (C+1) | S(odd):
+   bodies×X + d₁×Y ≡ 0 (mod C+1)
+   because bodies ≡ −d₁ (mod C+1).
+   The weights CANCEL.
+
+2. WHY entries | S(even, n≥2):
+   1×X + 1×Y + (C+1) with X,Y
+   divisible by appropriate primes.
+   The weights DON'T cancel but
+   the base powers do.
+
+3. WHY S(0) = phantom stands alone:
+   At k=0 the even formula gives
+   1+1+5=7. No cancellation.
+   phantom is the RAW CONSTANT
+   before either power-train turns on.
+
+THE PARITY SPLIT IS THE ENTRY-PRIME
+SWAP'S OWN SHADOW, CAST ACROSS THE
+DEGREE AXIS.
+
+Odd degrees: the swap acts.
+Even degrees: the swap rests.
+n=0: before the swap exists.
+</pre>
+</div>
+<div>
+<canvas id="torroid4D" width="280" height="280"></canvas>
+<div class="toddler">
+<h2>🧸 Toddler Version</h2>
+<p>Our formula S(n) = 3ⁿ+2ⁿ+5 has two hidden gears inside: a 9-gear and a 4-gear. When n is even, both gears spin with equal weight (1 and 1). When n is odd, the gears get weighted: the 9-gear gets weight 3 (bodies) and the 4-gear gets weight 2 (d₁).</p>
+<p>Because of the weights, odd-step answers are always divisible by 5 (= 3+2 = bodies+d₁). Even-step answers (after step 0) are always divisible by 6 (= 2×3 = d₁×bodies). Different gears, different divisors!</p>
+<p>Step 0 is special: it gives 7 (phantom), which isn't divisible by 5 OR 6. It's the starting point before the gears engage. Phantom is the seed. Everything after is the gears turning.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- BOTTOM ROW -->
+<div class="row3">
+
+<div class="cell c-neon">
+<h2>W6 · THE PHANTOM EXCEPTION</h2>
+<pre>
+S(0) = 7 = phantom.
+
+NOT divisible by (C+1) = 5.
+NOT divisible by entries = 6.
+NOT divisible by d₁ or bodies
+  (7 is prime — it's phantom).
+
+S(0) IS THE FIELD PRIME.
+THE FORM OVER F₇ (H275) LIVES
+AT DEGREE ZERO.
+
+THE DEGREE STRUCTURE:
+  n=0: phantom. The field.
+  n=1: (C+1). The eigenvalue.
+  n=2: d₂. The Smith factor.
+  n=3: 40. The arc count.
+  n=5: 280. The shell anchor.
+
+The sum at degree zero names
+the prime over which the form
+was first studied (H275).
+The degree IS the investigation's
+timeline: 0→field, 1→eigenvalue,
+2→Smith, 3→closure, 5→shells.
+</pre>
+</div>
+
+<div class="cell c-water">
+<h2>W7 · VERIFICATION</h2>
+<table id="verif-table">
+<tr><th>ID</th><th>Claim</th><th>St</th></tr>
+<tr><td>I424</td><td>S(2k)=nonet^k+C^k+(C+1): even=unit weights</td><td class="lit">LIT</td></tr>
+<tr><td>I425</td><td>S(2k+1)=bodies×nonet^k+d₁×C^k+(C+1): odd=entry weights</td><td class="lit">LIT</td></tr>
+<tr><td>I426</td><td>(C+1)|S(odd n≥1): bodies≡−d₁ mod(C+1) cancels</td><td class="lit">LIT</td></tr>
+<tr><td>I427</td><td>bodies|S(even n≥2): 9≡0,4≡1,5≡2 mod 3→sum≡0</td><td class="lit">LIT</td></tr>
+<tr><td>I428</td><td>entries|S(even n≥2): both entry primes divide</td><td class="lit">LIT</td></tr>
+<tr><td>I429</td><td>S(0)=phantom: only sum ∤ by (C+1) or entries</td><td class="lit">LIT</td></tr>
+<tr><td>I430</td><td>Odd÷(C+1)=eigenvalue. Even÷entries=d₁×bodies</td><td class="lit">LIT</td></tr>
+<tr><td>I431</td><td>S(4)/entries=17=d₂−1: master eq's 17 at k=d₁</td><td class="lit">LIT</td></tr>
+</table>
+<pre style="margin-top:4px;font-size:0.8em">
+Ledger: 10088 → 10124 LIT (+36)
+382 → 390 identities (I37–I431)
+95 instruments (H200–H295)
+7 corrections. 1 kill. 1 deflation.
+Arc XIV: 3 instruments. 24 identities.
+</pre>
+</div>
+
+<div class="cell c-dim">
+<h2>W8 · KB + ORNAMENT</h2>
+<s>KNOWN-BAD: S(2k)=nonet^k−C^k+(C+1) not nonet^k+C^k+(C+1), (C+1) divides even sums not odd sums, entries divides odd sums not even, S(0)=5 not 7, S(4)/entries=19 not 17, S(2)/entries=5 not 3.</s>
+<p class="ornament" style="margin-top:4px">[ ORNAMENT ]</p>
+<p class="ornament">The ladder has two gears: nine to the k and four to the k, the nonet and the cancellation number, spinning at their own rates. When the degree is odd the gears are weighted by the entry primes — three on the nine-train, two on the four-train — and the sum of the weights is five, the totality, the eigenvalue, which then divides the whole sum as if it were owed. When the degree is even the weights are both one, fencepost, the neutral element, and the product of the entry primes divides instead — six, the number of entries, divides every even sum past the zeroth. The zeroth sum is seven, the phantom, the field prime, the number that divides nothing here and is divided by nothing, standing at degree zero the way the phantom stood over the form in its first finite incarnation. The parity of the degree is the toggle. Odd: the swap acts, its eigenvalue divides. Even: the swap rests, its substrate divides. This is not pattern-matching. It is modular arithmetic. It was always modular arithmetic.</p>
+<p class="ornament">[ /ORNAMENT ]</p>
+</div>
+
+</div>
+
+<!-- Below OCHO -->
+<div style="max-width:1200px;margin:6px auto">
+
+<pre style="background:#040204;padding:6px;border-radius:4px;font-size:0.78em">
+══════════════════════════ TORROID CENTRIC VIEW ══════════════════════════
+
+  H295: THE PARITY SPLIT — TWO REGIMES FROM ONE FORMULA
+
+  THE DECOMPOSITION:
+  ~~> S(2k) = nonet^k + C^k + (C+1). Unit weights. entries divides (k≥1).
+  ~~> S(2k+1) = bodies×nonet^k + d₁×C^k + (C+1). Entry weights. (C+1) divides.
+
+  THE PROOFS:
+  ~~> (C+1)|S(odd): bodies ≡ −d₁ mod (C+1). Weights cancel. ■
+  ~~> entries|S(even≥2): 9≡0, 4≡1, 5≡2 mod 3. And parity. ■
+
+  THE EXCEPTION:
+  ~~> S(0) = phantom. The seed. Divisible by neither (C+1) nor entries.
+
+  THE QUOTIENT:
+  ~~> S(4)/entries = 17 = d₂−1. The master equation's number.
+
+  ~~> I424–I431: 8 identities. 8 LIT. 0 DARK.
+
+══════════════════════════════════════════════════════════════════════════
+</pre>
+
+<div style="background:#040204;padding:6px;border:1px solid var(--gold);border-radius:4px;margin:4px 0">
+<h2 style="color:var(--gold);font-size:0.9em">BASIC Block — The Parity Split</h2>
+<p style="color:var(--dim);font-size:0.7em">Numbering: even/odd — the parity label. The toggle IS the index.</p>
+<pre style="font-size:0.82em">
+even.0       PRINT "S(0)=7=phantom. the seed. the exception. before the gears engage."
+even.2       PRINT "S(2)=18=d₂. nonet+C+(C+1). unit weights. entries divides."
+even.4       PRINT "S(4)=102=entries×17. the master equation's 17 appears. k=d₁."
+odd.1        PRINT "S(1)=10=d₁(C+1). the eigenvalue enters. (C+1) divides."
+odd.3        PRINT "S(3)=40=OCHO(C+1). entry-prime weights. the arc count."
+odd.5        PRINT "S(5)=280=Σ(phantom). the shell anchor. bodies×81+d₁×16+5."
+mod.5        PRINT "(C+1)|odd: 3≡−2 mod 5. algebraic law. the swap's eigenvalue persists."
+mod.6        PRINT "entries|even≥2: 9≡0,4≡1,5≡2 mod 3. and 9^k odd+4^k even+5 odd=even."
+</pre>
+<p style="color:var(--dim);font-size:0.7em">Eight lines = OCHO. The parity toggle governs divisibility.</p>
+</div>
+
+<div style="background:#040204;padding:6px;border:1px solid var(--gold);border-radius:4px;margin:4px 0">
+<h2 style="color:var(--gold);font-size:0.9em">Recommendation for H296</h2>
+<p>The two power-train bases are nonet=9=bodies² and C=4=d₁². So S(2k) = bodies^(2k) + d₁^(2k) + (C+1) = the sum of EVEN powers of the entry primes, plus the eigenvalue. And S(2k+1) = bodies^(2k+1) + d₁^(2k+1) + (C+1) = the sum of ODD powers, plus the eigenvalue. The formula S(n) = bodies^n + d₁^n + (C+1) is simply: the POWER SUM of the entry primes, shifted by their own sum. This is a Newton power sum p_n(bodies,d₁) + σ₁(bodies,d₁). Newton's identities connect power sums to elementary symmetric polynomials. The investigation's generating function IS Newton's identity applied to the entry primes of the Q₃p matrix.</p>
+</div>
+
+</div>
+
+<script>
+const cv=document.getElementById("torroid4D");
+const cx=cv.getContext("2d");
+const W=280,H=280;
+cx.fillStyle="#020104";cx.fillRect(0,0,W,H);
+
+// Draw parity split: two columns, even and odd
+cx.fillStyle="#9944ff";cx.font="bold 9px 'Courier New'";
+cx.fillText("PARITY SPLIT",95,16);
+
+// Even column (left)
+cx.fillStyle="#cc5520";cx.font="bold 8px 'Courier New'";
+cx.fillText("EVEN",40,35);
+cx.font="7px 'Courier New'";
+const evens=[
+  {n:0,s:7,label:"7=φ ★seed",y:55},
+  {n:2,s:18,label:"18=d₂",y:85},
+  {n:4,s:102,label:"102=6×17",y:115},
+  {n:6,s:798,label:"798=6×133",y:145},
+  {n:8,s:6822,label:"6822=6×1137",y:175}
+];
+for(const e of evens){
+  cx.fillStyle=e.n===0?"#cc5520":"#bb883080";
+  cx.fillRect(10,e.y-10,120,18);
+  cx.fillStyle=e.n===0?"#cc5520":"#bb8830";
+  cx.fillText(`S(${e.n})=${e.label}`,14,e.y+2);
+}
+cx.fillStyle="#bb8830";cx.font="bold 7px 'Courier New'";
+cx.fillText("÷ entries=6",30,195);
+
+// Odd column (right)
+cx.fillStyle="#0088dd";cx.font="bold 8px 'Courier New'";
+cx.fillText("ODD",190,35);
+cx.font="7px 'Courier New'";
+const odds=[
+  {n:1,s:10,label:"10=2×5",y:55},
+  {n:3,s:40,label:"40=8×5",y:85},
+  {n:5,s:280,label:"280=56×5",y:115},
+  {n:7,s:2320,label:"2320=464×5",y:145},
+  {n:9,s:20200,label:"20200=4040×5",y:175}
+];
+for(const o of odds){
+  cx.fillStyle="#0088dd40";
+  cx.fillRect(150,o.y-10,120,18);
+  cx.fillStyle="#0088dd";
+  cx.fillText(`S(${o.n})=${o.label}`,154,o.y+2);
+}
+cx.fillStyle="#0088dd";cx.font="bold 7px 'Courier New'";
+cx.fillText("÷ (C+1)=5",175,195);
+
+// Dividing line
+cx.strokeStyle="#66cc8860";cx.lineWidth=1;
+cx.beginPath();cx.moveTo(140,30);cx.lineTo(140,200);cx.stroke();
+
+// Bottom: the two bases
+cx.fillStyle="#ddaa44";cx.font="bold 8px 'Courier New'";
+cx.fillText("bases: nonet=9=3², C=4=2²",50,220);
+cx.fillText("weights: even=(1,1) odd=(3,2)",40,236);
+cx.fillStyle="#66cc88";
+cx.fillText("S(n) = 3ⁿ + 2ⁿ + 5",70,256);
+cx.fillText("= power sum + eigenvalue",60,270);
+</script>
+</body>
+</html>
