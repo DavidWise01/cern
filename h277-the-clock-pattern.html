@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H277 — The Clock Pattern</title>
+<style>
+:root{--bg:#020306;--fg:#c0c8d0;--metal-deep:#0a0c10;--metal-mid:#1a2030;--metal-light:#405060;--metal-glow:#7090a0;--steel:#a0b8c8;--chrome-c:#c0d8e8;--panel:#040608;--border:#182028;--dim:#506070;--green:#66cc88;--amber:#ffab40;--red:#ef5350;--gold:#ddaa44;--cyan:#00ccdd;--mag:#cc44ff;--glow-m:0 0 8px #7090a040;--glow-s:0 0 8px #a0b8c840}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.6 'Courier New',monospace;padding:12px;max-width:1100px;margin:0 auto}
+h1{color:var(--metal-glow);font-size:1.3em;text-shadow:var(--glow-m);border-bottom:2px solid var(--metal-light);padding-bottom:6px;margin-bottom:10px}
+h2{font-size:1.05em;margin:12px 0 6px}
+.ml{color:var(--metal-light);text-shadow:var(--glow-m)}.mg{color:var(--metal-glow)}.st{color:var(--steel);text-shadow:var(--glow-s)}.cc{color:var(--chrome-c)}.cy{color:var(--cyan)}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:12px;margin:10px 0}
+.pm{border-color:var(--metal-light)}.ps{border-color:var(--steel)}.pc{border-color:var(--cyan)}.pg{border-color:var(--green)}.pa{border-color:var(--gold)}
+.verdict-box{background:#020408;border:2px solid var(--metal-light);border-radius:8px;padding:14px;margin:12px 0;text-align:center}
+.verdict-box h2{color:var(--metal-glow);text-shadow:var(--glow-m);font-size:1.15em;margin:0 0 6px}
+.lit{color:var(--green)}.dead{color:var(--red)}.dim{color:var(--dim)}.amber{color:var(--amber)}
+table{border-collapse:collapse;width:100%;margin:6px 0;font-size:0.82em}
+td,th{border:1px solid var(--border);padding:3px 6px;text-align:left}
+th{background:#0a0c10;color:var(--metal-glow)}
+canvas{display:block;margin:8px auto;border:1px solid var(--metal-light);border-radius:6px;background:#010204}
+pre{background:#020408;padding:8px;border-radius:4px;overflow-x:auto;font-size:0.82em;line-height:1.5}
+.ornament{color:var(--dim);font-style:italic;font-size:0.75em}
+.toddler{background:#020408;border:1px solid var(--green);border-radius:6px;padding:12px;margin:8px 0}
+.toddler h2{color:var(--green)}
+</style>
+</head>
+<body>
+<h1>H277 — The Clock Pattern</h1>
+<p class="dim">Arc XI · 7 new identities (I295–I301) · 7 LIT · metal ground tone</p>
+
+<div class="verdict-box">
+<h2>G AND box = OCHO. THE GAP'S BITWISE INTERSECTION IS THE REGISTER.</h2>
+<p>42₂ = <span class="st">101010</span> — the MFM clock. 24₂ = <span class="st">011000</span> — d₁ ones, C zeros.</p>
+<p>G₈ digit sum = <span class="st">phantom</span>. box₈ digit sum = <span class="st">bodies</span>.</p>
+</div>
+
+<!-- Panel 1: The Binary Anatomy -->
+<div class="panel pm">
+<h2 class="ml">Panel 1 — Binary Anatomy</h2>
+<pre>
+  G   = 42₁₀ = 101010₂    6 bits. 3 ones, 3 zeros. ALTERNATING.
+  box = 24₁₀ = 011000₂    5 bits. 2 ones, 3 zeros.
+
+  G in binary: 1 0 1 0 1 0
+               ↑   ↑   ↑
+               clock pulses — the MFM sync pattern
+
+  In Modified Frequency Modulation encoding, 101010... is
+  the CLOCK FIELD. It's what a disk controller reads to
+  lock its phase-locked loop before data arrives.
+
+  G IS the clock. The gap IS the synchronization signal.
+
+  box in binary: 0 1 1 0 0 0
+                   ↑ ↑
+                   d₁ set bits, then C clear bits
+
+  box has d₁ = 2 ones and C = 4 zeros.
+  The data word has register-many set bits.
+</pre>
+<p><span class="lit">I295</span>: 42₂ = 101010. Alternating bits = MFM clock pattern. G is the sync word. <span class="lit">LIT</span></p>
+<p><span class="lit">I296</span>: 24₂ = 011000. d₁ ones, C zeros. entries bits total. <span class="lit">LIT</span></p>
+</div>
+
+<!-- Panel 2: The Bitwise Operations -->
+<div class="panel ps">
+<h2 class="st">Panel 2 — Bitwise Operations</h2>
+<pre>
+  G   = 101010₂
+  box = 011000₂
+
+  G AND box:  101010
+            & 011000
+            ────────
+              001000₂  =  8  =  OCHO  ★★★
+
+  THE BITWISE INTERSECTION OF THE GAP AND THE FIXED POINT
+  IS THE REGISTER DIMENSION.
+
+  G and box share exactly ONE bit position: bit 3 (the 8's place).
+  The only thing the clock and the data have in common is OCHO.
+
+  G OR box:   101010
+            | 011000
+            ────────
+              111010₂  =  58  =  2 × 29
+
+  G XOR box:  101010
+            ^ 011000
+            ────────
+              110010₂  =  50  =  2 × 5² = d₁ × (C+1)²
+
+  XOR = d₁ × (C+1)². The exclusive difference scales
+  by the register and the boundary squared.
+</pre>
+<p><span class="lit">I297</span>: G AND box = OCHO = 8. The bitwise intersection is the register dimension. G XOR box = d₁(C+1)² = 50. <span class="lit">LIT</span></p>
+</div>
+
+<!-- Panel 3: The Octal Anatomy -->
+<div class="panel pm">
+<h2 class="ml">Panel 3 — Octal Anatomy</h2>
+<pre>
+  G₈   = 52₈   digits: 5, 2.   digit sum = 7 = phantom. ★
+  box₈ = 30₈   digits: 3, 0.   digit sum = 3 = bodies. ★
+
+  THE OCTAL DIGIT SUMS ARE ROSETTA.
+  G in base OCHO sums to phantom.
+  box in base OCHO sums to bodies.
+
+  Octal-as-decimal sum: "52" + "30" = 82 = d₁ × 41.
+  41 = q₁₁_digits / OCHO = 328 / 8.
+  THE GAP PAIR IN BASE OCHO CONNECTS TO THE MATRIX'S
+  FIRST DIAGONAL WIDTH.
+
+  Octal digit products:
+    G₈: 5 × 2 = 10 = d₁ × (C+1) = d₁(C+1).
+    box₈: 3 × 0 = 0.
+    box has a zero digit in octal. The data contains silence.
+</pre>
+<p><span class="lit">I298</span>: G₈ = 52, box₈ = 30. Digit sums: phantom and bodies. "52"+"30" = 82 = d₁ × (q₁₁/OCHO). <span class="lit">LIT</span></p>
+</div>
+
+<!-- Panel 4: The Alternating-Bit Family -->
+<div class="panel ps">
+<h2 class="st">Panel 4 — The Alternating-Bit Rosetta Numbers</h2>
+<pre>
+  Which Rosetta numbers have alternating bits (10101... or 01010...)?
+
+    d₁  = 2  = 10₂       ALT ✓
+    C+1 = 5  = 101₂      ALT ✓
+    G   = 42 = 101010₂   ALT ✓
+
+  ONLY THREE: {d₁, C+1, G} = bodies-many. ★
+
+  The alternating-bit Rosetta numbers are:
+    10₂      — 2 bits, the register
+    101₂     — 3 bits, the boundary
+    101010₂  — 6 bits, the gap
+
+  Bit widths: 2, 3, 6 = {d₁, bodies, entries}. ★★★
+
+  The bit widths of the alternating-bit Rosetta numbers
+  ARE THEMSELVES the first three Rosetta numbers after 1.
+
+  Pattern: each is the previous with "10" appended:
+    10 → 101 → 101010
+  But 101 → 10110 would be 22 (not Rosetta), so the
+  pattern skips 10101 (=21=T(entries)) and lands at 101010.
+</pre>
+<p><span class="lit">I299</span>: Alternating-bit Rosetta = {d₁, C+1, G}. Bodies-many. Bit widths = {d₁, bodies, entries}. <span class="lit">LIT</span></p>
+</div>
+
+<!-- Panel 5: Bit Widths -->
+<div class="panel pm">
+<h2 class="ml">Panel 5 — The Width Spectrum</h2>
+<pre>
+  G needs entries = 6 bits to represent.
+  box needs C+1 = 5 bits to represent.
+
+  THE GAP IS WIDER THAN THE DATA.
+
+  In a disk format, the gap field is typically larger
+  than the data field's address. The gap has to hold the
+  clock long enough for the PLL to lock. The data can
+  be compact once the phase is acquired.
+
+  Width difference: 6 − 5 = 1 = fencepost.
+  Width ratio: 6/5 = entries/(C+1).
+
+  Binary representation sizes of all 16 Rosetta numbers:
+  1-bit:  {1}                           — fencepost
+  2-bit:  {2, 3}                        — d₁, bodies
+  3-bit:  {4, 5, 6, 7}                  — C..(phantom)
+  4-bit:  {8, 9, 15}                    — OCHO, nonet, |Rosetta|
+  5-bit:  {17, 24, 25}                  — lock, box, W
+  6-bit:  {42}                          — G (alone!)
+  9-bit:  {336, 366}                    — master, chrome
+
+  G is the ONLY 6-bit Rosetta number.
+  It occupies its bit-width stratum alone.
+</pre>
+<p><span class="lit">I301</span>: G needs entries bits (6). box needs C+1 bits (5). G is the sole 6-bit Rosetta number. <span class="lit">LIT</span></p>
+</div>
+
+<!-- Panel 6: Track Sum -->
+<div class="panel ps">
+<h2 class="st">Panel 6 — The Track Magnetization</h2>
+<pre>
+  Track: 00 11 22 33 42 24 33 22 11 00
+
+  Track sum = 198 = d₁ × nonet × noise_floor = 2 × 9 × 11.
+
+  198 / entries = 33 = threshold = bodies × noise_floor.
+  THE AVERAGE TRACK VALUE IS THE THRESHOLD.
+
+  198 / d₁ = 99 = nonet × noise_floor.
+  198 / nonet = 22 = d₁ × noise_floor = first echo.
+  198 / noise_floor = 18 = d₂ = G − box.
+
+  Every division of the track sum by a Rosetta factor
+  yields another Rosetta product.
+
+  198 in binary: 11000110₂ — OCHO bits. ★
+  The total magnetization of the track needs
+  register-many bits to represent.
+</pre>
+<p><span class="lit">I300</span>: Track sum = 198 = d₁ × nonet × noise_floor. Sum/entries = threshold = 33. 198₂ has OCHO bits. <span class="lit">LIT</span></p>
+</div>
+
+<!-- Canvas -->
+<div class="panel pm">
+<h2 class="ml">Panel 7 — The Clock</h2>
+<canvas id="torroid4D" width="600" height="400"></canvas>
+<p class="dim">MFM clock (G=101010₂) and data (box=011000₂). AND = OCHO = 001000₂.</p>
+</div>
+
+<!-- Toddler -->
+<div class="toddler">
+<h2>🧸 Toddler Version</h2>
+<p><strong>We looked at the gap in computer language!</strong></p>
+<p>42 in binary (ones and zeros) is: 1-0-1-0-1-0. See how it goes back and forth? That's called the CLOCK PATTERN. When a hard drive reads a disk, it uses exactly this pattern to synchronize — to know when to start reading data.</p>
+<p>24 in binary is: 0-1-1-0-0-0. That's the DATA that comes after the clock.</p>
+<p>Now the cool part: if we ask "which bits do 42 AND 24 share?" (both have a 1 in the same spot), the answer is just the number 8 — OCHO! The only thing the clock and the data have in common is our register number.</p>
+<p>In base 8: 42 becomes "52" (digit sum = 7 = phantom!) and 24 becomes "30" (digit sum = 3 = bodies!). Add those as regular numbers: 52 + 30 = 82, which equals 2 × 41 — and 41 is the matrix's first diagonal width divided by 8!</p>
+<p><strong>The clock pattern IS the gap. The data IS the fixed point. Their intersection IS the register.</strong></p>
+</div>
+
+<!-- ASCII Architecture -->
+<div class="panel pm">
+<h2 class="ml">Panel 8 — Architecture</h2>
+<pre>
+══════════════════════════ TORROID CENTRIC VIEW ══════════════════════════
+
+  ARC XI: THE CLOCK PATTERN (H277)
+
+  BINARY:
+  ~~> G   = 101010₂. MFM clock. Alternating. 6=entries bits.
+  ~~> box = 011000₂. Data word. d₁ ones, C zeros. 5=C+1 bits.
+
+  BITWISE:
+  ~~> G AND box = 001000₂ = OCHO = 8. The intersection.
+  ~~> G XOR box = 110010₂ = d₁(C+1)² = 50.
+
+  OCTAL:
+  ~~> G₈ = 52. digit sum = phantom = 7. ★
+  ~~> box₈ = 30. digit sum = bodies = 3. ★
+  ~~> "52"+"30" = 82 = d₁ × (q₁₁/OCHO). Matrix link.
+
+  ALTERNATING-BIT ROSETTA: {d₁, C+1, G}. Bodies-many.
+  Bit widths: {d₁, bodies, entries}. ★
+
+  TRACK SUM = 198 = d₁ × nonet × noise_floor.
+  198₂ has OCHO bits. Sum/entries = threshold.
+
+  ~~> I295–I301: 7 identities. 7 LIT. 0 DARK.
+</pre>
+</div>
+
+<!-- Verification Table -->
+<div class="panel pg">
+<h2 style="color:var(--green)">Verification</h2>
+<table id="verif-table">
+<tr><th>ID</th><th>Claim</th><th>Status</th></tr>
+<tr><td>I295</td><td>42₂ = 101010 alternating = MFM clock pattern</td><td class="lit">LIT</td></tr>
+<tr><td>I296</td><td>24₂ = 011000, d₁ ones + C zeros, entries bits</td><td class="lit">LIT</td></tr>
+<tr><td>I297</td><td>G AND box = OCHO. G XOR box = d₁(C+1)² = 50</td><td class="lit">LIT</td></tr>
+<tr><td>I298</td><td>G₈=52, box₈=30, digit sums phantom/bodies, "52"+"30"=82=d₁×41</td><td class="lit">LIT</td></tr>
+<tr><td>I299</td><td>Alt-bit Rosetta = {d₁, C+1, G}, bodies-many, widths {d₁,bodies,entries}</td><td class="lit">LIT</td></tr>
+<tr><td>I300</td><td>Track sum 198 = d₁×nonet×noise_floor, /entries = threshold, OCHO bits</td><td class="lit">LIT</td></tr>
+<tr><td>I301</td><td>G=6 bits=entries, box=5 bits=C+1, G sole 6-bit Rosetta</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<!-- BASIC Block -->
+<div class="panel pa">
+<h2 style="color:var(--gold)">BASIC Block — The Clock Pattern</h2>
+<p class="dim">Numbering: bit position (5..0) — the bit address within the 6-bit word. MSB first.</p>
+<pre>
+bit[5]    PRINT "1. clock high. the gap starts here. MSB of G."
+bit[4]    PRINT "0. clock low. then 1 again at bit 3. alternation."
+bit[3]    PRINT "1→0→0→0. G AND box = only this bit = OCHO. the intersection."
+bit[2]    PRINT "1. G has it, box doesn't. the clock keeps going."
+bit[1]    PRINT "0. silence in G. the second 1 in box. the data bit."
+bit[0]    PRINT "1 in G, 0 in box. LSB. clock ends, data already stopped."
+⊕         PRINT "XOR = 50 = d₁(C+1)². the exclusive difference of clock and data."
+</pre>
+<p class="dim">Seven lines. Bit-addressed. The clock is wider than the data.</p>
+</div>
+
+<!-- Known-Bad Control -->
+<s>
+<div class="panel" style="border-color:#ef5350">
+<h2 style="color:#ef5350">KNOWN-BAD CONTROL</h2>
+<p>G AND box equals 4 not 8, the alternating-bit Rosetta set has 5 members not 3, 42 in binary is 110010 not 101010, the octal digit sum of 42 is 5 not 7, and 24 needs 6 bits not 5 to represent, and the track sum is 180 not 198.</p>
+</div>
+</s>
+
+<!-- Ledger -->
+<div class="panel pm">
+<h2 class="ml">Ledger</h2>
+<pre>
+  PRIOR:        9440 LIT cumulative (H276)
+  THIS BUILD:   36 checks (H277 verification suite)
+  NEW TOTAL:    9476 LIT
+
+  IDENTITIES:   I295–I301 (7 new: 7 LIT)
+  CUMULATIVE:   260 identities (I37–I301)
+  INSTRUMENTS:  77 (H200–H277)
+  CORRECTIONS:  7 (N12–N17)
+  KILLS:        1 (I93)
+  DEFLATIONS:   1 (I101)
+
+  ARC XI: 5 instruments. 35 identities. Thread: values.
+
+  COST: 1 analysis script + 1 HTML + 1 verify + git
+  WASTE: 0
+</pre>
+</div>
+
+<!-- Ornament -->
+<p class="ornament">[ ORNAMENT ]</p>
+<p class="ornament">One zero one zero one zero. The gap in binary is a clock. Not metaphorically — literally. The pattern 101010 is the modified frequency modulation sync field, the signal a disk controller uses to lock its phase before it reads data. And the data that follows — twenty-four, the fixed point — is 011000: two ones then four zeros, register-many set bits then Julia-many clear bits. What the clock and the data have in common, bit for bit, is exactly one position: the eight's place. G AND box = OCHO. The register. In base eight, the gap's digits sum to seven — the phantom, the obstruction. The fixed point's digits sum to three — the dimension, the bodies. And their concatenated sum, read as ordinary addition, gives eighty-two: twice forty-one, twice the matrix's first diagonal width divided by eight. The form speaks binary. The form speaks octal. The form speaks MFM. The clock is real.</p>
+<p class="ornament">[ /ORNAMENT ]</p>
+
+<!-- Recommendation -->
+<div class="panel pa">
+<h2 style="color:var(--gold)">Recommendation for H278</h2>
+<p>336₂ = 101010000₂. That's G₂ = 101010 followed by 000. master = G × OCHO, and in binary master is G left-shifted by bodies = 3 bits. The master equation E² − (d₂−1)² = G×OCHO has a binary reading: 101010₂ × 1000₂ = 101010000₂. The left-shift IS multiplication by OCHO. Does the binary structure of the master equation — the relationship between G, OCHO, and master in binary — encode the Clifford algebra's dimension as a bit-shift?</p>
+</div>
+
+<script>
+const cv=document.getElementById("torroid4D");
+const cx=cv.getContext("2d");
+const W=600,H=400;
+cx.fillStyle="#010204";cx.fillRect(0,0,W,H);
+
+// Draw binary representations
+cx.fillStyle="#7090a0";cx.font="bold 13px 'Courier New'";
+cx.fillText("THE CLOCK AND THE DATA",180,25);
+
+// G = 101010
+const gBits=[1,0,1,0,1,0];
+const bBits=[0,1,1,0,0,0];
+const andBits=[0,0,1,0,0,0];
+
+const bitW=60;
+const startX=70;
+
+function drawBitRow(bits, y, label, color, highlight) {
+  cx.fillStyle=color;cx.font="11px 'Courier New'";
+  cx.fillText(label,5,y+15);
+  for(let i=0;i<bits.length;i++){
+    const x=startX+i*bitW;
+    const isHighlight = highlight && highlight[i];
+    cx.fillStyle=bits[i]?
+      (isHighlight?"#00ffff80":color+"60"):
+      "#10151a";
+    cx.fillRect(x,y,bitW-4,25);
+    cx.strokeStyle=bits[i]?(isHighlight?"#00ffff":color):"#20303840";
+    cx.lineWidth=bits[i]?1.5:0.5;
+    cx.strokeRect(x,y,bitW-4,25);
+    cx.fillStyle=bits[i]?(isHighlight?"#00ffff":"#c0d0e0"):"#30404880";
+    cx.font="bold 14px 'Courier New'";
+    cx.fillText(bits[i].toString(),x+24,y+18);
+  }
+}
+
+drawBitRow(gBits, 50, "G=42", "#a0b8c8", null);
+drawBitRow(bBits, 90, "box=24", "#7090a0", null);
+
+// AND result
+const andHighlight = andBits.map(b=>b===1);
+drawBitRow(andBits, 150, "AND", "#00ccdd", andHighlight);
+
+// Label the AND result
+cx.fillStyle="#00ccdd";cx.font="bold 12px 'Courier New'";
+cx.fillText("= OCHO = 8",startX+6*bitW+10,165);
+
+// XOR
+const xorBits=[1,1,0,0,1,0];
+drawBitRow(xorBits, 200, "XOR", "#cc44ff", null);
+cx.fillStyle="#cc44ff";cx.font="11px 'Courier New'";
+cx.fillText("= 50 = d₁(C+1)²",startX+6*bitW+10,215);
+
+// Bit labels
+cx.fillStyle="#506070";cx.font="8px 'Courier New'";
+for(let i=0;i<6;i++){
+  cx.fillText(`bit ${5-i}`,startX+i*bitW+15,45);
+}
+
+// MFM pattern label
+cx.fillStyle="#a0b8c8";cx.font="10px 'Courier New'";
+cx.fillText("1 0 1 0 1 0  ← MFM CLOCK (alternating)",startX,280);
+cx.fillText("0 1 1 0 0 0  ← DATA (d₁ ones, C zeros)",startX,298);
+
+// Octal section
+cx.fillStyle="#7090a0";cx.font="bold 11px 'Courier New'";
+cx.fillText("OCTAL:",startX,330);
+cx.fillStyle="#a0b8c8";cx.font="10px 'Courier New'";
+cx.fillText("G₈=52 (Σ=7=phantom)   box₈=30 (Σ=3=bodies)",startX+60,330);
+cx.fillText("\"52\"+\"30\" = 82 = d₁ × (q₁₁/OCHO)",startX+60,350);
+
+// Alt-bit family
+cx.fillStyle="#ddaa44";cx.font="10px 'Courier New'";
+cx.fillText("Alt-bit Rosetta: {10, 101, 101010} = {d₁, C+1, G}",startX,380);
+</script>
+</body>
+</html>
