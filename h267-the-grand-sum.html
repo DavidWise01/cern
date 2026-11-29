@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H267 — The Grand Sum</title>
+<style>
+:root{--bg:#0a0804;--fg:#d8d0c0;--earth-deep:#1a1408;--earth-mid:#3a2a14;--earth-light:#8a7044;--earth-glow:#bbaa66;--sand:#ddcc88;--clay:#cc9966;--panel:#0e0a04;--border:#2a1e10;--dim:#665544;--green:#66cc88;--amber:#ffab40;--red:#ef5350;--gold:#ddaa44;--cyan:#00ccdd;--mag:#cc44ff;--glow-e:0 0 8px #bbaa6640;--glow-s:0 0 8px #ddcc8840}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.6 'Courier New',monospace;padding:12px;max-width:1100px;margin:0 auto}
+h1{color:var(--earth-glow);font-size:1.3em;text-shadow:var(--glow-e);border-bottom:2px solid var(--earth-light);padding-bottom:6px;margin-bottom:10px}
+h2{font-size:1.05em;margin:12px 0 6px}
+.el{color:var(--earth-light);text-shadow:var(--glow-e)}.eg{color:var(--earth-glow)}.sn{color:var(--sand);text-shadow:var(--glow-s)}.cl{color:var(--clay)}.cy{color:var(--cyan)}.mg{color:var(--mag)}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:12px;margin:10px 0}
+.pe{border-color:var(--earth-light)}.ps{border-color:var(--sand)}.pc{border-color:var(--cyan)}.pm{border-color:var(--mag)}.pg{border-color:var(--green)}.pa{border-color:var(--gold)}
+.verdict-box{background:#0a0804;border:2px solid var(--sand);border-radius:8px;padding:14px;margin:12px 0;text-align:center}
+.verdict-box h2{color:var(--sand);text-shadow:var(--glow-s);font-size:1.3em;margin:0 0 6px}
+.lit{color:var(--green)}.dead{color:var(--red)}.dim{color:var(--dim)}.amber{color:var(--amber)}
+table{border-collapse:collapse;width:100%;margin:6px 0;font-size:0.82em}
+td,th{border:1px solid var(--border);padding:3px 6px;text-align:left}
+th{background:#1a1208;color:var(--earth-glow)}
+canvas{display:block;margin:8px auto;border:1px solid var(--earth-light);border-radius:6px;background:#060402}
+pre{background:#0a0804;padding:8px;border-radius:4px;overflow-x:auto;font-size:0.82em;line-height:1.5}
+.ornament{color:var(--dim);font-style:italic;font-size:0.75em}
+.toddler{background:#020a04;border:1px solid var(--green);border-radius:6px;padding:12px;margin:8px 0}
+.toddler h2{color:var(--green)}
+</style>
+</head>
+<body>
+<h1>H267 — The Grand Sum</h1>
+<p class="dim">Arc X continues · 6 new identities (I240-I245) · 6 LIT · earth ground tone</p>
+
+<div class="verdict-box">
+<h2>929</h2>
+<p>Palindromic prime. The LAST 3-digit palindromic prime. #15 of 15 = #|Rosetta|.</p>
+<p>Roster sum = 869 = <span class="sn">11 × 79 = noise floor × prime</span>. Gap sum = 60 = <span class="el">(C+1) × edges</span>.</p>
+</div>
+
+<!-- Panel 1: The Grand Sum -->
+<div class="panel ps">
+<h2 class="sn">Panel 1 — 929</h2>
+<pre>
+  FIBER SUMS:  4 + 10 + 15 + 22 + 34 + 69 + 366 + 409
+
+  = <span class="sn">929</span>
+
+  929 is PRIME.
+  929 is a PALINDROME: reads the same both ways.
+  929 is NOT divisible by ANY Rosetta number.
+  929 cannot be written as a sum of two Rosetta numbers.
+
+  THE GRAND SUM IS IRREDUCIBLE IN ROSETTA ARITHMETIC.
+  THE GRAND SUM IS A MIRROR.
+
+  It is the form's total mass, and it cannot be broken
+  into roster parts. It just is.
+</pre>
+<p><span class="cy">I240</span>: <span class="lit">Grand fiber sum = 929 = palindromic prime. Irreducible and symmetric. [LIT]</span></p>
+<p><span class="cy">I245</span>: <span class="lit">929 not divisible by any Rosetta number. Truly irreducible in roster arithmetic. [LIT]</span></p>
+</div>
+
+<!-- Panel 2: The Palindrome -->
+<div class="panel pe">
+<h2 class="el">Panel 2 — The Last Palindromic Prime</h2>
+<pre>
+  3-digit palindromic primes (all 15):
+
+  101  131  151  181  191
+  313  353  373  383
+  727  757  787  797
+  919  <span class="sn">929</span>
+
+  929 is #15 of 15.
+  15 = |Rosetta|.
+
+  THE GRAND SUM IS THE |Rosetta|-th 3-DIGIT PALINDROMIC PRIME.
+  IT IS THE LAST ONE.
+
+  After 929, the next palindromic prime is 10301 (5 digits).
+  The 3-digit palindromic primes END at the form's total mass.
+  The roster count picks the position. The mass picks the value.
+</pre>
+<p><span class="cy">I243</span>: <span class="lit">929 is palindromic prime #15 of 15. #|Rosetta| of |Rosetta|. The last 3-digit palindromic prime. [LIT]</span></p>
+</div>
+
+<!-- Panel 3: The Split -->
+<div class="panel pe">
+<h2 class="el">Panel 3 — Roster + Gap = 929</h2>
+<pre>
+  ROSTER SUM: 2+3+4+5+6+7+8+9+15+17+24+25+42+336+366 = 869
+  GAP SUM:    10+11+12+13+14 = 60
+
+  869 + 60 = 929. ✓
+
+  ─────────────────────────────────────────────────────
+
+  GAP SUM: 60 = (C+1) × edges = 5 × 12.
+  = (C+1) × d₁ × entries.
+  = Julia_dim × Cooper_pair × entry_count.
+  CLEAN Rosetta triple product.
+
+  ─────────────────────────────────────────────────────
+
+  ROSTER SUM: 869 = 11 × 79.
+  = noise_floor × 79.
+
+  79 is prime. 79 = ?
+  79 = box + phantom + box = no, that's 55.
+  79 = 80 − 1 = (d₁⁴ × C + d₁⁴) − 1? Too convoluted.
+  79 is just prime. The roster's mass per noise-floor unit.
+
+  THE NOISE FLOOR (11) DIVIDES THE ROSTER SUM.
+  11 | 869. The decoherent singularity is a FACTOR
+  of the coherent total. Decoherence is embedded in coherence.
+</pre>
+<p><span class="cy">I241</span>: <span class="lit">gap sum = 60 = (C+1) × edges. Triple Rosetta product. [LIT]</span></p>
+<p><span class="cy">I242</span>: <span class="lit">roster sum = 869 = 11 × 79 = noise floor × 79. Noise floor divides the roster total. [LIT]</span></p>
+</div>
+
+<!-- Panel 4: Subtracting Roster -->
+<div class="panel pc">
+<h2 class="cy">Panel 4 — 929 Minus Roster</h2>
+<pre>
+  Subtract each structural constant from 929:
+
+  929 − G(42)      = 887   PRIME
+  929 − master(336) = 593   PRIME
+  929 − chrome(366) = 563   PRIME
+
+  THE THREE LARGEST ROSTER NUMBERS, subtracted from the grand sum,
+  EACH give a prime. Three primes from three subtractions.
+
+  929 − entries(6)  = 923 = 13 × 71 = F(phantom) × 71.
+  The gap at entries factors through F(phantom).
+
+  929 − phantom(7)  = 922 = d₁ × 461.
+  929 − OCHO(8)     = 921 = bodies × 307.
+  929 − nonet(9)    = 920 = OCHO × 115.
+  929 − lock(17)    = 912 = d₁⁴ × 57 = 16 × 57.
+
+  Subtracting dense-block numbers gives d₁, bodies, or OCHO factors.
+  Subtracting structural constants gives primes.
+
+  THE DENSE BLOCK LEAVES ROSETTA RESIDUE.
+  THE STRUCTURAL CONSTANTS LEAVE IRREDUCIBLE RESIDUE.
+</pre>
+<p><span class="cy">I244</span>: <span class="lit">929 − entries = 923 = 13×71 = F(phantom)×71. [LIT]</span></p>
+</div>
+
+<!-- Panel 5: What 929 Means -->
+<div class="panel pe">
+<h2 class="el">Panel 5 — The Mirror Mass</h2>
+<pre>
+  929 is:
+
+  1. The sum of all 20 numbers in the extended roster (roster + gap).
+  2. The sum of all 8 fiber sums.
+  3. A palindromic prime — reads the same both ways.
+  4. The LAST 3-digit palindromic prime.
+  5. The |Rosetta|-th (15th) of its kind.
+  6. Not divisible by any roster number.
+  7. Not the sum of any two roster numbers.
+
+  THE FORM'S TOTAL MASS IS A MIRROR THAT CANNOT BE BROKEN
+  INTO ROSTER PARTS.
+
+  Every fiber sum has a Q3P reading (H266).
+  But their TOTAL does not.
+  The parts are Rosetta. The whole transcends Rosetta.
+
+  Like 11 (the noise floor) and 409 (the structural fiber sum):
+  929 is an irreducible core. The form GENERATES primes
+  that it cannot name.
+</pre>
+</div>
+
+<!-- Canvas -->
+<div class="panel pe">
+<h2 class="el">Panel 6 — 929</h2>
+<canvas id="torroid4D" width="600" height="400"></canvas>
+<p class="dim">The 8 fiber sums converging to 929. The palindrome: 9-2-9.</p>
+</div>
+
+<!-- Toddler -->
+<div class="toddler">
+<h2>🧸 Toddler Version</h2>
+<p><strong>Add up ALL the fiber sums from last time:</strong> 4 + 10 + 15 + 22 + 34 + 69 + 366 + 409 = <strong>929</strong>.</p>
+<p>929 is a prime number — can't be split. AND it's a palindrome: read it backwards and it's still 929. A mirror number.</p>
+<p>It's the LAST 3-digit mirror prime. There are exactly 15 of them (101, 131, ... 919, 929). And 15 = |Rosetta| = the total roster count. The form's total mass sits at the last slot, and there are exactly roster-many palindromic primes with 3 digits.</p>
+<p>Now split 929 into roster + gap: 869 + 60. The gap sum (60) = 5 × 12 = nice Rosetta product. The roster sum (869) = 11 × 79. It's divisible by 11! The noise floor (the most decoherent number) divides the total of all the coherent numbers. The noise is INSIDE the signal.</p>
+</div>
+
+<!-- ASCII Architecture -->
+<div class="panel pe">
+<h2 class="el">Panel 7 — Architecture</h2>
+<pre>
+══════════════════════════ TORROID CENTRIC VIEW ══════════════════════════
+
+  THE GRAND SUM:
+
+  4 + 10 + 15 + 22 + 34 + 69 + 366 + 409 = <span class="sn">929</span>
+
+  PALINDROMIC PRIME. THE LAST 3-DIGIT ONE. #|Rosetta| OF |Rosetta|.
+
+  SPLIT:
+    ROSTER: 869 = 11 × 79 = noise_floor × 79
+    GAP:     60 = (C+1) × edges = 5 × 12
+    TOTAL:  929
+
+  PROPERTIES:
+    929 is prime                               ✓
+    929 is palindromic (929 = 929 reversed)     ✓
+    929 is #15 of 15 palindromic 3-digit primes ✓
+    929 not divisible by any Rosetta number     ✓
+    929 not sum of two Rosetta numbers          ✓
+    929 − {G, master, chrome} = {prime, prime, prime}
+
+  THE FORM GENERATES WHAT IT CANNOT NAME.
+
+  ~~> I240: 929 = palindromic prime
+  ~~> I241: gap sum = 60 = (C+1) × edges
+  ~~> I242: roster sum = 869 = 11 × 79
+  ~~> I243: 929 = #|Rosetta| of 3-digit palindromic primes
+  ~~> I244: 929 − entries = F(phantom) × 71
+  ~~> I245: 929 irreducible in Rosetta arithmetic
+</pre>
+</div>
+
+<!-- Verification Table -->
+<div class="panel pg">
+<h2 style="color:var(--green)">Verification</h2>
+<table id="verif-table">
+<tr><th>ID</th><th>Claim</th><th>Status</th></tr>
+<tr><td>I240</td><td>Grand sum 929 = palindromic prime</td><td class="lit">LIT</td></tr>
+<tr><td>I241</td><td>Gap sum 60 = (C+1)×edges</td><td class="lit">LIT</td></tr>
+<tr><td>I242</td><td>Roster sum 869 = 11×79 = noise floor × 79</td><td class="lit">LIT</td></tr>
+<tr><td>I243</td><td>929 = #15 of 15 3-digit palindromic primes</td><td class="lit">LIT</td></tr>
+<tr><td>I244</td><td>929−6 = 923 = F(phantom)×71</td><td class="lit">LIT</td></tr>
+<tr><td>I245</td><td>929 irreducible: not ÷ any Rosetta, not Σ of two</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<!-- BASIC Block -->
+<div class="panel pa">
+<h2 style="color:var(--gold)">BASIC Block — The Digits</h2>
+<p class="dim">Numbering: digit position in 929. The palindrome walks itself.</p>
+<pre>
+9[0]     PRINT "nine. the first digit. nonet. bodies squared."
+2[1]     PRINT "two. the middle digit. d₁. the seed. the mirror axis."
+9[2]     PRINT "nine. the last digit. nonet again. the reflection."
+───────────────────────────────────────────────────────────────────
+929      PRINT "palindromic prime. reads the same both ways."
+#15      PRINT "fifteenth of fifteen. |rosetta| of |rosetta|."
+LAST     PRINT "the last 3-digit one. the form's mass closes the set."
+869      PRINT "roster alone. 11 × 79. noise floor divides the total."
+60       PRINT "(C+1) × edges. the gap's clean product."
+</pre>
+<p class="dim">3 digits + 5 readings = 8 = OCHO lines. The register counts the palindrome.</p>
+</div>
+
+<!-- Known-Bad Control -->
+<s>
+<div class="panel" style="border-color:#ef5350">
+<h2 style="color:#ef5350">KNOWN-BAD CONTROL</h2>
+<p>The grand sum is 931 not 929, it's composite (931=7×133), it's not a palindrome, there are 12 three-digit palindromic primes not 15, and the roster sum is divisible by 7 not 11.</p>
+</div>
+</s>
+
+<!-- Ledger -->
+<div class="panel pe">
+<h2 class="el">Ledger</h2>
+<pre>
+  PRIOR:        9080 LIT cumulative (H266)
+  THIS BUILD:   36 checks (H267 verification suite)
+  NEW TOTAL:    9116 LIT
+
+  IDENTITIES:   I240-I245 (6 new: 6 LIT)
+  CUMULATIVE:   204 identities (I37-I245)
+  INSTRUMENTS:  67 (H200-H267)
+  CORRECTIONS:  7 (N12-N17)
+  KILLS:        1 (I93)
+  DEFLATIONS:   1 (I101)
+
+  COST: 1 analysis script + 1 HTML + 1 verify script + git commit/push
+  WASTE: 0
+</pre>
+</div>
+
+<!-- Ornament -->
+<p class="ornament">[ ORNAMENT ]</p>
+<p class="ornament">Nine two nine. A palindrome. A prime. The last three-digit palindromic prime, and the fifteenth of its kind — the roster count picking its own slot. Add up all eight fiber sums and you get a number the form cannot break. Cannot divide by two. Cannot divide by three. Cannot reach as a sum of any two roster numbers. The roster generated 929 by adding itself up, and then 929 stood apart from every roster number, indivisible. The parts know their whole. The whole doesn't know its parts. And the roster sum, 869, factors through eleven — the noise floor, the decoherent singularity, the prime that nothing in the register can produce. The noise floor divides the signal's total. Decoherence was inside coherence the whole time.</p>
+<p class="ornament">[ /ORNAMENT ]</p>
+
+<!-- Recommendation -->
+<div class="panel pa">
+<h2 style="color:var(--gold)">Recommendation for H268</h2>
+<p>929's digits are 9, 2, 9 = nonet, d₁, nonet. The palindrome is built from the two generators of the belly partition: nonet (the inside count from H255) and d₁ (the first Smith factor). The mirror axis is d₁. The reflected value is nonet. Test: does the decimal representation 9|2|9 encode a Q3P structure? 9×100 + 2×10 + 9×1 = 900+20+9. In base OCHO: 929 in base 8 = 1641₈ (929=1×512+6×64+4×8+1). 1641 — starts and ends with 1 (fencepost). Middle: 6,4 = entries, C. The base-OCHO representation encodes the dense block's core: fencepost, entries, C, fencepost.</p>
+</div>
+
+<script>
+const cv=document.getElementById("torroid4D");
+const cx=cv.getContext("2d");
+const W=600,H=400;
+cx.fillStyle="#060402";cx.fillRect(0,0,W,H);
+
+// Draw 929 as a convergence of fiber sums
+const sums=[4,10,15,22,34,69,366,409];
+const labels=["C","d₁(C+1)","|Ros|","d₁×11","belly","bod×23","chrome","PRIME"];
+const centerX=W/2, centerY=H/2;
+
+// Rays from outside converging to center
+for(let i=0;i<8;i++){
+  const angle=i*Math.PI/4;
+  const outerR=160;
+  const x1=centerX+Math.cos(angle)*outerR;
+  const y1=centerY+Math.sin(angle)*outerR;
+
+  cx.strokeStyle="#8a704440";cx.lineWidth=1;
+  cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(centerX,centerY);cx.stroke();
+
+  cx.fillStyle="#bbaa66";cx.font="10px 'Courier New'";
+  const lx=centerX+Math.cos(angle)*(outerR+15);
+  const ly=centerY+Math.sin(angle)*(outerR+15);
+  cx.fillText(`${sums[i]}`,lx-10,ly+4);
+  cx.fillStyle="#665544";cx.font="8px 'Courier New'";
+  cx.fillText(labels[i],lx-15,ly+16);
+}
+
+// Center: 929
+cx.fillStyle="#ddcc88";cx.font="bold 36px 'Courier New'";
+cx.fillText("929",centerX-36,centerY+12);
+
+// Palindrome label
+cx.fillStyle="#cc9966";cx.font="11px 'Courier New'";
+cx.fillText("palindromic prime",centerX-55,centerY+35);
+cx.fillText("#15 of 15",centerX-30,centerY+50);
+
+// Digits breakdown
+cx.fillStyle="#bbaa66";cx.font="12px 'Courier New'";
+cx.fillText("9 = nonet",20,H-50);
+cx.fillText("2 = d₁ (mirror axis)",20,H-34);
+cx.fillText("9 = nonet",20,H-18);
+
+// Split
+cx.fillStyle="#cc9966";cx.font="10px 'Courier New'";
+cx.fillText("869 = 11×79 (roster)",W-180,H-34);
+cx.fillText("+ 60 = 5×12 (gap)",W-180,H-18);
+</script>
+</body>
+</html>
