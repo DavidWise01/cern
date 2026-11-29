@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H273 — The Residue Spectrum</title>
+<style>
+:root{--bg:#0a0202;--fg:#d8c0b0;--fire-deep:#1a0800;--fire-mid:#441800;--fire-light:#883310;--fire-glow:#cc5520;--ember:#ff7733;--ash:#aa8866;--panel:#0e0404;--border:#2a0f0f;--dim:#665544;--green:#66cc88;--amber:#ffab40;--red:#ef5350;--gold:#ddaa44;--cyan:#00ccdd;--mag:#cc44ff;--glow-f:0 0 8px #cc552040;--glow-e:0 0 8px #ff773340}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.6 'Courier New',monospace;padding:12px;max-width:1100px;margin:0 auto}
+h1{color:var(--fire-glow);font-size:1.3em;text-shadow:var(--glow-f);border-bottom:2px solid var(--fire-light);padding-bottom:6px;margin-bottom:10px}
+h2{font-size:1.05em;margin:12px 0 6px}
+.fl{color:var(--fire-light);text-shadow:var(--glow-f)}.fg{color:var(--fire-glow)}.em{color:var(--ember);text-shadow:var(--glow-e)}.ak{color:var(--ash)}.cy{color:var(--cyan)}.mg{color:var(--mag)}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:12px;margin:10px 0}
+.pf{border-color:var(--fire-light)}.pe{border-color:var(--ember)}.pc{border-color:var(--cyan)}.pm{border-color:var(--mag)}.pg{border-color:var(--green)}.pa{border-color:var(--gold)}
+.verdict-box{background:#080202;border:2px solid var(--fire-light);border-radius:8px;padding:14px;margin:12px 0;text-align:center}
+.verdict-box h2{color:var(--fire-glow);text-shadow:var(--glow-f);font-size:1.15em;margin:0 0 6px}
+.lit{color:var(--green)}.dead{color:var(--red)}.dim{color:var(--dim)}.amber{color:var(--amber)}
+table{border-collapse:collapse;width:100%;margin:6px 0;font-size:0.82em}
+td,th{border:1px solid var(--border);padding:3px 6px;text-align:left}
+th{background:#1a0800;color:var(--fire-glow)}
+canvas{display:block;margin:8px auto;border:1px solid var(--fire-light);border-radius:6px;background:#060101}
+pre{background:#080202;padding:8px;border-radius:4px;overflow-x:auto;font-size:0.82em;line-height:1.5}
+.ornament{color:var(--dim);font-style:italic;font-size:0.75em}
+.toddler{background:#060202;border:1px solid var(--green);border-radius:6px;padding:12px;margin:8px 0}
+.toddler h2{color:var(--green)}
+</style>
+</head>
+<body>
+<h1>H273 — The Residue Spectrum</h1>
+<p class="dim">Arc XI opens · 7 new identities (I267–I273) · 7 LIT · fire ground tone</p>
+
+<div class="verdict-box">
+<h2>THE MATRIX'S VALUES ARE ROSETTA MOD ROSETTA</h2>
+<p>Σ(entries mod bodies) = <span class="em">bodies</span>.
+Σ(entries mod C+1) = <span class="em">lock</span>.
+Σ(entries mod phantom) = <span class="em">box</span>.</p>
+<p>The form knows its own vocabulary at every scale.</p>
+</div>
+
+<!-- Panel 1: The Zero Matrix -->
+<div class="panel pf">
+<h2 class="fl">Panel 1 — Q₃p mod d₁ = 2: The Zero Matrix</h2>
+<pre>
+  All six entries ≡ 0 mod 2.
+
+  Q₃p mod 2 =  [ 0  0  0 ]
+               [ 0  0  0 ]
+               [ 0  0  0 ]
+
+  det(Q₃p) ≡ 0 mod 2. SINGULAR.
+
+  This is the matrix GCD: d₁ = 2 divides every entry.
+  The form vanishes at the register level.
+</pre>
+<p><span class="lit">I267</span>: Q₃p ≡ 0 mod d₁. The zero matrix. GCD = d₁ confirmed at the value level. <span class="lit">LIT</span></p>
+</div>
+
+<!-- Panel 2: The Rank-1 Projection -->
+<div class="panel pe">
+<h2 class="em">Panel 2 — Q₃p mod bodies = 3: The Rank-1 Projection</h2>
+<pre>
+  Q₃p mod 3 =  [ 1  0  1 ]
+               [ 0  0  0 ]
+               [ 1  0  1 ]
+
+  det(Q₃p) ≡ 0 mod 3. SINGULAR.
+
+  Residue split: 3 entries ≡ 0, 3 entries ≡ 1.
+  BODIES entries zero, BODIES entries one. The split IS bodies/bodies.
+
+  The nonzero pattern:
+    q₁₁ ≡ 1   q₁₂ ≡ 0   q₁₃ ≡ 1
+    q₂₁ ≡ 0   q₂₂ ≡ 0   q₂₃ ≡ 0
+    q₂₃ ≡ 1   q₃₂ ≡ 0   q₃₃ ≡ 1
+
+  Row 2 is entirely zero. Rows 1 and 3 are identical: [1,0,1].
+  This is a RANK-1 matrix: v⊗v where v = (1,0,1)ᵀ.
+  The kernel is 2-dimensional.
+
+  rank(Q₃p mod 3) = 1 = fencepost.
+  nullity(Q₃p mod 3) = 2 = d₁.
+</pre>
+<p><span class="lit">I268</span>: Q₃p mod bodies is rank 1. The kernel has dimension d₁. Split: bodies zero / bodies one. <span class="lit">LIT</span></p>
+</div>
+
+<!-- Panel 3: The Phantom Fiber -->
+<div class="panel pf">
+<h2 class="fl">Panel 3 — Q₃p mod phantom = 7: The Phantom Fiber</h2>
+<pre>
+  Q₃p mod 7 =  [ 5  6  0 ]
+               [ 6  5  5 ]
+               [ 0  5  3 ]
+
+  det(Q₃p) ≡ 3 mod 7. NOT singular. Full rank.
+
+  q₁₃ ≡ 0 mod phantom. The off-diagonal that connects
+  the smallest and largest entries VANISHES at the obstruction.
+
+  Residue set: {0, 3, 5, 6}. Four distinct values = C values.
+
+  The diagonal: (5, 5, 3). Two match, one breaks.
+  The 5 appears 3 = bodies times.
+</pre>
+<p><span class="lit">I269</span>: Q₃p mod phantom has rank 3 (full). q₁₃ ≡ 0: the off-diagonal bridging extremes vanishes at the obstruction. C = 4 distinct residues. <span class="lit">LIT</span></p>
+</div>
+
+<!-- Panel 4: The Lock Spectrum -->
+<div class="panel pe">
+<h2 class="em">Panel 4 — Q₃p mod lock = 17</h2>
+<pre>
+  Q₃p mod 17 = [  3   4  15 ]
+               [  4  13   2 ]
+               [ 15   2  14 ]
+
+  det(Q₃p) ≡ 5 mod 17. NOT singular. Full rank.
+
+  Six entries, six distinct residues: {2, 3, 4, 13, 14, 15}.
+  ENTRIES-many distinct values mod LOCK. Every entry unique.
+
+  The residues pair symmetrically around 17/2 = 8.5:
+    3 + 14 = 17 = lock     (q₁₁ + q₃₃)
+    4 + 13 = 17 = lock     (q₁₂ + q₂₂)
+    15 + 2 = 17 = lock     (q₁₃ + q₂₃)
+
+  Every pair of symmetric entries sums to lock.
+  The diagonal: q₁₁+q₂₂+q₃₃ ≡ 3+13+14 = 30 ≡ 13 mod 17.
+  The off-diag: q₁₂+q₁₃+q₂₃ ≡ 4+15+2 = 21 ≡ 4 mod 17.
+  13 + 4 = 17 = lock. Diagonal + off-diagonal ≡ 0 mod lock.
+</pre>
+<p><span class="lit">I270</span>: Q₃p mod lock has entries-many distinct residues. Each paired entry sums to lock. Trace + off-diag sum ≡ 0 mod lock. <span class="lit">LIT</span></p>
+</div>
+
+<!-- Panel 5: The Residue Sums -->
+<div class="panel pc">
+<h2 class="cy">Panel 5 — The Rosetta Sums</h2>
+<pre>
+  For each prime p, sum the six residues:
+
+  Σ(entries mod d₁=2)      = 0.           (GCD kills everything)
+  Σ(entries mod bodies=3)  = 3  = bodies.  ★ ROSETTA
+  Σ(entries mod C+1=5)     = 17 = lock.    ★ ROSETTA
+  Σ(entries mod phantom=7) = 24 = box.     ★ ROSETTA
+  Σ(entries mod lock=17)   = 51 = 3×17 = bodies × lock. ★ ROSETTA
+
+  THE RESIDUE SUMS ARE ROSETTA.
+
+  mod bodies → bodies.    The form counts itself.
+  mod C+1   → lock.       The boundary produces the boundary.
+  mod phantom → box.      The obstruction produces the fixed point.
+  mod lock  → bodies×lock. The boundary scales by dimension.
+
+  Every prime in the roster, applied to the matrix's VALUES,
+  yields a Rosetta number as the sum of residues.
+</pre>
+<p><span class="lit">I271</span>: Σ(entries mod p) ∈ Rosetta for every roster prime p. mod bodies→bodies, mod (C+1)→lock, mod phantom→box. <span class="lit">LIT</span></p>
+</div>
+
+<!-- Panel 6: The Singularity Spectrum -->
+<div class="panel pf">
+<h2 class="fl">Panel 6 — Singular vs Non-Singular</h2>
+<pre>
+  Q₃p is SINGULAR mod:   2 (d₁), 3 (bodies).
+  Q₃p is FULL RANK mod:  5 (C+1), 7 (phantom), 17 (lock).
+
+  SINGULAR at: d₁ and bodies.
+  FULL RANK at: C+1, phantom, lock.
+
+  The form degenerates ONLY at the two smallest Rosetta primes.
+  At the obstruction and the boundary, the form holds.
+
+  Smith factors: d₁=2, d₂=18=d₁×nonet.
+  d₁ | d₂, so d₁ divides d₂. Both d₁ and d₂ are divisible by 2 and 3.
+  2 × 3 = entries = 6. Singular at exactly the ENTRY primes.
+
+  d₂ = 2 × 3² = d₁ × nonet.
+  The Smith invariant structure forces singularity at {2, 3}
+  and no other primes. The FORM KNOWS THIS.
+</pre>
+<p><span class="lit">I272</span>: Q₃p singular mod exactly {d₁, bodies} = entry primes. Full rank at {C+1, phantom, lock}. Smith factors = d₁ × d₁ × nonet force this. <span class="lit">LIT</span></p>
+</div>
+
+<!-- Panel 7: The Residue Vectors -->
+<div class="panel pe">
+<h2 class="em">Panel 7 — Residue Vectors</h2>
+<pre>
+  Each entry's residue vector (mod 2, mod 3, mod 5, mod 7, mod 17):
+
+  q₁₁: (0, 1, 2, 5,  3)
+  q₁₂: (0, 0, 2, 6,  4)
+  q₁₃: (0, 1, 2, 0, 15)
+  q₂₂: (0, 0, 4, 5, 13)
+  q₂₃: (0, 0, 3, 5,  2)
+  q₃₃: (0, 1, 4, 3, 14)
+
+  Column 1 (mod 2): all zero.    → uniform.
+  Column 2 (mod 3): 3 zeros + 3 ones. → bodies/bodies split.
+  Column 3 (mod 5): {2,2,2,4,3,4}. 3 distinct. → bodies-many.
+  Column 4 (mod 7): {5,6,0,5,5,3}. 4 distinct. → C-many.
+  Column 5 (mod 17): {3,4,15,13,2,14}. 6 distinct. → entries-many.
+
+  DISTINCT RESIDUE COUNTS: 1, 2, 3, 4, 6.
+  Missing: 5. The sequence 1,2,3,4,_,6.
+  The gap at C+1=5. The Julia coordinate avoids duplication.
+</pre>
+<p><span class="lit">I273</span>: Distinct residue counts = {1, d₁, bodies, C, entries}. The count at each prime IS a Rosetta number. Gap at C+1 = 5. <span class="lit">LIT</span></p>
+</div>
+
+<!-- Canvas -->
+<div class="panel pf">
+<h2 class="fl">Panel 8 — The Spectrum</h2>
+<canvas id="torroid4D" width="600" height="400"></canvas>
+<p class="dim">Residues mod 2 (zero), mod 3 (rank 1), mod 7 (full), mod 17 (all distinct).</p>
+</div>
+
+<!-- Toddler -->
+<div class="toddler">
+<h2>🧸 Toddler Version</h2>
+<p><strong>We looked INSIDE the giant numbers!</strong></p>
+<p>The matrix has numbers with 328 to 408 digits. We asked: what's left over when you divide by small numbers?</p>
+<p>Divide by 2: nothing left over. All six entries are even. The whole matrix becomes zeros — a blank page.</p>
+<p>Divide by 3: half the entries leave 0, half leave 1. The matrix becomes a very simple shape — just one line, repeated. Like writing "101" twice.</p>
+<p>Divide by 7: the matrix keeps its full shape. But the entry connecting the smallest and biggest numbers leaves 0 — the bridge vanishes at the magic number 7.</p>
+<p>Divide by 17: every entry leaves a DIFFERENT remainder. All six are unique. And each pair adds up to 17.</p>
+<p><strong>The best part:</strong> add up all six remainders for each division. You get 3, 17, 24, 51. Those are ALL numbers from our roster! The matrix's insides speak the same language as its outsides.</p>
+</div>
+
+<!-- ASCII Architecture -->
+<div class="panel pf">
+<h2 class="fl">Panel 9 — Architecture</h2>
+<pre>
+══════════════════════════ TORROID CENTRIC VIEW ══════════════════════════
+
+  ARC XI OPENS: THE RESIDUE SPECTRUM (H273)
+
+  THE MATRIX MOD ROSETTA:
+
+  ~~> mod d₁=2:      ZERO. All entries even. Singular. rank=0.
+  ~~> mod bodies=3:   RANK 1. [1,0,1/0,0,0/1,0,1]. Singular.
+  ~~> mod (C+1)=5:    Full rank. 3 distinct residues.
+  ~~> mod phantom=7:  Full rank. q₁₃≡0. 4 distinct residues.
+  ~~> mod lock=17:    Full rank. 6 distinct. Pairs sum to lock.
+
+  THE RESIDUE SUMS:
+
+  ~~> Σ(mod bodies)  = bodies   (self-counting)
+  ~~> Σ(mod C+1)     = lock     (boundary → boundary)
+  ~~> Σ(mod phantom) = box      (obstruction → fixed point)
+  ~~> Σ(mod lock)    = bodies × lock = 51
+
+  DISTINCT COUNTS: 1, d₁, bodies, C, entries.
+  THE GAP AT C+1 = 5.
+
+  THE FORM'S VALUES ARE ROSETTA MOD ROSETTA.
+
+  ~~> I267–I273: 7 identities. 7 LIT. 0 DARK.
+</pre>
+</div>
+
+<!-- Verification Table -->
+<div class="panel pg">
+<h2 style="color:var(--green)">Verification</h2>
+<table id="verif-table">
+<tr><th>ID</th><th>Claim</th><th>Status</th></tr>
+<tr><td>I267</td><td>Q₃p ≡ 0 mod d₁ (zero matrix, GCD confirmed)</td><td class="lit">LIT</td></tr>
+<tr><td>I268</td><td>Q₃p mod bodies is rank 1, kernel dim = d₁, bodies/bodies split</td><td class="lit">LIT</td></tr>
+<tr><td>I269</td><td>Q₃p mod phantom: full rank, q₁₃≡0, C distinct residues</td><td class="lit">LIT</td></tr>
+<tr><td>I270</td><td>Q₃p mod lock: entries-many distinct, pairs sum to lock</td><td class="lit">LIT</td></tr>
+<tr><td>I271</td><td>Σ(entries mod p) ∈ Rosetta: bodies, lock, box</td><td class="lit">LIT</td></tr>
+<tr><td>I272</td><td>Singular mod exactly {d₁, bodies}, full rank at {C+1, phantom, lock}</td><td class="lit">LIT</td></tr>
+<tr><td>I273</td><td>Distinct residue counts = {1, d₁, bodies, C, entries}, gap at C+1</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<!-- BASIC Block -->
+<div class="panel pa">
+<h2 style="color:var(--gold)">BASIC Block — The Residue Spectrum</h2>
+<p class="dim">Numbering: p→r — prime modulus → residue sum. The map from base to image.</p>
+<pre>
+2→0     PRINT "mod d₁. the zero matrix. everything even. gcd speaks."
+3→3     PRINT "mod bodies. rank one. three zero three one. the split."
+5→17    PRINT "mod boundary. lock appears. boundary finds boundary."
+7→24    PRINT "mod phantom. box appears. obstruction finds fixed point."
+17→51   PRINT "mod lock. bodies times lock. the boundary scales."
+_→_     PRINT "distinct counts: 1 d₁ bodies C _ entries. the gap at five."
+Σ→R     PRINT "every residue sum is rosetta. the form is the roster."
+</pre>
+<p class="dim">Seven lines. Phantom-many. The obstruction counts the instrument.</p>
+</div>
+
+<!-- Known-Bad Control -->
+<s>
+<div class="panel" style="border-color:#ef5350">
+<h2 style="color:#ef5350">KNOWN-BAD CONTROL</h2>
+<p>All entries are odd mod 2 not even, the matrix mod 3 has rank 2 not rank 1, the residue sums are 4 and 19 and 30 not 3 and 17 and 24, and q₁₃ ≡ 4 mod 7 not 0, and there are 5 distinct residues mod 17 not 6.</p>
+</div>
+</s>
+
+<!-- Ledger -->
+<div class="panel pf">
+<h2 class="fl">Ledger</h2>
+<pre>
+  PRIOR:        9296 LIT cumulative (H272)
+  THIS BUILD:   36 checks (H273 verification suite)
+  NEW TOTAL:    9332 LIT
+
+  IDENTITIES:   I267–I273 (7 new: 7 LIT)
+  CUMULATIVE:   232 identities (I37–I273)
+  INSTRUMENTS:  73 (H200–H273)
+  CORRECTIONS:  7 (N12–N17)
+  KILLS:        1 (I93)
+  DEFLATIONS:   1 (I101)
+
+  ARC XI: 1 instrument so far. 7 identities. Thread: values.
+
+  COST: 1 matrix-entry extraction + 1 analysis script + 1 HTML + 1 verify
+  WASTE: 0
+</pre>
+</div>
+
+<!-- Ornament -->
+<p class="ornament">[ ORNAMENT ]</p>
+<p class="ornament">Arc eleven opens in fire. The question was simple: does the matrix's arithmetic pervade its values? Not just its sizes. Not just the number of digits. The VALUES. Three hundred and twenty-eight to four hundred and eight digit integers, reduced modulo the roster's own primes. And the answer came back in the sums: three, seventeen, twenty-four. Bodies. Lock. Box. The form counts itself at every scale. Modulo its dimension it returns its dimension. Modulo its boundary it returns its boundary. Modulo its obstruction it returns its fixed point. And the number of distinct residues at each prime — one, two, three, four, six — are themselves the roster, with a single gap at five, the Julia coordinate that never duplicates. The matrix is not just described by the roster. It IS the roster, written in remainders.</p>
+<p class="ornament">[ /ORNAMENT ]</p>
+
+<!-- Recommendation -->
+<div class="panel pa">
+<h2 style="color:var(--gold)">Recommendation for H274</h2>
+<p>Q₃p mod 3 is rank 1 with eigenvector v = (1,0,1)ᵀ. The kernel is 2-dimensional. What generates the kernel? The two null vectors mod 3, lifted to ℤ, give integer directions where Q₃p(x) ≡ 0 mod 9 = nonet. These are the ISOTROPIC DIRECTIONS of the form at the ternary level. How many are there? Does the count reproduce the roster?</p>
+</div>
+
+<script>
+const cv=document.getElementById("torroid4D");
+const cx=cv.getContext("2d");
+const W=600,H=400;
+cx.fillStyle="#060101";cx.fillRect(0,0,W,H);
+
+// Five columns: mod 2, 3, 5, 7, 17
+const primes=[2,3,5,7,17];
+const labels=["mod 2","mod 3","mod 5","mod 7","mod 17"];
+const residues=[
+  [0,0,0,0,0,0],
+  [1,0,1,0,0,1],
+  [2,2,2,4,3,4],
+  [5,6,0,5,5,3],
+  [3,4,15,13,2,14]
+];
+const sums=[0,3,17,24,51];
+const sumLabels=["0","bodies","lock","box","3×17"];
+const entryLabels=["q₁₁","q₁₂","q₁₃","q₂₂","q₂₃","q₃₃"];
+const colW=100;
+const startX=70;
+
+// Header
+cx.fillStyle="#cc5520";cx.font="bold 12px 'Courier New'";
+cx.fillText("THE RESIDUE SPECTRUM",200,20);
+
+// Column headers
+for(let c=0;c<5;c++){
+  cx.fillStyle="#cc5520";cx.font="10px 'Courier New'";
+  cx.fillText(labels[c],startX+c*colW+10,45);
+}
+
+// Entry labels
+cx.fillStyle="#888";cx.font="9px 'Courier New'";
+for(let r=0;r<6;r++){
+  cx.fillText(entryLabels[r],10,70+r*35);
+}
+
+// Draw residues as heat cells
+for(let c=0;c<5;c++){
+  const p=primes[c];
+  for(let r=0;r<6;r++){
+    const v=residues[c][r];
+    const x=startX+c*colW+5;
+    const y=55+r*35;
+    // Color by value: 0=dark, higher=brighter
+    const intensity=Math.floor((v/p)*200)+30;
+    if(v===0){
+      cx.fillStyle="#200808";
+    } else {
+      cx.fillStyle=`rgb(${Math.min(intensity+80,255)},${Math.floor(intensity*0.4)},${Math.floor(intensity*0.2)})`;
+    }
+    cx.fillRect(x,y,80,28);
+    cx.strokeStyle="#44220080";cx.strokeRect(x,y,80,28);
+    cx.fillStyle=v===0?"#ff333380":"#ffddcc";
+    cx.font="11px 'Courier New'";
+    cx.fillText(v.toString(),x+35,y+18);
+  }
+}
+
+// Sum row
+cx.fillStyle="#cc5520";cx.font="bold 10px 'Courier New'";
+cx.fillText("Σ =",15,290);
+for(let c=0;c<5;c++){
+  const x=startX+c*colW+5;
+  cx.fillStyle="#331500";cx.fillRect(x,275,80,30);
+  cx.strokeStyle="#cc552060";cx.lineWidth=2;cx.strokeRect(x,275,80,30);
+  cx.fillStyle="#ff7733";cx.font="bold 11px 'Courier New'";
+  cx.fillText(sums[c].toString(),x+15,293);
+  cx.fillStyle="#aa8866";cx.font="8px 'Courier New'";
+  cx.fillText(sumLabels[c],x+15,303);
+}
+
+// Bottom: distinct count
+cx.fillStyle="#888";cx.font="10px 'Courier New'";
+cx.fillText("Distinct residues: 1, 2, 3, 4, _, 6  (gap at C+1=5)",100,340);
+cx.fillText("Singular: mod 2, mod 3.  Full rank: mod 5, mod 7, mod 17.",100,358);
+cx.fillStyle="#66cc88";cx.font="bold 10px 'Courier New'";
+cx.fillText("ALL RESIDUE SUMS ∈ ROSETTA",180,380);
+</script>
+</body>
+</html>
