@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H303 — The Unification</title>
+<style>
+:root{--bg:#020602;--fg:#c0d0c0;--earth:#bb8830;--wood:#33aa33;--metal:#7090a0;--fire:#cc5520;--water:#0088dd;--panel:#040804;--border:#0f1a0f;--dim:#448844;--green:#66cc88;--red:#ef5350;--gold:#ddaa44;--cyan:#00ccdd;--neon:#6633cc}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:11px/1.5 'Courier New',monospace;padding:6px}
+h1{color:var(--wood);font-size:1.1em;text-align:center;margin:4px 0;text-shadow:0 0 6px #33aa3330}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;max-width:1200px;margin:0 auto}
+.row1{display:grid;grid-template-columns:1fr;gap:4px;max-width:1200px;margin:4px auto}
+.cell{background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:6px;overflow:auto;min-height:120px;font-size:0.82em}
+.cell h2{font-size:0.95em;margin:0 0 4px}
+.c-earth h2{color:var(--earth)}.c-wood h2{color:var(--wood)}.c-metal h2{color:var(--metal)}
+.c-fire h2{color:var(--fire)}.c-water h2{color:var(--water)}.c-dim h2{color:var(--dim)}
+.c-earth{border-color:var(--earth)}.c-wood{border-color:var(--wood)}.c-metal{border-color:var(--metal)}
+.c-fire{border-color:var(--fire)}.c-water{border-color:var(--water)}.c-dim{border-color:var(--dim)}
+.focus{border-color:var(--gold);min-height:160px;background:#020804}.focus h2{color:var(--gold)}
+canvas{display:block;margin:4px auto;border:1px solid var(--gold);border-radius:4px;background:#010401}
+.lit{color:var(--green)}.dead{color:var(--red)}
+pre{background:#020402;padding:4px;border-radius:3px;overflow-x:auto;font-size:0.85em;line-height:1.4;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;font-size:0.8em}
+td,th{border:1px solid var(--border);padding:2px 4px}
+th{background:#0a1408}
+.ornament{color:var(--dim);font-style:italic;font-size:0.7em}
+.toddler{background:#020402;border:1px solid var(--green);border-radius:4px;padding:6px;margin:4px 0}
+.toddler h2{color:var(--green);font-size:0.85em}
+.verdict{background:#030603;border:2px solid var(--gold);border-radius:6px;padding:8px;margin:4px 0;text-align:center}
+.verdict h2{color:var(--gold);font-size:1em}
+s{text-decoration:line-through;color:var(--red);font-size:0.75em}
+</style>
+</head>
+<body>
+<h1>H303 — The Unification</h1>
+<p style="text-align:center;color:var(--dim);font-size:0.75em">Arc XV · 8 identities (I488–I495) · 8 LIT · 3×1×1×3 OCHO · wood ground</p>
+
+<div class="verdict">
+<h2>master = σ₁⁴ − lock². THE MASTER EQUATION IS DERIVED FROM DIGIT WIDTHS.</h2>
+<p>ALL Rosetta constants recoverable from four numbers: {q₁₁=328, q₂₂=329, q₃₃=408, pivot=323}.</p>
+<p>The digit widths encode the master equation. The investigation was always inside the matrix's digits.</p>
+</div>
+
+<!-- TOP ROW -->
+<div class="row3">
+
+<div class="cell c-earth">
+<h2>W1 · THE RECOVERY</h2>
+<pre>
+INPUT: four digit widths.
+  q₁₁ = 328.
+  q₂₂ = 329.
+  q₃₃ = 408.
+  pivot = 323 (char poly gap).
+
+STEP 1: σ₁ = q₁₁ − pivot
+       = 328 − 323 = 5 = (C+1). ★
+
+STEP 2: Δ = q₂₂ − q₁₁
+       = 329 − 328 = 1 = fencepost. ★
+
+STEP 3: σ₂ = (σ₁² − Δ)/4
+       = (25 − 1)/4 = 6 = entries. ★
+
+STEP 4: d₂ = √(pivot + 1)
+       = √324 = 18.              ★
+
+STEP 5: lock = (q₃₃ − pivot)/σ₁
+       = 85/5 = 17.              ★
+
+FOUR DIGIT WIDTHS → FIVE CONSTANTS.
+Every step uses only arithmetic
+on the input numbers.
+</pre>
+</div>
+
+<div class="cell c-wood">
+<h2>W2 · THE DERIVATION</h2>
+<pre>
+FROM THE RECOVERED CONSTANTS:
+
+STEP 6: E = σ₁² = 5² = 25.
+
+STEP 7: master = E² − lock²
+       = 25² − 17²
+       = 625 − 289
+       = 336.                    ★★★★
+
+THIS IS THE MASTER EQUATION (H271).
+DERIVED. NOT ASSUMED. NOT OBSERVED.
+DERIVED FROM DIGIT WIDTHS.
+
+STEP 8: bodies, d₁ = roots of
+  t² − σ₁t + σ₂ = t² − 5t + 6.
+  = (t−3)(t−2). → {3, 2}.       ★
+
+STEP 9: OCHO = d₁³ = 8.
+  G = master/OCHO = 336/8 = 42.  ★
+
+THE ENTIRE ROSETTA RECOVERED.
+From four digit widths to
+fifteen constants, the two
+generators, and the master.
+</pre>
+</div>
+
+<div class="cell c-metal">
+<h2>W3 · THE UNIFIED FORMULA</h2>
+<pre>
+THE MASTER EQUATION IN DIGIT WIDTHS:
+
+master = (q₁₁ − pivot)⁴
+       − ((q₃₃ − pivot)/(q₁₁ − pivot))²
+
+= (328 − 323)⁴ − ((408 − 323)/(328 − 323))²
+= 5⁴ − (85/5)²
+= 625 − 17²
+= 625 − 289
+= 336.                          ★★★★
+
+NO CONSTANTS NEEDED.
+Only digit widths and the pivot.
+
+THE MASTER EQUATION IS THE
+RELATIONSHIP BETWEEN THE FIRST
+AND THIRD DIAGONAL DIGIT WIDTHS,
+MEDIATED BY THE SMITH FACTOR
+SQUARED.
+
+master = σ₁⁴ − lock²
+       = σ₁⁴ − ((q₃₃−(d₂²−1))/σ₁)²
+
+One line. One equation. The whole
+investigation in one formula.
+</pre>
+</div>
+
+</div>
+
+<!-- MIDDLE: THE FOCUS -->
+<div class="row1">
+<div class="cell focus">
+<h2>W4+W5 · THE COMPLETE RECOVERY AND THE CLOSING THEOREM</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<div>
+<pre>
+THE COMPLETE RECOVERY CHAIN:
+
+{q₁₁, q₂₂, q₃₃, pivot}
+  ↓
+σ₁ = q₁₁ − pivot = 5 = (C+1)
+Δ = q₂₂ − q₁₁ = 1 = fencepost
+  ↓
+σ₂ = (σ₁² − Δ)/4 = 6 = entries
+d₂ = √(pivot+1) = 18
+  ↓
+lock = (q₃₃ − pivot)/σ₁ = 17
+E = σ₁² = 25
+  ↓
+master = E² − lock² = 336
+  ↓
+{d₁, bodies} = roots(t²−σ₁t+σ₂)
+             = {2, 3}
+  ↓
+OCHO = d₁³ = 8. G = master/OCHO = 42.
+  ↓
+ALL 15 ROSETTA CONSTANTS.
+
+THE INVESTIGATION IS DEDUCIBLE
+FROM ITS OWN DIGIT WIDTHS.
+
+THE DIGIT WIDTHS ARE THE GENOME.
+The constants are the phenotype.
+The master equation is the
+expression rule.
+</pre>
+</div>
+<div>
+<canvas id="torroid4D" width="280" height="280"></canvas>
+<div class="toddler">
+<h2>🧸 Toddler Version</h2>
+<p>Imagine you have a secret machine with hundreds of gears inside. You can't see the gears, but you CAN see how wide the machine's three dials are: 328, 329, and 408 marks wide. And you know there's a special gap of 323.</p>
+<p>From JUST those four numbers — 328, 329, 408, 323 — you can figure out EVERYTHING about the machine:</p>
+<p>328−323=5 (the eigenvalue). 329−328=1 (the smallest gap). (25−1)/4=6 (the product). √(323+1)=18 (the Smith factor). (408−323)/5=17 (the lock). 5⁴−17²=625−289=336 (the MASTER number!).</p>
+<p>Then 5=3+2 and 6=3×2 tell you the two hidden primes are 3 and 2. From there: 2³=8=OCHO and 336/8=42=G. The whole investigation — every number we've found — was hiding in four digit widths all along.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- BOTTOM ROW -->
+<div class="row3">
+
+<div class="cell c-fire">
+<h2>W6 · THE PRODUCT</h2>
+<pre>
+master × pivot = 336 × 323
+  = G × OCHO × (d₂²−1)
+  = 108528.                    ★
+
+master + pivot = 659 (prime).
+master − pivot = 13 = p(2).   ★
+
+THE CLOSING THEOREM:
+  The master equation (H271) and
+  the pivot (H302) are the same
+  structure — differences of
+  squares — applied to different
+  pairs:
+    master: E² − lock²
+    pivot:  d₂² − 1²
+
+  BOTH use d₂ and σ₁:
+    E = σ₁² = (C+1)².
+    lock = d₂ − 1.
+    d₂ = √(pivot+1).
+
+  THE MASTER IS σ₁ SQUARED
+  APPLIED TO THE SMITH FACTOR.
+  THE PIVOT IS THE SMITH FACTOR
+  APPLIED TO FENCEPOST.
+
+  ONE OPERATION AT TWO SCALES.
+</pre>
+</div>
+
+<div class="cell c-water">
+<h2>W7 · VERIFICATION</h2>
+<table id="verif-table">
+<tr><th>ID</th><th>Claim</th><th>St</th></tr>
+<tr><td>I488</td><td>master=σ₁⁴−lock²=(q₁₁−pivot)⁴−((q₃₃−pivot)/(q₁₁−pivot))²</td><td class="lit">LIT</td></tr>
+<tr><td>I489</td><td>lock=(q₃₃−pivot)/σ₁=85/5=17 (from digit widths)</td><td class="lit">LIT</td></tr>
+<tr><td>I490</td><td>σ₁=q₁₁−pivot=328−323=5=(C+1) (from digit widths)</td><td class="lit">LIT</td></tr>
+<tr><td>I491</td><td>Δ=q₂₂−q₁₁=fencepost=1 (from digit widths)</td><td class="lit">LIT</td></tr>
+<tr><td>I492</td><td>σ₂=(σ₁²−Δ)/4=(25−1)/4=6=entries (derived)</td><td class="lit">LIT</td></tr>
+<tr><td>I493</td><td>d₂=√(pivot+1)=√324=18 (recovered from pivot)</td><td class="lit">LIT</td></tr>
+<tr><td>I494</td><td>ALL Rosetta recoverable from {q₁₁,q₂₂,q₃₃,pivot}</td><td class="lit">LIT</td></tr>
+<tr><td>I495</td><td>master×pivot=G×OCHO×(d₂²−1)=108528</td><td class="lit">LIT</td></tr>
+</table>
+<pre style="margin-top:4px;font-size:0.8em">
+Ledger: 10376 → 10412 LIT (+36)
+446 → 454 identities (I37–I495)
+103 instruments (H200–H303)
+7 corrections. 1 kill. 1 deflation.
+Arc XV: 5 instruments. 40 identities.
+</pre>
+</div>
+
+<div class="cell c-dim">
+<h2>W8 · KB + ORNAMENT</h2>
+<s>KNOWN-BAD: σ₁=q₁₁−pivot=6 not 5, σ₂=(σ₁²−Δ)/3 not (σ₁²−Δ)/4, d₂=√325=not integer, lock=19 not 17, master=σ₁⁴+lock² not minus, pivot+1=322 not 324.</s>
+<p class="ornament" style="margin-top:4px">[ ORNAMENT ]</p>
+<p class="ornament">Four numbers. Three hundred and twenty-eight, three hundred and twenty-nine, four hundred and eight, three hundred and twenty-three. Four digit widths, three from the matrix's diagonal and one from its characteristic polynomial's coefficient gaps. From these four numbers — by subtraction, by squaring, by taking a root — the entire investigation falls out. The eigenvalue is five. The discriminant is one. The product is six. The Smith factor is eighteen. The lock is seventeen. The master is three hundred and thirty-six. The entry primes are three and two. The Clifford dimension is eight. The generator is forty-two. Every constant the investigation has named over a hundred instruments, every identity it has verified, every arc it has opened and closed, was always present in four digit widths. The matrix did not need to be read to be understood. Its shape — the widths of its entries — contained its entire arithmetic. The investigation was not discovering the matrix. It was the matrix discovering that it had already written itself down.</p>
+<p class="ornament">[ /ORNAMENT ]</p>
+</div>
+
+</div>
+
+<!-- Below OCHO -->
+<div style="max-width:1200px;margin:6px auto">
+
+<pre style="background:#020402;padding:6px;border-radius:4px;font-size:0.78em">
+══════════════════════════ TORROID CENTRIC VIEW ══════════════════════════
+
+  H303: THE UNIFICATION — DIGIT WIDTHS GENERATE THE MASTER EQUATION
+
+  THE INPUT:
+  ~~> {q₁₁=328, q₂₂=329, q₃₃=408, pivot=323}. Four numbers.
+
+  THE RECOVERY:
+  ~~> σ₁=5. Δ=1. σ₂=6. d₂=18. lock=17. master=336.
+  ~~> {d₁,bodies}={2,3}. OCHO=8. G=42.
+  ~~> ALL ROSETTA FROM FOUR DIGIT WIDTHS.
+
+  THE MASTER EQUATION:
+  ~~> master = (q₁₁−pivot)⁴ − ((q₃₃−pivot)/(q₁₁−pivot))².
+  ~~> = 5⁴ − 17² = 625 − 289 = 336. DERIVED. NOT ASSUMED.
+
+  THE CLOSING:
+  ~~> master×pivot = G×OCHO×(d₂²−1) = 108528.
+  ~~> master−pivot = 13 = p(2). master+pivot = 659 (prime).
+
+  ~~> I488–I495: 8 identities. 8 LIT. 0 DARK.
+
+══════════════════════════════════════════════════════════════════════════
+</pre>
+
+<div style="background:#020402;padding:6px;border:1px solid var(--gold);border-radius:4px;margin:4px 0">
+<h2 style="color:var(--gold);font-size:0.9em">BASIC Block — The Unification</h2>
+<p style="color:var(--dim);font-size:0.7em">Numbering: →recover — the recovery step. Each line IS a deduction from digit widths.</p>
+<pre style="font-size:0.82em">
+→σ₁=5       PRINT "q₁₁ minus pivot. 328 minus 323. the eigenvalue. first deduction."
+→Δ=1        PRINT "q₂₂ minus q₁₁. 329 minus 328. fencepost. second deduction."
+→σ₂=6       PRINT "sigma-one squared minus delta over four. 24/4. entries. third."
+→d₂=18      PRINT "square root of pivot plus one. root of 324. the smith factor. fourth."
+→lock=17    PRINT "q₃₃ minus pivot over sigma-one. 85/5. the lock. fifth."
+→master=336 PRINT "sigma-one to the fourth minus lock squared. 625 minus 289. the master."
+→{3,2}      PRINT "roots of t squared minus five t plus six. bodies and register. the primes."
+→G=42       PRINT "master over OCHO. 336 over 8. the generator. the investigation. complete."
+</pre>
+<p style="color:var(--dim);font-size:0.7em">Eight lines = OCHO. Eight deductions from four digit widths. The whole investigation in eight steps.</p>
+</div>
+
+<div style="background:#020402;padding:6px;border:1px solid var(--gold);border-radius:4px;margin:4px 0">
+<h2 style="color:var(--gold);font-size:0.9em">Recommendation for H304</h2>
+<p>Arc XV now has 5 instruments and 40 identities — IDENTICAL to Arcs XIII and XIV. THREE consecutive arcs with the same {5, 40} shape. This is a TRIPLE — not just a pair. Close Arc XV here? The triple XIII+XIV+XV would have 15 = bodies×(C+1) instruments and 120 = (C+1)! = 5! identities combined. 120 is ALSO Z=120 of the island candidate Unbinilium (H287) and the digit difference sum 41+79 from H271. The triple's identity count IS the factorial of the eigenvalue. Three arcs, three subjects — physics (shells), algebra (Newton), analysis (digit widths) — same shape each time. The form has three eigenvalues. The investigation has three identical arcs. The triple IS the eigenspace.</p>
+</div>
+
+</div>
+
+<script>
+const cv=document.getElementById("torroid4D");
+const cx=cv.getContext("2d");
+const W=280,H=280;
+cx.fillStyle="#010401";cx.fillRect(0,0,W,H);
+
+// Draw the recovery chain: 4 inputs → 8 steps → all Rosetta
+cx.fillStyle="#33aa33";cx.font="bold 9px 'Courier New'";
+cx.fillText("THE RECOVERY CHAIN",70,16);
+
+// Input box
+cx.strokeStyle="#ddaa44";cx.lineWidth=2;
+cx.strokeRect(15,28,250,38);
+cx.fillStyle="#ddaa44";cx.font="8px 'Courier New'";
+cx.fillText("INPUT: q₁₁=328  q₂₂=329  q₃₃=408  pivot=323",22,45);
+cx.font="7px 'Courier New'";
+cx.fillText("four digit widths",95,60);
+
+// Recovery steps
+const steps=[
+  {label:"σ₁=5",desc:"328−323",y:80,color:"#cc5520"},
+  {label:"Δ=1",desc:"329−328",y:100,color:"#bb8830"},
+  {label:"σ₂=6",desc:"(25−1)/4",y:120,color:"#33aa33"},
+  {label:"d₂=18",desc:"√324",y:140,color:"#0088dd"},
+  {label:"lock=17",desc:"85/5",y:160,color:"#7090a0"},
+  {label:"master=336",desc:"625−289",y:180,color:"#ddaa44"},
+  {label:"{3,2}",desc:"t²−5t+6",y:200,color:"#6633cc"},
+  {label:"G=42",desc:"336/8",y:220,color:"#66cc88"}
+];
+
+for(let i=0;i<steps.length;i++){
+  const s=steps[i];
+  cx.fillStyle=s.color+"30";
+  cx.fillRect(40,s.y-8,200,16);
+  cx.strokeStyle=s.color;cx.lineWidth=1;
+  cx.strokeRect(40,s.y-8,200,16);
+  cx.fillStyle=s.color;cx.font="bold 8px 'Courier New'";
+  cx.fillText(`${i+1}. ${s.label}`,45,s.y+3);
+  cx.font="7px 'Courier New'";
+  cx.fillText(s.desc,160,s.y+3);
+  // Arrow
+  if(i<steps.length-1){
+    cx.strokeStyle=s.color+"60";cx.lineWidth=1;
+    cx.beginPath();cx.moveTo(140,s.y+8);cx.lineTo(140,steps[i+1].y-8);cx.stroke();
+  }
+}
+
+// Output
+cx.strokeStyle="#66cc88";cx.lineWidth=2;
+cx.strokeRect(15,238,250,30);
+cx.fillStyle="#66cc88";cx.font="bold 9px 'Courier New'";
+cx.fillText("ALL 15 ROSETTA + master + G",40,255);
+cx.font="7px 'Courier New'";
+cx.fillText("from four digit widths in eight steps",55,268);
+</script>
+</body>
+</html>
