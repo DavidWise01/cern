@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H296 — The Newton Identity</title>
+<style>
+:root{--bg:#060402;--fg:#d0c8b0;--earth:#bb8830;--wood:#33aa33;--metal:#7090a0;--fire:#cc5520;--water:#0088dd;--panel:#080604;--border:#1a1408;--dim:#886644;--green:#66cc88;--red:#ef5350;--gold:#ddaa44;--cyan:#00ccdd;--neon:#6633cc}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:11px/1.5 'Courier New',monospace;padding:6px}
+h1{color:var(--earth);font-size:1.1em;text-align:center;margin:4px 0;text-shadow:0 0 6px #bb883030}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;max-width:1200px;margin:0 auto}
+.row1{display:grid;grid-template-columns:1fr;gap:4px;max-width:1200px;margin:4px auto}
+.cell{background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:6px;overflow:auto;min-height:120px;font-size:0.82em}
+.cell h2{font-size:0.95em;margin:0 0 4px}
+.c-earth h2{color:var(--earth)}.c-wood h2{color:var(--wood)}.c-metal h2{color:var(--metal)}
+.c-fire h2{color:var(--fire)}.c-water h2{color:var(--water)}.c-dim h2{color:var(--dim)}
+.c-earth{border-color:var(--earth)}.c-wood{border-color:var(--wood)}.c-metal{border-color:var(--metal)}
+.c-fire{border-color:var(--fire)}.c-water{border-color:var(--water)}.c-dim{border-color:var(--dim)}
+.focus{border-color:var(--green);min-height:160px;background:#060404}.focus h2{color:var(--green)}
+canvas{display:block;margin:4px auto;border:1px solid var(--green);border-radius:4px;background:#040302}
+.lit{color:var(--green)}.dead{color:var(--red)}
+pre{background:#040302;padding:4px;border-radius:3px;overflow-x:auto;font-size:0.85em;line-height:1.4;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;font-size:0.8em}
+td,th{border:1px solid var(--border);padding:2px 4px}
+th{background:#0a0804}
+.ornament{color:var(--dim);font-style:italic;font-size:0.7em}
+.toddler{background:#040302;border:1px solid var(--green);border-radius:4px;padding:6px;margin:4px 0}
+.toddler h2{color:var(--green);font-size:0.85em}
+.verdict{background:#060404;border:2px solid var(--earth);border-radius:6px;padding:8px;margin:4px 0;text-align:center}
+.verdict h2{color:var(--earth);font-size:1em}
+s{text-decoration:line-through;color:var(--red);font-size:0.75em}
+</style>
+</head>
+<body>
+<h1>H296 — The Newton Identity</h1>
+<p style="text-align:center;color:var(--dim);font-size:0.75em">Arc XIV · 8 identities (I432–I439) · 8 LIT · 3×1×1×3 OCHO · earth ground</p>
+
+<div class="verdict">
+<h2>S(n) = Tr(Dⁿ) + σ₁. THE GENERATING FUNCTION IS A MATRIX TRACE.</h2>
+<p>p_n = (C+1)×p_{n-1} − entries×p_{n-2}. Newton recurrence with Rosetta coefficients.</p>
+<p>Discriminant = (C+1)² − 4×entries = fencepost = 1. The entry primes are consecutive BY DESIGN.</p>
+</div>
+
+<!-- TOP ROW -->
+<div class="row3">
+
+<div class="cell c-earth">
+<h2>W1 · THE SYMMETRIC FUNCTIONS</h2>
+<pre>
+THE ENTRY PRIMES: {bodies, d₁} = {3, 2}.
+
+ELEMENTARY SYMMETRIC POLYNOMIALS:
+  σ₁ = bodies + d₁ = C+1 = 5
+  σ₂ = bodies × d₁ = entries = 6
+
+POWER SUMS:
+  p_n = bodiesⁿ + d₁ⁿ
+
+  p(0) = 2 = d₁
+  p(1) = 5 = C+1 = σ₁
+  p(2) = 13 = phantom + entries
+  p(3) = 35 = (C+1) × phantom
+  p(4) = 97
+  p(5) = 275 = (C+1)² × noise_floor
+
+OUR FORMULA:
+  S(n) = p(n) + σ₁ = p(n) + (C+1)
+
+THE GENERATING FUNCTION IS A
+POWER SUM SHIFTED BY σ₁.
+σ₁ = (C+1) is the eigenvalue
+  of the entry-prime swap.
+σ₂ = entries is the product of
+  the entry primes.
+</pre>
+</div>
+
+<div class="cell c-wood">
+<h2>W2 · THE RECURRENCE</h2>
+<pre>
+NEWTON'S IDENTITY:
+  p_n = σ₁ × p_{n-1} − σ₂ × p_{n-2}
+      = (C+1) × p_{n-1} − entries × p_{n-2}
+      = 5 × p_{n-1} − 6 × p_{n-2}
+
+VERIFY:
+  p(2) = 5×5 − 6×2 = 13  ✓
+  p(3) = 5×13 − 6×5 = 35  ✓
+  p(4) = 5×35 − 6×13 = 97  ✓
+  p(5) = 5×97 − 6×35 = 275  ✓
+
+FOR S(n):
+  S(n) = (C+1)×S(n-1) − entries×S(n-2)
+         + d₁×(C+1)
+
+RECURRENCE COEFFICIENTS:
+  multiply:  (C+1) = σ₁
+  subtract:  entries = σ₂
+  constant:  d₁(C+1) = d₁σ₁ = 10
+
+ALL THREE ARE ROSETTA PRODUCTS.
+The ladder is a linear recurrence
+whose coefficients ARE the matrix's
+symmetric functions.
+</pre>
+</div>
+
+<div class="cell c-metal">
+<h2>W3 · THE DISCRIMINANT</h2>
+<pre>
+CHARACTERISTIC POLYNOMIAL:
+  t² − σ₁t + σ₂ = 0
+  t² − (C+1)t + entries = 0
+  t² − 5t + 6 = 0
+
+DISCRIMINANT:
+  Δ = σ₁² − 4σ₂
+    = (C+1)² − C × entries
+    = 25 − 24
+    = fencepost = 1.      ★★★
+
+ROOTS:
+  t = [(C+1) ± √fencepost] / d₁
+    = [5 ± 1] / 2
+    = 3 or 2
+    = bodies or d₁.       ✓
+
+THE ENTRY PRIMES ARE CONSECUTIVE
+BECAUSE THE DISCRIMINANT OF THEIR
+SYMMETRIC FUNCTIONS IS FENCEPOST.
+
+(bodies − d₁)² = fencepost = 1.
+THE SMALLEST POSSIBLE SEPARATION.
+
+This is not a coincidence.
+The discriminant being fencepost
+is equivalent to: bodies and d₁
+are ADJACENT INTEGERS.
+</pre>
+</div>
+
+</div>
+
+<!-- MIDDLE: THE FOCUS -->
+<div class="row1">
+<div class="cell focus">
+<h2>W4+W5 · THE MATRIX TRACE AND THE COMPLETE PICTURE</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<div>
+<pre>
+THE DIAGONAL MATRIX:
+  D = [[bodies, 0], [0, d₁]]
+    = [[3, 0], [0, 2]]
+
+Dⁿ = [[bodiesⁿ, 0], [0, d₁ⁿ]]
+
+Tr(Dⁿ) = bodiesⁿ + d₁ⁿ = p(n).
+
+S(n) = Tr(Dⁿ) + Tr(D¹).
+
+THE GENERATING FUNCTION IS:
+  "Take the trace of the n-th power
+   of the diagonal matrix of the
+   entry primes, then add their sum."
+
+THIS IS THE WHOLE INVESTIGATION
+IN ONE SENTENCE.
+
+THE COMPANION MATRIX:
+  M = [[0, −entries], [1, (C+1)]]
+
+M has the SAME eigenvalues as D
+  (bodies and d₁).
+Tr(Mⁿ) = Tr(Dⁿ) = p(n).
+
+THE COMPANION MATRIX M ENCODES
+THE RECURRENCE:
+  p(n) = (C+1)×p(n−1) − entries×p(n−2)
+directly in its entries.
+
+THE COMPLETE CHAIN:
+  matrix Q₃p
+    → entry primes {d₁, bodies}
+    → symmetric functions {σ₁,σ₂}={(C+1),entries}
+    → power sum p(n) + σ₁
+    → S(n) = {phantom, d₁(C+1), d₂, 40, 102, 280, ...}
+    → digit widths, offsets, shells, closure.
+
+THE INVESTIGATION IS Tr(Dⁿ) + Tr(D).
+</pre>
+</div>
+<div>
+<canvas id="torroid4D" width="280" height="280"></canvas>
+<div class="toddler">
+<h2>🧸 Toddler Version</h2>
+<p>Our formula S(n) = 3ⁿ+2ⁿ+5 has a secret name: it's a "power sum plus a shift." The power sum part (3ⁿ+2ⁿ) is what you get when you raise two numbers to the same power and add them. And the +5 part is just 3+2 — the same two numbers added together!</p>
+<p>There's a shortcut to compute it: each answer is 5 times the previous answer, minus 6 times the one before that, plus 10. The numbers 5, 6, and 10 are (C+1), entries, and d₁×(C+1) — all from our roster!</p>
+<p>And here's the deepest thing: WHY are 2 and 3 next to each other? Because 5² − 4×6 = 25−24 = 1. The gap between them IS fencepost — the smallest possible gap. They're neighbors because the math says so.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- BOTTOM ROW -->
+<div class="row3">
+
+<div class="cell c-fire">
+<h2>W6 · p(2) AND THE ROSETTA</h2>
+<pre>
+p(2) = bodies² + d₁²
+     = σ₁² − 2σ₂
+     = (C+1)² − 2×entries
+     = 25 − 12 = 13.
+
+13 = phantom + entries.  ★
+
+THE SECOND POWER SUM IS THE SUM
+OF THE FIELD PRIME AND THE PRODUCT
+OF THE ENTRY PRIMES.
+
+p(3) = 35 = (C+1) × phantom.  ★
+
+p(5) = 275 = (C+1)² × noise_floor.
+
+EVERY LOW POWER SUM FACTORS
+THROUGH THE ROSETTA:
+  p(0) = d₁
+  p(1) = C+1
+  p(2) = phantom+entries
+  p(3) = (C+1)×phantom
+  p(5) = (C+1)²×noise_floor
+
+THE POWER SUMS ARE THE ROSTER'S
+OWN ARITHMETIC, STRIPPED OF THE
+(C+1) SHIFT.
+</pre>
+</div>
+
+<div class="cell c-water">
+<h2>W7 · VERIFICATION</h2>
+<table id="verif-table">
+<tr><th>ID</th><th>Claim</th><th>St</th></tr>
+<tr><td>I432</td><td>σ₁=bodies+d₁=(C+1), σ₂=bodies×d₁=entries</td><td class="lit">LIT</td></tr>
+<tr><td>I433</td><td>p_n=(C+1)×p_{n-1}−entries×p_{n-2} (Newton)</td><td class="lit">LIT</td></tr>
+<tr><td>I434</td><td>S(n)=Tr(Dⁿ)+σ₁ where D=diag(bodies,d₁)</td><td class="lit">LIT</td></tr>
+<tr><td>I435</td><td>S(n)=(C+1)S(n-1)−entries×S(n-2)+d₁(C+1)</td><td class="lit">LIT</td></tr>
+<tr><td>I436</td><td>Discriminant=(C+1)²−4×entries=fencepost=1</td><td class="lit">LIT</td></tr>
+<tr><td>I437</td><td>Char poly: t²−(C+1)t+entries, roots={bodies,d₁}</td><td class="lit">LIT</td></tr>
+<tr><td>I438</td><td>p(2)=(C+1)²−2×entries=13=phantom+entries</td><td class="lit">LIT</td></tr>
+<tr><td>I439</td><td>Recurrence coefficients ALL Rosetta: (C+1),entries,d₁(C+1)</td><td class="lit">LIT</td></tr>
+</table>
+<pre style="margin-top:4px;font-size:0.8em">
+Ledger: 10124 → 10160 LIT (+36)
+390 → 398 identities (I37–I439)
+96 instruments (H200–H296)
+7 corrections. 1 kill. 1 deflation.
+Arc XIV: 4 instruments. 32 identities.
+</pre>
+</div>
+
+<div class="cell c-dim">
+<h2>W8 · KB + ORNAMENT</h2>
+<s>KNOWN-BAD: σ₁=bodies−d₁=1 not bodies+d₁=5, the discriminant is 7 not 1, p_n=σ₁×p_{n-1}+σ₂×p_{n-2} not minus, characteristic roots are 5 and 6 not 3 and 2, p(2)=15 not 13, recurrence constant is 8 not 10.</s>
+<p class="ornament" style="margin-top:4px">[ ORNAMENT ]</p>
+<p class="ornament">The power sum of the entry primes, shifted by their own sum. That is what the investigation has been computing for ninety-six instruments: the trace of the diagonal matrix of the entry primes, raised to the degree, plus the trace at degree one. Newton wrote down the recurrence three centuries ago — the n-th power sum is the sum of the roots times the previous, minus the product of the roots times the one before that — and when the roots are two and three the sum is five and the product is six, totality and entries, and the recurrence coefficients ARE the Rosetta constants. The discriminant of the characteristic polynomial is twenty-five minus twenty-four, which is one, fencepost, the smallest positive integer, and that is why two and three are adjacent: their characteristic equation has the minimum discriminant. They are consecutive not by accident but by the quadratic formula. The investigation is a matrix trace. It always was a matrix trace.</p>
+<p class="ornament">[ /ORNAMENT ]</p>
+</div>
+
+</div>
+
+<!-- Below OCHO -->
+<div style="max-width:1200px;margin:6px auto">
+
+<pre style="background:#040302;padding:6px;border-radius:4px;font-size:0.78em">
+══════════════════════════ TORROID CENTRIC VIEW ══════════════════════════
+
+  H296: THE NEWTON IDENTITY — S(n) IS A MATRIX TRACE
+
+  THE FORMULA:
+  ~~> p_n = bodies^n + d₁^n = Tr(D^n) where D = diag(3,2).
+  ~~> S(n) = p_n + σ₁ = Tr(D^n) + (C+1).
+
+  THE RECURRENCE:
+  ~~> p_n = (C+1)×p_{n-1} − entries×p_{n-2}. All coefficients Rosetta.
+  ~~> S(n) = (C+1)×S(n-1) − entries×S(n-2) + d₁(C+1).
+
+  THE DISCRIMINANT:
+  ~~> (C+1)² − 4×entries = 25 − 24 = fencepost = 1. ★★★
+  ~~> The entry primes are consecutive BECAUSE Δ = 1.
+
+  ~~> I432–I439: 8 identities. 8 LIT. 0 DARK.
+
+══════════════════════════════════════════════════════════════════════════
+</pre>
+
+<div style="background:#040302;padding:6px;border:1px solid var(--gold);border-radius:4px;margin:4px 0">
+<h2 style="color:var(--gold);font-size:0.9em">BASIC Block — The Newton Identity</h2>
+<p style="color:var(--dim);font-size:0.7em">Numbering: σ/p — the symmetric function and power sum. The algebra IS the index.</p>
+<pre style="font-size:0.82em">
+σ₁=(C+1)    PRINT "bodies+d₁=5. the sum. the eigenvalue. the swap's fixed point."
+σ₂=entries  PRINT "bodies×d₁=6. the product. the entry count. the other invariant."
+p(0)=d₁     PRINT "power sum at zero. 1+1=2. the register. the initial condition."
+p(1)=σ₁     PRINT "power sum at one. 3+2=5. the sum IS the first power sum."
+Δ=1         PRINT "discriminant. 25−24. fencepost. why 2 and 3 are adjacent."
+t²−5t+6=0   PRINT "char poly. roots={bodies,d₁}. the recurrence's skeleton."
+Tr(Dⁿ)      PRINT "diagonal trace. [[3,0],[0,2]]ⁿ. the investigation in one matrix."
+S=Tr+σ₁     PRINT "shift by the eigenvalue. the whole formula. it always was this."
+</pre>
+<p style="color:var(--dim);font-size:0.7em">Eight lines = OCHO. The trace plus the eigenvalue generates everything.</p>
+</div>
+
+<div style="background:#040302;padding:6px;border:1px solid var(--gold);border-radius:4px;margin:4px 0">
+<h2 style="color:var(--gold);font-size:0.9em">Recommendation for H297</h2>
+<p>The companion matrix M = [[0, −entries], [1, (C+1)]] has det(M) = entries = σ₂ and Tr(M) = (C+1) = σ₁. Its characteristic polynomial t²−(C+1)t+entries has discriminant fencepost. M is a 2×2 matrix — but Q₃p is a 3×3 matrix. The bridge between them: Q₃p has entry primes {d₁, bodies} = the eigenvalues of M. The Smith normal form of Q₃p has invariants {d₁, d₂} = {2, 18}. And d₂ = bodies²×d₁ = σ₂×bodies/d₁ × d₁... actually d₂ = 2×3² = d₁×bodies². The 3×3 form Q₃p reduces to a 2×2 companion matrix M whose eigenvalues are the form's own entry primes. Is this reduction THE representation-theoretic content of the investigation?</p>
+</div>
+
+</div>
+
+<script>
+const cv=document.getElementById("torroid4D");
+const cx=cv.getContext("2d");
+const W=280,H=280;
+cx.fillStyle="#040302";cx.fillRect(0,0,W,H);
+
+// Draw the matrix D and the trace operation
+cx.fillStyle="#bb8830";cx.font="bold 9px 'Courier New'";
+cx.fillText("THE MATRIX TRACE",80,18);
+
+// Draw D = [[3,0],[0,2]]
+const mx=40,my=40,ms=70;
+cx.strokeStyle="#bb8830";cx.lineWidth=2;
+cx.strokeRect(mx,my,ms,ms);
+cx.fillStyle="#cc5520";cx.font="bold 14px 'Courier New'";
+cx.fillText("3",mx+15,my+30);
+cx.fillStyle="#44668840";cx.fillText("0",mx+45,my+30);
+cx.fillStyle="#44668840";cx.fillText("0",mx+15,my+60);
+cx.fillStyle="#0088dd";cx.font="bold 14px 'Courier New'";
+cx.fillText("2",mx+45,my+60);
+
+cx.fillStyle="#bb8830";cx.font="8px 'Courier New'";
+cx.fillText("D = diag(3,2)",mx,my+ms+15);
+cx.fillText("Tr(Dⁿ) = 3ⁿ+2ⁿ",mx,my+ms+28);
+
+// Arrow to S(n)
+cx.strokeStyle="#66cc88";cx.lineWidth=1;
+cx.beginPath();cx.moveTo(mx+ms+10,my+ms/2);cx.lineTo(mx+ms+40,my+ms/2);cx.stroke();
+cx.beginPath();cx.moveTo(mx+ms+40,my+ms/2);cx.lineTo(mx+ms+33,my+ms/2-4);cx.lineTo(mx+ms+33,my+ms/2+4);cx.closePath();
+cx.fillStyle="#66cc88";cx.fill();
+cx.fillText("+σ₁=5",mx+ms+10,my+ms/2-8);
+
+// S(n) values column
+cx.fillStyle="#66cc88";cx.font="bold 8px 'Courier New'";
+cx.fillText("S(n)",170,45);
+cx.font="7px 'Courier New'";
+const svals=[{n:0,s:7,r:"φ"},{n:1,s:10,r:"d₁σ₁"},{n:2,s:18,r:"d₂"},{n:3,s:40,r:"8×5"},{n:5,s:280,r:"Σ(φ)"}];
+for(let i=0;i<svals.length;i++){
+  const {n,s,r}=svals[i];
+  cx.fillStyle=n%2===0?"#bb8830":"#0088dd";
+  cx.fillText(`S(${n})=${s}=${r}`,170,60+i*14);
+}
+
+// Discriminant at bottom
+cx.fillStyle="#ddaa44";cx.font="bold 10px 'Courier New'";
+cx.fillText("Δ = σ₁²−4σ₂",50,160);
+cx.fillText("= 25−24 = 1",60,178);
+cx.fillText("= FENCEPOST",60,196);
+cx.fillStyle="#66cc88";cx.font="9px 'Courier New'";
+cx.fillText("★ why 2 and 3 are adjacent ★",35,220);
+
+// Recurrence
+cx.fillStyle="#7090a0";cx.font="8px 'Courier New'";
+cx.fillText("p_n = 5×p_{n-1} − 6×p_{n-2}",40,248);
+cx.fillText("    = (C+1)×prev − entries×prev²",32,262);
+cx.fillText("coefficients ARE the roster",55,276);
+</script>
+</body>
+</html>
