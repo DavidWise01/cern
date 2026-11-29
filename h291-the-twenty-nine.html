@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H291 — The Twenty-Nine</title>
+<style>
+:root{--bg:#020602;--fg:#c0d0c0;--earth:#bb8830;--wood:#33aa33;--metal:#7090a0;--fire:#cc5520;--water:#0088dd;--panel:#040804;--border:#0f1a0f;--dim:#448844;--green:#66cc88;--red:#ef5350;--gold:#ddaa44;--cyan:#00ccdd;--neon:#6633cc}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:11px/1.5 'Courier New',monospace;padding:6px}
+h1{color:var(--wood);font-size:1.1em;text-align:center;margin:4px 0;text-shadow:0 0 6px #33aa3330}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;max-width:1200px;margin:0 auto}
+.row1{display:grid;grid-template-columns:1fr;gap:4px;max-width:1200px;margin:4px auto}
+.cell{background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:6px;overflow:auto;min-height:120px;font-size:0.82em}
+.cell h2{font-size:0.95em;margin:0 0 4px}
+.c-earth h2{color:var(--earth)}.c-wood h2{color:var(--wood)}.c-metal h2{color:var(--metal)}
+.c-fire h2{color:var(--fire)}.c-water h2{color:var(--water)}.c-dim h2{color:var(--dim)}
+.c-earth{border-color:var(--earth)}.c-wood{border-color:var(--wood)}.c-metal{border-color:var(--metal)}
+.c-fire{border-color:var(--fire)}.c-water{border-color:var(--water)}.c-dim{border-color:var(--dim)}
+.focus{border-color:var(--green);min-height:160px;background:#020804}.focus h2{color:var(--green)}
+canvas{display:block;margin:4px auto;border:1px solid var(--green);border-radius:4px;background:#010401}
+.lit{color:var(--green)}.dead{color:var(--red)}
+pre{background:#020402;padding:4px;border-radius:3px;overflow-x:auto;font-size:0.85em;line-height:1.4;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;font-size:0.8em}
+td,th{border:1px solid var(--border);padding:2px 4px}
+th{background:#0a1408}
+.ornament{color:var(--dim);font-style:italic;font-size:0.7em}
+.toddler{background:#020402;border:1px solid var(--green);border-radius:4px;padding:6px;margin:4px 0}
+.toddler h2{color:var(--green);font-size:0.85em}
+.verdict{background:#030603;border:2px solid var(--wood);border-radius:6px;padding:8px;margin:4px 0;text-align:center}
+.verdict h2{color:var(--wood);font-size:1em}
+s{text-decoration:line-through;color:var(--red);font-size:0.75em}
+</style>
+</head>
+<body>
+<h1>H291 — The Twenty-Nine</h1>
+<p style="text-align:center;color:var(--dim);font-size:0.75em">Arc XIII · 8 identities (I392–I399) · 8 LIT · 3×1×1×3 OCHO · wood ground</p>
+
+<div class="verdict">
+<h2>29 = bodies³ + d₁. THE OFFSET STRUCTURE IS CLOSED. THE MATRIX GENERATES ITS OWN PRIMES.</h2>
+<p>87 = bodies⁴ + entries. No outside prime needed. All four offsets are closed Rosetta expressions.</p>
+<p>29 and noise_floor=11 are dual under the entry-prime swap — the SAME swap as the two bridges.</p>
+</div>
+
+<!-- TOP ROW -->
+<div class="row3">
+
+<div class="cell c-earth">
+<h2>W1 · THE EXPRESSIONS</h2>
+<pre>
+29 = bodies³ + d₁ = 27 + 2  ★★★
+29 = G − (phantom+entries) = 42−13
+29 = d₂ + noise_floor = 18+11
+29 = (C+1)² + C = 25+4
+29 = p₁₀ = the (d₁(C+1))th prime
+
+FIVE DIFFERENT ROSETTA EXPRESSIONS.
+ALL VERIFIED.
+
+THE CUBE-PLUS-REGISTER FORM:
+  f(a,b) = a³ + b
+
+  f(bodies, d₁) = 3³+2 = 29  ★
+  f(d₁, bodies) = 2³+3 = 11  ★
+
+BOTH GIVE PRIMES.
+29 and 11 are DUAL under the
+entry-prime swap d₁ ↔ bodies.
+</pre>
+</div>
+
+<div class="cell c-wood">
+<h2>W2 · THE DUALITY</h2>
+<pre>
+THE ENTRY-PRIME SWAP:
+  d₁ ↔ bodies (2 ↔ 3).
+
+THIS IS THE BRIDGE SWAP (H285):
+  GL(bodies,F_{d₁}) = GL(3,F₂) = 168
+  GL(d₁,F_{bodies}) = GL(2,F₃) = 48
+
+NOW ON CUBES:
+  bodies³+d₁ = 29
+  d₁³+bodies = 11 = noise_floor
+
+THE 29/11 DUALITY IS THE BRIDGE
+SWAP ACTING ON THE CUBE FORM.
+
+29 + 11 = 40 = d₁³ × (C+1).
+29 − 11 = 18 = d₂.             ★★★
+
+THE DIFFERENCE OF THE DUALS
+IS THE SECOND SMITH FACTOR.
+
+d₂ = bodies³+d₁ − (d₁³+bodies)
+   = bodies³ − d₁³ − (bodies−d₁)
+   = (bodies−d₁)(bodies²+bodies×d₁+d₁²−1)
+   = 1 × (9+6+4−1) = 18.  ✓
+</pre>
+</div>
+
+<div class="cell c-metal">
+<h2>W3 · THE CLOSURE</h2>
+<pre>
+ALL FOUR OFFSETS AS CLOSED
+ROSETTA EXPRESSIONS:
+
+  48  = d₁⁴ × bodies
+  49  = phantom²
+  87  = bodies⁴ + entries
+  128 = d₁⁷
+
+NO OUTSIDE PRIME NEEDED.
+
+87 = bodies⁴ + entries
+   = bodies⁴ + d₁ × bodies
+   = bodies × (bodies³ + d₁)
+   = bodies × 29.
+   = 81 + 6.
+
+THE 29 INSIDE 87 IS NOT AN
+OUTSIDER. IT IS bodies³ + d₁.
+THE CUBE OF ONE ENTRY PRIME
+PLUS THE OTHER.
+
+THE OFFSET STRUCTURE IS CLOSED.
+The matrix generates every prime
+it needs from its own entry primes
+and the phantom field prime.
+</pre>
+</div>
+
+</div>
+
+<!-- MIDDLE: THE FOCUS -->
+<div class="row1">
+<div class="cell focus">
+<h2>W4+W5 · THE CUBE-PLUS TABLE AND THE TOTAL VALUATION</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<div>
+<pre>
+THE CUBE-PLUS FORM f(a,b) = a³+b
+OVER ALL THREE PRIMES {d₁, bodies, phantom}:
+
+  a³+b     d₁(2)    bodies(3)  phantom(7)
+  ─────    ─────    ─────────  ──────────
+  d₁³+b:    —        11 (nf)   15 (tot.v)
+  bod³+b:  29 (★)     —        34 (d₁×17)
+  φ³+b:   345        346         —
+
+THE INNER TRIANGLE:
+  {11, 29, 15} = {noise_floor, 29, total_valuation}.
+
+11 + 29 + 15 = 55 = (C+1) × noise_floor.  ★
+
+THE THREE INNER CUBE-PLUS VALUES
+SUM TO (C+1) × noise_floor.
+
+EACH ONE ALREADY APPEARED:
+  11 = noise_floor (H276)
+  29 = the new prime (H290)
+  15 = total valuation (H290)
+
+THEY WERE ALWAYS CONNECTED.
+The cube-plus form is the
+function that connects them.
+
+d₁³ + phantom = 15:
+  THE TOTAL VALUATION FROM H290
+  IS ITSELF A CUBE-PLUS VALUE.
+  Register cubed plus field prime.
+</pre>
+</div>
+<div>
+<canvas id="torroid4D" width="280" height="280"></canvas>
+<div class="toddler">
+<h2>🧸 Toddler Version</h2>
+<p>Remember the number 29 — the "outsider" prime that showed up in our matrix? It turns out 29 is NOT an outsider at all! It's just 3³ + 2 = 27 + 2. That's our bodies number cubed, plus our d₁ number. It was hiding in the roster the whole time!</p>
+<p>And here's the magic: flip the formula — 2³ + 3 = 8 + 3 = 11 — and you get our noise floor! 29 and 11 are twins. Swap the 2 and the 3, and you get the other one. This is the SAME swap that created the two bridges back in H285.</p>
+<p>Even better: 29 − 11 = 18 = d₂, our Smith factor! The difference between the twins IS one of our most important numbers. The matrix built its prime from the same swap that built its bridges.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- BOTTOM ROW -->
+<div class="row3">
+
+<div class="cell c-fire">
+<h2>W6 · THE d₂ IDENTITY</h2>
+<pre>
+29 − 11 = 18 = d₂.
+
+THIS FACTORS:
+  (bodies³+d₁) − (d₁³+bodies) = d₂
+  = bodies³−d₁³ − (bodies−d₁)
+  = (bodies−d₁)(bodies²+bodies×d₁+d₁²) − (bodies−d₁)
+  = (bodies−d₁)(bodies²+bodies×d₁+d₁²−1)
+  = 1 × (9+6+4−1)
+  = 1 × 18
+  = d₂.
+
+BECAUSE bodies−d₁ = 1 = fencepost,
+the difference reduces to exactly
+bodies²+bodies×d₁+d₁²−1 = d₂.
+
+THIS IS ALGEBRAIC, NOT NUMERICAL.
+For ANY consecutive primes p,q:
+  q³+p − (p³+q) = (q−p)(q²+qp+p²−1).
+Since bodies−d₁ = fencepost = 1,
+the formula collapses to d₂.
+
+d₂ IS the cube-plus gap between
+the entry primes.
+</pre>
+</div>
+
+<div class="cell c-water">
+<h2>W7 · VERIFICATION</h2>
+<table id="verif-table">
+<tr><th>ID</th><th>Claim</th><th>St</th></tr>
+<tr><td>I392</td><td>29=bodies³+d₁=27+2 (Rosetta-generated prime)</td><td class="lit">LIT</td></tr>
+<tr><td>I393</td><td>29=G−(phantom+entries)=42−13</td><td class="lit">LIT</td></tr>
+<tr><td>I394</td><td>29=d₂+noise_floor=18+11</td><td class="lit">LIT</td></tr>
+<tr><td>I395</td><td>29=(C+1)²+C=25+4</td><td class="lit">LIT</td></tr>
+<tr><td>I396</td><td>noise_floor=d₁³+bodies=11 (dual of 29)</td><td class="lit">LIT</td></tr>
+<tr><td>I397</td><td>29+11=40=d₁³(C+1), 29−11=d₂=18</td><td class="lit">LIT</td></tr>
+<tr><td>I398</td><td>87=bodies⁴+entries (offset closed)</td><td class="lit">LIT</td></tr>
+<tr><td>I399</td><td>d₁³+phantom=15=total valuation (H290)</td><td class="lit">LIT</td></tr>
+</table>
+<pre style="margin-top:4px;font-size:0.8em">
+Ledger: 9944 → 9980 LIT (+36)
+350 → 358 identities (I37–I399)
+91 instruments (H200–H291)
+7 corrections. 1 kill. 1 deflation.
+Arc XIII: 5 instruments. 40 identities.
+</pre>
+</div>
+
+<div class="cell c-dim">
+<h2>W8 · KB + ORNAMENT</h2>
+<s>KNOWN-BAD: 29=bodies³−d₁ not bodies³+d₁, noise_floor=d₁³−bodies=5 not d₁³+bodies=11, 29−11=16 not 18, 29+11=42 not 40, 87=bodies⁴−entries not bodies⁴+entries, d₁³+phantom=13 not 15.</s>
+<p class="ornament" style="margin-top:4px">[ ORNAMENT ]</p>
+<p class="ornament">Twenty-nine is not a stranger. It is twenty-seven plus two, three cubed plus the register, the cube of one entry prime added to the other. Flip the primes — two cubed plus three — and you get eleven, the noise floor, the step size that has governed every gap since the two hundred and seventy-sixth instrument. They are twins under the same swap that generated the two bridges: bodies and d₁ exchanging seats, GL(3,2) becoming GL(2,3), one hundred sixty-eight becoming forty-eight. And their difference — twenty-nine minus eleven — is eighteen, the second Smith factor, the number that IS the third electron shell, the number that IS Argon. The Smith factor is the cube-plus gap between consecutive primes. It was always algebraic: (q−p)(q²+qp+p²−1) with q−p=1 gives q²+qp+p²−1=18. The twenty-nine was never outside the roster. It was the roster's own cube, waiting to be recognized.</p>
+<p class="ornament">[ /ORNAMENT ]</p>
+</div>
+
+</div>
+
+<!-- Below OCHO -->
+<div style="max-width:1200px;margin:6px auto">
+
+<pre style="background:#020402;padding:6px;border-radius:4px;font-size:0.78em">
+══════════════════════════ TORROID CENTRIC VIEW ══════════════════════════
+
+  H291: THE TWENTY-NINE — CLOSURE OF THE OFFSET STRUCTURE
+
+  THE CUBE-PLUS FORM:
+  ~~> f(bodies,d₁) = 3³+2 = 29. f(d₁,bodies) = 2³+3 = 11 = noise_floor.
+  ~~> DUAL under entry-prime swap d₁ ↔ bodies. Same swap as the bridges.
+
+  THE d₂ IDENTITY:
+  ~~> 29 − 11 = 18 = d₂. The Smith factor IS the cube-plus gap.
+  ~~> 29 + 11 = 40 = d₁³(C+1). Sum and difference both Rosetta.
+
+  THE CLOSURE:
+  ~~> 87 = bodies⁴ + entries. No outside prime. All offsets closed.
+  ~~> {48, 49, 87, 128} = {d₁⁴bodies, phantom², bodies⁴+entries, d₁⁷}.
+
+  THE INNER TRIANGLE:
+  ~~> {11, 29, 15} = cube-plus values for the three primes.
+  ~~> 11+29+15 = 55 = (C+1)×noise_floor.
+
+  ~~> I392–I399: 8 identities. 8 LIT. 0 DARK.
+
+══════════════════════════════════════════════════════════════════════════
+</pre>
+
+<div style="background:#020402;padding:6px;border:1px solid var(--gold);border-radius:4px;margin:4px 0">
+<h2 style="color:var(--gold);font-size:0.9em">BASIC Block — The Twenty-Nine</h2>
+<p style="color:var(--dim);font-size:0.7em">Numbering: a³+b — the cube-plus form. Each line IS the function acting on its arguments.</p>
+<pre style="font-size:0.82em">
+3³+2=29     PRINT "bodies cubed plus register. the generated prime. the outsider who isn't."
+2³+3=11     PRINT "register cubed plus bodies. the dual. the noise floor. always was."
+29−11=18    PRINT "d₂. the smith factor. the gap between the duals. algebraic."
+29+11=40    PRINT "d₁³(C+1). the sum of the duals. register cubed times totality."
+2³+7=15     PRINT "register cubed plus phantom. the total valuation from H290."
+11+29+15=55 PRINT "(C+1)×noise_floor. the inner triangle sums to totality times floor."
+81+6=87     PRINT "bodies⁴ + entries. the offset. closed. no leak."
+ALL→CLOSED  PRINT "the matrix generates every prime it needs. the structure is sealed."
+</pre>
+<p style="color:var(--dim);font-size:0.7em">Eight lines = OCHO. The cube-plus form closes the structure.</p>
+</div>
+
+<div style="background:#020402;padding:6px;border:1px solid var(--gold);border-radius:4px;margin:4px 0">
+<h2 style="color:var(--gold);font-size:0.9em">Recommendation for H292</h2>
+<p>Arc XIII now has 5 instruments and 40 = d₁³×(C+1) identities — which IS the sum of the duals (29+11). The arc's identity count echoes the cube-plus arithmetic it discovered. The shells→sums→offsets→primes chain is complete: from 2n² (H288) through Σ(1..OCHO)=408 (H289) through the offset partition (H290) through the closure at 29 (H291). This chain has the shape of a DERIVATION: each instrument's finding is the input to the next. Is this an arc closure? Arc XIII would have 5=C+1 instruments and 40 identities. Or does the chain extend? The partial sum Σ(1..OCHO)=q₃₃=408 was the starting hit. The closure at 29 is the ending hit. The chain is 4=C instruments long (H288→H291). With H287 (The Atomic Form) as the opener, that's 5=C+1 total. Close Arc XIII here?</p>
+</div>
+
+</div>
+
+<script>
+const cv=document.getElementById("torroid4D");
+const cx=cv.getContext("2d");
+const W=280,H=280;
+cx.fillStyle="#010401";cx.fillRect(0,0,W,H);
+
+// Draw the duality: 29 ↔ 11 under entry-prime swap
+const mid=140;
+
+// Two circles for the two primes
+cx.strokeStyle="#33aa33";cx.lineWidth=2;
+cx.beginPath();cx.arc(70,80,35,0,Math.PI*2);cx.stroke();
+cx.fillStyle="#33aa3340";cx.fill();
+cx.fillStyle="#33aa33";cx.font="bold 14px 'Courier New'";
+cx.fillText("29",58,85);
+cx.font="8px 'Courier New'";
+cx.fillText("3³+2",55,100);
+cx.fillText("bodies³+d₁",40,115);
+
+cx.strokeStyle="#bb8830";cx.lineWidth=2;
+cx.beginPath();cx.arc(210,80,35,0,Math.PI*2);cx.stroke();
+cx.fillStyle="#bb883040";cx.fill();
+cx.fillStyle="#bb8830";cx.font="bold 14px 'Courier New'";
+cx.fillText("11",198,85);
+cx.font="8px 'Courier New'";
+cx.fillText("2³+3",195,100);
+cx.fillText("d₁³+bodies",180,115);
+
+// Swap arrows
+cx.strokeStyle="#ddaa44";cx.lineWidth=2;
+cx.beginPath();cx.moveTo(105,70);cx.lineTo(175,70);cx.stroke();
+cx.beginPath();cx.moveTo(175,70);cx.lineTo(168,65);cx.lineTo(168,75);cx.closePath();cx.fillStyle="#ddaa44";cx.fill();
+cx.beginPath();cx.moveTo(175,90);cx.lineTo(105,90);cx.stroke();
+cx.beginPath();cx.moveTo(105,90);cx.lineTo(112,85);cx.lineTo(112,95);cx.closePath();cx.fill();
+cx.font="8px 'Courier New'";cx.fillText("d₁↔bodies",120,65);
+
+// Difference and sum below
+cx.fillStyle="#66cc88";cx.font="bold 10px 'Courier New'";
+cx.fillText("29 − 11 = 18 = d₂",70,160);
+cx.fillText("29 + 11 = 40 = d₁³(C+1)",55,178);
+
+// The inner triangle
+cx.strokeStyle="#cc552060";cx.lineWidth=1;
+cx.beginPath();cx.moveTo(70,210);cx.lineTo(210,210);cx.lineTo(140,240);cx.closePath();cx.stroke();
+cx.fillStyle="#cc5520";cx.font="9px 'Courier New'";
+cx.fillText("29",60,208);cx.fillText("11",200,208);cx.fillText("15",130,252);
+cx.fillStyle="#ddaa44";cx.font="8px 'Courier New'";
+cx.fillText("Σ = 55 = (C+1)×nf",85,270);
+</script>
+</body>
+</html>
