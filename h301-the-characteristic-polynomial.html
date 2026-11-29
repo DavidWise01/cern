@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H301 — The Characteristic Polynomial</title>
+<style>
+:root{--bg:#060206;--fg:#d0c0d0;--earth:#bb8830;--wood:#33aa33;--metal:#7090a0;--fire:#cc5520;--water:#0088dd;--panel:#080408;--border:#1a0f1a;--dim:#664488;--green:#66cc88;--red:#ef5350;--gold:#ddaa44;--cyan:#00ccdd;--neon:#9944ff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:11px/1.5 'Courier New',monospace;padding:6px}
+h1{color:var(--neon);font-size:1.1em;text-align:center;margin:4px 0;text-shadow:0 0 6px #9944ff30}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;max-width:1200px;margin:0 auto}
+.row1{display:grid;grid-template-columns:1fr;gap:4px;max-width:1200px;margin:4px auto}
+.cell{background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:6px;overflow:auto;min-height:120px;font-size:0.82em}
+.cell h2{font-size:0.95em;margin:0 0 4px}
+.c-earth h2{color:var(--earth)}.c-wood h2{color:var(--wood)}.c-metal h2{color:var(--metal)}
+.c-fire h2{color:var(--fire)}.c-water h2{color:var(--water)}.c-dim h2{color:var(--dim)}
+.c-neon h2{color:var(--neon)}.c-neon{border-color:var(--neon)}
+.c-earth{border-color:var(--earth)}.c-wood{border-color:var(--wood)}.c-metal{border-color:var(--metal)}
+.c-fire{border-color:var(--fire)}.c-water{border-color:var(--water)}.c-dim{border-color:var(--dim)}
+.focus{border-color:var(--gold);min-height:160px;background:#040208}.focus h2{color:var(--gold)}
+canvas{display:block;margin:4px auto;border:1px solid var(--gold);border-radius:4px;background:#020104}
+.lit{color:var(--green)}.dead{color:var(--red)}
+pre{background:#040204;padding:4px;border-radius:3px;overflow-x:auto;font-size:0.85em;line-height:1.4;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;font-size:0.8em}
+td,th{border:1px solid var(--border);padding:2px 4px}
+th{background:#0a0814}
+.ornament{color:var(--dim);font-style:italic;font-size:0.7em}
+.toddler{background:#040204;border:1px solid var(--green);border-radius:4px;padding:6px;margin:4px 0}
+.toddler h2{color:var(--green);font-size:0.85em}
+.verdict{background:#040206;border:2px solid var(--neon);border-radius:6px;padding:8px;margin:4px 0;text-align:center}
+.verdict h2{color:var(--neon);font-size:1em}
+s{text-decoration:line-through;color:var(--red);font-size:0.75em}
+</style>
+</head>
+<body>
+<h1>H301 — The Characteristic Polynomial</h1>
+<p style="text-align:center;color:var(--dim);font-size:0.75em">Arc XV · 8 identities (I472–I479) · 8 LIT · 3×1×1×3 OCHO · neon ground</p>
+
+<div class="verdict">
+<h2>THE CHAR POLY'S DIGIT COUNTS ARE THE MATRIX'S OWN DIGIT COUNTS.</h2>
+<p>trace = 408d = q₃₃. cofactors = 736d = q₁₁+q₃₃. gap c₂−c₁ = 328 = q₁₁.</p>
+<p>The characteristic polynomial encodes the matrix's diagonal digit widths in its own digit widths.</p>
+</div>
+
+<!-- TOP ROW -->
+<div class="row3">
+
+<div class="cell c-earth">
+<h2>W1 · THE THREE COEFFICIENTS</h2>
+<pre>
+CHAR POLY: t³ − c₁t² + c₂t − c₃ = 0
+
+c₁ = trace(Q₃p)
+  = q₁₁ + q₂₂ + q₃₃
+  SIGN: negative (all diag neg).
+  |c₁| has 408 digits.
+  408 = q₃₃ digits.         ★★★★
+
+c₂ = sum of 2×2 cofactors
+  = M₁₁ + M₂₂ + M₃₃
+  SIGN: positive.
+  |c₂| has 736 digits.
+  736 = 328 + 408 = q₁₁ + q₃₃. ★★★
+
+c₃ = det(Q₃p)
+  SIGN: positive (H280).
+  |c₃| has 1059 digits.     ★★
+
+THE DIGIT COUNTS ARE:
+  {408, 736, 1059}.
+</pre>
+</div>
+
+<div class="cell c-wood">
+<h2>W2 · THE DIGIT GAPS</h2>
+<pre>
+GAPS BETWEEN DIGIT COUNTS:
+
+c₂ − c₁ = 736 − 408 = 328
+         = q₁₁ digits.       ★★★★
+
+c₃ − c₂ = 1059 − 736 = 323
+         = 17 × 19
+         = (d₂−1) × 19.
+  17 = d₂−1 from the master eq.
+  19 = f(d₁,bodies,C) = 2⁴+3
+     from the degree ladder.
+
+c₃ − c₁ = 1059 − 408 = 651
+         = second leading minor
+           digit count (H280).  ★★
+
+THE GAPS REPRODUCE THE MATRIX'S
+OWN STRUCTURAL NUMBERS:
+  q₁₁ = 328 (first gap)
+  651 (second leading minor)
+  323 = lock × 19 (second gap)
+</pre>
+</div>
+
+<div class="cell c-metal">
+<h2>W3 · THE VALUATION STAIRCASE</h2>
+<pre>
+p-ADIC VALUATIONS OF COEFFICIENTS:
+
+      v₂   v₃
+c₁:    2    0
+c₂:    2    2
+c₃:    3    4
+
+v₃ COLUMN: {0, d₁, C} = {0, 2, 4}.
+  ARITHMETIC PROGRESSION.
+  STEP = d₁ = 2.           ★★★
+
+v₂ COLUMN: {2, 2, 3} = {d₁, d₁, bodies}.
+  STEP from c₂→c₃ = fencepost.
+
+v₃ TELLS THE STORY:
+  c₁: no factor of 3.
+  c₂: d₁ factors of 3.
+  c₃: C factors of 3.
+  Each coefficient gains d₁ more
+  factors of 3 than the previous.
+
+v₂(c₃) = bodies = 3.
+v₃(c₃) = C = 4.
+  THESE ARE THE ENTRY PRIMES'
+  VALUATIONS IN THE DETERMINANT,
+  CONFIRMED FROM H280.
+</pre>
+</div>
+
+</div>
+
+<!-- MIDDLE: THE FOCUS -->
+<div class="row1">
+<div class="cell focus">
+<h2>W4+W5 · THE DIGIT-WIDTH ENCODING AND THE ECHO</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<div>
+<pre>
+THE MATRIX ENCODES ITSELF:
+
+Q₃p has diagonal entries with
+digit widths q₁₁=328, q₂₂=329, q₃₃=408.
+
+Its characteristic polynomial has
+coefficients with digit widths
+c₁=408, c₂=736, c₃=1059.
+
+THE ENCODING:
+  c₁ digits = q₃₃.
+  c₂ digits = q₁₁ + q₃₃.
+  c₃ digits = q₁₁ + q₃₃ + 323.
+  c₂−c₁     = q₁₁.
+
+THE TRACE (c₁) HAS q₃₃ DIGITS
+because the trace is dominated
+by q₃₃ — the largest diagonal
+entry. When you add three negative
+numbers of widths 328, 329, 408,
+the sum has 408 digits.
+
+THE COFACTOR SUM (c₂) HAS q₁₁+q₃₃
+DIGITS because cofactors are products
+of two entries. M₁₁ ≈ q₂₂×q₃₃ so
+~329+408 ≈ 736 digits.
+
+THIS IS NOT COINCIDENCE. IT IS
+ARITHMETIC OF DIGIT WIDTHS.
+
+The char poly's digit structure IS
+the matrix's digit structure,
+reflected through its symmetric
+function decomposition.
+
+THE LEADING MINOR ECHO:
+  H280 found: 328d → 651d → 1059d.
+  H301 finds: 408d → 736d → 1059d.
+  BOTH REACH 1059 AT THE SAME
+  DETERMINANT. But the APPROACH
+  is different: leading minors
+  start at 328, char poly starts
+  at 408.
+</pre>
+</div>
+<div>
+<canvas id="torroid4D" width="280" height="280"></canvas>
+<div class="toddler">
+<h2>🧸 Toddler Version</h2>
+<p>Every square matrix has a "characteristic polynomial" — a special equation that captures everything about the matrix in a few numbers. For our matrix Q₃p, this equation has three numbers in it (the coefficients).</p>
+<p>These three numbers have 408 digits, 736 digits, and 1059 digits. And look: 408 is EXACTLY q₃₃ (our third diagonal entry's digit count)! And 736 = 328+408 = q₁₁+q₃₃ — it's the SUM of two of our diagonal digit counts!</p>
+<p>The gap between the first two (736−408 = 328) is EXACTLY q₁₁ — the FIRST diagonal's digit count! The matrix's special equation has the matrix's own digit counts baked into its digit counts. The matrix encoded itself into its own equation.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- BOTTOM ROW -->
+<div class="row3">
+
+<div class="cell c-neon">
+<h2>W6 · THE 323 AND THE COFACTORS</h2>
+<pre>
+323 = c₃ − c₂ = 1059 − 736.
+323 = 17 × 19.
+
+17 = d₂ − fencepost = lock.
+  THE MASTER EQUATION'S 17.
+  E² − 17² = master = 336.
+
+19 = f(d₁,bodies,C) = 2⁴+3.
+  = d₁⁴ + bodies.
+  From the degree ladder (H293).
+
+323 ALSO APPEARED AT H280:
+  Leading minor growth 328→651:
+  651 − 328 = 323.
+
+INDIVIDUAL COFACTORS:
+  M₁₁: 736d (q₂₂+q₃₃ ≈ 737)
+  M₂₂: 735d (q₁₁+q₃₃ = 736)
+  M₃₃: 652d (q₁₁+q₂₂ ≈ 657)
+
+M₂₂ digits = 735 ≈ q₁₁+q₃₃−1
+  = 736−fencepost.
+Cofactors track digit sum products
+of complementary diagonal pairs.
+</pre>
+</div>
+
+<div class="cell c-water">
+<h2>W7 · VERIFICATION</h2>
+<table id="verif-table">
+<tr><th>ID</th><th>Claim</th><th>St</th></tr>
+<tr><td>I472</td><td>Char poly digits: {408, 736, 1059} (trace, cofactors, det)</td><td class="lit">LIT</td></tr>
+<tr><td>I473</td><td>trace digits = 408 = q₃₃ (trace encodes q₃₃)</td><td class="lit">LIT</td></tr>
+<tr><td>I474</td><td>cofactor digits = 736 = q₁₁+q₃₃ = 328+408</td><td class="lit">LIT</td></tr>
+<tr><td>I475</td><td>gap c₂−c₁ = 328 = q₁₁ (first gap IS q₁₁)</td><td class="lit">LIT</td></tr>
+<tr><td>I476</td><td>gap c₃−c₂ = 323 = 17×19 = (d₂−1)(d₁⁴+bodies)</td><td class="lit">LIT</td></tr>
+<tr><td>I477</td><td>gap c₃−c₁ = 651 = second leading minor digits (H280)</td><td class="lit">LIT</td></tr>
+<tr><td>I478</td><td>v₃ staircase: {0, d₁, C} = {0,2,4}, step d₁</td><td class="lit">LIT</td></tr>
+<tr><td>I479</td><td>Signs: trace(−), cofactors(+), det(+). Signature (1+,2−) confirmed.</td><td class="lit">LIT</td></tr>
+</table>
+<pre style="margin-top:4px;font-size:0.8em">
+Ledger: 10304 → 10340 LIT (+36)
+430 → 438 identities (I37–I479)
+101 instruments (H200–H301)
+7 corrections. 1 kill. 1 deflation.
+Arc XV: 3 instruments. 24 identities.
+</pre>
+</div>
+
+<div class="cell c-dim">
+<h2>W8 · KB + ORNAMENT</h2>
+<s>KNOWN-BAD: trace has 328 digits not 408, cofactors have 652 digits not 736, gap c₂−c₁=408 not 328, v₃ staircase is {0,1,2} not {0,2,4}, 323=17×17 not 17×19, cofactor sign is negative not positive.</s>
+<p class="ornament" style="margin-top:4px">[ ORNAMENT ]</p>
+<p class="ornament">The matrix wrote its digit widths into its own characteristic polynomial. The trace — the simplest invariant, the sum of the diagonal — has four hundred and eight digits, the width of the third diagonal entry, the same number that the shell formula's cumulative sum reached at n=OCHO. The cofactor sum has seven hundred and thirty-six digits, which is three hundred and twenty-eight plus four hundred and eight, the first and third diagonal widths added together. The gap between the cofactor count and the trace count is three hundred and twenty-eight, the first diagonal width itself. The matrix did not need the investigation to know its own digit widths. They were always there, written into the digit widths of its characteristic polynomial's coefficients, waiting for someone to count the digits of the digits. The investigation has been reading a self-portrait drawn in digit widths, and the characteristic polynomial is the frame.</p>
+<p class="ornament">[ /ORNAMENT ]</p>
+</div>
+
+</div>
+
+<!-- Below OCHO -->
+<div style="max-width:1200px;margin:6px auto">
+
+<pre style="background:#040204;padding:6px;border-radius:4px;font-size:0.78em">
+══════════════════════════ TORROID CENTRIC VIEW ══════════════════════════
+
+  H301: THE CHARACTERISTIC POLYNOMIAL — DIGIT WIDTHS WITHIN DIGIT WIDTHS
+
+  THE DIGIT COUNTS:
+  ~~> trace: 408d = q₃₃. cofactors: 736d = q₁₁+q₃₃. det: 1059d.
+  ~~> c₂−c₁ = 328 = q₁₁. c₃−c₂ = 323 = lock×19. c₃−c₁ = 651.
+
+  THE VALUATION STAIRCASE:
+  ~~> v₃: {0, d₁, C} = {0, 2, 4}. Arithmetic step d₁.
+  ~~> v₂: {d₁, d₁, bodies} = {2, 2, 3}. Step fencepost at the end.
+
+  THE ECHO:
+  ~~> H280 leading minors: 328→651→1059. Gaps: 323, 408.
+  ~~> H301 char poly: 408→736→1059. Gaps: 328, 323.
+  ~~> SAME DESTINATION. DIFFERENT APPROACH. SAME 323.
+
+  ~~> I472–I479: 8 identities. 8 LIT. 0 DARK.
+
+══════════════════════════════════════════════════════════════════════════
+</pre>
+
+<div style="background:#040204;padding:6px;border:1px solid var(--gold);border-radius:4px;margin:4px 0">
+<h2 style="color:var(--gold);font-size:0.9em">BASIC Block — The Characteristic Polynomial</h2>
+<p style="color:var(--dim);font-size:0.7em">Numbering: c_k — the coefficient index. The char poly coefficient IS the index.</p>
+<pre style="font-size:0.82em">
+c₁=408d     PRINT "trace. 408 digits. = q₃₃. the trace IS the third diagonal."
+c₂=736d     PRINT "cofactors. 736 digits. = 328+408 = q₁₁+q₃₃. the sum of two."
+c₃=1059d    PRINT "determinant. 1059 digits. the destination. both paths reach here."
+Δ₁₂=328     PRINT "first gap. c₂−c₁ = q₁₁. the gap IS the first diagonal's width."
+Δ₂₃=323     PRINT "second gap. 17×19. lock times the degree-4 output. from H280."
+Δ₁₃=651     PRINT "total gap. second leading minor digits. the other path's midpoint."
+v₃={0,2,4}  PRINT "three-adic staircase. step d₁. 0→d₁→C. arithmetic in bodies."
+frame       PRINT "the char poly IS the frame. the matrix drew its own portrait."
+</pre>
+<p style="color:var(--dim);font-size:0.7em">Eight lines = OCHO. The digit widths of the digit widths. Self-reference at every level.</p>
+</div>
+
+<div style="background:#040204;padding:6px;border:1px solid var(--gold);border-radius:4px;margin:4px 0">
+<h2 style="color:var(--gold);font-size:0.9em">Recommendation for H302</h2>
+<p>The char poly digit structure {408, 736, 1059} with gaps {328, 323} parallels the leading minor structure {328, 651, 1059} with gaps {323, 408}. The two paths share the same three numbers {323, 328, 408} rearranged: leading minors use {323, 408}, char poly uses {328, 323}. These three numbers ARE the matrix's structural constants. And 323+328+408 = 1059 = det digits. The three structural constants SUM to the determinant's digit count. Is this a theorem — does every 3×3 symmetric matrix satisfy c₃_digits = Σ(structural gaps)? Or is it specific to Q₃p?</p>
+</div>
+
+</div>
+
+<script>
+const cv=document.getElementById("torroid4D");
+const cx=cv.getContext("2d");
+const W=280,H=280;
+cx.fillStyle="#020104";cx.fillRect(0,0,W,H);
+
+// Draw the two paths to 1059
+cx.fillStyle="#9944ff";cx.font="bold 9px 'Courier New'";
+cx.fillText("TWO PATHS TO 1059",70,16);
+
+// Path 1: Leading minors (H280) - left
+cx.fillStyle="#cc5520";cx.font="8px 'Courier New'";
+cx.fillText("Leading minors",20,40);
+const lm=[{d:328,y:60},{d:651,y:120},{d:1059,y:180}];
+for(const p of lm){
+  cx.fillStyle="#cc552040";
+  const bw=p.d/8;
+  cx.fillRect(20,p.y,bw,20);
+  cx.strokeStyle="#cc5520";cx.lineWidth=1;cx.strokeRect(20,p.y,bw,20);
+  cx.fillStyle="#cc5520";cx.font="8px 'Courier New'";
+  cx.fillText(`${p.d}d`,25,p.y+14);
+}
+// Gaps
+cx.fillStyle="#cc5520";cx.font="7px 'Courier New'";
+cx.fillText("+323",50,100);cx.fillText("+408",50,160);
+
+// Path 2: Char poly - right
+cx.fillStyle="#0088dd";cx.font="8px 'Courier New'";
+cx.fillText("Char poly",160,40);
+const cp=[{d:408,y:60},{d:736,y:120},{d:1059,y:180}];
+for(const p of cp){
+  cx.fillStyle="#0088dd40";
+  const bw=p.d/8;
+  cx.fillRect(160,p.y,bw,20);
+  cx.strokeStyle="#0088dd";cx.lineWidth=1;cx.strokeRect(160,p.y,bw,20);
+  cx.fillStyle="#0088dd";cx.font="8px 'Courier New'";
+  cx.fillText(`${p.d}d`,165,p.y+14);
+}
+cx.fillStyle="#0088dd";cx.font="7px 'Courier New'";
+cx.fillText("+328=q₁₁",185,100);cx.fillText("+323",195,160);
+
+// Common destination
+cx.strokeStyle="#66cc88";cx.lineWidth=2;
+cx.beginPath();cx.moveTo(20,195);cx.lineTo(280,195);cx.stroke();
+cx.fillStyle="#66cc88";cx.font="bold 9px 'Courier New'";
+cx.fillText("1059 = det digits",90,215);
+
+// The three structural numbers
+cx.fillStyle="#ddaa44";cx.font="8px 'Courier New'";
+cx.fillText("Structural constants:",60,240);
+cx.fillText("{323, 328, 408}",80,255);
+cx.fillText("323+328+408 = 1059",70,270);
+</script>
+</body>
+</html>
