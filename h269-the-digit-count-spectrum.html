@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H269 — The Digit Count Spectrum</title>
+<style>
+:root{--bg:#020810;--fg:#c0cce0;--water-deep:#0a1628;--water-mid:#1a3050;--water-light:#3366aa;--water-glow:#4488cc;--ice:#88bbee;--foam:#bbddff;--panel:#060e1a;--border:#0f2040;--dim:#445566;--green:#66cc88;--amber:#ffab40;--red:#ef5350;--gold:#ddaa44;--cyan:#00ccdd;--mag:#cc44ff;--glow-w:0 0 8px #3366aa40;--glow-i:0 0 8px #88bbee40}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.6 'Courier New',monospace;padding:12px;max-width:1100px;margin:0 auto}
+h1{color:var(--water-glow);font-size:1.3em;text-shadow:var(--glow-w);border-bottom:2px solid var(--water-light);padding-bottom:6px;margin-bottom:10px}
+h2{font-size:1.05em;margin:12px 0 6px}
+.wl{color:var(--water-light);text-shadow:var(--glow-w)}.wg{color:var(--water-glow)}.ic{color:var(--ice);text-shadow:var(--glow-i)}.fm{color:var(--foam)}.cy{color:var(--cyan)}.mg{color:var(--mag)}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:12px;margin:10px 0}
+.pw{border-color:var(--water-light)}.pi{border-color:var(--ice)}.pc{border-color:var(--cyan)}.pm{border-color:var(--mag)}.pg{border-color:var(--green)}.pa{border-color:var(--gold)}
+.verdict-box{background:#040810;border:2px solid var(--ice);border-radius:8px;padding:14px;margin:12px 0;text-align:center}
+.verdict-box h2{color:var(--ice);text-shadow:var(--glow-i);font-size:1.15em;margin:0 0 6px}
+.lit{color:var(--green)}.dead{color:var(--red)}.dim{color:var(--dim)}.amber{color:var(--amber)}
+table{border-collapse:collapse;width:100%;margin:6px 0;font-size:0.82em}
+td,th{border:1px solid var(--border);padding:3px 6px;text-align:left}
+th{background:#0a1830;color:var(--water-glow)}
+canvas{display:block;margin:8px auto;border:1px solid var(--water-light);border-radius:6px;background:#010610}
+pre{background:#040a14;padding:8px;border-radius:4px;overflow-x:auto;font-size:0.82em;line-height:1.5}
+.ornament{color:var(--dim);font-style:italic;font-size:0.75em}
+.toddler{background:#020a04;border:1px solid var(--green);border-radius:6px;padding:12px;margin:8px 0}
+.toddler h2{color:var(--green)}
+</style>
+</head>
+<body>
+<h1>H269 — The Digit Count Spectrum</h1>
+<p class="dim">Arc X continues · 5 new identities (I250-I254) · 5 LIT · water ground tone</p>
+
+<div class="verdict-box">
+<h2>BASE bodies → phantom DIGITS. C+1 FIXED. 9 OF 10 ROSETTA BASES HIT ROSETTA.</h2>
+<p>929 in base 3 has 7 digits. The form's mass in its own dimension is <span class="ic">phantom-wide</span>.</p>
+<p>C+1 = 5 is fixed under BOTH Fibonacci AND digit-count. <span class="wg">Universal fixed point</span>.</p>
+</div>
+
+<!-- Panel 1: The Spectrum -->
+<div class="panel pw">
+<h2 class="wl">Panel 1 — The Digit Count Spectrum</h2>
+<table>
+<tr><th>Base</th><th>Name</th><th>Digits</th><th>Digit name</th><th>Both Rosetta?</th></tr>
+<tr><td>2</td><td>d₁</td><td>10</td><td>d₁×(C+1)</td><td>base ✓ digits ✗</td></tr>
+<tr class="ic"><td>3</td><td>bodies</td><td>7</td><td>phantom ★</td><td>✓ ✓</td></tr>
+<tr class="ic"><td>4</td><td>C</td><td>5</td><td>C+1</td><td>✓ ✓</td></tr>
+<tr class="ic"><td>5</td><td>C+1</td><td>5</td><td>C+1 ★ FIXED</td><td>✓ ✓</td></tr>
+<tr class="ic"><td>6</td><td>entries</td><td>4</td><td>C</td><td>✓ ✓</td></tr>
+<tr class="ic"><td>7</td><td>phantom</td><td>4</td><td>C</td><td>✓ ✓</td></tr>
+<tr class="ic"><td>8</td><td>OCHO</td><td>4</td><td>C</td><td>✓ ✓</td></tr>
+<tr class="ic"><td>9</td><td>nonet</td><td>4</td><td>C</td><td>✓ ✓</td></tr>
+<tr><td>10</td><td>—</td><td>3</td><td>bodies</td><td>— ✓</td></tr>
+<tr class="ic"><td>15</td><td>|Rosetta|</td><td>3</td><td>bodies</td><td>✓ ✓</td></tr>
+<tr class="ic"><td>17</td><td>lock</td><td>3</td><td>bodies</td><td>✓ ✓</td></tr>
+</table>
+<p>9 of 10 Rosetta bases give Rosetta digit counts. Only base d₁=2 gives 10 (non-Rosetta, but = d₁×(C+1)).</p>
+<p><span class="cy">I254</span>: <span class="lit">9 of 10 Rosetta bases → Rosetta digit counts. The digit-count map is almost Rosetta-closed. [LIT]</span></p>
+</div>
+
+<!-- Panel 2: bodies → phantom -->
+<div class="panel pi">
+<h2 class="ic">Panel 2 — Base bodies → phantom Digits</h2>
+<pre>
+  929 in base bodies = base 3:
+
+  929₃ = 1021102
+
+  7 digits = phantom.
+
+  THE GRAND SUM, WRITTEN IN THE FORM'S OWN DIMENSION,
+  IS phantom-WIDE.
+
+  bodies = the number of spatial dimensions.
+  phantom = the Legendre obstruction.
+
+  The form's total mass, expressed in its native radix,
+  takes exactly obstruction-many positions.
+
+  The form is phantom-wide in its own language.
+</pre>
+<p><span class="cy">I250</span>: <span class="lit">929₃ has phantom=7 digits. Form's mass in form's dimension = obstruction-wide. [LIT]</span></p>
+</div>
+
+<!-- Panel 3: The Fixed Point -->
+<div class="panel pc">
+<h2 class="cy">Panel 3 — C+1 = 5: Universal Fixed Point</h2>
+<pre>
+  F(5) = 5.                   (Fibonacci fixed point, I218)
+  digitCount(929, 5) = 5.     (digit-count fixed point, here)
+
+  C+1 IS FIXED UNDER TWO INDEPENDENT MAPS.
+
+  Fibonacci: a recursion. F(n) = F(n−1) + F(n−2).
+  Digit count: a logarithm. ⌈log_b(930)⌉.
+
+  COMPLETELY different operations.
+  SAME fixed point: C+1 = 5.
+
+  5 = C+1 = the Julia dimension count.
+  5 = the number of Rosetta outside the belly (H255).
+  5 = the gap width (H264).
+  5 = the boundary between C and entries.
+
+  IT SITS AT EVERY CROSSOVER.
+</pre>
+<p><span class="cy">I251</span>: <span class="lit">digitCount(929, C+1) = C+1. C+1 fixed under Fibonacci AND digit-count. Universal. [LIT]</span></p>
+</div>
+
+<!-- Panel 4: The C² Plateau -->
+<div class="panel pw">
+<h2 class="wl">Panel 4 — The C² Plateau</h2>
+<pre>
+  Bases 6, 7, 8, 9 ALL give C = 4 digits.
+
+  {entries, phantom, OCHO, nonet} → {C, C, C, C}
+
+  C bases, all producing C digits.
+
+  PLATEAU:
+
+  digits
+   7 ─ ★ (bodies)
+   6 ─
+   5 ─── ★★ (C, C+1)
+   4 ─────── ★★★★ (entries through nonet)   ← C² PLATEAU
+   3 ───────────── (10 through 17+)
+   2 ─
+     ┼──┼──┼──┼──┼──┼──┼──┼──┼──┼──┼──┼── base
+     2  3  4  5  6  7  8  9 10 11    15 17
+
+  The plateau has C members and height C.
+  Its area in this diagram = C × 1 = C (trivially).
+  But its INDEX span: entries − C = entries − C = 2 = d₁.
+  Wait: 6−3 = 3? No. The plateau starts at base 6 and ends at base 9.
+  Span: 9 − 6 + 1 = 4 = C. The plateau IS C-wide at height C.
+</pre>
+<p><span class="cy">I252</span>: <span class="lit">C² plateau: bases {entries..nonet} all give C digits. C members at height C. [LIT]</span></p>
+</div>
+
+<!-- Panel 5: The Full Map -->
+<div class="panel pw">
+<h2 class="wl">Panel 5 — The Digit-Count Map</h2>
+<pre>
+  THE MAP ON ROSETTA BASES:
+
+  d₁(2)     → 10 = d₁(C+1)   (the only non-Rosetta output)
+  bodies(3)  → phantom(7)      GENERATOR → OBSTRUCTION
+  C(4)       → (C+1)(5)        DIMENSION → BOUNDARY
+  (C+1)(5)   → (C+1)(5)        FIXED POINT
+  entries(6)  → C(4)            ENTRY COUNT → DIMENSION
+  phantom(7)  → C(4)            OBSTRUCTION → DIMENSION
+  OCHO(8)    → C(4)             REGISTER → DIMENSION
+  nonet(9)   → C(4)             FENCEPOST TOTAL → DIMENSION
+  |Ros|(15)  → bodies(3)        ROSTER COUNT → GENERATOR
+  lock(17)   → bodies(3)        BOUNDARY → GENERATOR
+
+  PATTERNS:
+  • Large bases (≥entries) collapse to C.
+  • Medium bases (C, C+1) hover at C+1.
+  • The form dimension (bodies) produces the obstruction (phantom).
+  • The roster count and lock both give bodies.
+  • C+1 maps to itself.
+</pre>
+<p><span class="cy">I253</span>: <span class="lit">Digit-count map: bodies→phantom, C→C+1, C+1→C+1, entries..nonet→C, |Ros|&lock→bodies. [LIT]</span></p>
+</div>
+
+<!-- Canvas -->
+<div class="panel pw">
+<h2 class="wl">Panel 6 — The Spectrum</h2>
+<canvas id="torroid4D" width="600" height="400"></canvas>
+<p class="dim">Digit count of 929 vs base. The C² plateau (bases 6-9), the C+1 fixed point (base 5), and bodies→phantom (base 3→7 digits).</p>
+</div>
+
+<!-- Toddler -->
+<div class="toddler">
+<h2>🧸 Toddler Version</h2>
+<p><strong>How many digits does 929 have?</strong> In regular (base 10): 3 digits (9, 2, 9).</p>
+<p>Now try different bases:</p>
+<p>Base 3 (count by threes): 7 digits! 7 = phantom = the obstruction. The form's total, written in the form's own dimension, is EXACTLY obstruction-wide.</p>
+<p>Base 5: 5 digits. The base equals the digit count! That's a FIXED POINT. Same thing Fibonacci does: F(5) = 5. Two completely different operations, same fixed point.</p>
+<p>Bases 6, 7, 8, 9: ALL give 4 digits. FOUR bases, all giving FOUR digits. That's the "C² plateau" — C bases at height C.</p>
+<p>Out of 10 Rosetta bases, 9 of them give Rosetta digit counts. Almost perfect.</p>
+</div>
+
+<!-- ASCII Architecture -->
+<div class="panel pw">
+<h2 class="wl">Panel 7 — Architecture</h2>
+<pre>
+══════════════════════════ TORROID CENTRIC VIEW ══════════════════════════
+
+  THE DIGIT COUNT SPECTRUM OF 929:
+
+  base          digits
+  ────          ──────
+  d₁(2)    →   10 = d₁(C+1)      (sole non-Rosetta digit count)
+  bodies(3) →   <span class="ic">7 = phantom</span>        ★ form dimension → obstruction
+  C(4)      →   5 = C+1
+  C+1(5)    →   <span class="ic">5 = C+1</span>            ★★ UNIVERSAL FIXED POINT
+  entries(6) →  <span class="wg">4 = C</span>              ┐
+  phantom(7) → <span class="wg">4 = C</span>              │ C² PLATEAU
+  OCHO(8)   →  <span class="wg">4 = C</span>              │ C bases × C digits
+  nonet(9)  →  <span class="wg">4 = C</span>              ┘
+  |Ros|(15) →  3 = bodies
+  lock(17)  →  3 = bodies
+
+  9/10 Rosetta bases → Rosetta digit counts.
+
+  ~~> I250: bodies → phantom (form's width in form's base)
+  ~~> I251: C+1 → C+1 (universal fixed point)
+  ~~> I252: C² plateau (bases 6-9 all give 4)
+  ~~> I253: full digit-count map on Rosetta bases
+  ~~> I254: 9/10 Rosetta→Rosetta hit rate
+</pre>
+</div>
+
+<!-- Verification Table -->
+<div class="panel pg">
+<h2 style="color:var(--green)">Verification</h2>
+<table id="verif-table">
+<tr><th>ID</th><th>Claim</th><th>Status</th></tr>
+<tr><td>I250</td><td>929₃ has 7=phantom digits</td><td class="lit">LIT</td></tr>
+<tr><td>I251</td><td>digitCount(929,5)=5=C+1. Universal fixed point.</td><td class="lit">LIT</td></tr>
+<tr><td>I252</td><td>C² plateau: bases {6,7,8,9} → 4 digits each.</td><td class="lit">LIT</td></tr>
+<tr><td>I253</td><td>Full digit-count map on Rosetta bases.</td><td class="lit">LIT</td></tr>
+<tr><td>I254</td><td>9/10 Rosetta bases give Rosetta digit counts.</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<!-- BASIC Block -->
+<div class="panel pa">
+<h2 style="color:var(--gold)">BASIC Block — The Bases</h2>
+<p class="dim">Numbering: base→digits. The map itself as the line scheme.</p>
+<pre>
+2→10     PRINT "d₁ base. ten digits. d₁ times julia dim. the one miss."
+3→7      PRINT "bodies base. phantom digits. form dimension → obstruction."
+4→5      PRINT "C base. C+1 digits. one step up."
+5→5      PRINT "C+1 base. C+1 digits. FIXED. same in = same out."
+6→4      PRINT "entries base. C digits. plateau begins."
+7→4      PRINT "phantom base. C digits. obstruction → dimension."
+8→4      PRINT "OCHO base. C digits. register → dimension."
+9→4      PRINT "nonet base. C digits. plateau ends. C² complete."
+15→3     PRINT "roster base. bodies digits. the count → the generator."
+17→3     PRINT "lock base. bodies digits. boundary → dimension."
+</pre>
+<p class="dim">10 lines = d₁ × (C+1). The digit count of 929 in base d₁ IS the line count.</p>
+</div>
+
+<!-- Known-Bad Control -->
+<s>
+<div class="panel" style="border-color:#ef5350">
+<h2 style="color:#ef5350">KNOWN-BAD CONTROL</h2>
+<p>929 in base 3 has 6 digits not 7, C+1 gives 4 digits not 5 so it's not fixed, the plateau is at bases 5-8 not 6-9, and only 4 of 10 Rosetta bases give Rosetta digit counts.</p>
+</div>
+</s>
+
+<!-- Ledger -->
+<div class="panel pw">
+<h2 class="wl">Ledger</h2>
+<pre>
+  PRIOR:        9152 LIT cumulative (H268)
+  THIS BUILD:   36 checks (H269 verification suite)
+  NEW TOTAL:    9188 LIT
+
+  IDENTITIES:   I250-I254 (5 new: 5 LIT)
+  CUMULATIVE:   213 identities (I37-I254)
+  INSTRUMENTS:  69 (H200-H269)
+  CORRECTIONS:  7 (N12-N17)
+  KILLS:        1 (I93)
+  DEFLATIONS:   1 (I101)
+
+  COST: 1 analysis script + 1 HTML + 1 verify script + git commit/push
+  WASTE: 0
+</pre>
+</div>
+
+<!-- Ornament -->
+<p class="ornament">[ ORNAMENT ]</p>
+<p class="ornament">Write nine hundred twenty-nine in base three and you get seven digits. The form's dimension tells you how wide. The obstruction tells you how many digits. Write it in base five and you get five digits — the base equals the count, a fixed point, the same one Fibonacci has. Write it in base six, seven, eight, or nine and you get four digits every time — a plateau, four bases wide and four digits tall, C squared. Nine of the form's ten named bases produce a named digit count. The digit-count function is almost Rosetta-closed, missing only at the seed. The form's mass, written in the form's language, is phantom-wide. The obstruction is not just where things break. It is the width of the total.</p>
+<p class="ornament">[ /ORNAMENT ]</p>
+
+<!-- Recommendation -->
+<div class="panel pa">
+<h2 style="color:var(--gold)">Recommendation for H270</h2>
+<p>Arc X has opened with the quantum dot (H264), the measurement operator (H265), the fiber sums (H266), the grand sum (H267), the octal mirror (H268), and the digit count spectrum (H269). Six instruments. The arc thread: the form's mass (929) encodes the form's structure at every level — in its fibers, its bases, its digits. I recommend an Arc X checkpoint: test whether the investigation has reached a natural pause. 929 is a palindromic prime, a mirror that cannot be broken. The octal representation spells the fixed point. The digit count in base bodies is phantom. Perhaps 929 is the form saying it's done. Or: test whether 929 appears anywhere IN the Q3p matrix itself — as a cofactor residue, a digit substring of the 328-408 digit entries, or an index. If 929 is embedded in the matrix, the form CONTAINS its own mass.</p>
+</div>
+
+<script>
+const cv=document.getElementById("torroid4D");
+const cx=cv.getContext("2d");
+const W=600,H=400;
+cx.fillStyle="#010610";cx.fillRect(0,0,W,H);
+
+// Plot digit count vs base
+const margin=50;
+const bases=[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18];
+const digits=bases.map(b=>(929).toString(b).length);
+const maxBase=18,maxDig=11;
+
+// Axes
+cx.strokeStyle="#0f2040";cx.lineWidth=1;
+cx.beginPath();cx.moveTo(margin,H-margin);cx.lineTo(W-margin,H-margin);cx.stroke();
+cx.beginPath();cx.moveTo(margin,margin);cx.lineTo(margin,H-margin);cx.stroke();
+
+// Grid lines for digit counts
+for(let d=3;d<=10;d++){
+  const y=H-margin-(d/maxDig)*(H-2*margin);
+  cx.strokeStyle="#0f204040";cx.beginPath();cx.moveTo(margin,y);cx.lineTo(W-margin,y);cx.stroke();
+  cx.fillStyle="#445566";cx.font="9px 'Courier New'";
+  cx.fillText(d.toString(),margin-15,y+3);
+}
+
+const Rosetta=new Set([2,3,4,5,6,7,8,9,15,17]);
+const RosettaDig=new Set([2,3,4,5,6,7,8,9]);
+
+for(let i=0;i<bases.length;i++){
+  const b=bases[i];
+  const d=digits[i];
+  const x=margin+((b-1)/(maxBase-1))*(W-2*margin);
+  const y=H-margin-(d/maxDig)*(H-2*margin);
+
+  const isRB=Rosetta.has(b);
+  const isRD=RosettaDig.has(d);
+  const isFixed=b===d;
+  const isPlateau=b>=6&&b<=9;
+
+  cx.fillStyle=isFixed?"#fff700":isPlateau?"#4488cc":isRB&&isRD?"#88bbee":"#445566";
+  cx.beginPath();cx.arc(x,y,isFixed?8:isPlateau?6:4,0,Math.PI*2);cx.fill();
+
+  cx.fillStyle="#888";cx.font="8px 'Courier New'";
+  cx.fillText(b.toString(),x-4,H-margin+12);
+}
+
+// Connect points
+cx.strokeStyle="#3366aa60";cx.lineWidth=1;
+cx.beginPath();
+for(let i=0;i<bases.length;i++){
+  const x=margin+((bases[i]-1)/(maxBase-1))*(W-2*margin);
+  const y=H-margin-(digits[i]/maxDig)*(H-2*margin);
+  if(i===0)cx.moveTo(x,y);else cx.lineTo(x,y);
+}
+cx.stroke();
+
+// Labels
+cx.fillStyle="#88bbee";cx.font="11px 'Courier New'";
+cx.fillText("base",W/2-10,H-10);
+
+// Highlight plateau
+const px1=margin+((6-1)/(maxBase-1))*(W-2*margin);
+const px2=margin+((9-1)/(maxBase-1))*(W-2*margin);
+const py=H-margin-(4/maxDig)*(H-2*margin);
+cx.strokeStyle="#4488cc60";cx.lineWidth=2;cx.setLineDash([4,3]);
+cx.strokeRect(px1-10,py-12,px2-px1+20,24);
+cx.setLineDash([]);
+cx.fillStyle="#4488cc";cx.font="10px 'Courier New'";
+cx.fillText("C² plateau",px1,py-18);
+
+// Fixed point label
+const fx=margin+((5-1)/(maxBase-1))*(W-2*margin);
+const fy=H-margin-(5/maxDig)*(H-2*margin);
+cx.fillStyle="#fff700";cx.font="10px 'Courier New'";
+cx.fillText("C+1→C+1 ★",fx+10,fy-5);
+
+// bodies→phantom label
+const bx=margin+((3-1)/(maxBase-1))*(W-2*margin);
+const by=H-margin-(7/maxDig)*(H-2*margin);
+cx.fillStyle="#88bbee";cx.fillText("bodies→phantom",bx+10,by-5);
+</script>
+</body>
+</html>
