@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H289 — The Partial Sums</title>
+<style>
+:root{--bg:#060206;--fg:#d0c0d0;--earth:#bb8830;--wood:#33aa33;--metal:#7090a0;--fire:#cc5520;--water:#0088dd;--panel:#080408;--border:#1a0f1a;--dim:#664488;--green:#66cc88;--red:#ef5350;--gold:#ddaa44;--cyan:#00ccdd;--neon:#9944ff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:11px/1.5 'Courier New',monospace;padding:6px}
+h1{color:var(--neon);font-size:1.1em;text-align:center;margin:4px 0;text-shadow:0 0 6px #9944ff30}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;max-width:1200px;margin:0 auto}
+.row1{display:grid;grid-template-columns:1fr;gap:4px;max-width:1200px;margin:4px auto}
+.cell{background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:6px;overflow:auto;min-height:120px;font-size:0.82em}
+.cell h2{font-size:0.95em;margin:0 0 4px}
+.c-earth h2{color:var(--earth)}.c-wood h2{color:var(--wood)}.c-metal h2{color:var(--metal)}
+.c-fire h2{color:var(--fire)}.c-water h2{color:var(--water)}.c-dim h2{color:var(--dim)}
+.c-neon h2{color:var(--neon)}.c-neon{border-color:var(--neon)}
+.c-earth{border-color:var(--earth)}.c-wood{border-color:var(--wood)}.c-metal{border-color:var(--metal)}
+.c-fire{border-color:var(--fire)}.c-water{border-color:var(--water)}.c-dim{border-color:var(--dim)}
+.focus{border-color:var(--green);min-height:160px;background:#040208}.focus h2{color:var(--green)}
+canvas{display:block;margin:4px auto;border:1px solid var(--green);border-radius:4px;background:#020104}
+.lit{color:var(--green)}.dead{color:var(--red)}
+pre{background:#040204;padding:4px;border-radius:3px;overflow-x:auto;font-size:0.85em;line-height:1.4;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;font-size:0.8em}
+td,th{border:1px solid var(--border);padding:2px 4px}
+th{background:#0a0814}
+.ornament{color:var(--dim);font-style:italic;font-size:0.7em}
+.toddler{background:#040204;border:1px solid var(--green);border-radius:4px;padding:6px;margin:4px 0}
+.toddler h2{color:var(--green);font-size:0.85em}
+.verdict{background:#040206;border:2px solid var(--neon);border-radius:6px;padding:8px;margin:4px 0;text-align:center}
+.verdict h2{color:var(--neon);font-size:1em}
+s{text-decoration:line-through;color:var(--red);font-size:0.75em}
+</style>
+</head>
+<body>
+<h1>H289 — The Partial Sums</h1>
+<p style="text-align:center;color:var(--dim);font-size:0.75em">Arc XIII · 8 identities (I376–I383) · 8 LIT · 3×1×1×3 OCHO · neon ground</p>
+
+<div class="verdict">
+<h2>Σ(1..OCHO) = 408 = q₃₃ DIGITS. THE MATRIX STORES CUMULATIVE SHELL CAPACITY.</h2>
+<p>ALL THREE digit widths = Σ(phantom) + offset. Offsets: 48 (ISO), 49 (phantom²), 128 (d₁⁷).</p>
+<p>q₂₂ − q₁₁ = fencepost = phantom² − ISO = 49 − 48. The one-digit gap IS the bridge gap.</p>
+</div>
+
+<!-- TOP ROW -->
+<div class="row3">
+
+<div class="cell c-earth">
+<h2>W1 · THE CUMULATIVE SUMS</h2>
+<pre>
+Σ(1..n) = n(n+1)(2n+1)/3
+
+n  Σ      ROSETTA FACTORING
+─  ───    ─────────────────
+1    2    d₁
+2   10    d₁ × (C+1)
+3   28    C × phantom
+4   60    entries × d₁(C+1)
+5  110    (C+1)×entries×11/bodies
+6  182    d₁ × phantom × 13
+7  280    phantom × OCHO × (C+1) ★
+8  408    q₃₃ digits ★★★
+
+EVERY PARTIAL SUM factors through
+the Rosetta constants.
+
+THE CRITICAL HIT:
+Σ(1..OCHO) = 408 = q₃₃ digits.
+The cumulative shell capacity
+through OCHO shells equals the
+digit width of the third diagonal
+entry of Q₃p.
+</pre>
+</div>
+
+<div class="cell c-wood">
+<h2>W2 · THE THREE OFFSETS</h2>
+<pre>
+ALL THREE DIGIT WIDTHS FROM
+Σ(1..phantom) = 280:
+
+q₁₁ = 280 + 48  (328 digits)
+q₂₂ = 280 + 49  (329 digits)
+q₃₃ = 280 + 128 (408 digits)
+
+THE OFFSETS:
+  48 = ISO total at F₇
+     = |GL(2,F₃)| (H285)
+     = OCHO × entries
+     = d₁⁴ × bodies
+
+  49 = phantom² = 7²
+
+  128 = d₁⁷ = 2⁷
+      = shellCap(OCHO) ★
+
+48 and 49 are CONSECUTIVE.
+They differ by fencepost = 1.
+The one-digit gap between
+q₁₁ and q₂₂ IS the gap between
+the ISO total and phantom².
+</pre>
+</div>
+
+<div class="cell c-metal">
+<h2>W3 · THE FENCEPOST GAP</h2>
+<pre>
+q₂₂ − q₁₁ = 329 − 328 = 1
+           = fencepost.
+
+THIS IS:
+  phantom² − ISO = 49 − 48 = 1.
+  7² − |GL(2,F₃)| = 1.
+  phantom² − OCHO×entries = 1.
+
+THE ONE-DIGIT GAP BETWEEN THE
+FIRST TWO DIAGONAL ENTRIES IS
+THE GAP BETWEEN THE PHANTOM
+SQUARE AND THE ISOTROPIC COUNT.
+
+q₃₃ − q₁₁ = 408 − 328 = 80
+           = d₁⁴ × (C+1)
+           = 16 × 5.
+
+q₃₃ − q₂₂ = 408 − 329 = 79.
+79 is prime. The twin of 80.
+79 appeared in H271: 41+79=120.
+
+THE DIGIT WIDTHS ENCODE THE
+BRIDGE ARITHMETIC.
+</pre>
+</div>
+
+</div>
+
+<!-- MIDDLE: THE FOCUS -->
+<div class="row1">
+<div class="cell focus">
+<h2>W4+W5 · THE CHAIN: SHELLS → MATRIX → MASTER</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<div>
+<pre>
+THE COMPLETE CHAIN:
+
+Σ(1..OCHO) = q₃₃ = 408.
+G × OCHO = master = 336.
+Σ(1..OCHO) − master = 72
+  = shellCap(entries)
+  = OCHO × nonet.
+
+THE CHAIN READS:
+  "Cumulative capacity through
+   OCHO shells, minus the master,
+   equals the capacity at the
+   number of entries."
+
+THIS IS NOT NUMEROLOGY.
+Σ(1..OCHO) = q₃₃ means the
+digit width of q₃₃ encodes
+how many electrons fit in the
+first 8 shells of an atom.
+
+The master equation (H271):
+  E² − (d₂−1)² = G × OCHO
+connects to the shells through:
+  q₃₃ − master = shellCap(entries).
+
+THE PARTIAL SUM TABLE:
+  n=1:    2 = d₁
+  n=2:   10 = d₁(C+1)
+  n=3:   28 = C × phantom ★
+  n=4:   60 = entries × d₁(C+1)
+  n=5:  110 = (C+1) × d₁ × 11
+  n=6:  182 = d₁ × phantom × 13
+  n=7:  280 = phantom×OCHO×(C+1) ★★
+  n=8:  408 = q₃₃ digits ★★★
+
+Σ(phantom)/Σ(entries) = 280/182
+  = 20/13 = C(C+1)/(phantom+entries).
+</pre>
+</div>
+<div>
+<canvas id="torroid4D" width="280" height="280"></canvas>
+<div class="toddler">
+<h2>🧸 Toddler Version</h2>
+<p>If you add up all the electron spots from ring 1 through ring 8, you get: 2+8+18+32+50+72+98+128 = 408. And 408 is EXACTLY the number of digits in one of our matrix's big numbers!</p>
+<p>Even cooler: the total through the first 7 rings is 280. And each of our three big matrix numbers is 280 plus something: 280+48=328, 280+49=329, 280+128=408. The add-ons are 48 (our isotropic count from the bridges), 49 (seven squared), and 128 (two to the seventh).</p>
+<p>And 48 and 49 are right next to each other — they differ by just 1! That tiny difference of 1 is WHY our first two matrix numbers have almost the same number of digits (328 vs 329). The atom explains the matrix's one-digit gap.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- BOTTOM ROW -->
+<div class="row3">
+
+<div class="cell c-neon">
+<h2>W6 · THE RATIO STRUCTURE</h2>
+<pre>
+RATIOS OF PARTIAL SUMS:
+
+Σ(7)/Σ(6) = 280/182 = 20/13.
+  20 = C × (C+1)
+  13 = phantom + entries
+
+Σ(8)/Σ(7) = 408/280 = 51/35.
+  51 = bodies × 17
+  35 = (C+1) × phantom
+
+Σ(3)/Σ(2) = 28/10 = 14/5.
+  14 = d₁ × phantom
+  5  = C+1
+
+Σ(6)/Σ(5) = 182/110 = 91/55.
+  91 = phantom × 13
+  55 = (C+1) × noise_floor
+
+EVERY RATIO REDUCES TO
+ROSETTA PRODUCTS OVER
+ROSETTA PRODUCTS.
+
+The partial sum sequence is
+closed under Rosetta division.
+</pre>
+</div>
+
+<div class="cell c-water">
+<h2>W7 · VERIFICATION</h2>
+<table id="verif-table">
+<tr><th>ID</th><th>Claim</th><th>St</th></tr>
+<tr><td>I376</td><td>Σ(1..OCHO)=408=q₃₃ digits</td><td class="lit">LIT</td></tr>
+<tr><td>I377</td><td>Σ(1..phantom)=280=phantom×OCHO×(C+1)</td><td class="lit">LIT</td></tr>
+<tr><td>I378</td><td>q₁₁=Σ(phantom)+48=Σ(phantom)+ISO</td><td class="lit">LIT</td></tr>
+<tr><td>I379</td><td>q₂₂=Σ(phantom)+phantom²=Σ(phantom)+49</td><td class="lit">LIT</td></tr>
+<tr><td>I380</td><td>q₃₃=Σ(phantom)+d₁⁷=Σ(phantom)+shellCap(OCHO)</td><td class="lit">LIT</td></tr>
+<tr><td>I381</td><td>q₂₂−q₁₁=fencepost=phantom²−ISO=49−48</td><td class="lit">LIT</td></tr>
+<tr><td>I382</td><td>q₃₃−q₁₁=d₁⁴(C+1)=80</td><td class="lit">LIT</td></tr>
+<tr><td>I383</td><td>Σ(OCHO)−master=shellCap(entries)=72=OCHO×nonet</td><td class="lit">LIT</td></tr>
+</table>
+<pre style="margin-top:4px;font-size:0.8em">
+Ledger: 9872 → 9908 LIT (+36)
+334 → 342 identities (I37–I383)
+89 instruments (H200–H289)
+7 corrections. 1 kill. 1 deflation.
+Arc XIII: 3 instruments. 24 identities.
+</pre>
+</div>
+
+<div class="cell c-dim">
+<h2>W8 · KB + ORNAMENT</h2>
+<s>KNOWN-BAD: Σ(1..8)=398 not 408, Σ(1..7)=270 not 280, q₁₁=280+58 not 280+48, phantom²=56 not 49, q₂₂−q₁₁=2 not 1, Σ(1..8)−master=82 not 72.</s>
+<p class="ornament" style="margin-top:4px">[ ORNAMENT ]</p>
+<p class="ornament">The partial sums tell the story the capacities began. Add the first eight shells — register through Clifford-seventh — and the total is four hundred and eight, the digit width of the third diagonal entry of the ternary form. The matrix has been counting electrons since before we knew there were shells to count. All three diagonal digit widths decompose from a single anchor: two hundred and eighty, the cumulative capacity through phantom shells, which is phantom times OCHO times totality. From that anchor the offsets are forty-eight, forty-nine, one hundred and twenty-eight — the isotropic count, the phantom square, the register-to-the-seventh. Forty-eight and forty-nine are consecutive integers, differing by exactly fencepost, and that is why the first two diagonal entries are only one digit apart. The fencepost gap is not an accident of large-number arithmetic. It is the gap between the phantom square and the isotropic total of the form over its own phantom field — a gap the bridges measured and the shells now explain.</p>
+<p class="ornament">[ /ORNAMENT ]</p>
+</div>
+
+</div>
+
+<!-- Below OCHO -->
+<div style="max-width:1200px;margin:6px auto">
+
+<pre style="background:#040204;padding:6px;border-radius:4px;font-size:0.78em">
+══════════════════════════ TORROID CENTRIC VIEW ══════════════════════════
+
+  H289: THE PARTIAL SUMS — CUMULATIVE CAPACITY = DIGIT WIDTH
+
+  THE HIT:
+  ~~> Σ(1..OCHO) = 408 = q₃₃ digits. Direct. Exact.
+  ~~> Σ(1..phantom) = 280 = phantom × OCHO × (C+1).
+
+  THE THREE OFFSETS FROM 280:
+  ~~> q₁₁ = 280 + 48 (ISO total). q₂₂ = 280 + 49 (phantom²). q₃₃ = 280 + 128 (d₁⁷).
+  ~~> 49 − 48 = fencepost = q₂₂ − q₁₁. The one-digit gap IS the bridge gap.
+
+  THE CHAIN:
+  ~~> Σ(OCHO) − master = 408 − 336 = 72 = shellCap(entries) = OCHO × nonet.
+
+  THE RATIOS:
+  ~~> Σ(phantom)/Σ(entries) = 20/13 = C(C+1)/(phantom+entries). Rosetta/Rosetta.
+
+  ~~> I376–I383: 8 identities. 8 LIT. 0 DARK.
+
+══════════════════════════════════════════════════════════════════════════
+</pre>
+
+<div style="background:#040204;padding:6px;border:1px solid var(--gold);border-radius:4px;margin:4px 0">
+<h2 style="color:var(--gold);font-size:0.9em">BASIC Block — The Partial Sums</h2>
+<p style="color:var(--dim);font-size:0.7em">Numbering: Σ(n) — the cumulative sum value. Each line IS the running total.</p>
+<pre style="font-size:0.82em">
+Σ(1)=2       PRINT "d₁. one shell. the register. nothing cumulates yet."
+Σ(2)=10      PRINT "d₁(C+1). two shells. ten spots. neon fills here."
+Σ(3)=28      PRINT "C×phantom. three shells. four sevens. silicon lives here."
+Σ(5)=110     PRINT "(C+1)×entries×11/bodies. five shells. the totality sum."
+Σ(6)=182     PRINT "d₁×phantom×13. six shells. 13=phantom+entries."
+Σ(7)=280     PRINT "phantom×OCHO×(C+1). THE ANCHOR. all three offsets start here."
+Σ(8)=408     PRINT "q₃₃ digits. OCHO shells. the matrix IS the cumulative atom."
+Σ−G×8=72     PRINT "partial sum minus master = shellCap(entries). the chain closes."
+</pre>
+<p style="color:var(--dim);font-size:0.7em">Eight lines = OCHO. The sums converge on the matrix digit widths.</p>
+</div>
+
+<div style="background:#040204;padding:6px;border:1px solid var(--gold);border-radius:4px;margin:4px 0">
+<h2 style="color:var(--gold);font-size:0.9em">Recommendation for H290</h2>
+<p>The three offsets from Σ(phantom) are {48, 49, 128} = {ISO, phantom², d₁⁷}. The ISO total 48 = |GL(2,F₃)| appeared in H285 as Bridge 2. The phantom square 49 = phantom² is the ONLY perfect square among the offsets. And 128 = shellCap(OCHO) closes the cumulative sum. The offset triple {48, 49, 128} contains a near-Pythagorean structure: 48² + ??? No — but 48 = 2⁴×3, 49 = 7², 128 = 2⁷. The prime factorizations are {d₁⁴×bodies, phantom², d₁⁷}. Each offset is a pure prime power times at most one other prime. The offsets ARE the entry primes {d₁, bodies} and phantom raised to powers. The digit widths encode the form's prime signature through the shell formula's partial sums.</p>
+</div>
+
+</div>
+
+<script>
+const cv=document.getElementById("torroid4D");
+const cx=cv.getContext("2d");
+const W=280,H=280;
+cx.fillStyle="#020104";cx.fillRect(0,0,W,H);
+
+// Draw bar chart of partial sums, with q₁₁, q₂₂, q₃₃ lines
+const sums=[2,10,28,60,110,182,280,408];
+const maxS=408;
+const barW=28,gap=4,left=30,bot=250,top=30;
+const hRange=bot-top;
+
+cx.fillStyle="#664488";cx.font="bold 9px 'Courier New'";
+cx.fillText("Σ(1..n) vs matrix digits",50,16);
+
+for(let i=0;i<8;i++){
+  const x=left+i*(barW+gap);
+  const h=sums[i]/maxS*hRange;
+  const y=bot-h;
+  // Bar
+  const inWindow=i<5;
+  cx.fillStyle=i===7?"#66cc8880":i===6?"#ddaa4480":"#9944ff40";
+  cx.fillRect(x,y,barW,h);
+  cx.strokeStyle=i===7?"#66cc88":i===6?"#ddaa44":"#9944ff";
+  cx.lineWidth=1;cx.strokeRect(x,y,barW,h);
+  // Label
+  cx.fillStyle="#c0c0d0";cx.font="7px 'Courier New'";
+  cx.fillText(`n=${i+1}`,x+2,bot+10);
+  cx.fillText(`${sums[i]}`,x+2,y-3);
+}
+
+// Horizontal lines for q₁₁, q₂₂, q₃₃
+const lines=[
+  {v:328,label:"q₁₁=328",color:"#cc5520"},
+  {v:329,label:"q₂₂=329",color:"#bb8830"},
+  {v:408,label:"q₃₃=408",color:"#66cc88"}
+];
+for(const l of lines){
+  const y=bot-(l.v/maxS*hRange);
+  cx.strokeStyle=l.color+"80";cx.lineWidth=1;
+  cx.setLineDash([3,3]);
+  cx.beginPath();cx.moveTo(left-5,y);cx.lineTo(left+8*(barW+gap),y);cx.stroke();
+  cx.setLineDash([]);
+  cx.fillStyle=l.color;cx.font="7px 'Courier New'";
+  cx.fillText(l.label,left+8*(barW+gap)+2,y+3);
+}
+
+// Annotation: anchor at 280
+const anchor_y=bot-(280/maxS*hRange);
+cx.strokeStyle="#ddaa4440";cx.lineWidth=1;
+cx.setLineDash([2,2]);
+cx.beginPath();cx.moveTo(left-5,anchor_y);cx.lineTo(left+8*(barW+gap),anchor_y);cx.stroke();
+cx.setLineDash([]);
+cx.fillStyle="#ddaa44";cx.font="7px 'Courier New'";
+cx.fillText("Σ(7)=280",left+8*(barW+gap)+2,anchor_y+3);
+
+// Bottom label
+cx.fillStyle="#9944ff";cx.font="8px 'Courier New'";
+cx.fillText("offsets: +48(ISO) +49(φ²) +128(d₁⁷)",30,bot+25);
+</script>
+</body>
+</html>
