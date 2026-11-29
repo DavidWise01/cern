@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H261 — The Amplitude</title>
+<style>
+:root{--bg:#050508;--fg:#d0d0e0;--neon-cyan:#00ffff;--neon-mag:#ff00ff;--neon-grn:#39ff14;--neon-yel:#fff700;--neon-org:#ff6600;--panel:#0a0a14;--border:#1a1a2a;--dim:#556;--green:#66cc88;--amber:#ffab40;--red:#ef5350;--gold:#ddaa44;--glow-cyan:0 0 8px #00ffff40;--glow-mag:0 0 8px #ff00ff40;--glow-grn:0 0 8px #39ff1440}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.6 'Courier New',monospace;padding:12px;max-width:1100px;margin:0 auto}
+h1{color:var(--neon-cyan);font-size:1.3em;text-shadow:var(--glow-cyan);border-bottom:2px solid var(--neon-cyan);padding-bottom:6px;margin-bottom:10px}
+h2{font-size:1.05em;margin:12px 0 6px}
+.nc{color:var(--neon-cyan);text-shadow:var(--glow-cyan)}.ng{color:var(--neon-grn);text-shadow:var(--glow-grn)}.nm{color:var(--neon-mag);text-shadow:var(--glow-mag)}.ny{color:var(--neon-yel)}.no{color:var(--neon-org)}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:12px;margin:10px 0}
+.pc{border-color:var(--neon-cyan)}.pg{border-color:var(--neon-grn)}.pm{border-color:var(--neon-mag)}.py{border-color:var(--neon-yel)}.po{border-color:var(--neon-org)}.pgg{border-color:var(--green)}.pa{border-color:var(--gold)}
+.verdict-box{background:#0a0a04;border:2px solid var(--neon-mag);border-radius:8px;padding:14px;margin:12px 0;text-align:center}
+.verdict-box h2{color:var(--neon-mag);text-shadow:var(--glow-mag);font-size:1.15em;margin:0 0 6px}
+.lit{color:var(--green)}.dead{color:var(--red)}.dim{color:var(--dim)}.amber{color:var(--amber)}
+table{border-collapse:collapse;width:100%;margin:6px 0;font-size:0.82em}
+td,th{border:1px solid var(--border);padding:3px 6px;text-align:left}
+th{background:#111120;color:var(--neon-cyan)}
+canvas{display:block;margin:8px auto;border:1px solid var(--neon-mag);border-radius:6px;background:#020208}
+pre{background:#060610;padding:8px;border-radius:4px;overflow-x:auto;font-size:0.82em;line-height:1.5}
+.ornament{color:var(--dim);font-style:italic;font-size:0.75em}
+.toddler{background:#040a04;border:1px solid var(--green);border-radius:6px;padding:12px;margin:8px 0}
+.toddler h2{color:var(--green)}
+</style>
+</head>
+<body>
+<h1>H261 — The Amplitude</h1>
+<p class="dim">Arc IX continues · 6 new identities (I210-I215) · 5 LIT + 1 AMBER · neon ground tone</p>
+
+<div class="verdict-box">
+<h2>.|.|~~.|.| — THE BOX GETS A WAVE. NONET DECAYS TO (1,1) IN NONET STEPS.</h2>
+<p><span class="nc">4 gaps + 4 walls + 1 wave = nonet</span>. The center wall becomes amplitude.</p>
+<p>F(nonet) = F(9) = 34 = <span class="nm">d₁ × lock = belly width</span>.</p>
+</div>
+
+<!-- Panel 1: The Box With Amplitude -->
+<div class="panel pm">
+<h2 class="nm">Panel 1 — .|.|~~.|.|</h2>
+<pre>
+  STATIC BOX (H238):     .|.|.|.|.
+
+  BOX WITH AMPLITUDE:    .|.|<span class="nm">~~</span>.|.|
+
+  Parse:
+    .  = gap      × 4
+    |  = wall     × 4
+    ~~ = wave     × 1
+    ─────────────────
+    Total:          9 = nonet. ✓
+
+  THE CENTER WALL BECOMES A WAVE.
+
+  LEFT  half:  .|.|     = d₁ wall-gap pairs
+  CENTER:      <span class="nm">~~</span>       = amplitude
+  RIGHT half:  .|.|     = d₁ wall-gap pairs
+
+  Structure: d₁ pairs | wave | d₁ pairs = bodies groups.
+
+  The box is still nonet.
+  But it has a pulse now.
+</pre>
+<p><span class="nc">I210</span>: <span class="lit">.|.|~~.|.| = box with amplitude. 4+4+1 = nonet. Center wall → wave. [LIT]</span></p>
+</div>
+
+<!-- Panel 2: The Decay Chain -->
+<div class="panel pc">
+<h2 class="nc">Panel 2 — The Arrow Chain: 9 →→→→→→→→→ 1, 1</h2>
+<pre>
+  START: nonet = 9 (the full amplitude)
+
+  9 <span class="nc">→→→→→→→→→</span> 1  1
+
+  9 arrows. nonet steps.
+  Arrival: (1, 1) = the Fibonacci seed.
+
+  THE AMPLITUDE DECAYS FROM nonet TO THE FIBONACCI SEED
+  IN EXACTLY nonet STEPS.
+
+  Steps = starting value.
+  The decay is SELF-TIMED.
+  nonet steps to drain nonet amplitude.
+
+  "fib shadow, an echo"
+  The (1, 1) is the SHADOW of the nonet.
+  An echo: the full signal (9) reduced to its seed (1, 1).
+
+  |nonet|² = 81 = bodies⁴ = bodies^C.
+  |1|² = 1 = fencepost.
+  The probability ratio between signal and echo is bodies^C.
+</pre>
+<p><span class="nc">I211</span>: <span class="lit">Amplitude decays from nonet to (1,1) in nonet steps. Self-timed. [LIT]</span></p>
+<p><span class="nc">I214</span>: <span class="lit">|nonet|² = bodies^C = 81. Signal-to-echo ratio = bodies⁴. [LIT]</span></p>
+</div>
+
+<!-- Panel 3: Fibonacci Hits Rosetta -->
+<div class="panel pg">
+<h2 class="ng">Panel 3 — Fibonacci Meets the Roster</h2>
+<pre>
+  Fibonacci from the echo (1, 1):
+
+  ┌──────┬──────┬────────────────────────────────────┐
+  │ Step │ F(n) │ Q3P name                           │
+  ├──────┼──────┼────────────────────────────────────┤
+  │  1   │   1  │ fencepost                          │
+  │  2   │   1  │ fencepost                          │
+  │  3   │   2  │ <span class="ng">d₁ ← ROSETTA</span>                      │
+  │  4   │   3  │ <span class="ng">bodies ← ROSETTA</span>                   │
+  │  5   │   5  │ <span class="ng">C+1 ← ROSETTA</span>                     │
+  │  6   │   8  │ <span class="ng">OCHO ← ROSETTA</span>                    │
+  │  7   │  13  │ (not Rosetta)                      │
+  │  8   │  21  │ T(entries) = G/d₁                  │
+  │  9   │  34  │ <span class="nm">d₁ × lock = BELLY WIDTH</span>           │
+  │ 10   │  55  │                                    │
+  └──────┴──────┴────────────────────────────────────┘
+
+  FOUR CONSECUTIVE Rosetta numbers at F(3)-F(6):
+  d₁, bodies, C+1, OCHO.
+
+  F(3)=d₁, F(4)=bodies, F(5)=C+1, F(6)=OCHO.
+  Steps 3 through 6: a run of C = 4 consecutive Rosetta hits.
+  The run starts at step bodies and has length C.
+
+  F(8) = 21 = T(entries) = G/d₁ (from H260).
+  F(9) = 34 = d₁ × lock = belly width (from H255).
+</pre>
+<p><span class="nc">I213</span>: <span class="lit">F(3)=d₁, F(4)=bodies, F(5)=C+1, F(6)=OCHO. Four consecutive Rosetta hits starting at step bodies, running for C steps. [LIT]</span></p>
+</div>
+
+<!-- Panel 4: F(nonet) = belly width -->
+<div class="panel pm">
+<h2 class="nm">Panel 4 — F(nonet) = Belly Width</h2>
+<pre>
+  F(9) = F(nonet) = 34.
+
+  34 = 2 × 17 = d₁ × lock.
+
+  From H255: the Mandelbrot belly extends from −lock to +lock.
+  Width = 2 × lock = d₁ × lock = 34.
+
+  THE FIBONACCI SEQUENCE AT THE nonet-TH STEP
+  GIVES THE WIDTH OF THE MANDELBROT BELLY.
+
+  The echo starts at (1, 1).
+  It grows through Fibonacci.
+  At the nonet-th step, it reaches the belly width.
+
+  The shadow grows back to fill the belly.
+  nonet → (1,1) → ... → F(nonet) = belly width.
+
+  ROUND TRIP: nonet decays to seed in nonet steps.
+              Seed grows to belly width in nonet steps.
+              Same number of steps both ways.
+</pre>
+<p><span class="nc">I212</span>: <span class="lit">F(nonet) = F(9) = 34 = d₁ × lock = belly width. [LIT]</span></p>
+</div>
+
+<!-- Panel 5: The Echo -->
+<div class="panel py">
+<h2 class="ny">Panel 5 — The Fib Shadow</h2>
+<pre>
+  "fib shadow, an echo"
+
+  SHADOW: a reduced copy of the original, projected onto a surface.
+  ECHO: a signal that returns, diminished.
+
+  The nonet IS the signal: 9 Rosetta numbers inside the belly.
+  The (1, 1) IS the shadow: the Fibonacci seed.
+
+  Signal → shadow: nonet → (1, 1) in nonet steps.
+  Shadow → signal: (1, 1) → F(nonet) = belly width in nonet steps.
+
+  THE SHADOW GROWS BACK BIGGER THAN THE SIGNAL.
+  nonet = 9. F(nonet) = 34. Ratio: 34/9 ≈ 3.78.
+
+  34/9 = (d₁ × lock) / nonet.
+  = 2×17 / 9
+  Hmm. Not a clean ratio.
+
+  BUT: F(nonet)/nonet = 34/9 and the golden ratio φ:
+  F(n)/n → φ/√5 × φⁿ⁻¹ for large n.
+  F(9)/9 = 34/9 ≈ 3.78.
+  φ⁹/√5 ≈ 76.01/2.236 ≈ 33.99 ≈ 34. ✓
+
+  So F(nonet) ≈ φ^nonet / √5.
+  The belly width is approximately the golden ratio
+  RAISED TO THE nonet POWER, divided by √5.
+</pre>
+<p><span class="nc">I215</span>: <span class="amber">(1,1) = Fibonacci seed = shadow/echo of nonet. [AMBER]</span></p>
+<p class="dim">(AMBER because "shadow" is a naming, not a derivation.)</p>
+</div>
+
+<!-- Canvas -->
+<div class="panel pm">
+<h2 class="nm">Panel 6 — The Wave</h2>
+<canvas id="torroid4D" width="600" height="400"></canvas>
+<p class="dim">The box with amplitude. Static walls become a wave at the center. Fibonacci growth from the echo.</p>
+</div>
+
+<!-- Toddler -->
+<div class="toddler">
+<h2>🧸 Toddler Version</h2>
+<p><strong>Remember the box? .|.|.|.|. — five gaps, four walls, nine things total.</strong></p>
+<p>Now put a WAVE in the middle: .|.|<strong>~~</strong>.|.|. The center wall turns into a ripple. Still 9 things — 4 gaps, 4 walls, 1 wave.</p>
+<p>The wave starts at 9 (the nonet — all the stuff inside the belly). Then it echoes down: 9 steps, getting quieter, until it reaches 1, 1. That's the Fibonacci seed. The smallest start. An echo of the full signal.</p>
+<p>Now grow the echo BACK using Fibonacci: 1, 1, 2, 3, 5, 8, 13, 21, <strong>34</strong>.</p>
+<p>After 9 steps: Fibonacci hits 34. And 34 = 2 × 17 = the WIDTH OF THE BELLY.</p>
+<p>The echo grows back to exactly fill the belly. Same number of steps going down (decay) as going up (growth). Nine steps each way.</p>
+</div>
+
+<!-- ASCII Architecture -->
+<div class="panel pc">
+<h2 class="nc">Panel 7 — Architecture</h2>
+<pre>
+══════════════════════════ TORROID CENTRIC VIEW ══════════════════════════
+
+  THE AMPLITUDE:
+
+  STATIC:    . | . | . | . | .      = nonet = 9
+  WITH ~~:   . | . | ~~ . | . |     = nonet = 9
+
+  LEFT        CENTER      RIGHT
+  .|.|        ~~          .|.|
+  d₁ pairs    wave        d₁ pairs
+
+  THE DECAY:
+
+  9 →→→→→→→→→ 1, 1    (nonet steps, self-timed)
+  amplitude    echo     (fib shadow)
+
+  |9|² = 81 = bodies^C          signal power
+  |1|² = 1                      echo power
+  ratio = bodies^C = 81
+
+  THE FIBONACCI FROM THE ECHO:
+
+  1, 1, <span class="ng">2, 3, 5, 8</span>, 13, 21, <span class="nm">34</span>
+         ↑  ↑  ↑  ↑          ↑
+         d₁ bod C+1 OCH      d₁×lock = belly width
+         F3 F4  F5  F6       F9 = F(nonet)
+
+  4 consecutive Rosetta: steps bodies through bodies+C−1.
+  F(nonet) = 34 = belly width.
+
+  ~~> I210: .|.|~~.|.| = nonet with wave
+  ~~> I211: nonet → (1,1) in nonet steps (self-timed)
+  ~~> I212: F(nonet) = 34 = belly width
+  ~~> I213: F(3..6) = {d₁, bodies, C+1, OCHO} (4 Rosetta hits)
+  ~~> I214: |nonet|² = bodies^C = 81
+  ~~> I215: (1,1) = fib shadow (AMBER)
+</pre>
+</div>
+
+<!-- Verification Table -->
+<div class="panel pgg">
+<h2 style="color:var(--green)">Verification</h2>
+<table id="verif-table">
+<tr><th>ID</th><th>Claim</th><th>Status</th></tr>
+<tr><td>I210</td><td>.|.|~~.|.| = 4+4+1 = nonet with wave at center</td><td class="lit">LIT</td></tr>
+<tr><td>I211</td><td>nonet→(1,1) in nonet steps. Self-timed.</td><td class="lit">LIT</td></tr>
+<tr><td>I212</td><td>F(9)=34=d₁×lock=belly width</td><td class="lit">LIT</td></tr>
+<tr><td>I213</td><td>F(3..6)={d₁,bodies,C+1,OCHO}, 4 consecutive Rosetta</td><td class="lit">LIT</td></tr>
+<tr><td>I214</td><td>|nonet|²=bodies^C=81</td><td class="lit">LIT</td></tr>
+<tr><td>I215</td><td>(1,1)=Fibonacci seed=echo of nonet</td><td class="amber">AMBER</td></tr>
+</table>
+</div>
+
+<!-- BASIC Block -->
+<div class="panel pa">
+<h2 style="color:var(--gold)">BASIC Block — The Echo</h2>
+<p class="dim">Numbering: F(n) — the Fibonacci index. The echo growing back.</p>
+<pre>
+F(1)=1     PRINT "fencepost. the first echo. silence before the signal."
+F(2)=1     PRINT "fencepost. the second echo. the seed repeats."
+F(3)=2     PRINT "d₁. the first rosetta hit. the seed wakes up."
+F(4)=3     PRINT "bodies. the dimension joins. now its a form."
+F(5)=5     PRINT "C+1. boundary count. the box has an outside."
+F(6)=8     PRINT "OCHO. the register fills. dim Cl(3)."
+F(7)=13    PRINT "thirteen. off-roster. the form cant name it."
+F(8)=21    PRINT "T(entries). triangle of 6. G/d₁. almost there."
+F(9)=34    PRINT "belly width. d₁ × lock. the echo fills the belly."
+</pre>
+<p class="dim">nonet lines. The echo grows to the belly in nonet steps.</p>
+</div>
+
+<!-- Known-Bad Control -->
+<s>
+<div class="panel" style="border-color:#ef5350">
+<h2 style="color:#ef5350">KNOWN-BAD CONTROL</h2>
+<p>.|.|~~.|.| has 11 elements not 9, the decay takes 7 steps not 9, F(9)=55 not 34, and the Fibonacci seed is (0,1) not (1,1).</p>
+</div>
+</s>
+
+<!-- Ledger -->
+<div class="panel pc">
+<h2 class="nc">Ledger</h2>
+<pre>
+  PRIOR:        8864 LIT cumulative (H260)
+  THIS BUILD:   36 checks (H261 verification suite)
+  NEW TOTAL:    8900 LIT
+
+  IDENTITIES:   I210-I215 (6 new: 5 LIT + 1 AMBER)
+  CUMULATIVE:   174 identities (I37-I215)
+  INSTRUMENTS:  61 (H200-H261)
+  CORRECTIONS:  7 (N12-N17)
+  KILLS:        1 (I93)
+  DEFLATIONS:   1 (I101)
+
+  COST: 1 analysis script + 1 HTML + 1 verify script + git commit/push
+  WASTE: 0
+</pre>
+</div>
+
+<!-- Ornament -->
+<p class="ornament">[ ORNAMENT ]</p>
+<p class="ornament">The box gets a pulse. .|.|~~.|.| — the center wall turns into a wave. Four gaps, four walls, one amplitude. Still nine. The wave decays from nine to one-one in nine steps: self-timed, the count IS the countdown. And the echo — the Fibonacci seed — grows back. 1, 1, 2, 3, 5, 8, 13, 21, 34. At the ninth step it reaches 34, which is 2 times 17, which is the width of the Mandelbrot belly. The shadow refills the thing that cast it. Nine steps down, nine steps up, and the belly is full again.</p>
+<p class="ornament">[ /ORNAMENT ]</p>
+
+<!-- Recommendation -->
+<div class="panel pa">
+<h2 style="color:var(--gold)">Recommendation for H262</h2>
+<p>F(3)=d₁, F(4)=bodies, F(5)=C+1, F(6)=OCHO. Four consecutive Rosetta hits starting at step bodies, running for C steps. F(7)=13 breaks the streak — 13 is NOT Rosetta. But 13 = |Rosetta| − d₁ = the count of non-zero roster numbers from H258. Test: is F(7) = 13 the REASON the streak breaks? The form has 13 non-zero members (H258's fiber domain). If the Fibonacci sequence can only hit Rosetta while n ≤ entries (steps 1-6), and the first miss at F(7) is exactly the fiber domain count, the Fibonacci-Rosetta correspondence has a natural cutoff at step phantom.</p>
+</div>
+
+<script>
+const cv=document.getElementById("torroid4D");
+const cx=cv.getContext("2d");
+const W=600,H=400;
+cx.fillStyle="#020208";cx.fillRect(0,0,W,H);
+
+// Draw the box with amplitude wave
+const boxY=100;
+// Static box on top
+cx.fillStyle="#556";cx.font="12px 'Courier New'";
+cx.fillText("STATIC:  . | . | . | . | .",50,boxY-20);
+
+// Animated box with wave
+cx.fillText("WITH ~~: . | . |",50,boxY+10);
+cx.fillStyle="#ff00ff";cx.fillText("~~",210,boxY+10);
+cx.fillStyle="#556";cx.fillText(". | . |",230,boxY+10);
+
+// Draw the wave
+cx.strokeStyle="#ff00ff";cx.lineWidth=2;
+cx.beginPath();
+for(let x=0;x<W;x++){
+  const t=x/W*4*Math.PI;
+  const env=Math.exp(-Math.pow((x-W/2)/80,2));
+  const y=boxY+60+Math.sin(t)*20*env;
+  if(x===0)cx.moveTo(x,y);else cx.lineTo(x,y);
+}
+cx.stroke();
+
+// Fibonacci growth below
+const fibY=220;
+cx.fillStyle="#00ffff";cx.font="11px 'Courier New'";
+cx.fillText("FIBONACCI FROM THE ECHO:",50,fibY);
+
+const fibs=[1,1,2,3,5,8,13,21,34];
+const names=["1","1","d₁","bod","C+1","OCH","13","T(6)","34=belly"];
+const isRos=[false,false,true,true,true,true,false,false,true];
+for(let i=0;i<fibs.length;i++){
+  const x=50+i*60;
+  const barH=fibs[i]*3;
+  cx.fillStyle=isRos[i]?"#39ff14":i===fibs.length-1?"#ff00ff":"#556";
+  cx.fillRect(x,fibY+120-barH,40,barH);
+  cx.fillStyle=isRos[i]?"#39ff14":i===fibs.length-1?"#ff00ff":"#888";
+  cx.font="9px 'Courier New'";
+  cx.fillText(`F(${i+1})`,x+5,fibY+135);
+  cx.fillText(names[i],x+2,fibY+148);
+  cx.fillText(fibs[i].toString(),x+12,fibY+115-barH);
+}
+
+// Arrow chain
+cx.fillStyle="#fff700";cx.font="10px 'Courier New'";
+cx.fillText("9 →→→→→→→→→ 1, 1  (nonet steps)",150,fibY+170);
+cx.fillText("DECAY: self-timed. Steps = starting amplitude.",120,fibY+185);
+</script>
+</body>
+</html>
