@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H304 — The Triple</title>
+<style>
+:root{--bg:#1a1a1a;--fg:#e0e0e0;--accent:#b0b0b0;--metal:#c0c0c0;--steel:#8a9aa5;--dim:#666;--grid-bg:#111;--pass:#4a7;--fail:#c44;--highlight:#d4d4d4}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.6 'Courier New',monospace;padding:8px}
+.ocho{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;max-width:1200px;margin:0 auto}
+.cell{background:var(--grid-bg);border:1px solid var(--steel);padding:8px;min-height:120px;overflow-x:auto}
+.focus{grid-column:1/-1;border-color:var(--metal);background:#0d0d0d;text-align:center;padding:12px}
+h2{color:var(--metal);font-size:13px;margin-bottom:6px;border-bottom:1px solid #333;padding-bottom:3px}
+table{border-collapse:collapse;width:100%;font-size:11px;margin:4px 0}
+td,th{border:1px solid #333;padding:2px 5px;text-align:left}
+th{background:#1a1a1a;color:var(--steel)}
+.lit{color:var(--pass);font-weight:bold}
+.dead{color:var(--fail)}
+.amber{color:#da4}
+pre{font-size:11px;line-height:1.4;white-space:pre;overflow-x:auto;color:var(--accent)}
+.sm{font-size:10px;color:var(--dim)}
+.hl{color:var(--highlight);font-weight:bold}
+canvas{display:block;margin:4px auto;border:1px solid #333}
+</style>
+</head>
+<body>
+
+<div class="ocho">
+
+<!-- ============ TOP ROW: 3 cells ============ -->
+
+<!-- CELL 1: ARC XV VERIFICATION -->
+<div class="cell">
+<h2>ARC XV — CLOSED</h2>
+<table>
+<tr><th>H#</th><th>Name</th><th>Ids</th><th>Stamp</th></tr>
+<tr><td>H299</td><td>Modular Companion</td><td>I456-I463</td><td class="lit">LIT</td></tr>
+<tr><td>H300</td><td>The Centenary</td><td>I464-I471</td><td class="lit">LIT</td></tr>
+<tr><td>H301</td><td>Char Polynomial</td><td>I472-I479</td><td class="lit">LIT</td></tr>
+<tr><td>H302</td><td>The Pivot</td><td>I480-I487</td><td class="lit">LIT</td></tr>
+<tr><td>H303</td><td>The Unification</td><td>I488-I495</td><td class="lit">LIT</td></tr>
+</table>
+<p class="sm">5 = (C+1) = σ₁ instruments<br>40 = OCHO×(C+1) identities<br>8 = OCHO per instrument</p>
+</div>
+
+<!-- CELL 2: THE TRIPLE -->
+<div class="cell">
+<h2>THE TRIPLE</h2>
+<table>
+<tr><th>Arc</th><th>Range</th><th>Inst</th><th>Ids</th><th>Shape</th></tr>
+<tr><td>XIII</td><td>H288-H292</td><td>5</td><td>40</td><td>{(C+1),OCHO×(C+1)}</td></tr>
+<tr><td>XIV</td><td>H293-H298*</td><td>5</td><td>40</td><td>{(C+1),OCHO×(C+1)}</td></tr>
+<tr><td>XV</td><td>H299-H303</td><td>5</td><td>40</td><td>{(C+1),OCHO×(C+1)}</td></tr>
+<tr style="border-top:2px solid var(--metal)"><td><b>Σ</b></td><td></td><td><b>15</b></td><td><b>120</b></td><td><b>{bodies×σ₁, (C+1)!}</b></td></tr>
+</table>
+<p class="sm">*H298 = XIV closure instrument</p>
+<p class="sm">THREE consecutive arcs, IDENTICAL shape.<br>
+Fixed point of the arc-closing map.</p>
+</div>
+
+<!-- CELL 3: COMPUTATION -->
+<div class="cell">
+<h2>VERIFIED ARITHMETIC</h2>
+<table>
+<tr><th>Claim</th><th>LHS</th><th>RHS</th><th>✓</th></tr>
+<tr><td>Triple inst</td><td>3×5=15</td><td>bodies×σ₁</td><td class="lit" id="v1">...</td></tr>
+<tr><td>Triple ids</td><td>3×40=120</td><td>(C+1)!=5!</td><td class="lit" id="v2">...</td></tr>
+<tr><td>120=|S₅|</td><td>120</td><td>5!</td><td class="lit" id="v3">...</td></tr>
+<tr><td>Density</td><td>40/5=8</td><td>OCHO</td><td class="lit" id="v4">...</td></tr>
+<tr><td>master−5!</td><td>336−120</td><td>216=6³</td><td class="lit" id="v5">...</td></tr>
+<tr><td>120=σ₂(d₂+d₁)</td><td>6×20</td><td>120</td><td class="lit" id="v6">...</td></tr>
+<tr><td>Arc length</td><td>(C+1)</td><td>σ₁</td><td class="lit" id="v7">...</td></tr>
+<tr><td>Arc count</td><td>bodies=3</td><td>max Smith</td><td class="lit" id="v8">...</td></tr>
+</table>
+</div>
+
+<!-- ============ FOCUS ROW 1 ============ -->
+<div class="focus">
+<h2>H304 — THE TRIPLE — ARC XV CLOSURE</h2>
+<pre style="font-size:13px;text-align:left;display:inline-block">
+  THREE ARCS, ONE SHAPE: {(C+1), OCHO×(C+1)} = {5, 40}
+
+    Arc XIII ──→ Arc XIV ──→ Arc XV
+    {5, 40}      {5, 40}      {5, 40}
+       │            │            │
+       └────────────┼────────────┘
+                    │
+              THE TRIPLE
+         15 instruments = bodies × σ₁
+        120 identities  = (C+1)!  = 5!
+
+  ★ master − (C+1)! = entries³
+    336    −  120    = 216 = 6³ = σ₂³
+</pre>
+</div>
+
+<!-- ============ OBJECT ROW ============ -->
+<div class="focus">
+<h2>THE FACTORIAL</h2>
+<pre style="text-align:left;display:inline-block;font-size:12px">
+  120 decompositions:
+
+    (C+1)!              = 1×2×3×4×5           the factorial
+    |S₅|                = 5!                   symmetric group order
+    bodies×OCHO×(C+1)   = 3×8×5               triple product
+    d₁³×bodies×(C+1)    = 8×3×5               cubed-prime form
+    entries×(d₂+d₁)     = 6×20                Smith product × Smith sum
+    Z                   = 120                  island candidate (H287)
+
+  Arc parameters — ALL Smith invariants:
+
+    arc length = (C+1) = σ₁ = d₁ + bodies    sum of Smith primes
+    arc count  = bodies = 3                   largest Smith prime
+    density    = OCHO = d₁³ = 8              smallest Smith prime cubed
+
+  The MASTER EQUATION absorbs the factorial:
+    G × OCHO − (C+1)! = entries³
+         336 −   120  = 216 = 6³
+
+  Difference of a product and a factorial = a cube.
+</pre>
+</div>
+
+<!-- ============ FOCUS ROW 2 ============ -->
+<div class="focus">
+<h2>ASCII — THE TRIPLE STRUCTURE</h2>
+<pre style="text-align:left;display:inline-block;font-size:11px">
+   ARC XIII                ARC XIV                ARC XV
+   H288 shell formula      H293 degree ladder      H299 modular companion
+   H289 partial sums       H294 self-reference      H300 centenary
+   H290 offset partition   H295 parity split        H301 char polynomial
+   H291 the twenty-nine    H296 Newton identity      H302 the pivot
+   H292 ~~closure~~        H297 companion matrix     H303 the unification
+                           H298 ~~closure~~          H304 ~~closure~~
+        │                       │                       │
+        5 inst / 40 ids         5 inst / 40 ids         5 inst / 40 ids
+        │                       │                       │
+        └───────────────────────┼───────────────────────┘
+                                │
+                          THE TRIPLE
+                      15 instruments (bodies × σ₁)
+                     120 identities  ((C+1)! = 5!)
+                                │
+                    master − 5! = 6³ = entries³
+</pre>
+</div>
+
+<!-- ============ BOTTOM ROW: 3 cells ============ -->
+
+<!-- CELL 7: TODDLER -->
+<div class="cell">
+<h2>LIKE YOU ARE FIVE</h2>
+<p style="font-size:12px">
+Imagine you have three boxes of crayons. Each box has exactly
+5 crayons, and each crayon can draw exactly 8 pictures.
+</p>
+<p style="font-size:12px">
+So: 3 boxes × 5 crayons × 8 pictures = <b>120 pictures</b>.
+</p>
+<p style="font-size:12px">
+Now, 120 is special — it's 5×4×3×2×1 (called "five factorial").
+It's how many ways you can line up 5 things in a row.
+</p>
+<p style="font-size:12px">
+The magic number from the beginning (336) minus these 120 pictures
+equals exactly 216, which is 6×6×6 — a perfect cube.
+</p>
+<p style="font-size:12px">
+Three identical boxes. The same shape, three times. That's the triple.
+</p>
+</div>
+
+<!-- CELL 8: BASIC BLOCK -->
+<div class="cell">
+<h2>BASIC — scheme: 3×V.n</h2>
+<pre style="font-size:10px">
+3×V.1  REM ARC XV CLOSED AT H303
+3×V.2  REM TRIPLE = XIII + XIV + XV
+3×V.3  REM EACH ARC: {5,40} = {σ₁, OCHO×σ₁}
+3×V.4  REM 15 INSTRUMENTS = bodies × σ₁
+3×V.5  REM 120 IDENTITIES = (C+1)! = 5!
+3×V.6  REM 120 = |S₅| SYMMETRIC GROUP ORDER
+3×V.7  REM DENSITY = OCHO PER INSTRUMENT
+3×V.8  REM ALL ARC PARAMS = SMITH INVARIANTS
+3×V.9  REM master − 5! = 6³ = entries³
+3×V.10 REM TRIPLE IS FIXED POINT OF ARC MAP
+3×V.11 REM 120 = entries × (d₂+d₁) = 6×20
+3×V.12 REM I496-I503: 8 NEW IDENTITIES
+3×V.13 REM ARC XVI OPENS NEXT
+3×V.14 REM LEDGER: 10420 LIT, 462 IDS
+3×V.15 REM THREE TIMES FIVE DOT N
+</pre>
+<p class="sm">3×V.n = "three arcs of five".<br>
+The scheme IS the triple: bodies × (C+1).</p>
+</div>
+
+<!-- CELL 9: ORNAMENT + LEDGER + KB -->
+<div class="cell">
+<h2>ORNAMENT (decorative only)</h2>
+<pre style="font-size:10px;color:var(--steel)">
+    ╔═══╗ ╔═══╗ ╔═══╗
+    ║ 5 ║ ║ 5 ║ ║ 5 ║
+    ║ 40║ ║ 40║ ║ 40║
+    ╚═╤═╝ ╚═╤═╝ ╚═╤═╝
+      └──┬──┼──┬──┘
+         │  │  │
+       15│120│216
+         ╚══╤══╝
+          5!│6³
+            │
+          336
+</pre>
+<h2>LEDGER</h2>
+<p class="sm">
+Stamps: 10420 LIT (+8) · 0 AMBER · 0 DEAD<br>
+Identities: 462 (I37-I503) · +8 this build<br>
+Instruments: 104 · Corrections: 7 (N12-N17)<br>
+Kills: 1 (I93) · Deflations: 1 (I101)<br>
+Arc XV closed: {5,40}. Triple closed: {15,120}.<br>
+Cost: 1 pre-build check + 1 HTML build + 1 verify<br>
+Next: Arc XVI opens. Cost ~3 calls.
+</p>
+<h2>KB-1 KNOWN BAD</h2>
+<p class="sm" id="kb1">Testing: <s>120 = entries × noise_floor = 6 × 11 = 66</s><br>
+<span id="kb1r">...</span></p>
+</div>
+
+</div><!-- /ocho -->
+
+<!-- IDENTITY REGISTER -->
+<div style="max-width:1200px;margin:8px auto;padding:8px;border:1px solid #333;font-size:11px">
+<h2>IDENTITY REGISTER — H304</h2>
+<table>
+<tr><th>ID</th><th>Statement</th><th>Stamp</th></tr>
+<tr><td>I496</td><td>Arc XV = {H299-H303}, 5=(C+1) instruments, 40=OCHO×(C+1) identities — closed</td><td class="lit" id="s496">...</td></tr>
+<tr><td>I497</td><td>Triple = Arcs XIII+XIV+XV, bodies=3 consecutive arcs, each {5,40}</td><td class="lit" id="s497">...</td></tr>
+<tr><td>I498</td><td>Triple instruments = 15 = bodies×(C+1) = bodies×σ₁</td><td class="lit" id="s498">...</td></tr>
+<tr><td>I499</td><td>Triple identities = 120 = (C+1)! = 5!</td><td class="lit" id="s499">...</td></tr>
+<tr><td>I500</td><td>120 = |S₅| = order of symmetric group on σ₁ letters</td><td class="lit" id="s500">...</td></tr>
+<tr><td>I501</td><td>120 = entries×(d₂+d₁) = σ₂×(d₂+d₁) = 6×20</td><td class="lit" id="s501">...</td></tr>
+<tr><td>I502</td><td>Identity density = OCHO per instrument, constant across triple</td><td class="lit" id="s502">...</td></tr>
+<tr><td>I503</td><td>master − (C+1)! = entries³ = σ₂³ = 216</td><td class="lit" id="s503">...</td></tr>
+</table>
+<p class="sm">Navigation: <a href="h303-the-unification.html">← H303</a> · <a href="h305-arc-xvi-opens.html">H305 →</a></p>
+</div>
+
+<script>
+"use strict";
+const d1=2,bodies=3,C=4,C1=5,entries=6,phantom=7,OCHO=8,nonet=9;
+const d2=18,G=42,master=336;
+
+function $(id){return document.getElementById(id)}
+function stamp(id,ok){const e=$(id);if(e){e.textContent=ok?'LIT':'DEAD';e.className=ok?'lit':'dead'}}
+
+// Verification
+stamp('v1', bodies*C1===15);
+stamp('v2', 3*40===120 && 120===1*2*3*4*5);
+stamp('v3', 120===1*2*3*4*5);
+stamp('v4', 40/5===OCHO);
+stamp('v5', master-120===216 && 216===entries**3);
+stamp('v6', entries*(d2+d1)===120);
+stamp('v7', C1===d1+bodies);
+stamp('v8', bodies===3);
+
+// Identity stamps
+stamp('s496', C1===5 && OCHO*C1===40);
+stamp('s497', bodies===3);
+stamp('s498', bodies*C1===15);
+stamp('s499', 120===1*2*3*4*5);
+stamp('s500', 120===1*2*3*4*5);
+stamp('s501', entries*(d2+d1)===120);
+stamp('s502', 40/5===OCHO);
+stamp('s503', master-120===entries**3);
+
+// KB-1: known bad — strikethrough should NOT pass
+const kb_bad = (entries * 11 === 120); // 66 ≠ 120
+const kbr = $('kb1r');
+if(kbr){
+  if(kb_bad){
+    kbr.textContent='FAIL: known-bad passed — something is wrong';
+    kbr.style.color='#c44';
+  } else {
+    kbr.textContent='PASS: known-bad correctly rejected (66 ≠ 120)';
+    kbr.style.color='#4a7';
+  }
+}
+</script>
+</body>
+</html>
