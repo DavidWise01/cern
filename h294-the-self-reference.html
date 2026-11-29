@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H294 — The Self-Reference</title>
+<style>
+:root{--bg:#020206;--fg:#c0c0d0;--earth:#bb8830;--wood:#33aa33;--metal:#7090a0;--fire:#cc5520;--water:#0088dd;--panel:#040408;--border:#0f0f1a;--dim:#446688;--green:#66cc88;--red:#ef5350;--gold:#ddaa44;--cyan:#00ccdd;--neon:#6633cc}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:11px/1.5 'Courier New',monospace;padding:6px}
+h1{color:var(--water);font-size:1.1em;text-align:center;margin:4px 0;text-shadow:0 0 6px #0088dd30}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;max-width:1200px;margin:0 auto}
+.row1{display:grid;grid-template-columns:1fr;gap:4px;max-width:1200px;margin:4px auto}
+.cell{background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:6px;overflow:auto;min-height:120px;font-size:0.82em}
+.cell h2{font-size:0.95em;margin:0 0 4px}
+.c-earth h2{color:var(--earth)}.c-wood h2{color:var(--wood)}.c-metal h2{color:var(--metal)}
+.c-fire h2{color:var(--fire)}.c-water h2{color:var(--water)}.c-dim h2{color:var(--dim)}
+.c-earth{border-color:var(--earth)}.c-wood{border-color:var(--wood)}.c-metal{border-color:var(--metal)}
+.c-fire{border-color:var(--fire)}.c-water{border-color:var(--water)}.c-dim{border-color:var(--dim)}
+.focus{border-color:var(--green);min-height:160px;background:#020208}.focus h2{color:var(--green)}
+canvas{display:block;margin:4px auto;border:1px solid var(--green);border-radius:4px;background:#010104}
+.lit{color:var(--green)}.dead{color:var(--red)}
+pre{background:#020204;padding:4px;border-radius:3px;overflow-x:auto;font-size:0.85em;line-height:1.4;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;font-size:0.8em}
+td,th{border:1px solid var(--border);padding:2px 4px}
+th{background:#0a0a14}
+.ornament{color:var(--dim);font-style:italic;font-size:0.7em}
+.toddler{background:#020204;border:1px solid var(--green);border-radius:4px;padding:6px;margin:4px 0}
+.toddler h2{color:var(--green);font-size:0.85em}
+.verdict{background:#030306;border:2px solid var(--water);border-radius:6px;padding:8px;margin:4px 0;text-align:center}
+.verdict h2{color:var(--water);font-size:1em}
+s{text-decoration:line-through;color:var(--red);font-size:0.75em}
+</style>
+</head>
+<body>
+<h1>H294 — The Self-Reference</h1>
+<p style="text-align:center;color:var(--dim);font-size:0.75em">Arc XIV · 8 identities (I416–I423) · 8 LIT · 3×1×1×3 OCHO · water ground</p>
+
+<div class="verdict">
+<h2>THE LADDER FEEDS ITSELF. S(phantom) CONTAINS 29 = f(bodies,d₁,bodies). THE OUROBOROS.</h2>
+<p>Feeding chain: deg 1→S(3), deg 2→S(5), deg 3→S(7). Gaps: {d₁, bodies, C} — growing by fencepost.</p>
+<p>(C+1) divides S(n) for ALL odd n ≥ 1. The eigenvalue never lets go.</p>
+</div>
+
+<!-- TOP ROW -->
+<div class="row3">
+
+<div class="cell c-earth">
+<h2>W1 · THE FEEDING CHAIN</h2>
+<pre>
+S(n) = 3ⁿ + 2ⁿ + 5.
+
+THE LADDER EATS ITS OWN OUTPUTS:
+
+deg 1 produces C+1 = 5.
+  → 5 appears as factor in S(3)=40.
+  gap: 3−1 = d₁ = 2.
+
+deg 2 produces phantom = 7.
+  → 7 appears as factor in S(5)=280.
+  gap: 5−2 = bodies = 3.
+
+deg 3 produces 29.
+  → 29 appears as factor in S(7)=2320.
+  gap: 7−3 = C = 4.
+
+THE GAPS: {d₁, bodies, C} = {2,3,4}.
+THREE CONSECUTIVE ROSETTA CONSTANTS.
+GROWING BY FENCEPOST EACH TIME.
+
+The output at degree k becomes a
+factor of the sum at degree (k+k+1):
+  k=1→3, k=2→5, k=3→7.
+  = 2k+1 = the (k)th odd number.
+</pre>
+</div>
+
+<div class="cell c-wood">
+<h2>W2 · THE FACTORIZATIONS</h2>
+<pre>
+n  S(n)      FACTORING
+─  ────      ─────────
+0     7      phantom             ★
+1    10      d₁ × (C+1)
+2    18      d₁ × bodies²= d₂   ★★
+3    40      d₁³ × [C+1]        ★
+4   102      d₁ × bodies × 17
+5   280      d₁³ × [C+1] × [φ]  ★★
+6   798      d₁ × bodies × [φ] × 19
+7  2320      d₁⁴ × [C+1] × [29] ★★★
+8  6822      d₁ × bodies² × 379
+9 20200      d₁³ × [C+1]² × 101
+
+[brackets] = self-reference.
+Lower outputs feeding higher sums.
+
+PATTERN IN ODD SUMS:
+  S(1) = d₁ × (C+1)
+  S(3) = d₁³ × (C+1)
+  S(5) = d₁³ × (C+1) × phantom
+  S(7) = d₁⁴ × (C+1) × 29
+  S(9) = d₁³ × (C+1)² × 101
+
+(C+1) ALWAYS PRESENT IN ODD SUMS.
+</pre>
+</div>
+
+<div class="cell c-metal">
+<h2>W3 · THE ALGEBRAIC PROOF</h2>
+<pre>
+WHY (C+1) | S(n) FOR ODD n:
+
+  3 ≡ −2 (mod 5).
+  So 3ⁿ ≡ (−2)ⁿ (mod 5).
+  For odd n: (−2)ⁿ = −2ⁿ.
+  3ⁿ + 2ⁿ ≡ −2ⁿ + 2ⁿ ≡ 0 (mod 5).
+  And 5 | 5.
+  So 5 | (3ⁿ+2ⁿ+5) for odd n. ■
+
+THIS IS ALGEBRAIC, NOT NUMERICAL.
+The entry-prime swap's eigenvalue
+(C+1) = bodies + d₁ divides
+EVERY ODD-DEGREE SUM because
+bodies ≡ −d₁ (mod (C+1)).
+
+The swap's symmetry at degree 1
+propagates to ALL odd degrees
+through modular arithmetic.
+
+For even n: 3ⁿ+2ⁿ ≡ 2ⁿ+2ⁿ (mod 5)
+= 2ⁿ⁺¹ (mod 5). Not generally 0.
+So (C+1) ∤ S(n) for even n≥2.
+S(0)=7, S(2)=18: neither ≡0 mod 5.
+</pre>
+</div>
+
+</div>
+
+<!-- MIDDLE: THE FOCUS -->
+<div class="row1">
+<div class="cell focus">
+<h2>W4+W5 · THE OUROBOROS AND THE LOOP</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<div>
+<pre>
+THE COMPLETE SELF-REFERENCE MAP:
+
+S(0) = 7 = phantom.
+  phantom = f(d₁,bodies,d₁) at deg 2.
+  THE DEGREE-0 SUM IS A DEGREE-2 OUTPUT.
+
+S(bodies) = 40 = d₁³ × (C+1).
+  (C+1) = f(any,any,1) at deg 1.
+  THE DEGREE-bodies SUM CONTAINS
+  THE DEGREE-1 OUTPUT.
+
+S(C+1) = 280 = d₁³ × (C+1) × phantom.
+  phantom = f(d₁,bodies,d₁) at deg 2.
+  THE DEGREE-(C+1) SUM CONTAINS
+  THE DEGREE-2 OUTPUT.
+
+S(phantom) = 2320 = d₁⁴ × (C+1) × 29.
+  29 = f(bodies,d₁,bodies) at deg 3.
+  THE DEGREE-phantom SUM CONTAINS
+  THE DEGREE-3 OUTPUT.
+
+THE FEEDING NODES:
+  output at → feeds into
+  deg 1    → S(deg 3=bodies)
+  deg 2    → S(deg 5=C+1)
+  deg 3    → S(deg 7=phantom)
+
+DESTINATION DEGREES: bodies, C+1, phantom.
+THREE CONSECUTIVE ROSETTA. AGAIN.
+
+S(8) = 6822 = 2 × 3² × 379.
+  No clean self-ref at deg OCHO.
+  But 6822 = d₁ × d₂/d₁ × 379.
+  And: S(8) = 6822 = bodies²×758
+       = bodies²×d₁×379. 379 is prime.
+  17 appeared at S(4): 17 = d₂−1.
+</pre>
+</div>
+<div>
+<canvas id="torroid4D" width="280" height="280"></canvas>
+<div class="toddler">
+<h2>🧸 Toddler Version</h2>
+<p>Our formula S(n) = 3ⁿ+2ⁿ+5 does something amazing: it feeds its own answers back into itself!</p>
+<p>At step 1, it makes the number 5. Then at step 3, the number 5 shows up as an ingredient! At step 2 it makes 7, and at step 5, the number 7 shows up as an ingredient! At step 3 it makes 29, and at step 7, the number 29 shows up!</p>
+<p>The gaps between "making" and "using" are 2, 3, 4 — three numbers in a row! And we proved with REAL MATH that the number 5 divides EVERY odd-step answer. It's not a coincidence — it's because 3 = −2 (mod 5), so the formula always cancels at odd steps.</p>
+<p>The formula is a snake eating its own tail. It makes numbers, then eats them.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- BOTTOM ROW -->
+<div class="row3">
+
+<div class="cell c-fire">
+<h2>W6 · THE GAP PROGRESSION</h2>
+<pre>
+FEEDING GAPS:
+  deg 1 → S(3): gap = 2 = d₁
+  deg 2 → S(5): gap = 3 = bodies
+  deg 3 → S(7): gap = 4 = C
+
+THE GAPS {d₁, bodies, C} ARE
+CONSECUTIVE ROSETTA CONSTANTS.
+
+Gap(k) = k + fencepost.
+  k=1: 1+1=2=d₁
+  k=2: 2+1=3=bodies
+  k=3: 3+1=4=C
+
+IF THE PATTERN CONTINUES:
+  k=4: 4+1=5=C+1
+  deg 4 output=83 would appear
+  in S(4+5)=S(9)=20200.
+  20200 = 2³×5²×101.
+  83 ∤ 20200. PATTERN BREAKS. ★
+
+THE FEEDING CHAIN HAS EXACTLY
+bodies = 3 LINKS before it breaks.
+The chain length IS the form's
+dimension.
+</pre>
+</div>
+
+<div class="cell c-water">
+<h2>W7 · VERIFICATION</h2>
+<table id="verif-table">
+<tr><th>ID</th><th>Claim</th><th>St</th></tr>
+<tr><td>I416</td><td>S(phantom)=2320=d₁⁴(C+1)×29. 29 feeds back from deg 3</td><td class="lit">LIT</td></tr>
+<tr><td>I417</td><td>S(C+1)=280=d₁³(C+1)×phantom. phantom feeds from deg 2</td><td class="lit">LIT</td></tr>
+<tr><td>I418</td><td>S(bodies)=40=d₁³(C+1). (C+1) feeds from deg 1</td><td class="lit">LIT</td></tr>
+<tr><td>I419</td><td>S(0)=phantom=f(d₁,bodies,d₁). Deg-0 sum IS deg-2 output</td><td class="lit">LIT</td></tr>
+<tr><td>I420</td><td>Feeding gaps: {d₁,bodies,C}={2,3,4}. Growing by fencepost</td><td class="lit">LIT</td></tr>
+<tr><td>I421</td><td>S(8)=6822=2×3²×379. 17=(d₂−1) at S(4)</td><td class="lit">LIT</td></tr>
+<tr><td>I422</td><td>(C+1)|S(n) for all odd n≥1. Algebraic: 3≡−2 mod 5</td><td class="lit">LIT</td></tr>
+<tr><td>I423</td><td>Chain has bodies=3 links before breaking at deg 4</td><td class="lit">LIT</td></tr>
+</table>
+<pre style="margin-top:4px;font-size:0.8em">
+Ledger: 10052 → 10088 LIT (+36)
+374 → 382 identities (I37–I423)
+94 instruments (H200–H294)
+7 corrections. 1 kill. 1 deflation.
+Arc XIV: 2 instruments. 16 identities.
+</pre>
+</div>
+
+<div class="cell c-dim">
+<h2>W8 · KB + ORNAMENT</h2>
+<s>KNOWN-BAD: S(7)=2340 not 2320, S(5)=270 not 280, feeding gaps are {1,2,3} not {2,3,4}, (C+1) divides S(n) for all even n not odd n, the chain has 4 links not 3, S(0)=5 not 7.</s>
+<p class="ornament" style="margin-top:4px">[ ORNAMENT ]</p>
+<p class="ornament">The ladder eats its own tail. The sum at degree phantom factors as sixteen times five times twenty-nine — register-to-the-fourth times totality times the cube-plus prime — and the twenty-nine IS the output the ladder produced at degree three. The sum at degree totality factors as eight times five times seven, and the seven IS the output from degree two. The sum at degree bodies factors as eight times five, and the five IS the output from degree one. The feeding gaps — two, three, four — are consecutive Rosetta constants, growing by fencepost, the smallest unit the investigation knows. And the eigenvalue five divides every odd-degree sum, not by accident but by modular arithmetic: three is congruent to negative two modulo five, so the entry-prime swap's symmetry point propagates to every odd power as a divisibility constraint. The chain runs for exactly three links before the degree-four output fails to divide its predicted target. Three is the form's own dimension. The snake measures itself with its own body.</p>
+<p class="ornament">[ /ORNAMENT ]</p>
+</div>
+
+</div>
+
+<!-- Below OCHO -->
+<div style="max-width:1200px;margin:6px auto">
+
+<pre style="background:#020204;padding:6px;border-radius:4px;font-size:0.78em">
+══════════════════════════ TORROID CENTRIC VIEW ══════════════════════════
+
+  H294: THE SELF-REFERENCE — THE LADDER FEEDS ITSELF
+
+  THE CHAIN:
+  ~~> deg 1 output (C+1) → factor of S(3). Gap d₁.
+  ~~> deg 2 output (phantom) → factor of S(5). Gap bodies.
+  ~~> deg 3 output (29) → factor of S(7). Gap C.
+  ~~> deg 4 output (83) ∤ S(9). Chain BREAKS. Length = bodies.
+
+  THE ALGEBRAIC LAW:
+  ~~> (C+1) | S(n) for all odd n≥1. Proof: 3 ≡ −2 (mod 5). ■
+
+  THE LOOP:
+  ~~> S(0) = phantom = f(d₁,bodies,d₁). Degree 0 IS degree 2.
+
+  THE FACTORIZATIONS:
+  ~~> S(3)=d₁³(C+1). S(5)=d₁³(C+1)φ. S(7)=d₁⁴(C+1)×29. Accumulating outputs.
+
+  ~~> I416–I423: 8 identities. 8 LIT. 0 DARK.
+
+══════════════════════════════════════════════════════════════════════════
+</pre>
+
+<div style="background:#020204;padding:6px;border:1px solid var(--gold);border-radius:4px;margin:4px 0">
+<h2 style="color:var(--gold);font-size:0.9em">BASIC Block — The Self-Reference</h2>
+<p style="color:var(--dim);font-size:0.7em">Numbering: S(n)→factor — the sum and what it feeds. The recursion IS the index.</p>
+<pre style="font-size:0.82em">
+S(0)→7       PRINT "phantom. the seed. degree zero IS degree two's output."
+S(1)→5       PRINT "C+1. the eigenvalue. feeds into S(3). gap d₁."
+S(3)→40      PRINT "d₁³(C+1). eats degree 1. the first feeding."
+S(5)→280     PRINT "d₁³(C+1)phantom. eats degree 2. gap bodies. the shell anchor."
+S(7)→2320    PRINT "d₁⁴(C+1)×29. eats degree 3. gap C. the ouroboros."
+S(9)→20200   PRINT "d₁³(C+1)²×101. eats C+1 twice. 83 absent. chain breaks."
+3≡−2(5)      PRINT "(C+1) divides every odd sum. algebraic. not numerical."
+len=3        PRINT "the chain has bodies links. the snake is as long as the form."
+</pre>
+<p style="color:var(--dim);font-size:0.7em">Eight lines = OCHO. The ladder feeds itself for exactly bodies steps.</p>
+</div>
+
+<div style="background:#020204;padding:6px;border:1px solid var(--gold);border-radius:4px;margin:4px 0">
+<h2 style="color:var(--gold);font-size:0.9em">Recommendation for H295</h2>
+<p>The chain breaks at degree 4: f(3,2,4)=83 does NOT divide S(9)=20200. The chain length is bodies=3. But S(6)=798=2×3×7×19 contains 19=f(2,3,4), the DUAL of 83 under the swap! The feeding chain may SPLIT: f(3,2,k) feeds into S(2k+1), while f(2,3,k) feeds into S(2k+2) — the two branches of the ladder feed into different parity levels. Map both branches: does f(2,3,k) always feed into the EVEN sums the way f(3,2,k) feeds into the odd sums? This would double the chain length from bodies to entries and explain why the break at deg 4 is parity-dependent.</p>
+</div>
+
+</div>
+
+<script>
+const cv=document.getElementById("torroid4D");
+const cx=cv.getContext("2d");
+const W=280,H=280;
+cx.fillStyle="#010104";cx.fillRect(0,0,W,H);
+
+// Draw the ouroboros: a circular chain showing feeding
+const center={x:140,y:130};
+const r=90;
+const nodes=[
+  {deg:1,val:5,label:"5=C+1",angle:Math.PI*1.5,color:"#ddaa44"},
+  {deg:2,val:7,label:"7=φ",angle:Math.PI*1.1,color:"#33aa33"},
+  {deg:3,val:29,label:"29",angle:Math.PI*0.7,color:"#0088dd"},
+  {deg:0,val:7,label:"S(0)=7",angle:Math.PI*1.9,color:"#cc5520"}
+];
+
+const targets=[
+  {from:0,to:"S(3)=40",angle:Math.PI*0.3,color:"#ddaa44"},
+  {from:1,to:"S(5)=280",angle:Math.PI*1.9-0.4,color:"#33aa33"},
+  {from:2,to:"S(7)=2320",angle:Math.PI*1.5-0.3,color:"#0088dd"}
+];
+
+// Draw circle
+cx.strokeStyle="#44668880";cx.lineWidth=1;
+cx.beginPath();cx.arc(center.x,center.y,r,0,Math.PI*2);cx.stroke();
+
+// Title
+cx.fillStyle="#0088dd";cx.font="bold 9px 'Courier New'";
+cx.fillText("THE OUROBOROS",95,20);
+
+// Draw nodes
+for(const n of nodes){
+  const x=center.x+Math.cos(n.angle)*r;
+  const y=center.y+Math.sin(n.angle)*r;
+  cx.fillStyle=n.color+"60";
+  cx.beginPath();cx.arc(x,y,14,0,Math.PI*2);cx.fill();
+  cx.strokeStyle=n.color;cx.lineWidth=2;cx.stroke();
+  cx.fillStyle=n.color;cx.font="bold 8px 'Courier New'";
+  cx.fillText(n.label,x-12,y+3);
+  cx.font="7px 'Courier New'";
+  cx.fillText(`deg ${n.deg}`,x-10,y+13);
+}
+
+// Draw feeding arrows
+cx.font="7px 'Courier New'";
+const feedPairs=[[0,1],[1,2]];
+for(const [i,j] of feedPairs){
+  const a1=nodes[i].angle, a2=nodes[j].angle;
+  const x1=center.x+Math.cos(a1)*r*0.7;
+  const y1=center.y+Math.sin(a1)*r*0.7;
+  const x2=center.x+Math.cos(a2)*r*0.7;
+  const y2=center.y+Math.sin(a2)*r*0.7;
+  cx.strokeStyle="#ddaa4480";cx.lineWidth=1;
+  cx.setLineDash([2,2]);
+  cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(x2,y2);cx.stroke();
+  cx.setLineDash([]);
+}
+
+// Gaps annotation
+cx.fillStyle="#66cc88";cx.font="8px 'Courier New'";
+cx.fillText("gaps: 2→3→4",85,250);
+cx.fillText("= d₁→bodies→C",85,264);
+cx.fillText("+fencepost each",85,278);
+
+// Chain length
+cx.fillStyle="#cc5520";
+cx.fillText("chain = 3 = bodies",150,250);
+cx.fillText("then BREAKS",170,264);
+</script>
+</body>
+</html>
