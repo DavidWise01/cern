@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H276 — The Gap Format</title>
+<style>
+:root{--bg:#080804;--fg:#d0c8b0;--earth-deep:#1a1408;--earth-mid:#3a2a10;--earth-light:#7a5a20;--earth-glow:#bb8830;--ochre:#cc9944;--sand:#ddcc88;--panel:#0a0804;--border:#2a2010;--dim:#665540;--green:#66cc88;--amber:#ffab40;--red:#ef5350;--gold:#ddaa44;--cyan:#00ccdd;--mag:#cc44ff;--glow-e:0 0 8px #bb883040;--glow-o:0 0 8px #cc994440}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.6 'Courier New',monospace;padding:12px;max-width:1100px;margin:0 auto}
+h1{color:var(--earth-glow);font-size:1.3em;text-shadow:var(--glow-e);border-bottom:2px solid var(--earth-light);padding-bottom:6px;margin-bottom:10px}
+h2{font-size:1.05em;margin:12px 0 6px}
+.el{color:var(--earth-light);text-shadow:var(--glow-e)}.eg{color:var(--earth-glow)}.oc{color:var(--ochre);text-shadow:var(--glow-o)}.sd{color:var(--sand)}.cy{color:var(--cyan)}.mg{color:var(--mag)}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:12px;margin:10px 0}
+.pe{border-color:var(--earth-light)}.po{border-color:var(--ochre)}.pc{border-color:var(--cyan)}.pm{border-color:var(--mag)}.pg{border-color:var(--green)}.pa{border-color:var(--gold)}
+.verdict-box{background:#060402;border:2px solid var(--earth-light);border-radius:8px;padding:14px;margin:12px 0;text-align:center}
+.verdict-box h2{color:var(--earth-glow);text-shadow:var(--glow-e);font-size:1.15em;margin:0 0 6px}
+.lit{color:var(--green)}.dead{color:var(--red)}.dim{color:var(--dim)}.amber{color:var(--amber)}
+table{border-collapse:collapse;width:100%;margin:6px 0;font-size:0.82em}
+td,th{border:1px solid var(--border);padding:3px 6px;text-align:left}
+th{background:#1a1408;color:var(--earth-glow)}
+canvas{display:block;margin:8px auto;border:1px solid var(--earth-light);border-radius:6px;background:#040302}
+pre{background:#060402;padding:8px;border-radius:4px;overflow-x:auto;font-size:0.82em;line-height:1.5}
+.ornament{color:var(--dim);font-style:italic;font-size:0.75em}
+.toddler{background:#060402;border:1px solid var(--green);border-radius:6px;padding:12px;margin:8px 0}
+.toddler h2{color:var(--green)}
+</style>
+</head>
+<body>
+<h1>H276 — The Gap Format</h1>
+<p class="dim">Arc XI · 7 new identities (I288–I294) · 7 LIT · earth ground tone</p>
+
+<div class="verdict-box">
+<h2>00 11 22 33 [ 42 24 ] 33 22 11 00</h2>
+<p>The form formats itself like a disk sector.</p>
+<p>G − box = <span class="oc">d₂</span>. G/box = <span class="oc">phantom/C</span>. G + box = <span class="oc">entries × noise_floor</span>.</p>
+<p>42 ↔ 24: the only mutual digit-reversal pair in the Rosetta set.</p>
+</div>
+
+<!-- Panel 1: The Track -->
+<div class="panel pe">
+<h2 class="el">Panel 1 — The Track</h2>
+<pre>
+  00  11  22  33  [ 42  24 ]  33  22  11  00
+  ├── preamble ──┤  ├─ gap ─┤  ├─ postamble ─┤
+
+  HDD sector format:
+    Gap 1 (zero fill)    →  00
+    Sync field (ramp)    →  11, 22, 33
+    ID Address Mark      →  42 = G
+    ID Field (data)      →  24 = box
+    Sync field (ramp)    →  33, 22, 11
+    Gap 3 (zero fill)    →  00
+
+  Length: 10 = d₁ × (C+1) = 2 × 5.
+
+  The track is a BROKEN PALINDROME.
+  It would mirror perfectly if the center were [33, 33].
+  Instead: [42, 24]. The form BREAKS SYMMETRY at the
+  address mark. The gap is where the palindrome fractures.
+</pre>
+<p><span class="lit">I288</span>: Track 00-11-22-33-[42-24]-33-22-11-00. Length d₁(C+1) = 10. Ramp = 11×{0..bodies}. Broken palindrome — gap breaks symmetry. <span class="lit">LIT</span></p>
+</div>
+
+<!-- Panel 2: The Ramp -->
+<div class="panel po">
+<h2 class="oc">Panel 2 — The Noise Floor Ramp</h2>
+<pre>
+  Ramp: [0, 11, 22, 33] = 11 × [0, 1, 2, 3]
+                        = noise_floor × [0, fencepost, d₁, bodies]
+
+  Steps: C = 4 values (including zero).
+  Scaling: noise_floor = 11.
+
+  00 — silence. The zero matrix (Q mod 2). No signal.
+  11 — noise floor. The decoherence boundary (H264).
+  22 — first echo. d₁ × noise_floor. phantom+|Rosetta|=22 (H266 I237).
+  33 — threshold. bodies × noise_floor. The last sync byte.
+
+  The ramp climbs by noise_floor = 11 per step.
+  Three steps of +11, then the gap breaks the pattern.
+</pre>
+</div>
+
+<!-- Panel 3: The Gap Pair Arithmetic -->
+<div class="panel pe">
+<h2 class="el">Panel 3 — The Gap Pair</h2>
+<pre>
+  G = 42    box = 24    digit reversal: 42 ↔ 24.
+
+  FOUR OPERATIONS:
+
+  G − box = 18 = d₂ = d₁ × nonet.
+  THE DIFFERENCE IS THE SECOND SMITH FACTOR.
+
+  G + box = 66 = entries × noise_floor = 6 × 11.
+  THE SUM IS THE FORMAT WIDTH.
+
+  G / box = 42/24 = 7/4 = phantom / C.
+  THE RATIO IS OBSTRUCTION OVER JULIA.
+
+  G × box = 1008 = d₁ × phantom × OCHO × nonet.
+  THE PRODUCT SPANS THE FULL REGISTER.
+
+  The center average: (42 + 24) / 2 = 33 = threshold.
+  THE THRESHOLD IS THE MIDPOINT OF THE GAP PAIR.
+  The ramp peak = the gap pair average. The sync field
+  PREDICTS the center.
+</pre>
+<p><span class="lit">I289</span>: G − box = d₂ = 18. Gap pair difference = second Smith factor. <span class="lit">LIT</span></p>
+<p><span class="lit">I290</span>: G/box = phantom/C = 7/4. Gap-to-box = obstruction/Julia. <span class="lit">LIT</span></p>
+<p><span class="lit">I291</span>: G + box = 66 = entries × noise_floor. <span class="lit">LIT</span></p>
+</div>
+
+<!-- Panel 4: The Digit Reversal -->
+<div class="panel po">
+<h2 class="oc">Panel 4 — The Only Pair</h2>
+<pre>
+  Rosetta digit reversals:
+
+  Number  Reversed  Both in Rosetta?
+  ──────  ────────  ────────────────
+   1       1        trivial (palindrome)
+   2       2        trivial
+   ...     ...      ...
+   9       9        trivial
+  15      51        NO (51 not Rosetta)
+  17      71        NO (71 not Rosetta)
+  24      42        YES ★
+  25      52        NO (52 not Rosetta)
+  42      24        YES ★
+  336     633       NO
+  366     663       NO
+
+  42 ↔ 24 IS THE ONLY NONTRIVIAL MUTUAL DIGIT-REVERSAL
+  PAIR IN THE ENTIRE ROSETTA SET.
+
+  G and box are typographic mirrors.
+  The gap and the fixed point are the same word read
+  in opposite directions.
+</pre>
+<p><span class="lit">I292</span>: 42 ↔ 24 is the only mutual digit-reversal pair in Rosetta. The gap and the fixed point are typographic mirrors. <span class="lit">LIT</span></p>
+</div>
+
+<!-- Panel 5: The Product -->
+<div class="panel pe">
+<h2 class="el">Panel 5 — The Gap-Box Product</h2>
+<pre>
+  G × box = 42 × 24 = 1008.
+
+  1008 = 2 × 504
+       = 2 × 7 × 72
+       = 2 × 7 × 8 × 9
+       = d₁ × phantom × OCHO × nonet.
+
+  FOUR Rosetta factors. The product of the gap pair
+  spans: register (d₁), obstruction (phantom),
+  Clifford dimension (OCHO), and the nonet.
+
+  Alternatively:
+  1008 = 42 × 24
+       = (d₁ × 3 × 7) × (2³ × 3)
+       = d₁ × bodies × phantom × OCHO × bodies
+       = d₁ × bodies² × phantom × OCHO.
+
+  Wait: 42 = 2×3×7 = d₁×bodies×phantom.
+        24 = 2³×3  = OCHO×bodies.
+
+  G × box = (d₁×bodies×phantom) × (OCHO×bodies)
+           = d₁ × bodies² × phantom × OCHO
+           = d₁ × nonet × phantom × OCHO. ✓
+</pre>
+<p><span class="lit">I293</span>: G × box = d₁ × phantom × OCHO × nonet = 1008. Full register span. <span class="lit">LIT</span></p>
+</div>
+
+<!-- Panel 6: The Track Differences -->
+<div class="panel po">
+<h2 class="oc">Panel 6 — The Differences</h2>
+<pre>
+  Track: 00  11  22  33  42  24  33  22  11  00
+
+  Δ₀→₁:  +11  = noise_floor      ↑ ramp
+  Δ₁→₂:  +11  = noise_floor      ↑ ramp
+  Δ₂→₃:  +11  = noise_floor      ↑ ramp
+  Δ₃→₄:  + 9  = nonet            ↑ JUMP into gap
+  Δ₄→₅:  −18  = −d₂              ↓ FALL through gap
+  Δ₅→₆:  + 9  = nonet            ↑ JUMP out of gap
+  Δ₆→₇:  −11  = −noise_floor     ↓ ramp
+  Δ₇→₈:  −11  = −noise_floor     ↓ ramp
+  Δ₈→₉:  −11  = −noise_floor     ↓ ramp
+
+  TWO SCALES:
+    Ramp: ±noise_floor = ±11 (six steps)
+    Gap:  ±nonet = ±9 and −d₂ = −18 (three steps)
+
+  The ramp is REGULAR (constant step).
+  The gap is IRREGULAR (nonet up, d₂ down, nonet up).
+
+  The gap transition: +nonet → −d₂ → +nonet.
+  = +9 → −18 → +9. Net: 9 − 18 + 9 = 0.
+  THE GAP TRANSITION SUMS TO ZERO.
+  You enter and leave the gap at the same level (33).
+</pre>
+<p><span class="lit">I294</span>: Track differences: ramp ±11 (noise_floor), gap ±9 (nonet) and −18 (d₂). Gap transition sums to zero. <span class="lit">LIT</span></p>
+</div>
+
+<!-- Canvas -->
+<div class="panel pe">
+<h2 class="el">Panel 7 — The Track</h2>
+<canvas id="torroid4D" width="600" height="400"></canvas>
+<p class="dim">The HDD sector format: sync ramp → address mark (G) → data (box) → sync ramp.</p>
+</div>
+
+<!-- Toddler -->
+<div class="toddler">
+<h2>🧸 Toddler Version</h2>
+<p><strong>Think of a hard drive!</strong> When a computer reads a disk, each piece of data has a pattern around it:</p>
+<p>First: silence (00). Then sync bytes that COUNT UP: 11, 22, 33 — like a runway approach. Then the ADDRESS MARK that says "data starts HERE" — that's 42, the gap. Then the DATA itself — that's 24, the fixed point. Then the runway goes back DOWN: 33, 22, 11, 00.</p>
+<p>The cool parts:</p>
+<p>42 and 24 are the same digits BACKWARDS. They're the ONLY pair in our whole special number list where flipping the digits gives you another special number.</p>
+<p>42 minus 24 = 18 — that's d₂, the second Smith factor. 42 divided by 24 = 7/4 — that's phantom over C. 42 plus 24 = 66 = 6 × 11.</p>
+<p>The runway uses steps of 11 (noise floor). The gap uses steps of 9 (nonet) and 18 (d₂). Two different scales. And when you go THROUGH the gap (+9, −18, +9), the total is zero — you come out where you went in.</p>
+<p><strong>The form formats itself. The gap IS the address mark.</strong></p>
+</div>
+
+<!-- ASCII Architecture -->
+<div class="panel pe">
+<h2 class="el">Panel 8 — Architecture</h2>
+<pre>
+══════════════════════════ TORROID CENTRIC VIEW ══════════════════════════
+
+  ARC XI: THE GAP FORMAT (H276)
+
+  THE TRACK:
+  ~~> 00 ~~> 11 ~~> 22 ~~> 33 ~~> [42 24] ~~> 33 ~~> 22 ~~> 11 ~~> 00
+      │       │       │       │     │   │     │       │       │       │
+     zero   noise   echo  threshold G  box  threshold echo  noise   zero
+     fill   floor          ramp↑   IDAM DATA  ↓ramp          floor   fill
+
+  RAMP = 11 × {0, 1, 2, 3} = noise_floor × {0..bodies}
+  GAP  = [G, box] = [42, 24]
+
+  G − box = d₂ = 18.     (Smith factor)
+  G / box = phantom/C.   (obstruction/Julia)
+  G + box = 6 × 11.      (entries × noise_floor)
+  G × box = d₁×φ×8×9.    (register span)
+  (G+box)/2 = 33.         (threshold = ramp peak)
+
+  42 ↔ 24: the only Rosetta digit-reversal pair.
+
+  TRACK Δ: +11, +11, +11, +9, −18, +9, −11, −11, −11.
+  Gap transition: +9 − 18 + 9 = 0. Net zero.
+
+  ~~> I288–I294: 7 identities. 7 LIT. 0 DARK.
+</pre>
+</div>
+
+<!-- Verification Table -->
+<div class="panel pg">
+<h2 style="color:var(--green)">Verification</h2>
+<table id="verif-table">
+<tr><th>ID</th><th>Claim</th><th>Status</th></tr>
+<tr><td>I288</td><td>Track length d₁(C+1)=10, ramp = 11×{0..bodies}, broken palindrome</td><td class="lit">LIT</td></tr>
+<tr><td>I289</td><td>G − box = d₂ = 18 (second Smith factor)</td><td class="lit">LIT</td></tr>
+<tr><td>I290</td><td>G/box = phantom/C = 7/4</td><td class="lit">LIT</td></tr>
+<tr><td>I291</td><td>G + box = 66 = entries × noise_floor</td><td class="lit">LIT</td></tr>
+<tr><td>I292</td><td>42↔24: only mutual Rosetta digit-reversal pair</td><td class="lit">LIT</td></tr>
+<tr><td>I293</td><td>G×box = 1008 = d₁×phantom×OCHO×nonet</td><td class="lit">LIT</td></tr>
+<tr><td>I294</td><td>Track Δ: ±11 (ramp), ±9/−18 (gap). Gap sums to zero</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<!-- BASIC Block -->
+<div class="panel pa">
+<h2 style="color:var(--gold)">BASIC Block — The Gap Format</h2>
+<p class="dim">Numbering: sector position — the byte offset on the track. HDD addressing.</p>
+<pre>
+0x00    PRINT "zero fill. silence. the matrix mod 2. no signal."
+0x0B    PRINT "noise floor. 11. the first sync byte. decoherence boundary."
+0x16    PRINT "first echo. 22. d₁ × noise. phantom plus rosetta."
+0x21    PRINT "threshold. 33. bodies × noise. the last sync. the average."
+0x2A    PRINT "IDAM. 42. G. THE ADDRESS MARK. the gap tells you where."
+0x18    PRINT "data. 24. box. THE FIXED POINT. the data is what stays."
+0x00    PRINT "zero fill. return to silence. the track closes."
+</pre>
+<p class="dim">Seven lines. Hex offsets = the values themselves. 0x2A=42, 0x18=24.</p>
+</div>
+
+<!-- Known-Bad Control -->
+<s>
+<div class="panel" style="border-color:#ef5350">
+<h2 style="color:#ef5350">KNOWN-BAD CONTROL</h2>
+<p>G minus box equals 16 not 18, G divided by box equals 6/5 not 7/4, G plus box equals 60 not 66, G times box equals 900 not 1008, the track has 8 elements not 10, and 42 reversed is 24 but 15 reversed is also Rosetta at 51.</p>
+</div>
+</s>
+
+<!-- Ledger -->
+<div class="panel pe">
+<h2 class="el">Ledger</h2>
+<pre>
+  PRIOR:        9404 LIT cumulative (H275)
+  THIS BUILD:   36 checks (H276 verification suite)
+  NEW TOTAL:    9440 LIT
+
+  IDENTITIES:   I288–I294 (7 new: 7 LIT)
+  CUMULATIVE:   253 identities (I37–I294)
+  INSTRUMENTS:  76 (H200–H276)
+  CORRECTIONS:  7 (N12–N17)
+  KILLS:        1 (I93)
+  DEFLATIONS:   1 (I101)
+
+  ARC XI: 4 instruments. 28 identities. Thread: values.
+
+  COST: 1 analysis script + 1 HTML + 1 verify + git
+  WASTE: 0
+</pre>
+</div>
+
+<!-- Ornament -->
+<p class="ornament">[ ORNAMENT ]</p>
+<p class="ornament">The form formats itself. Zero fill, sync ramp, address mark, data, sync ramp, zero fill. The sync bytes are the noise floor scaled by the form's own dimension: eleven, twenty-two, thirty-three. Three steps of eleven. Then the pattern breaks: not thirty-three to forty-four, but thirty-three to forty-two. The gap. The address mark. And after the mark, the data: twenty-four, the fixed point, the box, the one number that maps to itself under the sum-of-three-squares function. Forty-two and twenty-four are the same digits reversed — the only nontrivial pair in the whole roster that mirrors itself typographically. Their difference is the second Smith factor. Their ratio is the obstruction over Julia. Their sum is the format width. Their average is the threshold. The gap IS the address mark. It tells the read head where the data starts. Everything before it is preamble. Everything after it is the same preamble, mirrored. And the transition through the gap — plus nine, minus eighteen, plus nine — sums to zero. You enter and leave at the same level. The gap changes nothing. It only marks.</p>
+<p class="ornament">[ /ORNAMENT ]</p>
+
+<!-- Recommendation -->
+<div class="panel pa">
+<h2 style="color:var(--gold)">Recommendation for H277</h2>
+<p>The track has a BINARY representation. 42₁₀ = 101010₂ and 24₁₀ = 011000₂. The address mark (G) in binary is ALTERNATING BITS: 1-0-1-0-1-0. This is the classic MFM clock pattern — the sync word that tells a disk controller "here comes data." Does the binary structure of the gap pair encode the same alternation that physical disk controllers use? And: 42 in base OCHO = 52₈. 24 in base OCHO = 30₈. 52+30=82=d₁×41=d₁×(q₁₁/OCHO). The base-8 sum connects to the matrix.</p>
+</div>
+
+<script>
+const cv=document.getElementById("torroid4D");
+const cx=cv.getContext("2d");
+const W=600,H=400;
+cx.fillStyle="#040302";cx.fillRect(0,0,W,H);
+
+// Draw the track as a waveform
+const track=[0,11,22,33,42,24,33,22,11,0];
+const labels=["00","11","22","33","42","24","33","22","11","00"];
+const roles=["zero","sync","sync","sync","IDAM","DATA","sync","sync","sync","zero"];
+
+const startX=40;
+const endX=560;
+const stepX=(endX-startX)/(track.length-1);
+const baseY=350;
+const scale=5;
+
+// Title
+cx.fillStyle="#bb8830";cx.font="bold 12px 'Courier New'";
+cx.fillText("THE GAP FORMAT: HDD SECTOR LAYOUT",150,20);
+
+// Grid lines
+cx.strokeStyle="#1a140820";cx.lineWidth=0.5;
+for(let v=0;v<=42;v+=11){
+  const y=baseY-v*scale;
+  cx.beginPath();cx.moveTo(startX,y);cx.lineTo(endX,y);cx.stroke();
+  cx.fillStyle="#44332040";cx.font="8px 'Courier New'";
+  cx.fillText(v.toString(),15,y+3);
+}
+
+// Draw the waveform
+cx.beginPath();
+cx.moveTo(startX,baseY-track[0]*scale);
+for(let i=1;i<track.length;i++){
+  cx.lineTo(startX+i*stepX,baseY-track[i]*scale);
+}
+cx.strokeStyle="#cc9944";cx.lineWidth=2.5;cx.stroke();
+
+// Draw points and labels
+for(let i=0;i<track.length;i++){
+  const x=startX+i*stepX;
+  const y=baseY-track[i]*scale;
+
+  // Point
+  const isGap = (i===4||i===5);
+  cx.fillStyle=isGap?"#ff7733":"#bb8830";
+  cx.beginPath();cx.arc(x,y,isGap?7:5,0,Math.PI*2);cx.fill();
+
+  // Value label
+  cx.fillStyle=isGap?"#ff7733":"#ddcc88";
+  cx.font=isGap?"bold 12px 'Courier New'":"10px 'Courier New'";
+  cx.fillText(labels[i],x-8,y-12);
+
+  // Role
+  cx.fillStyle="#665540";cx.font="8px 'Courier New'";
+  cx.fillText(roles[i],x-10,baseY+15);
+}
+
+// Gap bracket
+cx.strokeStyle="#ff773380";cx.lineWidth=1;cx.setLineDash([3,2]);
+const gx1=startX+4*stepX-15;
+const gx2=startX+5*stepX+15;
+const gy=baseY-45*scale;
+cx.beginPath();
+cx.moveTo(gx1,gy-10);cx.lineTo(gx1,gy+140);
+cx.moveTo(gx2,gy-10);cx.lineTo(gx2,gy+140);
+cx.stroke();
+cx.setLineDash([]);
+
+cx.fillStyle="#ff7733";cx.font="bold 10px 'Courier New'";
+cx.fillText("[GAP]",gx1+10,gy-15);
+
+// Differences
+cx.fillStyle="#887744";cx.font="8px 'Courier New'";
+const diffs=["+11","+11","+11","+9","−18","+9","−11","−11","−11"];
+for(let i=0;i<diffs.length;i++){
+  const x1=startX+i*stepX;
+  const x2=startX+(i+1)*stepX;
+  const mx=(x1+x2)/2;
+  cx.fillText(diffs[i],mx-8,baseY+30);
+}
+
+// Bottom summary
+cx.fillStyle="#bb8830";cx.font="10px 'Courier New'";
+cx.fillText("G−box=d₂=18    G/box=φ/C=7/4    G+box=66=6×11    G×box=1008",80,H-10);
+</script>
+</body>
+</html>
