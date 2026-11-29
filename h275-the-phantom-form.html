@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H275 — The Phantom Form</title>
+<style>
+:root{--bg:#040804;--fg:#c0d8c0;--wood-deep:#0a1a08;--wood-mid:#1a4418;--wood-light:#2a7728;--wood-glow:#33aa33;--leaf:#55dd55;--bark:#998844;--panel:#060e06;--border:#0f2a0f;--dim:#446644;--green:#66cc88;--amber:#ffab40;--red:#ef5350;--gold:#ddaa44;--cyan:#00ccdd;--mag:#cc44ff;--glow-w:0 0 8px #33aa3340;--glow-l:0 0 8px #55dd5540}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.6 'Courier New',monospace;padding:12px;max-width:1100px;margin:0 auto}
+h1{color:var(--wood-glow);font-size:1.3em;text-shadow:var(--glow-w);border-bottom:2px solid var(--wood-light);padding-bottom:6px;margin-bottom:10px}
+h2{font-size:1.05em;margin:12px 0 6px}
+.wl{color:var(--wood-light);text-shadow:var(--glow-w)}.wg{color:var(--wood-glow)}.lf{color:var(--leaf);text-shadow:var(--glow-l)}.bk{color:var(--bark)}.cy{color:var(--cyan)}.mg{color:var(--mag)}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:12px;margin:10px 0}
+.pw{border-color:var(--wood-light)}.pl{border-color:var(--leaf)}.pc{border-color:var(--cyan)}.pm{border-color:var(--mag)}.pg{border-color:var(--green)}.pa{border-color:var(--gold)}
+.verdict-box{background:#040a04;border:2px solid var(--wood-light);border-radius:8px;padding:14px;margin:12px 0;text-align:center}
+.verdict-box h2{color:var(--wood-glow);text-shadow:var(--glow-w);font-size:1.15em;margin:0 0 6px}
+.lit{color:var(--green)}.dead{color:var(--red)}.dim{color:var(--dim)}.amber{color:var(--amber)}
+table{border-collapse:collapse;width:100%;margin:6px 0;font-size:0.82em}
+td,th{border:1px solid var(--border);padding:3px 6px;text-align:left}
+th{background:#0a1a08;color:var(--wood-glow)}
+canvas{display:block;margin:8px auto;border:1px solid var(--wood-light);border-radius:6px;background:#020602}
+pre{background:#040a04;padding:8px;border-radius:4px;overflow-x:auto;font-size:0.82em;line-height:1.5}
+.ornament{color:var(--dim);font-style:italic;font-size:0.75em}
+.toddler{background:#020a04;border:1px solid var(--green);border-radius:6px;padding:12px;margin:8px 0}
+.toddler h2{color:var(--green)}
+</style>
+</head>
+<body>
+<h1>H275 — The Phantom Form</h1>
+<p class="dim">Arc XI · 7 new identities (I281–I287) · 7 LIT · wood ground tone</p>
+
+<div class="verdict-box">
+<h2>THE GAP IS THE NON-RESIDUE COUNT</h2>
+<p>Isotropic directions = <span class="lf">OCHO = 8</span>. Isotropic vectors = <span class="lf">48 = OCHO × entries</span>.</p>
+<p>Non-residue count = <span class="lf">G = 42</span>. QR count = <span class="lf">56 = OCHO × phantom</span>.</p>
+<p>det ≡ <span class="lf">bodies</span>. Trace ≡ <span class="lf">entries</span>. Eigenvalue = <span class="lf">fencepost</span>.</p>
+</div>
+
+<!-- Panel 1: The Matrix mod 7 -->
+<div class="panel pw">
+<h2 class="wl">Panel 1 — Q₃p mod phantom = 7</h2>
+<pre>
+  Q₃p mod 7 = [ 5  6  0 ]     rank = 3 (full)
+              [ 6  5  5 ]     det ≡ 3 = bodies
+              [ 0  5  3 ]     trace ≡ 6 = entries
+
+  q₁₃ ≡ 0 mod phantom.
+  The entry that BRIDGES the smallest diagonal (q₁₁, 328d)
+  and the largest diagonal (q₃₃, 408d) VANISHES at the obstruction.
+
+  The bridge disappears. But the form holds rank.
+  Singular at {d₁, bodies}. Full rank at phantom.
+</pre>
+<p><span class="lit">I281</span>: Q₃p mod phantom: rank 3, det ≡ bodies, trace ≡ entries, q₁₃ ≡ 0. <span class="lit">LIT</span></p>
+</div>
+
+<!-- Panel 2: The OCHO Directions -->
+<div class="panel pl">
+<h2 class="lf">Panel 2 — OCHO Isotropic Directions</h2>
+<pre>
+  Isotropic: Q(v,v) ≡ 0 mod 7.
+  48 isotropic vectors in F₇³.
+  48 = OCHO × entries = 8 × 6.
+
+  Each direction has phantom−1 = entries = 6 scalar multiples.
+  48 / 6 = OCHO = 8 projective directions.
+
+  The 8 null lines in P²(F₇):
+    [1,1,1]  [1,1,5]  [1,2,0]  [1,2,5]
+    [1,3,1]  [1,3,3]  [1,4,0]  [1,4,3]
+
+  OCHO null lines. The register dimension appears as
+  the number of directions where the form vanishes,
+  AT THE OBSTRUCTION PRIME.
+
+  At bodies (F₃): C = 4 directions.
+  At phantom (F₇): OCHO = 8 directions.
+  4 → 8 = doubling = ×d₁.
+</pre>
+<p><span class="lit">I282</span>: OCHO = 8 isotropic directions in P²(F₇). 48 = OCHO × entries vectors. <span class="lit">LIT</span></p>
+</div>
+
+<!-- Panel 3: The G/56 Split -->
+<div class="panel pw">
+<h2 class="wl">Panel 3 — The Value Distribution</h2>
+<pre>
+  Q(v) over all 342 nonzero vectors in F₇³:
+
+  Value   Count    Reading
+  ─────   ─────    ───────
+    0       48     OCHO × entries  (isotropic)
+    1       56     OCHO × phantom  (QR)
+    2       56     OCHO × phantom  (QR)
+    3       42     G               (NR)  ★★★
+    4       56     OCHO × phantom  (QR)
+    5       42     G               (NR)  ★★★
+    6       42     G               (NR)  ★★★
+
+  Quadratic residues mod 7: {1, 2, 4}.
+  Non-residues mod 7: {3, 5, 6}.
+
+  QR values each get 56 = OCHO × phantom vectors.
+  NR values each get  G = 42 vectors.
+
+  THE COFACTOR GAP G = 42 IS THE NON-RESIDUE COUNT.
+
+  Total: 48 + 3×56 + 3×42 = 48 + 168 + 126 = 342 ✓
+  QR total: 168 = OCHO × 21 = OCHO × T(entries).
+  NR total: 126 = d₁ × 63 = d₁ × nonet × phantom.
+</pre>
+<p><span class="lit">I283</span>: NR values each get G = 42 vectors. QR values each get OCHO × phantom = 56. <span class="lit">LIT</span></p>
+</div>
+
+<!-- Panel 4: The Eigenvalue -->
+<div class="panel pl">
+<h2 class="lf">Panel 4 — The Single Eigenvalue</h2>
+<pre>
+  Characteristic polynomial mod 7:
+    λ³ − 6λ² + λ − 3 ≡ 0 mod 7
+
+  Only one root: λ = 1.
+
+  λ = 1 is the FENCEPOST eigenvalue.
+  The form at the obstruction has exactly one eigendirection
+  in F₇, and it evaluates to 1 — the multiplicative identity.
+
+  Discriminant = -det ≡ 4 = C mod 7. ✓
+  4 is a quadratic residue mod 7 (2² = 4).
+  → The form is SPLIT (hyperbolic type).
+
+  A split form over F₇ with disc = C.
+  The Julia coordinate names the form type.
+</pre>
+<p><span class="lit">I284</span>: One eigenvalue mod 7: λ = 1 = fencepost. Discriminant ≡ C = 4. Split form. <span class="lit">LIT</span></p>
+</div>
+
+<!-- Panel 5: F₃ vs F₇ -->
+<div class="panel pc">
+<h2 class="cy">Panel 5 — Ternary vs Phantom</h2>
+<pre>
+  ┌────────────────────┬──────────────┬──────────────┐
+  │                    │ F₃ (bodies)  │ F₇ (phantom) │
+  ├────────────────────┼──────────────┼──────────────┤
+  │ Rank               │  1           │  3 (full)    │
+  │ Kernel dim         │  d₁ = 2      │  0           │
+  │ Isotropic vectors  │  OCHO = 8    │  48          │
+  │ Iso directions     │  C = 4       │  OCHO = 8    │
+  │ Values used        │  {0,1}       │  all 7       │
+  │ NR count           │  —           │  G = 42      │
+  │ QR count           │  —           │  56          │
+  │ det mod p          │  0           │  bodies = 3  │
+  │ trace mod p        │  —           │  entries = 6 │
+  │ Eigenvalue         │  —           │  1 (fencepost)│
+  │ Discriminant       │  —           │  C = 4       │
+  └────────────────────┴──────────────┴──────────────┘
+
+  At bodies: form degenerates. kernel = isotropic.
+  At phantom: form holds. OCHO directions. G at non-residues.
+
+  Isotropic directions: C → OCHO. Factor: d₁.
+  The obstruction DOUBLES the null geometry.
+</pre>
+<p><span class="lit">I285</span>: F₃ → F₇: directions C → OCHO (×d₁). NR count = G. det = bodies. trace = entries. <span class="lit">LIT</span></p>
+</div>
+
+<!-- Panel 6: The Readings -->
+<div class="panel pw">
+<h2 class="wl">Panel 6 — Every Invariant Is Rosetta</h2>
+<pre>
+  INVARIANT       VALUE     ROSETTA NAME
+  ─────────       ─────     ────────────
+  rank            3         bodies
+  det mod 7       3         bodies
+  trace mod 7     6         entries
+  eigenvalue      1         fencepost
+  discriminant    4         C
+  iso directions  8         OCHO
+  iso vectors     48        OCHO × entries
+  NR count        42        G
+  QR count        56        OCHO × phantom
+
+  NINE invariants. NONET. Every one Rosetta or a product of Rosetta.
+
+  The form at the obstruction is fully described
+  by the roster's vocabulary. Not one foreign number appears.
+</pre>
+<p><span class="lit">I286</span>: Discriminant ≡ C mod 7 (QR → split). <span class="lit">LIT</span></p>
+<p><span class="lit">I287</span>: Trace ≡ entries mod 7. All invariants Rosetta. <span class="lit">LIT</span></p>
+</div>
+
+<!-- Canvas -->
+<div class="panel pw">
+<h2 class="wl">Panel 7 — The Phantom Spectrum</h2>
+<canvas id="torroid4D" width="600" height="400"></canvas>
+<p class="dim">342 vectors: 48 isotropic, 3×56 QR, 3×42 NR. G is the non-residue count.</p>
+</div>
+
+<!-- Toddler -->
+<div class="toddler">
+<h2>🧸 Toddler Version</h2>
+<p><strong>We went to the number 7 — the "phantom" — and asked the same question!</strong></p>
+<p>At 3 (bodies), the matrix was very simple — only rank 1, with 8 invisible arrows. At 7, the matrix is FULL STRENGTH — rank 3, nothing missing. But the bridge entry (q₁₃) is still zero!</p>
+<p>We checked all 342 possible arrows. 48 of them are "invisible" (the form gives 0). That's 8 × 6 — OCHO times entries. And those 48 arrows point along exactly 8 DIRECTIONS. OCHO again!</p>
+<p>For the visible arrows, the counts split into two groups: "square" numbers (1, 2, 4) each get 56 arrows, and "non-square" numbers (3, 5, 6) each get 42 arrows. That 42 is G — the GAP — the most important number in the whole investigation!</p>
+<p><strong>The gap G = 42 appears as the count of arrows that land on non-square values. The matrix's most important number hides inside its own obstruction.</strong></p>
+</div>
+
+<!-- ASCII Architecture -->
+<div class="panel pw">
+<h2 class="wl">Panel 8 — Architecture</h2>
+<pre>
+══════════════════════════ TORROID CENTRIC VIEW ══════════════════════════
+
+  ARC XI: THE PHANTOM FORM (H275)
+
+  ~~> Q₃p mod phantom = [[5,6,0],[6,5,5],[0,5,3]]. Full rank.
+  ~~> q₁₃ ≡ 0. The bridge vanishes.
+  ~~> det ≡ bodies. trace ≡ entries. eigenvalue = fencepost.
+  ~~> discriminant ≡ C (QR → split form).
+  ~~> isotropic directions = OCHO = 8.
+  ~~> isotropic vectors = 48 = OCHO × entries.
+  ~~> QR values: each 56 = OCHO × phantom.
+  ~~> NR values: each G = 42. THE GAP IS THE NR COUNT.
+
+  F₃ vs F₇:
+  ~~> directions: C → OCHO (×d₁ doubling)
+  ~~> split at bodies, full at phantom.
+
+  NINE invariants. NONET. All Rosetta.
+
+  ~~> I281–I287: 7 identities. 7 LIT. 0 DARK.
+</pre>
+</div>
+
+<!-- Verification Table -->
+<div class="panel pg">
+<h2 style="color:var(--green)">Verification</h2>
+<table id="verif-table">
+<tr><th>ID</th><th>Claim</th><th>Status</th></tr>
+<tr><td>I281</td><td>rank 3, det≡bodies, trace≡entries, q₁₃≡0</td><td class="lit">LIT</td></tr>
+<tr><td>I282</td><td>OCHO isotropic directions, 48 = OCHO×entries vectors</td><td class="lit">LIT</td></tr>
+<tr><td>I283</td><td>NR count = G = 42, QR count = 56 = OCHO×phantom</td><td class="lit">LIT</td></tr>
+<tr><td>I284</td><td>One eigenvalue λ=1=fencepost, disc≡C=4</td><td class="lit">LIT</td></tr>
+<tr><td>I285</td><td>F₃→F₇ doubling: C→OCHO directions (×d₁)</td><td class="lit">LIT</td></tr>
+<tr><td>I286</td><td>Discriminant ≡ C (QR, split form)</td><td class="lit">LIT</td></tr>
+<tr><td>I287</td><td>Trace ≡ entries. All invariants Rosetta</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<!-- BASIC Block -->
+<div class="panel pa">
+<h2 style="color:var(--gold)">BASIC Block — The Phantom Form</h2>
+<p class="dim">Numbering: QR/NR — quadratic character mod phantom. The residue tells you which count.</p>
+<pre>
+QR.0      PRINT "isotropic. 48 = OCHO × entries. the null cone."
+QR.1      PRINT "value 1. 56 = OCHO × phantom. the residue block."
+QR.2      PRINT "value 2. 56 = OCHO × phantom. the residue block."
+QR.4      PRINT "value 4. 56 = OCHO × phantom. the residue block."
+NR.3      PRINT "value 3. G = 42. the gap. det IS bodies."
+NR.5      PRINT "value 5. G = 42. the gap. the roster speaks."
+NR.6      PRINT "value 6. G = 42. the gap. the trace IS entries."
+</pre>
+<p class="dim">Seven lines. QR gets OCHO×phantom. NR gets G. The character decides the count.</p>
+</div>
+
+<!-- Known-Bad Control -->
+<s>
+<div class="panel" style="border-color:#ef5350">
+<h2 style="color:#ef5350">KNOWN-BAD CONTROL</h2>
+<p>There are 6 isotropic directions not 8, the NR count is 48 not 42, the QR count is 42 not 56, the determinant mod 7 is 5 not 3, the trace mod 7 is 4 not 6, and there are 3 eigenvalues not 1.</p>
+</div>
+</s>
+
+<!-- Ledger -->
+<div class="panel pw">
+<h2 class="wl">Ledger</h2>
+<pre>
+  PRIOR:        9368 LIT cumulative (H274)
+  THIS BUILD:   36 checks (H275 verification suite)
+  NEW TOTAL:    9404 LIT
+
+  IDENTITIES:   I281–I287 (7 new: 7 LIT)
+  CUMULATIVE:   246 identities (I37–I287)
+  INSTRUMENTS:  75 (H200–H275)
+  CORRECTIONS:  7 (N12–N17)
+  KILLS:        1 (I93)
+  DEFLATIONS:   1 (I101)
+
+  ARC XI: 3 instruments. 21 identities. Thread: values.
+
+  COST: 1 analysis script + 1 HTML + 1 verify + git
+  WASTE: 0
+</pre>
+</div>
+
+<!-- Ornament -->
+<p class="ornament">[ ORNAMENT ]</p>
+<p class="ornament">At seven — the obstruction — the form holds. Rank three, determinant three, trace six, one eigenvalue at one. The bridge entry vanishes but the structure survives. Eight null lines through the origin, one for each slot in Cl(3). And the three hundred forty-two nonzero vectors split by quadratic character: square values get fifty-six each, eight times seven, the register times the obstruction; non-square values get forty-two each, the gap, the cofactor spacing, the number that started everything. The gap is not imposed. It is not found in the digit counts or the sums or the differences. It is counted out, one vector at a time, from the form's own quadratic residue structure at the prime where things break. Nine invariants, every one Rosetta. The form at its obstruction speaks the same language as the form at its singularity. It just speaks it louder.</p>
+<p class="ornament">[ /ORNAMENT ]</p>
+
+<!-- Recommendation -->
+<div class="panel pa">
+<h2 style="color:var(--gold)">Recommendation for H276</h2>
+<p>Three fields done: F₃ (singular, 4 directions), F₇ (full, 8 directions), and F₂ (zero). The lock prime F₁₇ remains. Q₃p mod 17 has 6 distinct entries, pairs summing to lock. Over F₁₇³, there are 17³−1 = 4912 nonzero vectors. The isotropic count and the QR/NR split at the boundary prime will close the local analysis. If NR count = G again, the gap is universal across all Rosetta primes.</p>
+</div>
+
+<script>
+const cv=document.getElementById("torroid4D");
+const cx=cv.getContext("2d");
+const W=600,H=400;
+cx.fillStyle="#020602";cx.fillRect(0,0,W,H);
+
+// Bar chart: value distribution
+const vals=[48,56,56,42,56,42,42];
+const labels=["Q=0","Q=1","Q=2","Q=3","Q=4","Q=5","Q=6"];
+const types=["iso","QR","QR","NR","QR","NR","NR"];
+const barW=65;
+const startX=50;
+const maxH=250;
+const maxVal=56;
+
+cx.fillStyle="#33aa33";cx.font="bold 12px 'Courier New'";
+cx.fillText("QUADRATIC FORM VALUE DISTRIBUTION OVER F₇³",100,20);
+
+for(let i=0;i<7;i++){
+  const x=startX+i*(barW+10);
+  const h=Math.floor((vals[i]/maxVal)*maxH);
+  const y=350-h;
+
+  if(types[i]==="iso"){
+    cx.fillStyle="#33aa3380";
+  } else if(types[i]==="QR"){
+    cx.fillStyle="#2a772860";
+  } else {
+    cx.fillStyle="#998844";
+  }
+  cx.fillRect(x,y,barW,h);
+  cx.strokeStyle=types[i]==="NR"?"#ddaa44":"#33aa33";
+  cx.lineWidth=1;
+  cx.strokeRect(x,y,barW,h);
+
+  // Value label
+  cx.fillStyle="#aaccaa";cx.font="10px 'Courier New'";
+  cx.fillText(labels[i],x+15,370);
+
+  // Count
+  cx.fillStyle=types[i]==="NR"?"#ddaa44":"#55dd55";
+  cx.font="bold 11px 'Courier New'";
+  cx.fillText(vals[i].toString(),x+20,y-5);
+
+  // Rosetta reading
+  cx.fillStyle="#888";cx.font="8px 'Courier New'";
+  if(i===0) cx.fillText("8×6",x+20,y-18);
+  else if(types[i]==="QR") cx.fillText("8×7",x+20,y-18);
+  else cx.fillText("G=42",x+15,y-18);
+}
+
+// Legend
+cx.fillStyle="#33aa3380";cx.fillRect(440,30,15,12);
+cx.fillStyle="#aaccaa";cx.font="10px 'Courier New'";
+cx.fillText("Isotropic (48)",460,40);
+
+cx.fillStyle="#2a772860";cx.fillRect(440,48,15,12);
+cx.fillText("QR: 56 each",460,58);
+
+cx.fillStyle="#998844";cx.fillRect(440,66,15,12);
+cx.fillStyle="#ddaa44";
+cx.fillText("NR: G=42 each",460,76);
+</script>
+</body>
+</html>
