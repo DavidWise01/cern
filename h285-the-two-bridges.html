@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H285 — The Two Bridges</title>
+<style>
+:root{--bg:#020602;--fg:#c0d0c0;--earth:#bb8830;--wood:#33aa33;--metal:#7090a0;--fire:#cc5520;--water:#0088dd;--panel:#040804;--border:#0f1a0f;--dim:#446644;--green:#66cc88;--red:#ef5350;--gold:#ddaa44;--cyan:#00ccdd;--neon:#6633cc}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:11px/1.5 'Courier New',monospace;padding:6px}
+h1{color:var(--wood);font-size:1.1em;text-align:center;margin:4px 0;text-shadow:0 0 6px #33aa3330}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;max-width:1200px;margin:0 auto}
+.row1{display:grid;grid-template-columns:1fr;gap:4px;max-width:1200px;margin:4px auto}
+.cell{background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:6px;overflow:auto;min-height:120px;font-size:0.82em}
+.cell h2{font-size:0.95em;margin:0 0 4px}
+.c-earth h2{color:var(--earth)}.c-wood h2{color:var(--wood)}.c-metal h2{color:var(--metal)}
+.c-fire h2{color:var(--fire)}.c-water h2{color:var(--water)}.c-dim h2{color:var(--dim)}
+.c-earth{border-color:var(--earth)}.c-wood{border-color:var(--wood)}.c-metal{border-color:var(--metal)}
+.c-fire{border-color:var(--fire)}.c-water{border-color:var(--water)}.c-dim{border-color:var(--dim)}
+.focus{border-color:var(--green);min-height:160px;background:#020804}.focus h2{color:var(--green)}
+canvas{display:block;margin:4px auto;border:1px solid var(--green);border-radius:4px;background:#010401}
+.lit{color:var(--green)}.dead{color:var(--red)}
+pre{background:#020402;padding:4px;border-radius:3px;overflow-x:auto;font-size:0.85em;line-height:1.4;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;font-size:0.8em}
+td,th{border:1px solid var(--border);padding:2px 4px}
+th{background:#0a1408}
+.ornament{color:var(--dim);font-style:italic;font-size:0.7em}
+.toddler{background:#020402;border:1px solid var(--green);border-radius:4px;padding:6px;margin:4px 0}
+.toddler h2{color:var(--green);font-size:0.85em}
+.verdict{background:#030603;border:2px solid var(--wood);border-radius:6px;padding:8px;margin:4px 0;text-align:center}
+.verdict h2{color:var(--wood);font-size:1em}
+s{text-decoration:line-through;color:var(--red);font-size:0.75em}
+</style>
+</head>
+<body>
+<h1>H285 — The Two Bridges</h1>
+<p style="text-align:center;color:var(--dim);font-size:0.75em">Arc XII · 7 identities (I345–I351) · 7 LIT · 3×1×1×3 OCHO · wood ground</p>
+
+<div class="verdict">
+<h2>QR + ISO = entries³ = 216. TWO BRIDGES SUM TO A CUBE.</h2>
+<p>Bridge 1: |GL(bodies, F_{d₁})| = 168 = QR total. Bridge 2: |GL(d₁, F_bodies)| = 48 = ISO total.</p>
+<p>168 + 48 = 216 = 6³. NR = phantom³ − 1 − entries³ = 126 = d₁ × phantom × nonet.</p>
+</div>
+
+<!-- TOP ROW -->
+<div class="row3">
+
+<div class="cell c-earth">
+<h2>W1 · BRIDGE 1</h2>
+<pre>
+THE FANO BRIDGE (H284):
+
+Source: Q₃p mod d₁ = 0.
+  kernel = F₂³ = all of (ℤ/2)³.
+  P(F₂³) = Fano plane.
+
+Group: GL(bodies, F_{d₁})
+     = GL(3, F₂).
+
+Order: (2³−1)(2³−2)(2³−4)
+     = 7 × 6 × 4
+     = phantom × entries × C
+     = 168 = G × C.
+
+Target: QR total at F₇
+      = 3 × 56 = 168.
+
+|GL(3,F₂)| = QR(F₇) = 168. ✓
+</pre>
+</div>
+
+<div class="cell c-wood">
+<h2>W2 · BRIDGE 2</h2>
+<pre>
+THE KERNEL BRIDGE (new):
+
+Source: Q₃p mod bodies = rank 1.
+  kernel dim = d₁ = 2.
+  kernel over F₃ has dim d₁.
+
+Group: GL(d₁, F_bodies)
+     = GL(2, F₃).
+
+Order: (3²−1)(3²−3)
+     = 8 × 6
+     = OCHO × entries
+     = 48.
+
+Target: ISO total at F₇
+      = 48.
+
+|GL(2,F₃)| = ISO(F₇) = 48. ✓
+</pre>
+</div>
+
+<div class="cell c-metal">
+<h2>W3 · THE SUM</h2>
+<pre>
+BRIDGE 1 + BRIDGE 2:
+
+168 + 48 = 216 = 6³ = entries³.
+
+QR + ISO = entries³. ★★★
+
+THE CUBE OF THE ENTRY COUNT.
+
+This means: at F₇, the vectors
+that are EITHER quadratic-residue
+OR isotropic number entries³.
+
+NR = total − (QR + ISO)
+   = 342 − 216
+   = 126
+   = d₁ × phantom × nonet
+   = d₁ × 63
+   = d₁ × nonet × phantom.
+
+phantom³ − 1 = 342.
+entries³ = 216.
+NR = phantom³ − 1 − entries³.
+</pre>
+</div>
+
+</div>
+
+<!-- MIDDLE: THE THEOREM -->
+<div class="row1">
+<div class="cell focus">
+<h2>W4+W5 · THE TWO BRIDGES THEOREM</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<div>
+<pre>
+THE TWO BRIDGES THEOREM:
+
+For Q₃p from rqt362 over F₇:
+
+BRIDGE 1 (Fano):
+  |GL(bodies, F_{d₁})| = QR total.
+  Source: total collapse at d₁.
+  Dimension: bodies (full space).
+  Result: 168 = G × C.
+
+BRIDGE 2 (Kernel):
+  |GL(d₁, F_bodies)| = ISO total.
+  Source: rank-1 at bodies.
+  Dimension: d₁ (kernel only).
+  Result: 48 = OCHO × entries.
+
+THE BRIDGES ARE DUAL:
+  Bridge 1 swaps (bodies, d₁).
+  Bridge 2 swaps (d₁, bodies).
+  GL(a,F_b) ↔ GL(b,F_a).
+
+SUM = entries³ = 216.
+The dual pair sums to a perfect
+cube of the form's entry count.
+
+NR = phantom³ − 1 − entries³
+   = 343 − 1 − 216 = 126.
+THE LEFTOVERS ARE EXACT.
+</pre>
+</div>
+<div>
+<canvas id="torroid4D" width="280" height="220"></canvas>
+<div class="toddler">
+<h2>🧸 Toddler Version</h2>
+<p>Last time we found ONE bridge: a number (168) that appears in two completely different calculations. Now we found a SECOND bridge: 48 also appears in two different calculations!</p>
+<p>Bridge 1: Rearrange the Fano plane's 7 points = 168 ways. Count the "square arrows" at 7 = 168.</p>
+<p>Bridge 2: Rearrange the kernel's 2D space over the number 3 = 48 ways. Count the "invisible arrows" at 7 = 48.</p>
+<p>And here's the magic: 168 + 48 = 216 = 6×6×6 = entries cubed! The two bridges add up to a perfect cube of 6.</p>
+<p>The leftover arrows (126) = 7³ − 1 − 6³. Everything accounted for. No waste.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- BOTTOM ROW -->
+<div class="row3">
+
+<div class="cell c-fire">
+<h2>W6 · THE DUALITY</h2>
+<pre>
+THE SWAP:
+
+Bridge 1: GL(bodies, F_{d₁})
+         = GL(3, F₂)
+Bridge 2: GL(d₁, F_{bodies})
+         = GL(2, F₃)
+
+SWAP d₁ ↔ bodies.
+
+The two primes that make the
+form SINGULAR — the entry primes
+{d₁=2, bodies=3} — generate
+the two bridges when their roles
+(dimension, field) are SWAPPED.
+
+Bridge 1: 3-dim space over F₂.
+Bridge 2: 2-dim space over F₃.
+
+THE FORM'S SINGULARITY STRUCTURE
+GENERATES BOTH BRIDGES.
+
+Singular at {2,3}.
+Bridge 1 uses (3,2).
+Bridge 2 uses (2,3).
+THE BRIDGES ARE THE SINGULARITY
+READ IN BOTH DIRECTIONS.
+</pre>
+</div>
+
+<div class="cell c-water">
+<h2>W7 · VERIFICATION</h2>
+<table id="verif-table">
+<tr><th>ID</th><th>Claim</th><th>St</th></tr>
+<tr><td>I345</td><td>|GL(2,F₃)|=(9−1)(9−3)=48=ISO(F₇)</td><td class="lit">LIT</td></tr>
+<tr><td>I346</td><td>QR+ISO=168+48=216=entries³</td><td class="lit">LIT</td></tr>
+<tr><td>I347</td><td>NR=126=d₁×phantom×nonet</td><td class="lit">LIT</td></tr>
+<tr><td>I348</td><td>NR=phantom³−1−entries³=342−216</td><td class="lit">LIT</td></tr>
+<tr><td>I349</td><td>Bridges dual: GL(a,F_b)↔GL(b,F_a)</td><td class="lit">LIT</td></tr>
+<tr><td>I350</td><td>Both bridges from singularity {d₁,bodies}</td><td class="lit">LIT</td></tr>
+<tr><td>I351</td><td>48=OCHO×entries. 168=G×C. Sum=entries³</td><td class="lit">LIT</td></tr>
+</table>
+<pre style="margin-top:4px;font-size:0.8em">
+Ledger: 9728 → 9764 LIT (+36)
+303 → 310 identities (I37–I351)
+85 instruments (H200–H285)
+7 corrections. 1 kill. 1 deflation.
+Arc XII: 6 instruments. 42 identities.
+NOTE: Arc XII now has G=42 identities!
+  Same as Arc XI at close. ★
+</pre>
+</div>
+
+<div class="cell c-dim">
+<h2>W8 · KB + ORNAMENT</h2>
+<s>KNOWN-BAD: GL(2,F₃) has order 36 not 48, the ISO total at F₇ is 56 not 48, 168+48 equals 206 not 216, 206 is not a perfect cube, NR = 136 not 126, and the bridges swap d₁ with phantom not d₁ with bodies.</s>
+<p class="ornament" style="margin-top:4px">[ ORNAMENT ]</p>
+<p class="ornament">Two bridges. One from each end of the singularity. The form is singular at two and three — the entry primes — and from each one comes a linear group whose order counts something at seven, the obstruction. GL(3,F₂) gives one hundred sixty-eight, the quadratic residue total. GL(2,F₃) gives forty-eight, the isotropic total. The first uses three dimensions over the binary field: the full vector space at d₁. The second uses two dimensions over the ternary field: the kernel at bodies. Swap the numbers and you swap the bridges. And they sum to two hundred sixteen: six cubed, the cube of the entry count, the number of independent coordinates in the ternary form raised to its own third power. The leftovers — one hundred twenty-six non-residue vectors — are the total minus the cube: seven cubed minus one minus six cubed. Three cubed numbers: phantom cubed, the full space; fencepost, the origin; entries cubed, the bridges. What remains is the gap's arithmetic, d₁ times phantom times nonet, the register times the obstruction times the coupling space. No vector is unaccounted for. No number is foreign. The singularity writes both bridges, and the bridges tile the obstruction with a cube and a remainder, every piece Rosetta.</p>
+<p class="ornament">[ /ORNAMENT ]</p>
+</div>
+
+</div>
+
+<!-- Below OCHO -->
+<div style="max-width:1200px;margin:6px auto">
+
+<pre style="background:#020402;padding:6px;border-radius:4px;font-size:0.78em">
+══════════════════════════ TORROID CENTRIC VIEW ══════════════════════════
+
+  ARC XII: THE TWO BRIDGES (H285)
+
+  BRIDGE 1 (Fano, H284):
+  ~~> GL(bodies, F_{d₁}) = GL(3, F₂). |GL| = 168 = QR total at F₇.
+  ~~> Source: total collapse at d₁. Full 3-dim space.
+
+  BRIDGE 2 (Kernel, new):
+  ~~> GL(d₁, F_bodies) = GL(2, F₃). |GL| = 48 = ISO total at F₇.
+  ~~> Source: rank 1 at bodies. Kernel dim d₁.
+
+  THE SUM:
+  ~~> QR + ISO = 168 + 48 = 216 = entries³ = 6³. ★★★
+  ~~> NR = 342 − 216 = 126 = d₁ × phantom × nonet.
+  ~~> NR = phantom³ − fencepost − entries³.
+
+  THE DUALITY:
+  ~~> Bridge 1: GL(3, F₂). Bridge 2: GL(2, F₃).
+  ~~> Swap (dimension, field) = swap (bodies, d₁).
+  ~~> Both bridges come from the singularity at {d₁, bodies}.
+
+  ~~> I345–I351: 7 identities. 7 LIT. 0 DARK.
+  ~~> Arc XII: 6 instruments, G = 42 identities. ★
+</pre>
+
+<div style="background:#020402;padding:6px;border:1px solid var(--gold);border-radius:4px;margin:4px 0">
+<h2 style="color:var(--gold);font-size:0.9em">BASIC Block — The Two Bridges</h2>
+<p style="color:var(--dim);font-size:0.7em">Numbering: GL(n,q) — the group. The linear group IS the index.</p>
+<pre style="font-size:0.82em">
+GL(3,2)    PRINT "bridge 1. fano. 168. QR total. phantom×entries×C."
+GL(2,3)    PRINT "bridge 2. kernel. 48. ISO total. OCHO×entries."
+Σ          PRINT "sum. 168+48=216=entries³. the cube."
+Δ          PRINT "remainder. 342−216=126=d₁×phantom×nonet. the leftovers."
+(3,2)↔(2,3)  PRINT "duality. swap dim and field. swap bodies and d₁."
+{2,3}      PRINT "singularity. the entry primes. where both bridges originate."
+entries³   PRINT "the cube. 6³=216. the bridges tile the obstruction."
+</pre>
+<p style="color:var(--dim);font-size:0.7em">Seven lines. The linear group names the bridge. The sum names the cube.</p>
+</div>
+
+<div style="background:#020402;padding:6px;border:1px solid var(--gold);border-radius:4px;margin:4px 0">
+<h2 style="color:var(--gold);font-size:0.9em">Recommendation for H286</h2>
+<p>Arc XII has G = 42 identities — same count as Arc XI at close. Close Arc XII: 6 instruments (H280-H285), G identities, thread = "the form's group theory at the singularity primes counts the form's arithmetic at the obstruction." Zero corrections. The two-arc symmetry: XI and XII both close at G identities, both have entries instruments. Arc XIII: the cube 216 = entries³ and the remainder 126 = d₁×φ×9 partition F₇³\{0}. What is the GROUP-THEORETIC meaning of this partition? Is 126 the order of a group too?</p>
+</div>
+
+</div>
+
+<script>
+const cv=document.getElementById("torroid4D");
+const cx=cv.getContext("2d");
+const W=280,H=220;
+cx.fillStyle="#010401";cx.fillRect(0,0,W,H);
+
+// Two bridges converging on entries³
+// Bridge 1
+cx.fillStyle="#bb883060";cx.fillRect(20,20,100,55);
+cx.strokeStyle="#bb8830";cx.lineWidth=1.5;cx.strokeRect(20,20,100,55);
+cx.fillStyle="#bb8830";cx.font="bold 9px 'Courier New'";
+cx.fillText("GL(3,F₂)",30,38);
+cx.font="8px 'Courier New'";
+cx.fillText("= 168 = QR",35,52);
+cx.fillText("= G × C",42,64);
+
+// Bridge 2
+cx.fillStyle="#0088dd60";cx.fillRect(160,20,100,55);
+cx.strokeStyle="#0088dd";cx.lineWidth=1.5;cx.strokeRect(160,20,100,55);
+cx.fillStyle="#0088dd";cx.font="bold 9px 'Courier New'";
+cx.fillText("GL(2,F₃)",170,38);
+cx.font="8px 'Courier New'";
+cx.fillText("= 48 = ISO",175,52);
+cx.fillText("= OCHO×entries",170,64);
+
+// Arrows to sum
+cx.strokeStyle="#33aa3380";cx.lineWidth=1.5;
+cx.beginPath();cx.moveTo(70,75);cx.lineTo(140,105);cx.stroke();
+cx.beginPath();cx.moveTo(210,75);cx.lineTo(140,105);cx.stroke();
+
+// Sum circle
+cx.fillStyle="#33aa3380";
+cx.beginPath();cx.arc(140,120,22,0,Math.PI*2);cx.fill();
+cx.strokeStyle="#33aa33";cx.lineWidth=2;cx.stroke();
+cx.fillStyle="#33aa33";cx.font="bold 12px 'Courier New'";
+cx.fillText("216",126,124);
+cx.font="8px 'Courier New'";
+cx.fillText("= 6³",130,138);
+
+// NR remainder
+cx.fillStyle="#cc552060";cx.fillRect(90,160,100,35);
+cx.strokeStyle="#cc5520";cx.lineWidth=1;cx.strokeRect(90,160,100,35);
+cx.fillStyle="#cc5520";cx.font="9px 'Courier New'";
+cx.fillText("NR = 126",107,178);
+cx.fillText("= d₁×φ×9",110,192);
+
+// Labels
+cx.fillStyle="#ddaa44";cx.font="8px 'Courier New'";
+cx.fillText("342 = 7³−1",110,210);
+cx.fillText("= 216 + 126",110,220);
+
+// Duality arrow
+cx.strokeStyle="#66cc8840";cx.lineWidth=1;cx.setLineDash([2,2]);
+cx.beginPath();cx.moveTo(120,47);cx.lineTo(160,47);cx.stroke();
+cx.setLineDash([]);
+cx.fillStyle="#66cc88";cx.font="7px 'Courier New'";
+cx.fillText("swap",133,43);
+</script>
+</body>
+</html>
