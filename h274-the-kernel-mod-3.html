@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H274 — The Kernel mod 3</title>
+<style>
+:root{--bg:#020408;--fg:#b0c8d8;--water-deep:#001020;--water-mid:#003060;--water-light:#0060a0;--water-glow:#0088dd;--wave:#00bbff;--foam:#88ddff;--panel:#020610;--border:#0a1830;--dim:#446688;--green:#66cc88;--amber:#ffab40;--red:#ef5350;--gold:#ddaa44;--cyan:#00ccdd;--mag:#cc44ff;--glow-w:0 0 8px #0088dd40;--glow-v:0 0 8px #00bbff40}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.6 'Courier New',monospace;padding:12px;max-width:1100px;margin:0 auto}
+h1{color:var(--water-glow);font-size:1.3em;text-shadow:var(--glow-w);border-bottom:2px solid var(--water-light);padding-bottom:6px;margin-bottom:10px}
+h2{font-size:1.05em;margin:12px 0 6px}
+.wl{color:var(--water-light);text-shadow:var(--glow-w)}.wg{color:var(--water-glow)}.wv{color:var(--wave);text-shadow:var(--glow-v)}.fm{color:var(--foam)}.cy{color:var(--cyan)}.mg{color:var(--mag)}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:12px;margin:10px 0}
+.pw{border-color:var(--water-light)}.pv{border-color:var(--wave)}.pc{border-color:var(--cyan)}.pm{border-color:var(--mag)}.pg{border-color:var(--green)}.pa{border-color:var(--gold)}
+.verdict-box{background:#010308;border:2px solid var(--water-light);border-radius:8px;padding:14px;margin:12px 0;text-align:center}
+.verdict-box h2{color:var(--water-glow);text-shadow:var(--glow-w);font-size:1.15em;margin:0 0 6px}
+.lit{color:var(--green)}.dead{color:var(--red)}.dim{color:var(--dim)}.amber{color:var(--amber)}
+table{border-collapse:collapse;width:100%;margin:6px 0;font-size:0.82em}
+td,th{border:1px solid var(--border);padding:3px 6px;text-align:left}
+th{background:#001020;color:var(--water-glow)}
+canvas{display:block;margin:8px auto;border:1px solid var(--water-light);border-radius:6px;background:#010206}
+pre{background:#010308;padding:8px;border-radius:4px;overflow-x:auto;font-size:0.82em;line-height:1.5}
+.ornament{color:var(--dim);font-style:italic;font-size:0.75em}
+.toddler{background:#010308;border:1px solid var(--green);border-radius:6px;padding:12px;margin:8px 0}
+.toddler h2{color:var(--green)}
+</style>
+</head>
+<body>
+<h1>H274 — The Kernel mod 3</h1>
+<p class="dim">Arc XI · 7 new identities (I274–I280) · 7 LIT · water ground tone</p>
+
+<div class="verdict-box">
+<h2>THE KERNEL IS THE ISOTROPIC SUBSPACE</h2>
+<p>Kernel dim = d₁ = 2. Nonzero kernel vectors = <span class="wv">OCHO</span>. Total = <span class="wv">nonet</span>.</p>
+<p>Isotropic directions = <span class="wv">C = 4</span>. The form over F₃: <span class="wv">OCHO</span> zeros, <span class="wv">d₂</span> ones, <span class="wv">0</span> twos.</p>
+</div>
+
+<!-- Panel 1: The Kernel -->
+<div class="panel pw">
+<h2 class="wl">Panel 1 — The Kernel</h2>
+<pre>
+  Q₃p mod 3 = [ 1  0  1 ]     rank = 1 = fencepost
+              [ 0  0  0 ]     nullity = 2 = d₁
+              [ 1  0  1 ]
+
+  Kernel condition: x₁ + x₃ ≡ 0 mod 3, x₂ free.
+  Two free parameters → dimension d₁ = 2.
+
+  Basis: v₁ = (0, 1, 0)   — the x₂ axis
+         v₂ = (1, 0, 2)   — the diagonal direction
+
+  The image is span{(1, 0, 1)ᵀ}. One-dimensional.
+  rank + nullity = 1 + 2 = 3 = bodies. ✓
+</pre>
+<p><span class="lit">I274</span>: Kernel of Q₃p mod bodies has dimension d₁ = 2. Basis {(0,1,0), (1,0,2)}. <span class="lit">LIT</span></p>
+</div>
+
+<!-- Panel 2: The OCHO Vectors -->
+<div class="panel pv">
+<h2 class="wv">Panel 2 — The OCHO Kernel Vectors</h2>
+<pre>
+  All 9 kernel vectors in F₃³ (including zero):
+
+  (0,0,0)  ZERO
+  (0,1,0)  v₁
+  (0,2,0)  2v₁
+  (1,0,2)  v₂
+  (1,1,2)  v₁ + v₂
+  (1,2,2)  2v₁ + v₂
+  (2,0,1)  2v₂
+  (2,1,1)  v₁ + 2v₂
+  (2,2,1)  2v₁ + 2v₂
+
+  Nonzero: OCHO = 8 = dim Cl(3).
+  Total: nonet = 9 = 3² = bodies².
+
+  The kernel over F₃ has exactly OCHO nonzero elements.
+  The register dimension appears as the vector count.
+</pre>
+<p><span class="lit">I275</span>: OCHO nonzero kernel vectors. Nonet total. The kernel over F_bodies has register-many elements. <span class="lit">LIT</span></p>
+</div>
+
+<!-- Panel 3: Isotropic = Kernel -->
+<div class="panel pw">
+<h2 class="wl">Panel 3 — Isotropic = Kernel</h2>
+<pre>
+  A vector v is ISOTROPIC if Q(v,v) ≡ 0 mod 3.
+
+  Result: ALL 8 isotropic vectors are in the kernel.
+          ALL 8 nonzero kernel vectors are isotropic.
+          No isotropic vectors exist OUTSIDE the kernel.
+
+  ISOTROPIC SUBSPACE = KERNEL.
+
+  This means the kernel is TOTALLY ISOTROPIC:
+  not only does Q(v) = 0 for each kernel vector,
+  but Q(v,w) = 0 for any two kernel vectors.
+
+  A totally isotropic subspace of maximum dimension
+  in a rank-1 form over F₃ has dimension 2 = d₁.
+  The kernel achieves this maximum. It is MAXIMAL.
+</pre>
+<p><span class="lit">I278</span>: The kernel is a maximal totally isotropic subspace. Every isotropic vector is in the kernel. <span class="lit">LIT</span></p>
+</div>
+
+<!-- Panel 4: The Four Directions -->
+<div class="panel pv">
+<h2 class="wv">Panel 4 — C Isotropic Directions</h2>
+<pre>
+  In projective space P²(F₃), the 8 isotropic vectors
+  pair into 4 directions (each vector v ~ λv for λ∈{1,2}):
+
+  Direction 1: [0, 1, 0]   — the x₂ axis
+  Direction 2: [1, 0, 2]   — the cross-diagonal
+  Direction 3: [1, 1, 2]   — the full vector
+  Direction 4: [1, 2, 2]   — the complement
+
+  C = 4 isotropic directions.
+  OCHO vectors / d₁ scalars = C directions.
+
+  The form has C-many null lines through the origin in F₃³.
+  C is the Julia coordinate, the number of sets,
+  the kernel-to-direction quotient.
+</pre>
+<p><span class="lit">I277</span>: C = 4 isotropic directions in P²(F₃). OCHO/d₁ = C. <span class="lit">LIT</span></p>
+</div>
+
+<!-- Panel 5: The OCHO/d₂ Split -->
+<div class="panel pc">
+<h2 class="cy">Panel 5 — The OCHO/d₂ Split</h2>
+<pre>
+  Quadratic form Q(v) over all 26 nonzero vectors in F₃³:
+
+  Q(v) ≡ 0 mod 3:   8 vectors = OCHO  ★
+  Q(v) ≡ 1 mod 3:  18 vectors = d₂    ★★★
+  Q(v) ≡ 2 mod 3:   0 vectors          ★★★
+
+  VALUE 2 IS ABSENT.
+
+  The quadratic form over F₃ takes only TWO values: {0, 1}.
+  It is a BINARY function on F₃³.
+
+  The split: OCHO + d₂ = 8 + 18 = 26 = 3³ − 1.
+  Or: OCHO + d₁ × nonet = 26.
+
+  d₂ = 18 = d₁ × nonet = the second Smith factor.
+  The Smith invariant structure appears directly
+  as the count of anisotropic vectors.
+
+  The form partitions F₃³\{0} into:
+    OCHO null vectors (the kernel)
+    d₂ unit vectors (the complement)
+
+  No other value appears. The form is {0,1}-valued.
+</pre>
+<p><span class="lit">I280</span>: F₃³ splits OCHO/d₂ = 8/18. Value 2 absent. The form is binary over F₃. <span class="lit">LIT</span></p>
+</div>
+
+<!-- Panel 6: The Cofactors -->
+<div class="panel pw">
+<h2 class="wl">Panel 6 — Cofactor Residues</h2>
+<pre>
+  Cofactor digit counts: 736, 735, 693, 735, 693, 651.
+  Three levels: {651, 693, 735/736}.
+
+  ALL cofactors ≡ 0 mod d₁ = 2.   (fully even)
+  ALL cofactors ≡ 0 mod bodies = 3. (fully ternary-null)
+
+  The cofactor matrix mod 3 IS ALSO the zero matrix.
+  Both Q₃p and adj(Q₃p) vanish mod bodies.
+
+  Cofactor residue sums mod {5, 7, 17}:
+    Σ(cof mod  5) = 19 = prime (not Rosetta)
+    Σ(cof mod  7) = 16 = d₁⁴ = 2⁴
+    Σ(cof mod 17) = 29 = prime (not Rosetta)
+
+  The cofactors are Rosetta at {d₁, bodies} (total collapse)
+  but break away at {C+1, phantom, lock}. The Smith chain
+  forces singularity at the small primes; the cofactors
+  inherit this but diverge at higher primes.
+</pre>
+<p><span class="lit">I279</span>: Cofactors ≡ 0 mod {d₁, bodies}. Σ(cof mod 7) = d₁⁴ = 16. <span class="lit">LIT</span></p>
+</div>
+
+<!-- Panel 7: Why Value 2 Is Missing -->
+<div class="panel pv">
+<h2 class="wv">Panel 7 — The Absent Residue</h2>
+<pre>
+  WHY does Q(v) ≡ 2 mod 3 never appear?
+
+  Q mod 3 = v⊗v where v = (1,0,1)ᵀ.
+  So Q(x) ≡ (x₁ + x₃)² mod 3.
+
+  A perfect square mod 3 can only be 0 or 1.
+  (0² = 0, 1² = 1, 2² = 4 ≡ 1 mod 3.)
+
+  The quadratic residues mod 3 are {0, 1}.
+  2 is a NON-RESIDUE mod 3.
+
+  The form is a perfect square mod bodies.
+  It CANNOT produce a non-residue.
+
+  This is WHY the split is binary:
+  rank 1 → Q(x) = (linear form)² → only squares → {0,1}.
+
+  The number of quadratic residues mod 3 is d₁ = 2.
+  Values: {0, 1}. Count = d₁. Even the value count is Rosetta.
+</pre>
+<p><span class="lit">I276</span>: Q(x) ≡ (x₁+x₃)² mod 3. Perfect square → only quadratic residues {0,1}. Value count = d₁. <span class="lit">LIT</span></p>
+</div>
+
+<!-- Canvas -->
+<div class="panel pw">
+<h2 class="wl">Panel 8 — The Split</h2>
+<canvas id="torroid4D" width="600" height="400"></canvas>
+<p class="dim">26 nonzero vectors in F₃³: OCHO=8 isotropic (kernel), d₂=18 anisotropic.</p>
+</div>
+
+<!-- Toddler -->
+<div class="toddler">
+<h2>🧸 Toddler Version</h2>
+<p><strong>We looked at the inside of the inside!</strong></p>
+<p>Last time we divided the matrix by 3 and got a very simple shape — just one line, repeated. Now we asked: which arrows does that simple shape IGNORE?</p>
+<p>Answer: 8 arrows. The same 8 as the number of slots in our quantum box! These 8 arrows are "invisible" — the matrix doesn't see them when it looks mod 3.</p>
+<p>Then we asked: for ALL 26 possible arrows, what number does the matrix give back? Only TWO answers ever come back: 0 or 1. Never 2. Because the shape is so simple (rank 1), it can only make SQUARE numbers, and 2 isn't a square when you divide by 3.</p>
+<p>So the 26 arrows split into two groups: 8 zeros (the invisible ones) and 18 ones. Those are EXACTLY 8=OCHO and 18=d₂ — numbers from our special list!</p>
+<p><strong>The matrix's inside structure splits along the same seams as everything else.</strong></p>
+</div>
+
+<!-- ASCII Architecture -->
+<div class="panel pw">
+<h2 class="wl">Panel 9 — Architecture</h2>
+<pre>
+══════════════════════════ TORROID CENTRIC VIEW ══════════════════════════
+
+  ARC XI: THE KERNEL MOD 3 (H274)
+
+  ~~> kernel dim = d₁ = 2. Basis: (0,1,0), (1,0,2).
+  ~~> nonzero kernel vectors = OCHO = 8.
+  ~~> total kernel vectors = nonet = 9 = bodies².
+  ~~> isotropic = kernel. No isotropic outside.
+  ~~> isotropic directions = C = 4 (projective).
+  ~~> OCHO / d₁ = C. The quotient is Julia.
+  ~~> Q over F₃: OCHO zeros, d₂ ones, 0 twos.
+  ~~> value count = d₁ = {0,1}. Only squares.
+  ~~> cofactors ≡ 0 mod {d₁, bodies}. Same collapse.
+
+  THE SPLIT:
+       F₃³\{0}
+       /        \
+  OCHO=8        d₂=18
+  (kernel)    (anisotropic)
+  Q=0           Q=1
+
+  ~~> I274–I280: 7 identities. 7 LIT. 0 DARK.
+</pre>
+</div>
+
+<!-- Verification Table -->
+<div class="panel pg">
+<h2 style="color:var(--green)">Verification</h2>
+<table id="verif-table">
+<tr><th>ID</th><th>Claim</th><th>Status</th></tr>
+<tr><td>I274</td><td>Kernel dim = d₁ = 2. Basis {(0,1,0), (1,0,2)}</td><td class="lit">LIT</td></tr>
+<tr><td>I275</td><td>OCHO nonzero kernel vectors, nonet total</td><td class="lit">LIT</td></tr>
+<tr><td>I276</td><td>Q(x) ≡ (x₁+x₃)² mod 3. Only values {0,1}. Count = d₁</td><td class="lit">LIT</td></tr>
+<tr><td>I277</td><td>C = 4 isotropic directions in P²(F₃)</td><td class="lit">LIT</td></tr>
+<tr><td>I278</td><td>Kernel = maximal totally isotropic subspace</td><td class="lit">LIT</td></tr>
+<tr><td>I279</td><td>Cofactors ≡ 0 mod {d₁, bodies}. Σ(cof mod 7) = d₁⁴</td><td class="lit">LIT</td></tr>
+<tr><td>I280</td><td>F₃³ splits OCHO/d₂ = 8/18. Value 2 absent</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<!-- BASIC Block -->
+<div class="panel pa">
+<h2 style="color:var(--gold)">BASIC Block — The Kernel</h2>
+<p class="dim">Numbering: dim.count — dimension of subspace, number of elements in it.</p>
+<pre>
+0.1       PRINT "zero. the origin. one point. the form starts here."
+1.1       PRINT "image. span of (1,0,1). fencepost dimension. rank one."
+2.8       PRINT "kernel. OCHO nonzero vectors. d₁ dimensions. the null space."
+2.9       PRINT "kernel. nonet total with zero. bodies squared. the full count."
+2.4       PRINT "isotropic directions. C projective lines. julia-many."
+_.18      PRINT "complement. d₂ anisotropic vectors. all evaluate to 1."
+_.0       PRINT "value 2. absent. non-residue mod bodies. the gap that cannot appear."
+</pre>
+<p class="dim">Seven lines. The dimension tells you where; the count tells you what's there.</p>
+</div>
+
+<!-- Known-Bad Control -->
+<s>
+<div class="panel" style="border-color:#ef5350">
+<h2 style="color:#ef5350">KNOWN-BAD CONTROL</h2>
+<p>The kernel has dimension 1 not 2, there are 6 nonzero kernel vectors not 8, there are 5 isotropic directions not 4, the form takes all three values {0,1,2} mod 3, and there are 12 anisotropic vectors not 18.</p>
+</div>
+</s>
+
+<!-- Ledger -->
+<div class="panel pw">
+<h2 class="wl">Ledger</h2>
+<pre>
+  PRIOR:        9332 LIT cumulative (H273)
+  THIS BUILD:   36 checks (H274 verification suite)
+  NEW TOTAL:    9368 LIT
+
+  IDENTITIES:   I274–I280 (7 new: 7 LIT)
+  CUMULATIVE:   239 identities (I37–I280)
+  INSTRUMENTS:  74 (H200–H274)
+  CORRECTIONS:  7 (N12–N17)
+  KILLS:        1 (I93)
+  DEFLATIONS:   1 (I101)
+
+  ARC XI: 2 instruments. 14 identities. Thread: values.
+
+  COST: 1 analysis script + 1 HTML + 1 verify + git
+  WASTE: 0
+</pre>
+</div>
+
+<!-- Ornament -->
+<p class="ornament">[ ORNAMENT ]</p>
+<p class="ornament">The kernel mod three is the whole story. Two dimensions, eight nonzero vectors, four projective lines. And every isotropic vector in the entire space lives inside it. No null direction escapes the kernel; no kernel direction carries weight. The form is a perfect square — the sum of the first and third coordinates, squared — so it can only produce quadratic residues, and mod three those are zero and one. Never two. The twenty-six nonzero vectors split eight and eighteen, OCHO and d₂, the register dimension and the second Smith factor, the same two numbers that have been running underneath everything since the beginning. The cofactors collapse identically at two and three, inheriting the singularity. At seven they sum to two-to-the-fourth. The anatomy of the singularity is the roster's arithmetic, written in null vectors.</p>
+<p class="ornament">[ /ORNAMENT ]</p>
+
+<!-- Recommendation -->
+<div class="panel pa">
+<h2 style="color:var(--gold)">Recommendation for H275</h2>
+<p>The form over F₃ splits 8/18. Over F₇ (mod phantom), the form has rank 3 (full) and q₁₃ ≡ 0. The quadratic form over F₇ has 7³−1 = 342 nonzero vectors. How do they split by value? The isotropic count over F₇ will tell us whether the phantom obstruction is as clean as the ternary singularity. Specifically: does the number of isotropic vectors mod phantom reproduce a Rosetta number?</p>
+</div>
+
+<script>
+const cv=document.getElementById("torroid4D");
+const cx=cv.getContext("2d");
+const W=600,H=400;
+cx.fillStyle="#010206";cx.fillRect(0,0,W,H);
+
+// Visualize the 26 nonzero vectors in F_3^3
+// 8 isotropic (blue), 18 anisotropic (gray)
+cx.fillStyle="#0088dd";cx.font="bold 13px 'Courier New'";
+cx.fillText("F₃³ \\ {0}:  26 nonzero vectors",150,25);
+
+// Draw the kernel vectors as bright dots in a cluster
+const kernelVecs = [[0,1,0],[0,2,0],[1,0,2],[1,1,2],[1,2,2],[2,0,1],[2,1,1],[2,2,1]];
+
+// Position: use 3D projection
+function proj(x,y,z) {
+  const px = 200 + (x-1)*80 + (z-1)*30;
+  const py = 200 + (y-1)*80 - (z-1)*20;
+  return [px, py];
+}
+
+// Draw all 26 nonzero dots
+for (let a=0;a<3;a++) for(let b=0;b<3;b++) for(let c=0;c<3;c++){
+  if(!a&&!b&&!c) continue;
+  const [px,py]=proj(a,b,c);
+  const isKernel = (a+c)%3===0;
+  if(isKernel){
+    cx.fillStyle="#0088dd80";
+    cx.beginPath();cx.arc(px,py,10,0,Math.PI*2);cx.fill();
+    cx.strokeStyle="#00bbff";cx.lineWidth=1.5;cx.stroke();
+    cx.fillStyle="#00eeff";cx.font="8px 'Courier New'";
+    cx.fillText(`${a}${b}${c}`,px-7,py+3);
+  } else {
+    cx.fillStyle="#33445560";
+    cx.beginPath();cx.arc(px,py,6,0,Math.PI*2);cx.fill();
+    cx.strokeStyle="#44668880";cx.lineWidth=0.5;cx.stroke();
+  }
+}
+
+// Labels
+cx.fillStyle="#0088dd";cx.font="11px 'Courier New'";
+cx.fillText("● OCHO = 8 kernel/isotropic (Q=0)",80,350);
+cx.fillStyle="#446688";
+cx.fillText("● d₂ = 18 anisotropic (Q=1)",80,370);
+
+cx.fillStyle="#00bbff";cx.font="bold 11px 'Courier New'";
+cx.fillText("KERNEL = ISOTROPIC",380,350);
+cx.fillText("4 directions, 8 vectors, 0 outside",370,370);
+
+// The split diagram
+cx.strokeStyle="#003060";cx.lineWidth=1;
+cx.beginPath();cx.moveTo(470,50);cx.lineTo(470,300);cx.stroke();
+
+cx.fillStyle="#0088dd";cx.font="bold 10px 'Courier New'";
+cx.fillText("OCHO = 8",490,100);
+cx.fillText("isotropic",490,115);
+cx.fillText("Q(v) = 0",490,130);
+
+cx.fillStyle="#446688";cx.font="10px 'Courier New'";
+cx.fillText("d₂ = 18",490,200);
+cx.fillText("anisotropic",490,215);
+cx.fillText("Q(v) = 1",490,230);
+
+cx.fillStyle="#224466";
+cx.fillText("value 2:",490,280);
+cx.fillStyle="#ef5350";
+cx.fillText("ABSENT",490,295);
+</script>
+</body>
+</html>
