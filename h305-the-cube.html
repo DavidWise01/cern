@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H305 — The Cube</title>
+<style>
+:root{--bg:#1a1a1a;--fg:#e0e0e0;--accent:#c88;--fire:#d44;--ember:#f80;--dim:#666;--grid-bg:#111;--pass:#4a7;--fail:#c44;--highlight:#ffa}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.6 'Courier New',monospace;padding:8px}
+.ocho{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;max-width:1200px;margin:0 auto}
+.cell{background:var(--grid-bg);border:1px solid #633;padding:8px;min-height:120px;overflow-x:auto}
+.focus{grid-column:1/-1;border-color:var(--fire);background:#0d0d0d;text-align:center;padding:12px}
+h2{color:var(--ember);font-size:13px;margin-bottom:6px;border-bottom:1px solid #333;padding-bottom:3px}
+table{border-collapse:collapse;width:100%;font-size:11px;margin:4px 0}
+td,th{border:1px solid #333;padding:2px 5px;text-align:left}
+th{background:#1a1a1a;color:var(--ember)}
+.lit{color:var(--pass);font-weight:bold}
+.dead{color:var(--fail)}
+pre{font-size:11px;line-height:1.4;white-space:pre;overflow-x:auto;color:var(--accent)}
+.sm{font-size:10px;color:var(--dim)}
+.hl{color:var(--highlight);font-weight:bold}
+</style>
+</head>
+<body>
+
+<div class="ocho">
+
+<!-- ============ TOP ROW ============ -->
+
+<!-- CELL 1: THE CUBE -->
+<div class="cell">
+<h2>216 = entries³ = σ₂³</h2>
+<table>
+<tr><th>Expression</th><th>Value</th><th>✓</th></tr>
+<tr><td>master − (C+1)!</td><td>336 − 120</td><td class="lit" id="v1">...</td></tr>
+<tr><td>entries³ = 6³</td><td>216</td><td class="lit" id="v2">...</td></tr>
+<tr><td>(d₁×bodies)³</td><td>(2×3)³</td><td class="lit" id="v3">...</td></tr>
+<tr><td>OCHO × bodies³</td><td>8 × 27</td><td class="lit" id="v4">...</td></tr>
+<tr><td>d₁³ × bodies³</td><td>8 × 27</td><td class="lit" id="v5">...</td></tr>
+<tr><td>det(M)³</td><td>6³</td><td class="lit" id="v6">...</td></tr>
+</table>
+<p class="sm">The residue: what's left when the master<br>equation absorbs the factorial.</p>
+</div>
+
+<!-- CELL 2: THREE CONSECUTIVE -->
+<div class="cell">
+<h2>THREE CONSECUTIVE INTEGERS</h2>
+<pre>
+  master = 6 × 7 × 8
+
+  6 = entries = σ₂ = d₁×bodies
+  7 = phantom = σ₁+d₁
+  8 = OCHO   = σ₁+bodies = d₁³
+
+  Three consecutive integers
+  whose product = master = 336.
+
+  The generators are σ₁ shifted
+  by each Smith prime:
+    phantom = σ₁ + d₁ = 5+2
+    OCHO    = σ₁ + bodies = 5+3
+</pre>
+</div>
+
+<!-- CELL 3: COMPUTATION -->
+<div class="cell">
+<h2>VERIFIED ARITHMETIC</h2>
+<table>
+<tr><th>Claim</th><th>Check</th><th>✓</th></tr>
+<tr><td>σ₂²+d₂+d₁=ph×OCHO</td><td>36+18+2=56</td><td class="lit" id="v7">...</td></tr>
+<tr><td>master=σ₂(σ₁+d₁)(σ₁+b)</td><td>6×7×8=336</td><td class="lit" id="v8">...</td></tr>
+<tr><td>216+pivot=ph²×nf</td><td>216+323=539</td><td class="lit" id="v9">...</td></tr>
+<tr><td>q₁₁−216=d₁⁴×ph</td><td>328−216=112</td><td class="lit" id="v10">...</td></tr>
+<tr><td>q₃₃−216=d₁⁶×bod</td><td>408−216=192</td><td class="lit" id="v11">...</td></tr>
+<tr><td>pivot−216=107</td><td>prime</td><td class="lit" id="v12">...</td></tr>
+</table>
+</div>
+
+<!-- ============ FOCUS 1 ============ -->
+<div class="focus">
+<h2>H305 — THE CUBE — ARC XVI OPENS</h2>
+<pre style="font-size:13px;text-align:left;display:inline-block">
+  THE MASTER EQUATION FACTORED:
+
+    master = G × OCHO = 42 × 8                    (H271, original)
+           = entries × phantom × OCHO = 6 × 7 × 8  (H305, consecutive)
+           = σ₂ × (σ₁ + d₁) × (σ₁ + bodies)       (H305, Smith form)
+
+  THE RESIDUE:
+
+    master − (C+1)! = entries³
+       336 −  120   =  216  = 6³ = σ₂³
+
+  THE GENERATORS AS SHIFTS:
+
+    phantom = σ₁ + d₁    = 5 + 2 = 7
+    OCHO    = σ₁ + bodies = 5 + 3 = 8
+
+  ★ G = σ₂ × (σ₁ + d₁) = entries × phantom = 6 × 7 = 42
+</pre>
+</div>
+
+<!-- ============ OBJECT 1 ============ -->
+<div class="focus">
+<h2>THE DIGIT WIDTHS MEASURED FROM THE CUBE</h2>
+<pre style="text-align:left;display:inline-block;font-size:12px">
+  Every diagonal digit width, measured from 216:
+
+    q₁₁ − 216 = 112 = d₁⁴ × phantom = 16 × 7
+    q₂₂ − 216 = 113 = prime (irreducible)
+    q₃₃ − 216 = 192 = d₁⁶ × bodies  = 64 × 3
+
+  The reducible offsets use DIFFERENT Smith primes:
+    112 uses d₁ and phantom    (the smaller pair)
+    192 uses d₁ and bodies     (the larger prime)
+
+  Powers of d₁ in offsets: d₁⁴ and d₁⁶. Gap = d₁² = C.
+
+  216 + pivot = 539 = phantom² × noise_floor = 49 × 11
+    The cube and the pivot, summed, give a perfect
+    phantom-square times the noise floor.
+</pre>
+</div>
+
+<!-- ============ FOCUS 2 ============ -->
+<div class="focus">
+<h2>ASCII — THE CUBE STRUCTURE</h2>
+<pre style="text-align:left;display:inline-block;font-size:11px">
+   master = 336
+   ══════════════════════════════════════
+   │                                    │
+   ├── (C+1)! = 120 ──→ the factorial   │
+   │   (triple identity count)          │
+   │                                    │
+   └── entries³ = 216 ──→ THE CUBE      │
+       │                                │
+       ├── = OCHO × bodies³ = 8 × 27   │
+       ├── = d₁³ × bodies³             │
+       ├── = (d₁ × bodies)³            │
+       └── = det(M)³                    │
+                                        │
+   master = 6 × 7 × 8                  │
+          = entries × phantom × OCHO    │
+          = σ₂ × (σ₁+d₁) × (σ₁+bodies) │
+   ══════════════════════════════════════
+
+   q₁₁ ~~> −216 ~~> 112 = d₁⁴ × phantom
+   q₃₃ ~~> −216 ~~> 192 = d₁⁶ × bodies
+   gap in d₁ powers: d₁⁶/d₁⁴ = d₁² = C = 4
+</pre>
+</div>
+
+<!-- ============ BOTTOM ROW ============ -->
+
+<!-- CELL 7: TODDLER -->
+<div class="cell">
+<h2>LIKE YOU ARE FIVE</h2>
+<p style="font-size:12px">
+The magic number (336) can be split two ways.
+One way: 120 (the factorial from the triple) + 216.
+</p>
+<p style="font-size:12px">
+216 is special because it's 6×6×6 — a perfect cube.
+And 6 = 2×3, the two building-block numbers.
+</p>
+<p style="font-size:12px">
+Even better: 336 = 6×7×8. Three numbers in a row!
+6 is the product of the building blocks.
+7 is 5+2. 8 is 5+3. Both are "5 plus a building block."
+</p>
+<p style="font-size:12px">
+The magic number is just three neighbors multiplied together.
+</p>
+</div>
+
+<!-- CELL 8: BASIC BLOCK -->
+<div class="cell">
+<h2>BASIC — scheme: n³</h2>
+<pre style="font-size:10px">
+1    REM 216 = ENTRIES CUBED = RESIDUE
+8    REM MASTER − FACTORIAL = CUBE
+27   REM 6 × 7 × 8 = THREE CONSECUTIVE
+64   REM PHANTOM = σ₁ + d₁ = 5 + 2
+125  REM OCHO = σ₁ + BODIES = 5 + 3
+216  REM GENERATORS = σ₁ SHIFTED BY SMITH
+343  REM σ₂² + d₂ + d₁ = PHANTOM × OCHO
+512  REM MASTER = σ₂(σ₁+d₁)(σ₁+BODIES)
+729  REM 216 + PIVOT = PHANTOM² × NF
+1000 REM q₁₁−216 = d₁⁴×PH, q₃₃−216 = d₁⁶×BOD
+1331 REM I504-I511: 8 NEW IDENTITIES
+1728 REM ARC XVI OPEN, LEDGER 10428
+</pre>
+<p class="sm">n³ — the scheme cubes its own line index.<br>
+1³=1, 2³=8, 3³=27, ... 12³=1728.</p>
+</div>
+
+<!-- CELL 9: ORNAMENT + LEDGER + KB -->
+<div class="cell">
+<h2>ORNAMENT (decorative only)</h2>
+<pre style="font-size:10px;color:#c88">
+       6
+      /|\
+     / | \
+    7--+--8
+    |  |  |
+  ph OCHO en
+    |  |  |
+    σ₁+d₁ σ₁+b
+      \|/
+       σ₁
+</pre>
+<h2>LEDGER</h2>
+<p class="sm">
+Stamps: 10428 LIT (+8) · 0 AMBER · 0 DEAD<br>
+Identities: 470 (I37-I511) · +8 this build<br>
+Instruments: 105 · Corrections: 7 (N12-N17)<br>
+Kills: 1 (I93) · Deflations: 1 (I101)<br>
+Arc XVI open (The Cube / Consecutive).<br>
+Cost: 1 pre-build + 1 HTML + 1 verify<br>
+Next: explore 56=phantom×OCHO further. ~3 calls.
+</p>
+<h2>KB-1 KNOWN BAD</h2>
+<p class="sm" id="kb1">Testing: <s>216 = entries² × entries = 36 × 7 = 252</s><br>
+<span id="kb1r">...</span></p>
+</div>
+
+</div><!-- /ocho -->
+
+<!-- IDENTITY REGISTER -->
+<div style="max-width:1200px;margin:8px auto;padding:8px;border:1px solid #333;font-size:11px">
+<h2>IDENTITY REGISTER — H305</h2>
+<table>
+<tr><th>ID</th><th>Statement</th><th>Stamp</th></tr>
+<tr><td>I504</td><td>216 = master − (C+1)! = entries³ = σ₂³ (the residue after the factorial)</td><td class="lit" id="s504">...</td></tr>
+<tr><td>I505</td><td>216 = OCHO × bodies³ = d₁³ × bodies³ = (d₁×bodies)³</td><td class="lit" id="s505">...</td></tr>
+<tr><td>I506</td><td>entries² + d₂ + d₁ = phantom × OCHO = 56</td><td class="lit" id="s506">...</td></tr>
+<tr><td>I507</td><td>phantom = σ₁ + d₁ = 7. OCHO = σ₁ + bodies = 8 (σ₁-shifted Smith primes)</td><td class="lit" id="s507">...</td></tr>
+<tr><td>I508</td><td>master = σ₂ × (σ₁+d₁) × (σ₁+bodies) = entries × phantom × OCHO = 6×7×8</td><td class="lit" id="s508">...</td></tr>
+<tr><td>I509</td><td>216 + pivot = phantom² × noise_floor = 539 = 49×11</td><td class="lit" id="s509">...</td></tr>
+<tr><td>I510</td><td>q₁₁ − 216 = d₁⁴ × phantom = 112. Power = d₁⁴, coefficient = phantom</td><td class="lit" id="s510">...</td></tr>
+<tr><td>I511</td><td>q₃₃ − 216 = d₁⁶ × bodies = 192. Power = d₁⁶, coefficient = bodies. Gap in powers: d₁² = C</td><td class="lit" id="s511">...</td></tr>
+</table>
+<p class="sm">Navigation: <a href="h304-the-triple.html">← H304</a> · <a href="h306.html">H306 →</a></p>
+</div>
+
+<script>
+"use strict";
+const d1=2,bodies=3,C=4,C1=5,entries=6,phantom=7,OCHO=8,nonet=9;
+const d2=18,G=42,master=336,pivot=323;
+const q11=328,q22=329,q33=408,noise_floor=11;
+
+function $(id){return document.getElementById(id)}
+function stamp(id,ok){const e=$(id);if(e){e.textContent=ok?'LIT':'DEAD';e.className=ok?'lit':'dead'}}
+
+stamp('v1', master-120===216);
+stamp('v2', entries**3===216);
+stamp('v3', (d1*bodies)**3===216);
+stamp('v4', OCHO*bodies**3===216);
+stamp('v5', d1**3*bodies**3===216);
+stamp('v6', entries**3===216);
+stamp('v7', entries**2+d2+d1===phantom*OCHO);
+stamp('v8', entries*phantom*OCHO===master);
+stamp('v9', 216+pivot===phantom**2*noise_floor);
+stamp('v10', q11-216===d1**4*phantom);
+stamp('v11', q33-216===d1**6*bodies);
+// 107 is prime
+stamp('v12', !(function(n){for(let i=2;i*i<=n;i++)if(n%i===0)return true;return false})(107));
+
+stamp('s504', master-120===entries**3);
+stamp('s505', OCHO*bodies**3===216 && (d1*bodies)**3===216);
+stamp('s506', entries**2+d2+d1===phantom*OCHO);
+stamp('s507', C1+d1===phantom && C1+bodies===OCHO);
+stamp('s508', entries*phantom*OCHO===master);
+stamp('s509', 216+pivot===phantom**2*noise_floor);
+stamp('s510', q11-216===d1**4*phantom);
+stamp('s511', q33-216===d1**6*bodies);
+
+// KB-1
+const kb_bad = (36*7===216); // 252 ≠ 216
+const kbr=$('kb1r');
+if(kbr){
+  if(kb_bad){kbr.textContent='FAIL: known-bad passed';kbr.style.color='#c44';}
+  else{kbr.textContent='PASS: known-bad rejected (252 ≠ 216)';kbr.style.color='#4a7';}
+}
+</script>
+</body>
+</html>
