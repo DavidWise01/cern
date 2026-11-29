@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H278 — The Bit-Shift Algebra</title>
+<style>
+:root{--bg:#040208;--fg:#c0b8d0;--neon-deep:#0a0418;--neon-mid:#1a0838;--neon-light:#3a1878;--neon-glow:#6633cc;--pulse:#8844ff;--flash:#bb77ff;--panel:#060310;--border:#180a30;--dim:#554488;--green:#66cc88;--amber:#ffab40;--red:#ef5350;--gold:#ddaa44;--cyan:#00ccdd;--mag:#cc44ff;--glow-n:0 0 8px #6633cc40;--glow-p:0 0 8px #8844ff40}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.6 'Courier New',monospace;padding:12px;max-width:1100px;margin:0 auto}
+h1{color:var(--neon-glow);font-size:1.3em;text-shadow:var(--glow-n);border-bottom:2px solid var(--neon-light);padding-bottom:6px;margin-bottom:10px}
+h2{font-size:1.05em;margin:12px 0 6px}
+.nl{color:var(--neon-light);text-shadow:var(--glow-n)}.ng{color:var(--neon-glow)}.pl{color:var(--pulse);text-shadow:var(--glow-p)}.fl{color:var(--flash)}.cy{color:var(--cyan)}.mg{color:var(--mag)}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:12px;margin:10px 0}
+.pn{border-color:var(--neon-light)}.pp{border-color:var(--pulse)}.pc{border-color:var(--cyan)}.pg{border-color:var(--green)}.pa{border-color:var(--gold)}
+.verdict-box{background:#030108;border:2px solid var(--neon-light);border-radius:8px;padding:14px;margin:12px 0;text-align:center}
+.verdict-box h2{color:var(--neon-glow);text-shadow:var(--glow-n);font-size:1.15em;margin:0 0 6px}
+.lit{color:var(--green)}.dead{color:var(--red)}.dim{color:var(--dim)}.amber{color:var(--amber)}
+table{border-collapse:collapse;width:100%;margin:6px 0;font-size:0.82em}
+td,th{border:1px solid var(--border);padding:3px 6px;text-align:left}
+th{background:#0a0418;color:var(--neon-glow)}
+canvas{display:block;margin:8px auto;border:1px solid var(--neon-light);border-radius:6px;background:#020106}
+pre{background:#030108;padding:8px;border-radius:4px;overflow-x:auto;font-size:0.82em;line-height:1.5}
+.ornament{color:var(--dim);font-style:italic;font-size:0.75em}
+.toddler{background:#030108;border:1px solid var(--green);border-radius:6px;padding:12px;margin:8px 0}
+.toddler h2{color:var(--green)}
+</style>
+</head>
+<body>
+<h1>H278 — The Bit-Shift Algebra</h1>
+<p class="dim">Arc XI · 7 new identities (I302–I308) · 7 LIT · neon ground tone</p>
+
+<div class="verdict-box">
+<h2>G << bodies = master. THE CLOCK SHIFTED BY DIMENSION.</h2>
+<p>Bit widths = {1,2,3,4,5,6,9}. Missing: <span class="pl">phantom, OCHO</span>.</p>
+<p>Popcounts = {1,2,3,4,6}. Missing: <span class="pl">C+1</span>. All Rosetta. Both gaps structural.</p>
+</div>
+
+<!-- Panel 1: The Master Shift -->
+<div class="panel pn">
+<h2 class="nl">Panel 1 — The Master Equation in Binary</h2>
+<pre>
+  G₂       = 101010         (the clock)
+  OCHO₂    = 1000           (= 2³)
+  master₂  = 101010000      (the clock + bodies trailing zeros)
+
+  G << bodies = G << 3 = G × 8 = G × OCHO = master.
+
+  101010₂ << 3 = 101010000₂.
+
+  MULTIPLICATION BY OCHO IS A LEFT-SHIFT BY BODIES.
+
+  The master equation E² − (d₂−1)² = G × OCHO becomes:
+  W₂² − lock₂² = G₂ << bodies₂.
+
+  The difference of squares = the clock pattern,
+  shifted left by the form's spatial dimension.
+</pre>
+<p><span class="lit">I302</span>: G << bodies = master. 101010₂ << 3 = 101010000₂. ×OCHO = left-shift by bodies. <span class="lit">LIT</span></p>
+</div>
+
+<!-- Panel 2: The Two Chains -->
+<div class="panel pp">
+<h2 class="pl">Panel 2 — The Two Shift Chains</h2>
+<pre>
+  CHAIN A — shift by fencepost (<<1):
+    1 → 2 → 4 → 8
+    fencepost → d₁ → C → OCHO
+    Four steps. C links. Powers of d₁.
+
+  CHAIN B — shift by bodies (<<3 = ×OCHO):
+    1 → 8       (fencepost → OCHO)
+    3 → 24      (bodies → box)
+    42 → 336    (G → master)
+
+  Chain A is the DOUBLING chain: ×d₁ at each step.
+  Chain B is the OCTAVING chain: ×OCHO at each step.
+
+  Chain A step = 1 = fencepost.
+  Chain B step = 3 = bodies.
+
+  bodies << bodies = box. The dimension shifts itself to the fixed point.
+  G << bodies = master. The gap shifts itself to the master equation.
+
+  THE ×OCHO MAP PRESERVES ROSETTA.
+  Three inputs: {1, 3, 42} = {fencepost, bodies, G}.
+  Three outputs: {8, 24, 336} = {OCHO, box, master}.
+</pre>
+<p><span class="lit">I303</span>: Two shift chains. A: <<1 (1→2→4→8). B: <<3 (3→24, 42→336). Fencepost vs bodies step. <span class="lit">LIT</span></p>
+<p><span class="lit">I305</span>: bodies << bodies = box. G << bodies = master. ×OCHO preserves Rosetta. <span class="lit">LIT</span></p>
+</div>
+
+<!-- Panel 3: The Bit-Width Spectrum -->
+<div class="panel pn">
+<h2 class="nl">Panel 3 — The Bit-Width Spectrum</h2>
+<pre>
+  Rosetta   Binary         Width
+  ───────   ──────         ─────
+    1       1              1
+    2       10             2
+    3       11             2
+    4       100            3
+    5       101            3
+    6       110            3
+    7       111            3
+    8       1000           4
+    9       1001           4
+   15       1111           4
+   17       10001          5
+   24       11000          5
+   25       11001          5
+   42       101010         6
+  336       101010000      9
+  366       101101110      9
+
+  Distinct widths: {1, 2, 3, 4, 5, 6, _, _, 9}.
+  Missing: 7 = phantom. 8 = OCHO.
+
+  EVERY bit width that appears IS a Rosetta number.
+  The two that DON'T appear are phantom and OCHO —
+  the obstruction and the register.
+
+  7-bit range [64..127]: NO Rosetta number exists here.
+  8-bit range [128..255]: NO Rosetta number exists here.
+
+  The form SKIPS the obstruction and register in binary.
+  Width gap: 9 − 6 = 3 = bodies.
+  Skipped strata count: 2 = d₁.
+</pre>
+<p><span class="lit">I304</span>: Bit widths = {1,2,3,4,5,6,9}. All Rosetta. Missing: phantom and OCHO. The obstruction and register are absent. <span class="lit">LIT</span></p>
+</div>
+
+<!-- Panel 4: The Popcount Spectrum -->
+<div class="panel pp">
+<h2 class="pl">Panel 4 — The Popcount Spectrum</h2>
+<pre>
+  Rosetta   Binary         Popcount (ones)
+  ───────   ──────         ────────
+    1       1              1
+    2       10             1
+    4       100            1
+    8       1000           1
+    3       11             2
+    5       101            2
+    6       110            2
+    9       1001           2
+   17       10001          2
+   24       11000          2
+    7       111            3
+   25       11001          3
+   42       101010         3
+  336       101010000      3
+   15       1111           4
+  366       101101110      6
+
+  Distinct popcounts: {1, 2, 3, 4, _, 6}.
+  Missing: 5 = C+1.
+
+  EVERY popcount is a Rosetta number.
+  The one that DOESN'T appear is C+1 — the Julia boundary.
+
+  Bit widths gap at {phantom, OCHO}.
+  Popcounts gap at {C+1}.
+  DIFFERENT BINARY MEASURES, DIFFERENT ROSETTA GAPS.
+
+  Each gap tells you what THAT measure cannot see.
+</pre>
+<p><span class="lit">I308</span>: Popcounts = {1,2,3,4,6}. All Rosetta. Missing: C+1 = 5. The boundary is absent from Hamming weight. <span class="lit">LIT</span></p>
+</div>
+
+<!-- Panel 5: The Clock Tail -->
+<div class="panel pn">
+<h2 class="nl">Panel 5 — The Clock with a Silence Tail</h2>
+<pre>
+  G₂      = 101010
+  master₂ = 101010 000
+
+  master = G with bodies trailing zeros.
+  The CLOCK PATTERN followed by SILENCE.
+
+  In MFM disk encoding:
+    101010 = sync/clock (phase lock)
+    000    = gap (inter-record spacing)
+
+  master₂ IS a sync field followed by a gap.
+  The master equation's binary representation
+  is a physical disk format: clock then silence.
+
+  chrome₂ = 101101110
+  master₂ = 101010000
+
+  chrome − master = 30 = box₈ as decimal.
+  The difference between chrome and master
+  IS the fixed point's octal representation,
+  read as a decimal number.
+
+  chrome XOR master = 62 = d₁ × 31.
+  31 = Mersenne prime M₅.
+</pre>
+<p><span class="lit">I306</span>: master₂ = 101010000₂ = G₂ + bodies trailing zeros. Clock then silence. <span class="lit">LIT</span></p>
+<p><span class="lit">I307</span>: chrome − master = 30 = box₈ as decimal. <span class="lit">LIT</span></p>
+</div>
+
+<!-- Canvas -->
+<div class="panel pn">
+<h2 class="nl">Panel 6 — The Shift Chains</h2>
+<canvas id="torroid4D" width="600" height="400"></canvas>
+<p class="dim">Chain A (<<1): 1→2→4→8. Chain B (<<3): 3→24, 42→336. Two algebras.</p>
+</div>
+
+<!-- Toddler -->
+<div class="toddler">
+<h2>🧸 Toddler Version</h2>
+<p><strong>Computers multiply by 2 by shifting bits LEFT!</strong> Like pushing a row of blocks one space to the left and putting a 0 at the end. 42 = 101010. Shift it LEFT by 3 spots: 101010<strong>000</strong> = 336. That's the master number!</p>
+<p>Shifting left by 3 is the same as multiplying by 8 (= 2×2×2). And 8 is OCHO. So: gap × OCHO = master, and in binary that's just "add three zeros."</p>
+<p>There are TWO shifting chains in our special numbers: Chain A goes 1→2→4→8 (shifting by 1 each time — doubling). Chain B goes 3→24 and 42→336 (shifting by 3 each time — multiplying by 8).</p>
+<p>We also checked: how WIDE is each special number in binary? The widths are {1,2,3,4,5,6,9}. Missing: 7 and 8. The phantom and OCHO! No special number needs exactly 7 or 8 binary digits!</p>
+<p>And how many 1-bits does each have? The counts are {1,2,3,4,6}. Missing: 5. The Julia boundary!</p>
+<p><strong>Different ways of measuring binary find different gaps — and each gap IS a number from our list.</strong></p>
+</div>
+
+<!-- ASCII Architecture -->
+<div class="panel pn">
+<h2 class="nl">Panel 7 — Architecture</h2>
+<pre>
+══════════════════════════ TORROID CENTRIC VIEW ══════════════════════════
+
+  ARC XI: THE BIT-SHIFT ALGEBRA (H278)
+
+  THE MASTER SHIFT:
+  ~~> G₂ = 101010. G << bodies = 101010000 = master. ✓
+  ~~> ×OCHO = <<bodies. Clifford dimension = shift distance.
+
+  THE TWO CHAINS:
+  ~~> Chain A: 1→2→4→8. <<fencepost. Powers of d₁.
+  ~~> Chain B: {1,3,42}→{8,24,336}. <<bodies. ×OCHO map.
+  ~~> ×OCHO preserves Rosetta: bodies→box, G→master.
+
+  THE GAPS:
+  ~~> bit widths = {1,2,3,4,5,6,9}. Gap at {phantom, OCHO}.
+  ~~> popcounts = {1,2,3,4,6}. Gap at {C+1}.
+  ~~> widths measure SIZE, popcounts measure WEIGHT.
+  ~~> different measures, different Rosetta gaps.
+
+  CLOCK TAIL:
+  ~~> master₂ = G₂ + 000. Clock then silence.
+  ~~> chrome − master = 30 = box₈ as decimal.
+
+  ~~> I302–I308: 7 identities. 7 LIT. 0 DARK.
+</pre>
+</div>
+
+<!-- Verification Table -->
+<div class="panel pg">
+<h2 style="color:var(--green)">Verification</h2>
+<table id="verif-table">
+<tr><th>ID</th><th>Claim</th><th>Status</th></tr>
+<tr><td>I302</td><td>G << bodies = master. ×OCHO = left-shift by bodies</td><td class="lit">LIT</td></tr>
+<tr><td>I303</td><td>Two chains: A (<<1, 1→8), B (<<3, 3→24, 42→336)</td><td class="lit">LIT</td></tr>
+<tr><td>I304</td><td>Bit widths {1,2,3,4,5,6,9}, missing phantom+OCHO</td><td class="lit">LIT</td></tr>
+<tr><td>I305</td><td>bodies<<bodies=box, G<<bodies=master, ×OCHO preserves Rosetta</td><td class="lit">LIT</td></tr>
+<tr><td>I306</td><td>master₂ = G₂ + bodies trailing zeros = clock+silence</td><td class="lit">LIT</td></tr>
+<tr><td>I307</td><td>chrome − master = 30 = box₈ as decimal</td><td class="lit">LIT</td></tr>
+<tr><td>I308</td><td>Popcounts {1,2,3,4,6}, missing C+1=5</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<!-- BASIC Block -->
+<div class="panel pa">
+<h2 style="color:var(--gold)">BASIC Block — The Bit-Shift Algebra</h2>
+<p class="dim">Numbering: <<n — the shift distance. The operation IS the index.</p>
+<pre>
+&lt;&lt;0     PRINT "no shift. identity. {1,3,42} stay where they are."
+&lt;&lt;1     PRINT "chain A. fencepost step. 1→2→4→8. the doubling."
+&lt;&lt;2     PRINT "half step. 6→24. entries reach box in two shifts."
+&lt;&lt;3     PRINT "chain B. bodies step. 3→24, 42→336. the octaving."
+width   PRINT "bit widths {1,2,3,4,5,6,9}. gap at phantom and OCHO."
+pop     PRINT "popcounts {1,2,3,4,6}. gap at C+1. the boundary is silent."
+tail    PRINT "master = clock + 000. the silence after the sync."
+</pre>
+<p class="dim">Seven lines. The shift distance tells you which chain you're on.</p>
+</div>
+
+<!-- Known-Bad Control -->
+<s>
+<div class="panel" style="border-color:#ef5350">
+<h2 style="color:#ef5350">KNOWN-BAD CONTROL</h2>
+<p>G << 3 equals 328 not 336, the bit widths include 7 and 8 and don't include 9, the popcounts include 5 and don't include 6, there are three shift chains not two, and chrome minus master equals 24 not 30.</p>
+</div>
+</s>
+
+<!-- Ledger -->
+<div class="panel pn">
+<h2 class="nl">Ledger</h2>
+<pre>
+  PRIOR:        9476 LIT cumulative (H277)
+  THIS BUILD:   36 checks (H278 verification suite)
+  NEW TOTAL:    9512 LIT
+
+  IDENTITIES:   I302–I308 (7 new: 7 LIT)
+  CUMULATIVE:   267 identities (I37–I308)
+  INSTRUMENTS:  78 (H200–H278)
+  CORRECTIONS:  7 (N12–N17)
+  KILLS:        1 (I93)
+  DEFLATIONS:   1 (I101)
+
+  ARC XI: 6 instruments. 42 identities. Thread: values.
+  NOTE: Arc XI identity count = 42 = G. ★
+
+  COST: 1 analysis script + 1 HTML + 1 verify + git
+  WASTE: 0
+</pre>
+</div>
+
+<!-- Ornament -->
+<p class="ornament">[ ORNAMENT ]</p>
+<p class="ornament">The master equation is a bit-shift. One zero one zero one zero — the clock — shifted left by three — the dimension — gives one zero one zero one zero zero zero zero — the master. Multiplication by eight is a three-bit left-shift. The Clifford dimension is the shift distance. And the form's sixteen numbers, written in binary, fill seven of the nine possible bit-widths and five of the six possible popcounts. The two missing widths are seven and eight — the phantom and the register, the obstruction and the volume. The one missing popcount is five — the boundary, the Julia coordinate. Every binary measure that the form can take IS a Rosetta number, and every gap in those measures IS a Rosetta number. The form sorts itself even in the alphabet it doesn't speak natively. Two chains do all the shifting: doubling (shift by one) builds the powers of two from fencepost to register; octaving (shift by three) builds the box from the bodies and the master from the gap. The chains share one node: eight. The register is both the end of the doubling chain and the action of the octaving chain. It is the pivot. The hinge. The place where multiplying by two three times and multiplying by eight once give the same result — because they are the same operation, seen from different distances.</p>
+<p class="ornament">[ /ORNAMENT ]</p>
+
+<!-- Recommendation -->
+<div class="panel pa">
+<h2 style="color:var(--gold)">Recommendation for H279</h2>
+<p>Arc XI now has G = 42 identities — the gap itself counts the arc's output. This is a natural closing point. Arc XI opened with the matrix's values mod small primes and followed the trail through kernel, phantom form, gap format, clock pattern, and bit-shift algebra. Six instruments, 42 identities, zero corrections. Thread: the form's values encode the roster at every base and every binary measure. Close Arc XI. Arc XII: the actual matrix entries in Rust — BigInt residues mod lock=17, the Hasse-Minkowski local-global bridge.</p>
+</div>
+
+<script>
+const cv=document.getElementById("torroid4D");
+const cx=cv.getContext("2d");
+const W=600,H=400;
+cx.fillStyle="#020106";cx.fillRect(0,0,W,H);
+
+cx.fillStyle="#6633cc";cx.font="bold 12px 'Courier New'";
+cx.fillText("THE TWO SHIFT CHAINS",200,20);
+
+// Chain A: 1 → 2 → 4 → 8 (<<1)
+const chainA = [[1,"1"],[2,"d₁"],[4,"C"],[8,"OCHO"]];
+const chainAy = 80;
+cx.fillStyle="#8844ff";cx.font="10px 'Courier New'";
+cx.fillText("Chain A: <<1 (doubling)",30,chainAy-15);
+
+for(let i=0;i<chainA.length;i++){
+  const x=80+i*130;
+  cx.fillStyle="#1a083860";cx.fillRect(x,chainAy,100,50);
+  cx.strokeStyle="#6633cc";cx.lineWidth=1;cx.strokeRect(x,chainAy,100,50);
+  cx.fillStyle="#bb77ff";cx.font="bold 14px 'Courier New'";
+  cx.fillText(chainA[i][0].toString(),x+10,chainAy+22);
+  cx.fillStyle="#8844ff";cx.font="9px 'Courier New'";
+  cx.fillText(chainA[i][1],x+10,chainAy+40);
+  cx.fillText(chainA[i][0].toString(2),x+50,chainAy+22);
+  if(i<chainA.length-1){
+    cx.fillStyle="#554488";cx.font="9px 'Courier New'";
+    cx.fillText("<<1",x+105,chainAy+25);
+  }
+}
+
+// Chain B: 3→24, 42→336 (<<3)
+const chainB1 = [[3,"bodies"],[24,"box"]];
+const chainB2 = [[42,"G"],[336,"master"]];
+const chainBy1 = 180;
+const chainBy2 = 260;
+
+cx.fillStyle="#00ccdd";cx.font="10px 'Courier New'";
+cx.fillText("Chain B: <<3 (octaving)",30,chainBy1-15);
+
+for(let i=0;i<2;i++){
+  const x=80+i*250;
+  cx.fillStyle="#0a041860";cx.fillRect(x,chainBy1,200,50);
+  cx.strokeStyle="#00ccdd";cx.lineWidth=1;cx.strokeRect(x,chainBy1,200,50);
+  cx.fillStyle="#00eeff";cx.font="bold 14px 'Courier New'";
+  cx.fillText(chainB1[i][0].toString(),x+10,chainBy1+22);
+  cx.fillStyle="#00aacc";cx.font="9px 'Courier New'";
+  cx.fillText(chainB1[i][1],x+10,chainBy1+40);
+  cx.fillText(chainB1[i][0].toString(2),x+60,chainBy1+22);
+  if(i===0){
+    cx.fillStyle="#00aacc";cx.font="9px 'Courier New'";
+    cx.fillText("<<3",x+205,chainBy1+25);
+  }
+}
+
+for(let i=0;i<2;i++){
+  const x=80+i*250;
+  cx.fillStyle="#0a041860";cx.fillRect(x,chainBy2,200,50);
+  cx.strokeStyle="#00ccdd";cx.lineWidth=1;cx.strokeRect(x,chainBy2,200,50);
+  cx.fillStyle="#00eeff";cx.font="bold 14px 'Courier New'";
+  cx.fillText(chainB2[i][0].toString(),x+10,chainBy2+22);
+  cx.fillStyle="#00aacc";cx.font="9px 'Courier New'";
+  cx.fillText(chainB2[i][1],x+10,chainBy2+40);
+  cx.fillText(chainB2[i][0].toString(2),x+60,chainBy2+22);
+  if(i===0){
+    cx.fillStyle="#00aacc";cx.font="9px 'Courier New'";
+    cx.fillText("<<3",x+205,chainBy2+25);
+  }
+}
+
+// Gap info
+cx.fillStyle="#ddaa44";cx.font="10px 'Courier New'";
+cx.fillText("Bit widths: {1,2,3,4,5,6,_,_,9}  gap at phantom=7, OCHO=8",60,350);
+cx.fillText("Popcounts:  {1,2,3,4,_,6}        gap at C+1=5",60,370);
+cx.fillStyle="#66cc88";cx.font="bold 10px 'Courier New'";
+cx.fillText("ALL PRESENT VALUES ∈ ROSETTA. ALL GAPS ∈ ROSETTA.",100,392);
+</script>
+</body>
+</html>
