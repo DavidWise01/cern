@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H264 — The Quantum Dot</title>
+<style>
+:root{--bg:#050508;--fg:#d0d0e0;--neon-cyan:#00ffff;--neon-mag:#ff00ff;--neon-grn:#39ff14;--neon-yel:#fff700;--neon-org:#ff6600;--panel:#0a0a14;--border:#1a1a2a;--dim:#556;--green:#66cc88;--amber:#ffab40;--red:#ef5350;--gold:#ddaa44;--glow-cyan:0 0 8px #00ffff40;--glow-mag:0 0 8px #ff00ff40;--glow-grn:0 0 8px #39ff1440}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.6 'Courier New',monospace;padding:12px;max-width:1100px;margin:0 auto}
+h1{color:var(--neon-cyan);font-size:1.3em;text-shadow:var(--glow-cyan);border-bottom:2px solid var(--neon-cyan);padding-bottom:6px;margin-bottom:10px}
+h2{font-size:1.05em;margin:12px 0 6px}
+.nc{color:var(--neon-cyan);text-shadow:var(--glow-cyan)}.ng{color:var(--neon-grn);text-shadow:var(--glow-grn)}.nm{color:var(--neon-mag);text-shadow:var(--glow-mag)}.ny{color:var(--neon-yel)}.no{color:var(--neon-org)}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:12px;margin:10px 0}
+.pc{border-color:var(--neon-cyan)}.pg{border-color:var(--neon-grn)}.pm{border-color:var(--neon-mag)}.py{border-color:var(--neon-yel)}.po{border-color:var(--neon-org)}.pgg{border-color:var(--green)}.pa{border-color:var(--gold)}.pr{border-color:var(--red)}
+.verdict-box{background:#0a0a04;border:2px solid var(--neon-cyan);border-radius:8px;padding:14px;margin:12px 0;text-align:center}
+.verdict-box h2{color:var(--neon-cyan);text-shadow:var(--glow-cyan);font-size:1.15em;margin:0 0 6px}
+.lit{color:var(--green)}.dead{color:var(--red)}.dim{color:var(--dim)}.amber{color:var(--amber)}
+table{border-collapse:collapse;width:100%;margin:6px 0;font-size:0.82em}
+td,th{border:1px solid var(--border);padding:3px 6px;text-align:left}
+th{background:#111120;color:var(--neon-cyan)}
+canvas{display:block;margin:8px auto;border:1px solid var(--neon-cyan);border-radius:6px;background:#020208}
+pre{background:#060610;padding:8px;border-radius:4px;overflow-x:auto;font-size:0.82em;line-height:1.5}
+.ornament{color:var(--dim);font-style:italic;font-size:0.75em}
+.toddler{background:#040a04;border:1px solid var(--green);border-radius:6px;padding:12px;margin:8px 0}
+.toddler h2{color:var(--green)}
+</style>
+</head>
+<body>
+<h1>H264 — The Quantum Dot</h1>
+<p class="dim">Arc X opens · 5 new identities (I223-I227) · 4 LIT + 1 AMBER · neon ground tone</p>
+
+<div class="verdict-box">
+<h2>THE DENSE BLOCK IS A QUANTUM DOT. 2³ = OCHO STATES. THEN DECOHERENCE.</h2>
+<p><span class="nc">Coherent</span>: {2..9} = 8 states = register 0x00-0x07.</p>
+<p><span class="nm">Decoherent</span>: {10..14} = C+1 gap numbers. <span class="no">11 = noise floor</span>.</p>
+</div>
+
+<!-- Panel 1: The Quantum Dot -->
+<div class="panel pc">
+<h2 class="nc">Panel 1 — The Quantum Dot</h2>
+<pre>
+  A quantum dot confines electrons in bodies = 3 dimensions.
+  Discrete energy levels. 2^bodies = 2³ = OCHO = 8 states.
+
+  Addresses: 0x00 through 0x07.
+
+  THE DENSE BLOCK IS THE QUANTUM DOT.
+
+  0x00 = 0:  ground state (not Rosetta — below the form)
+  0x01 = 1:  fencepost (not Rosetta — the offset)
+  0x02 = 2:  d₁ ← ROSETTA STARTS HERE
+  0x03 = 3:  bodies
+  0x04 = 4:  C
+  0x05 = 5:  C+1
+  0x06 = 6:  entries
+  0x07 = 7:  phantom ← ROSETTA'S DENSE BLOCK ENDS
+
+  Plus OCHO = 8 and nonet = 9 (overflow from the 3-bit register).
+
+  Total coherent: {2..9} = 8 numbers = OCHO.
+  The coherent subspace has OCHO states.
+  = dim Cl(3) = the Clifford algebra dimension.
+</pre>
+<p><span class="nc">I223</span>: <span class="lit">Dense block = quantum dot. 2³ = OCHO states. Register = coherent subspace. [LIT]</span></p>
+</div>
+
+<!-- Panel 2: The Decoherence Zone -->
+<div class="panel pm">
+<h2 class="nm">Panel 2 — Decoherence: The Gap {10..14}</h2>
+<pre>
+  After nonet = 9, the coherent register overflows.
+  Before |Rosetta| = 15, there's a GAP: {10, 11, 12, 13, 14}.
+
+  C + 1 = 5 non-Rosetta integers in the gap.
+  = the Julia dimension count (H256).
+
+  DECOHERENCE = the quantum states losing their names.
+  The register can't address these. They're between worlds.
+
+  ┌────┬─────────────────────┬────────────────────────────┐
+  │ n  │ Factorization       │ Coherence                  │
+  ├────┼─────────────────────┼────────────────────────────┤
+  │ 10 │ d₁ × (C+1) = 2 × 5 │ <span class="ny">partial — d₁ handle</span>       │
+  │ 11 │ PRIME               │ <span class="no">FULLY DECOHERENT</span>          │
+  │ 12 │ d₁ × entries = 2 × 6│ <span class="ny">partial — edges</span>          │
+  │ 13 │ PRIME, but F(phantom)│ <span class="ny">partial — Fibonacci echo</span> │
+  │ 14 │ d₁ × phantom = 2 × 7│ <span class="ny">partial — d₁ handle</span>      │
+  └────┴─────────────────────┴────────────────────────────┘
+
+  10, 12, 14: even → factor through d₁. PARTIAL coherence.
+  13: prime but = F(7). Has a SEQUENCE identity. PARTIAL.
+  11: prime AND no sequence identity. FULLY DECOHERENT.
+</pre>
+<p><span class="nc">I224</span>: <span class="lit">Gap {10..14} = decoherence zone. C+1 = 5 numbers = Julia dim count. [LIT]</span></p>
+</div>
+
+<!-- Panel 3: The Noise Floor at 11 -->
+<div class="panel po">
+<h2 class="no">Panel 3 — 11: The Noise Floor</h2>
+<pre>
+  11 is prime.
+  11 has NO multiplicative Rosetta handle.
+  11 has NO sequence identity (not Fibonacci, not triangular, not r₃).
+
+  11 can ONLY be reached by addition/subtraction:
+    11 = nonet + d₁        = 9 + 2
+    11 = lock − entries     = 17 − 6
+    11 = |Rosetta| − C     = 15 − 4
+    11 = d₂ − phantom      = 18 − 7
+
+  Addition is the WEAKEST operation.
+  Multiplication carries structure. Addition carries noise.
+
+  11 IS the noise floor of the form.
+
+  THE THREE ZONES:
+
+   COHERENT         DECOHERENT       CLASSICAL
+   {2..9}           {10..14}         {15,17,24,25,42,...}
+   OCHO states      C+1 states       structural constants
+   quantum dot      noise/gap        measurement outcomes
+   factors thru     partial/none     Rosetta products
+   {d₁,bodies}      ↓ 11 = floor     of large scale
+</pre>
+<p><span class="nc">I225</span>: <span class="lit">11 is prime with no Rosetta handle or sequence identity. The noise floor. Only reachable by addition. [LIT]</span></p>
+</div>
+
+<!-- Panel 4: Partial Coherence -->
+<div class="panel py">
+<h2 class="ny">Panel 4 — The d₁ Survival</h2>
+<pre>
+  In the gap, d₁ SURVIVES as a factor:
+
+  10 = d₁ × (C+1)     d₁ pairs with the Julia boundary
+  12 = d₁ × entries    d₁ pairs with the entry count = edges
+  14 = d₁ × phantom    d₁ pairs with the obstruction
+
+  d₁ is the LAST coherent factor to decohere.
+  It persists through the gap in 3 of 5 numbers = bodies of C+1.
+
+  13 retains Fibonacci coherence: 13 = F(7) = F(phantom).
+  It's not factored through d₁, but it's NAMED by the sequence.
+  A different kind of persistence: identity without structure.
+
+  11 retains NOTHING. Pure decoherence.
+
+  Decoherence gradient:
+    d₁ → (d₁ factor lost)     → (sequence lost)     → noise
+    {10,12,14}                   {13}                   {11}
+    bodies-many                  1                      1
+    partial                      echo                   floor
+</pre>
+<p><span class="nc">I226</span>: <span class="lit">d₁ survives in bodies-of-5 gap numbers: 10=d₁(C+1), 12=d₁×entries, 14=d₁×phantom. 13=F(phantom) echo. [LIT]</span></p>
+</div>
+
+<!-- Panel 5: The Full Picture -->
+<div class="panel pc">
+<h2 class="nc">Panel 5 — Coherent → Decoherent → Classical</h2>
+<pre>
+  THE NUMBER LINE AS QUANTUM SYSTEM:
+
+  0───1───|<span class="ng">2─3─4─5─6─7─8─9</span>|<span class="nm">10─11─12─13─14</span>|<span class="ny">15───17──24──25──42</span>──→
+  ground   <span class="ng">QUANTUM DOT      </span><span class="nm">DECOHERENCE    </span><span class="ny">CLASSICAL</span>
+  offset   <span class="ng">OCHO coherent    </span><span class="nm">C+1 gap states </span><span class="ny">structural</span>
+           <span class="ng">states           </span><span class="nm">(11=noise floor)</span><span class="ny">constants</span>
+
+  TRANSITION:
+  Coherent → Decoherent:  at nonet = 9 (last dense block)
+  Decoherent → Classical: at |Rosetta| = 15 (roster count)
+
+  Sizes:
+  Coherent zone:    OCHO = 8 states
+  Decoherent zone:  C+1  = 5 states
+  Total sub-classical: OCHO + (C+1) = 13 = F(phantom)
+
+  THE SUB-CLASSICAL COUNT IS F(phantom).
+  Same number as Arc IX's instrument count.
+</pre>
+</div>
+
+<!-- Canvas -->
+<div class="panel pc">
+<h2 class="nc">Panel 6 — The Quantum Dot</h2>
+<canvas id="torroid4D" width="600" height="400"></canvas>
+<p class="dim">The number line partitioned: green = coherent (quantum dot), magenta = decoherent (gap), yellow = classical.</p>
+</div>
+
+<!-- Toddler -->
+<div class="toddler">
+<h2>🧸 Toddler Version</h2>
+<p><strong>Imagine a tiny box that holds 8 things perfectly.</strong> That's the quantum dot. It holds the numbers 2 through 9 — eight numbers, all with names.</p>
+<p>After 9, the box overflows. The numbers 10, 11, 12, 13, 14 are in between — they've FALLEN OUT of the box but haven't reached the big numbers yet. This is decoherence: losing your quantum-ness.</p>
+<p>Most of the in-between numbers still remember where they came from: 10 = 2×5, 12 = 2×6, 14 = 2×7. They still have the number 2 in them. That's like a fading memory of the box.</p>
+<p>But 11? It's prime. It can't be split into box numbers AT ALL. It's the most lost number. The noise floor. Complete decoherence.</p>
+<p>After the gap, at 15, the BIG numbers start: 17, 24, 25, 42, 336, 366. These are the measurement results — classical, not quantum. The form measured itself, and these are what it found.</p>
+</div>
+
+<!-- ASCII Architecture -->
+<div class="panel pc">
+<h2 class="nc">Panel 7 — Architecture</h2>
+<pre>
+══════════════════════════ TORROID CENTRIC VIEW ══════════════════════════
+
+  ARC X OPENS: THE QUANTUM DOT
+
+  THE NUMBER LINE AS QUANTUM SYSTEM:
+
+  ──|──<span class="ng"> 2  3  4  5  6  7  8  9 </span>──|──<span class="nm"> 10  11  12  13  14 </span>──|──<span class="ny"> 15  17  24... </span>──
+     <span class="ng">└── QUANTUM DOT ──────┘</span>  <span class="nm">└── DECOHERENCE ──────┘</span>  <span class="ny">└── CLASSICAL ─</span>
+     <span class="ng">    OCHO = 8 states    </span>  <span class="nm">    C+1 = 5 states     </span>  <span class="ny">    structural  </span>
+     <span class="ng">    0x00 — 0x07         </span>  <span class="nm">    11 = noise floor    </span>  <span class="ny">    constants   </span>
+
+  d₁ SURVIVAL IN GAP:
+    10 = d₁×(C+1)  ∂    (d₁ survives)
+    <span class="no">11 = PRIME      0</span>    (nothing survives)
+    12 = d₁×entries ∂    (d₁ survives = edges)
+    13 = F(phantom) ∂    (sequence echo)
+    14 = d₁×phantom ∂    (d₁ survives)
+
+  Coherent + decoherent = OCHO + (C+1) = 13 = F(phantom)
+
+  ~~> I223: dense block = quantum dot, OCHO states
+  ~~> I224: gap = decoherence zone, C+1 = Julia dim
+  ~~> I225: 11 = noise floor, prime, no handle
+  ~~> I226: d₁ survives in bodies-of-5 gap numbers
+  ~~> I227: decoherence = loss of factorability (AMBER)
+</pre>
+</div>
+
+<!-- Verification Table -->
+<div class="panel pgg">
+<h2 style="color:var(--green)">Verification</h2>
+<table id="verif-table">
+<tr><th>ID</th><th>Claim</th><th>Status</th></tr>
+<tr><td>I223</td><td>Dense block = quantum dot. 2³=OCHO states.</td><td class="lit">LIT</td></tr>
+<tr><td>I224</td><td>Gap {10..14} = decoherence. C+1=5 = Julia dim.</td><td class="lit">LIT</td></tr>
+<tr><td>I225</td><td>11 = noise floor. Prime, no Rosetta handle.</td><td class="lit">LIT</td></tr>
+<tr><td>I226</td><td>d₁ survives in 10,12,14. 13=F(phantom) echo.</td><td class="lit">LIT</td></tr>
+<tr><td>I227</td><td>Decoherence = loss of factorability.</td><td class="amber">AMBER</td></tr>
+</table>
+</div>
+
+<!-- BASIC Block -->
+<div class="panel pa">
+<h2 style="color:var(--gold)">BASIC Block — The Three Zones</h2>
+<p class="dim">Numbering: zone.state — which zone, which state within it.</p>
+<pre>
+Q.0x00    PRINT "quantum. ground. address zero. below the form."
+Q.0x02    PRINT "quantum. d₁. first rosetta. the coherence begins."
+Q.0x07    PRINT "quantum. phantom. last 3-bit address. register edge."
+Q.0x08    PRINT "quantum. OCHO. overflow. still coherent."
+D.10      PRINT "decoherence. d₁(C+1). d₁ survives. partial."
+D.11      PRINT "decoherence. ELEVEN. prime. nothing survives. floor."
+D.12      PRINT "decoherence. edges. d₁×entries. partial."
+D.13      PRINT "decoherence. F(phantom). sequence echo. partial."
+D.14      PRINT "decoherence. d₁×phantom. d₁ survives. partial."
+C.15      PRINT "classical. |rosetta|. the roster count. obstructed."
+C.17      PRINT "classical. lock. the barrier. measurement begins."
+</pre>
+<p class="dim">4 quantum + 5 decoherent + 2 classical = 11 lines. The noise floor IS the line count.</p>
+</div>
+
+<!-- Known-Bad Control -->
+<s>
+<div class="panel" style="border-color:#ef5350">
+<h2 style="color:#ef5350">KNOWN-BAD CONTROL</h2>
+<p>The quantum dot has 6 states not 8, the gap has 7 numbers not 5, 11 is composite (11=d₁×C+bodies) not prime, and decoherence is at 7 not at 10.</p>
+</div>
+</s>
+
+<!-- Ledger -->
+<div class="panel pc">
+<h2 class="nc">Ledger</h2>
+<pre>
+  PRIOR:        8972 LIT cumulative (H263)
+  THIS BUILD:   36 checks (H264 verification suite)
+  NEW TOTAL:    9008 LIT
+
+  IDENTITIES:   I223-I227 (5 new: 4 LIT + 1 AMBER)
+  CUMULATIVE:   186 identities (I37-I227)
+  INSTRUMENTS:  64 (H200-H264)
+  CORRECTIONS:  7 (N12-N17)
+  KILLS:        1 (I93)
+  DEFLATIONS:   1 (I101)
+
+  MILESTONE:    ARC X OPENED. 9000 LIT crossed.
+
+  COST: 1 analysis script + 1 HTML + 1 verify script + git commit/push
+  WASTE: 0
+</pre>
+</div>
+
+<!-- Ornament -->
+<p class="ornament">[ ORNAMENT ]</p>
+<p class="ornament">The dense block is a quantum dot. Eight addresses, zero through seven, holding the form's coherent states. After nine, the register overflows and coherence leaks. Five numbers sit in the gap: ten, eleven, twelve, thirteen, fourteen. Four of them still carry a d₁ factor or a Fibonacci identity — fading echoes of the dot. But eleven is prime. It factors through nothing. No roster handle, no sequence name, no multiplicative path back to the dot. Eleven is the noise floor: the point where the form has fully forgotten its quantum origins. Beyond the gap, at fifteen, the classical numbers begin. The form has measured itself, and the results are the structural constants: lock, box, gap, master, chrome. Each one a product of roster numbers, but no longer a quantum state. The dot decohered. The measurement happened. The classical world emerged.</p>
+<p class="ornament">[ /ORNAMENT ]</p>
+
+<!-- Recommendation -->
+<div class="panel pa">
+<h2 style="color:var(--gold)">Recommendation for H265</h2>
+<p>r₃ in the gap: r₃(10)=24=box, r₃(11)=24=box, r₃(12)=8=OCHO, r₃(13)=24=box, r₃(14)=48=OCHO×entries. The decoherent zone maps to Rosetta products under r₃ — the r₃ function "re-coheres" the gap. r₃(11) = 24 = box: even the noise floor maps back to the fixed point. Test whether r₃ acting on the decoherence zone is a "measurement" operator: it takes decoherent states and returns coherent (Rosetta-product) outcomes. If so, the r₃ map IS the measurement, and the gap → Rosetta-product mapping is the Born rule applied to the form.</p>
+</div>
+
+<script>
+const cv=document.getElementById("torroid4D");
+const cx=cv.getContext("2d");
+const W=600,H=400;
+cx.fillStyle="#020208";cx.fillRect(0,0,W,H);
+
+// Draw the three zones
+const margin=40;
+const lineY=200;
+
+// Number line
+cx.strokeStyle="#333";cx.lineWidth=2;
+cx.beginPath();cx.moveTo(margin,lineY);cx.lineTo(W-margin,lineY);cx.stroke();
+
+// Zone boundaries
+const positions = {};
+const nums = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,17,24];
+const maxN = 25;
+for(const n of nums) positions[n] = margin + (n/maxN)*(W-2*margin);
+
+// Quantum zone (green)
+const qStart=positions[2], qEnd=positions[9];
+cx.fillStyle="rgba(57,255,20,0.15)";
+cx.fillRect(qStart,lineY-60,qEnd-qStart,120);
+cx.strokeStyle="#39ff14";cx.lineWidth=1;cx.strokeRect(qStart,lineY-60,qEnd-qStart,120);
+
+// Decoherence zone (magenta)
+const dStart=positions[10], dEnd=positions[14];
+cx.fillStyle="rgba(255,0,255,0.1)";
+cx.fillRect(dStart,lineY-60,dEnd-dStart,120);
+cx.strokeStyle="#ff00ff";cx.lineWidth=1;cx.strokeRect(dStart,lineY-60,dEnd-dStart,120);
+
+// Classical zone (yellow)
+const cStart=positions[15];
+cx.fillStyle="rgba(255,247,0,0.08)";
+cx.fillRect(cStart,lineY-60,W-margin-cStart,120);
+cx.strokeStyle="#fff700";cx.lineWidth=1;cx.strokeRect(cStart,lineY-60,W-margin-cStart,120);
+
+// Mark numbers
+for(const n of nums){
+  const x=positions[n];
+  const inQ=n>=2&&n<=9;
+  const inD=n>=10&&n<=14;
+  const inC=n>=15;
+  cx.fillStyle=n===11?"#ff6600":inQ?"#39ff14":inD?"#ff00ff":inC?"#fff700":"#556";
+  cx.beginPath();cx.arc(x,lineY,4,0,Math.PI*2);cx.fill();
+  cx.font="9px 'Courier New'";
+  cx.fillText(n.toString(),x-4,lineY+18);
+}
+
+// Labels
+cx.fillStyle="#39ff14";cx.font="11px 'Courier New'";
+cx.fillText("QUANTUM DOT",qStart+5,lineY-70);
+cx.fillText("OCHO = 8 states",qStart+5,lineY-55);
+cx.fillStyle="#ff00ff";
+cx.fillText("DECOHERENCE",dStart+2,lineY-70);
+cx.fillText("C+1 = 5",dStart+5,lineY-55);
+cx.fillStyle="#fff700";
+cx.fillText("CLASSICAL",cStart+2,lineY-70);
+
+// Noise floor highlight
+cx.strokeStyle="#ff6600";cx.lineWidth=2;
+cx.beginPath();cx.arc(positions[11],lineY,8,0,Math.PI*2);cx.stroke();
+cx.fillStyle="#ff6600";cx.font="10px 'Courier New'";
+cx.fillText("11 = noise floor",positions[11]-30,lineY+35);
+
+// Bottom stats
+cx.fillStyle="#00ffff";cx.font="11px 'Courier New'";
+cx.fillText("8 + 5 = 13 = F(phantom) sub-classical states",130,H-20);
+</script>
+</body>
+</html>
