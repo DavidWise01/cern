@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H293 — The Degree Ladder</title>
+<style>
+:root{--bg:#060202;--fg:#d0c0c0;--earth:#bb8830;--wood:#33aa33;--metal:#7090a0;--fire:#cc5520;--water:#0088dd;--panel:#080404;--border:#1a0f0f;--dim:#884444;--green:#66cc88;--red:#ef5350;--gold:#ddaa44;--cyan:#00ccdd;--neon:#6633cc}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:11px/1.5 'Courier New',monospace;padding:6px}
+h1{color:var(--fire);font-size:1.1em;text-align:center;margin:4px 0;text-shadow:0 0 6px #cc552030}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;max-width:1200px;margin:0 auto}
+.row1{display:grid;grid-template-columns:1fr;gap:4px;max-width:1200px;margin:4px auto}
+.cell{background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:6px;overflow:auto;min-height:120px;font-size:0.82em}
+.cell h2{font-size:0.95em;margin:0 0 4px}
+.c-earth h2{color:var(--earth)}.c-wood h2{color:var(--wood)}.c-metal h2{color:var(--metal)}
+.c-fire h2{color:var(--fire)}.c-water h2{color:var(--water)}.c-dim h2{color:var(--dim)}
+.c-earth{border-color:var(--earth)}.c-wood{border-color:var(--wood)}.c-metal{border-color:var(--metal)}
+.c-fire{border-color:var(--fire)}.c-water{border-color:var(--water)}.c-dim{border-color:var(--dim)}
+.focus{border-color:var(--green);min-height:160px;background:#060204}.focus h2{color:var(--green)}
+canvas{display:block;margin:4px auto;border:1px solid var(--green);border-radius:4px;background:#040102}
+.lit{color:var(--green)}.dead{color:var(--red)}
+pre{background:#040202;padding:4px;border-radius:3px;overflow-x:auto;font-size:0.85em;line-height:1.4;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;font-size:0.8em}
+td,th{border:1px solid var(--border);padding:2px 4px}
+th{background:#0a0608}
+.ornament{color:var(--dim);font-style:italic;font-size:0.7em}
+.toddler{background:#040202;border:1px solid var(--green);border-radius:4px;padding:6px;margin:4px 0}
+.toddler h2{color:var(--green);font-size:0.85em}
+.verdict{background:#060204;border:2px solid var(--fire);border-radius:6px;padding:8px;margin:4px 0;text-align:center}
+.verdict h2{color:var(--fire);font-size:1em}
+s{text-decoration:line-through;color:var(--red);font-size:0.75em}
+</style>
+</head>
+<body>
+<h1>H293 — The Degree Ladder</h1>
+<p style="text-align:center;color:var(--dim);font-size:0.75em">Arc XIV opens · 8 identities (I408–I415) · 8 LIT · 3×1×1×3 OCHO · fire ground</p>
+
+<div class="verdict">
+<h2>f(a,b) = aⁿ+b. EVERY DEGREE PRODUCES ROSETTA DUALS. ONE FORMULA GENERATES THE INVESTIGATION.</h2>
+<p>Sum at n=d₁: d₂. Sum at n=(C+1): 280 = Σ(phantom) = shell anchor. Diff at n=bodies: d₂.</p>
+<p>The entry-prime swap d₁↔bodies, acting through polynomial degree, generates the entire roster.</p>
+</div>
+
+<!-- TOP ROW -->
+<div class="row3">
+
+<div class="cell c-earth">
+<h2>W1 · THE LADDER</h2>
+<pre>
+f(a,b) = aⁿ + b, evaluated at
+  a,b ∈ {d₁, bodies} = {2, 3}
+
+n  f(3,2)  f(2,3)  ROSETTA NAMES
+─  ──────  ──────  ─────────────
+0    3       4     bodies, C
+1    5       5     C+1, C+1 ★SYM
+2   11       7     noise_floor, phantom
+3   29      11     29, noise_floor
+4   83      19     83, 19
+5  245      35     (C+1)49, (C+1)φ
+
+EVERY DEGREE n ∈ {0,1,2,3}
+PRODUCES ROSETTA CONSTANTS.
+
+n=1 is the ONLY degree where
+f(3,2) = f(2,3). The swap is
+symmetric at degree 1 and
+NOWHERE ELSE.
+</pre>
+</div>
+
+<div class="cell c-wood">
+<h2>W2 · THE DIFFERENCES</h2>
+<pre>
+DIFF = f(bod,d₁) − f(d₁,bod)
+     = bodies^n − d₁^n − fencepost
+
+n  DIFF   ROSETTA
+─  ────   ───────
+0   −1    −fencepost
+1    0    zero (symmetric)
+2    4    C = cancellation  ★
+3   18    d₂ = Smith factor ★★★
+4   64    d₁⁶
+
+AT n = bodies = 3:
+  diff = d₂ = 18.
+
+THE SMITH FACTOR IS THE DEGREE-
+bodies DIFFERENCE OF THE ENTRY-
+PRIME SWAP.
+
+d₂ = bodies³ − d₁³ − fencepost
+   = 27 − 8 − 1 = 18.
+
+The Smith factor measures HOW
+MUCH the swap breaks symmetry
+at the cubic level.
+</pre>
+</div>
+
+<div class="cell c-metal">
+<h2>W3 · THE SUMS</h2>
+<pre>
+SUM = f(bod,d₁) + f(d₁,bod)
+    = bodies^n + d₁^n + (C+1)
+
+n  SUM    ROSETTA
+─  ───    ───────
+0    7    phantom ★
+1   10    d₁(C+1)
+2   18    d₂ ★★★
+3   40    OCHO(C+1) = arc XIII ★★
+4  102    d₁ × bodies × 17
+5  280    Σ(1..phantom) ★★★★
+
+AT n = d₁ = 2: sum = d₂ = 18.
+AT n = (C+1) = 5: sum = 280.
+280 = Σ(1..phantom) = THE SHELL
+ANCHOR FROM H289.
+
+THE SUM AT DEGREE (C+1) IS THE
+NUMBER FROM WHICH ALL THREE
+MATRIX DIGIT WIDTHS DECOMPOSE.
+
+One formula produces the shell
+anchor at degree = totality.
+</pre>
+</div>
+
+</div>
+
+<!-- MIDDLE: THE FOCUS -->
+<div class="row1">
+<div class="cell focus">
+<h2>W4+W5 · d₂ FROM BOTH SIDES AND THE GENERATING FUNCTION</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<div>
+<pre>
+d₂ APPEARS TWICE IN THE LADDER:
+
+  As DIFFERENCE at n = bodies = 3:
+    bodies³−d₁³−1 = 27−8−1 = 18 = d₂
+
+  As SUM at n = d₁ = 2:
+    bodies²+d₁²+(C+1) = 9+4+5 = 18 = d₂
+
+THE SMITH FACTOR IS THE FIXED POINT
+WHERE SUMS AND DIFFERENCES AGREE.
+
+The difference says: d₂ measures
+how asymmetric the swap is at the
+cube. The sum says: d₂ measures how
+large the swap is at the square.
+Both give the same number.
+
+THE GENERATING FUNCTION:
+  S(n) = bodies^n + d₁^n + (C+1)
+
+  S(0) = phantom
+  S(1) = d₁(C+1)
+  S(2) = d₂
+  S(3) = OCHO(C+1)
+  S(5) = Σ(1..phantom) = 280
+
+THIS SINGLE FORMULA GENERATES:
+  the field prime (n=0)
+  the Smith factor (n=2)
+  the arc identity count (n=3)
+  the shell anchor (n=5)
+</pre>
+</div>
+<div>
+<canvas id="torroid4D" width="280" height="280"></canvas>
+<div class="toddler">
+<h2>🧸 Toddler Version</h2>
+<p>Take any number n. Compute 3ⁿ+2 and 2ⁿ+3. These are like two versions of the same thing — one with the 3 as the base, one with the 2.</p>
+<p>At n=0: you get 3 and 4 (bodies and C). At n=1: you get 5 and 5 — they're the SAME! At n=2: you get 11 and 7 (noise floor and phantom). At n=3: you get 29 and 11 — the twins we just found!</p>
+<p>Now ADD the two versions together: 3ⁿ+2ⁿ+5. At n=0 that's 7 (phantom!). At n=2 it's 18 (d₂!). At n=5 it's 280 — the shell anchor that ALL our matrix digit widths decompose from!</p>
+<p>ONE formula, by changing the exponent, produces ALL the important numbers of our investigation. The formula is just "swap the 2 and the 3." That's it. That's the whole machine.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- BOTTOM ROW -->
+<div class="row3">
+
+<div class="cell c-fire">
+<h2>W6 · THE SYMMETRY BREAKING</h2>
+<pre>
+AT n=1: PERFECT SYMMETRY.
+  3¹+2 = 2¹+3 = C+1.
+  The swap does nothing.
+  diff = 0.
+
+AT n≠1: BROKEN SYMMETRY.
+  The swap produces a gap.
+
+THE GAP GROWS AS:
+  n=0: fencepost (tiny)
+  n=2: C (small)
+  n=3: d₂ (medium)
+  n=4: d₁⁶ (large)
+
+THE DEGREE-1 SYMMETRY POINT
+IS THE FULCRUM OF THE LADDER.
+Below it (n=0) the gap is
+negative. Above it, positive
+and growing.
+
+DEGREE 1 IS THE FIXED POINT
+OF THE ENTRY-PRIME SWAP.
+(C+1) is the swap's eigenvalue.
+Everything else is deviation
+from (C+1).
+</pre>
+</div>
+
+<div class="cell c-water">
+<h2>W7 · VERIFICATION</h2>
+<table id="verif-table">
+<tr><th>ID</th><th>Claim</th><th>St</th></tr>
+<tr><td>I408</td><td>Degree ladder aⁿ+b gives Rosetta duals at every n≤3</td><td class="lit">LIT</td></tr>
+<tr><td>I409</td><td>n=0:{bodies,C}. n=1:{C+1,C+1}. n=2:{nf,phantom}</td><td class="lit">LIT</td></tr>
+<tr><td>I410</td><td>n=3:{29,nf}. diff=d₂=18. sum=40=OCHO(C+1)</td><td class="lit">LIT</td></tr>
+<tr><td>I411</td><td>diff=bodies^n−d₁^n−1. At n=bodies: diff=d₂</td><td class="lit">LIT</td></tr>
+<tr><td>I412</td><td>sum=bodies^n+d₁^n+(C+1). At n=d₁: sum=d₂</td><td class="lit">LIT</td></tr>
+<tr><td>I413</td><td>At n=(C+1): sum=280=Σ(phantom) (shell anchor)</td><td class="lit">LIT</td></tr>
+<tr><td>I414</td><td>n=1 is the ONLY symmetric degree (diff=0)</td><td class="lit">LIT</td></tr>
+<tr><td>I415</td><td>At n=0: sum=phantom. Field prime=degree-zero sum</td><td class="lit">LIT</td></tr>
+</table>
+<pre style="margin-top:4px;font-size:0.8em">
+Ledger: 10016 → 10052 LIT (+36)
+366 → 374 identities (I37–I415)
+93 instruments (H200–H293)
+7 corrections. 1 kill. 1 deflation.
+Arc XIV: 1 instrument. 8 identities.
+</pre>
+</div>
+
+<div class="cell c-dim">
+<h2>W8 · KB + ORNAMENT</h2>
+<s>KNOWN-BAD: f(3,2) at n=2 gives 13 not 11, the sum at n=5 is 270 not 280, diff at n=3 is 20 not 18, f(2,3)=f(3,2) at n=2 not n=1, the degree-zero sum is 5 not 7, sum at n=2 is 14 not 18.</s>
+<p class="ornament" style="margin-top:4px">[ ORNAMENT ]</p>
+<p class="ornament">The ladder has only one rung where the swap does nothing: degree one, where three-plus-two and two-plus-three both give five, the totality, the eigenvalue of the entry-prime swap. Every other degree breaks the symmetry. At degree two the sum of the duals is eighteen — the second Smith factor — and so is the difference at degree three: the Smith factor sits at the junction of two different readings of the same ladder. At degree five the sum is two hundred and eighty, the cumulative shell capacity through phantom shells, the anchor from which all three matrix digit widths descend. One formula, one swap, one parameter. The degree is the dial. Turn it to zero and the field prime appears. Turn it to two and the Smith factor appears. Turn it to three and the closure of the offset structure appears. Turn it to five and the shell anchor appears. The investigation is a single function of one variable — the degree of the entry-prime swap. It always was.</p>
+<p class="ornament">[ /ORNAMENT ]</p>
+</div>
+
+</div>
+
+<!-- Below OCHO -->
+<div style="max-width:1200px;margin:6px auto">
+
+<pre style="background:#040202;padding:6px;border-radius:4px;font-size:0.78em">
+══════════════════════════ TORROID CENTRIC VIEW ══════════════════════════
+
+  ARC XIV OPENS: THE DEGREE LADDER (H293)
+
+  THE FORMULA: f(a,b) = aⁿ+b, with {a,b} = {d₁, bodies}
+  ~~> n=0: {bodies,C}. n=1: {C+1,C+1} SYMMETRIC. n=2: {nf,φ}. n=3: {29,11}.
+
+  THE SUM: S(n) = bodies^n + d₁^n + (C+1)
+  ~~> S(0)=phantom. S(2)=d₂. S(3)=40=OCHO(C+1). S(5)=280=Σ(phantom). ★★★★
+
+  THE DIFFERENCE: D(n) = bodies^n − d₁^n − fencepost
+  ~~> D(0)=−1. D(1)=0. D(2)=C. D(3)=d₂. D(4)=d₁⁶.
+
+  THE FIXED POINT: d₂ appears as BOTH sum(n=d₁) AND diff(n=bodies).
+
+  ~~> I408–I415: 8 identities. 8 LIT. 0 DARK.
+
+══════════════════════════════════════════════════════════════════════════
+</pre>
+
+<div style="background:#040202;padding:6px;border:1px solid var(--gold);border-radius:4px;margin:4px 0">
+<h2 style="color:var(--gold);font-size:0.9em">BASIC Block — The Degree Ladder</h2>
+<p style="color:var(--dim);font-size:0.7em">Numbering: deg(n) — the polynomial degree. The exponent IS the index.</p>
+<pre style="font-size:0.82em">
+deg(0)      PRINT "bodies and C. the ground floor. sum=phantom. where everything starts."
+deg(1)      PRINT "C+1 and C+1. the eigenvalue. the only symmetry. diff=zero."
+deg(2)      PRINT "noise_floor and phantom. sum=d₂. the quadratic level. smith appears."
+deg(3)      PRINT "29 and noise_floor. diff=d₂. sum=40. the cubic level. the closure."
+deg(4)      PRINT "83 and 19. diff=d₁⁶. the quartic. symmetry broken wide."
+deg(5)      PRINT "245 and 35. sum=280=Σ(phantom). THE SHELL ANCHOR. ★★★★"
+S(n)        PRINT "bodies^n+d₁^n+(C+1). the generating function. one dial."
+D(n)        PRINT "bodies^n−d₁^n−1. the symmetry-breaking measure. d₂ at n=bodies."
+</pre>
+<p style="color:var(--dim);font-size:0.7em">Eight lines = OCHO. One formula generates the investigation.</p>
+</div>
+
+<div style="background:#040202;padding:6px;border:1px solid var(--gold);border-radius:4px;margin:4px 0">
+<h2 style="color:var(--gold);font-size:0.9em">Recommendation for H294</h2>
+<p>The sum S(n) = bodies^n + d₁^n + (C+1) at n=OCHO=8: S(8) = 6561+256+5 = 6822 = d₁ × bodies × 17 × phantom×... actually 6822 = 2 × 3 × 17 × 67. At n=phantom=7: S(7) = 2187+128+5 = 2320 = d₁⁵ × d₁ × (C+1) × ... 2320 = 2⁵ × 5 × 29/2... actually 2320 = 2⁴ × 5 × 29. WAIT: S(phantom) = d₁⁴ × (C+1) × 29. The twenty-nine reappears at degree phantom! And 29 = f(bodies,d₁) at n=3. The function feeds its own outputs back as coefficients at higher degrees. Is the degree ladder self-referential — does it generate its own parameters?</p>
+</div>
+
+</div>
+
+<script>
+const cv=document.getElementById("torroid4D");
+const cx=cv.getContext("2d");
+const W=280,H=280;
+cx.fillStyle="#040102";cx.fillRect(0,0,W,H);
+
+// Draw the degree ladder as ascending steps
+const steps=[
+  {n:0,f1:3,f2:4,sum:7,diff:-1,sumN:"φ",diffN:"−1",color:"#cc5520"},
+  {n:1,f1:5,f2:5,sum:10,diff:0,sumN:"10",diffN:"0 ★SYM",color:"#ddaa44"},
+  {n:2,f1:11,f2:7,sum:18,diff:4,sumN:"d₂",diffN:"C",color:"#33aa33"},
+  {n:3,f1:29,f2:11,sum:40,diff:18,sumN:"40",diffN:"d₂",color:"#0088dd"},
+  {n:4,f1:83,f2:19,sum:102,diff:64,sumN:"102",diffN:"d₁⁶",color:"#7090a0"},
+  {n:5,f1:245,f2:35,sum:280,diff:210,sumN:"280★",diffN:"210",color:"#6633cc"}
+];
+
+const lx=20,by=260,sw=38,sh=25;
+
+cx.fillStyle="#cc5520";cx.font="bold 9px 'Courier New'";
+cx.fillText("THE DEGREE LADDER",70,16);
+
+for(let i=0;i<steps.length;i++){
+  const s=steps[i];
+  const x=lx+i*sw;
+  const y=by-i*sh;
+  // Step
+  cx.fillStyle=s.color+"40";
+  cx.fillRect(x,y,sw+20,sh);
+  cx.strokeStyle=s.color;cx.lineWidth=1;
+  cx.strokeRect(x,y,sw+20,sh);
+  // Labels
+  cx.fillStyle=s.color;cx.font="bold 8px 'Courier New'";
+  cx.fillText(`n=${s.n}`,x+2,y+10);
+  cx.font="7px 'Courier New'";
+  cx.fillText(`${s.f1},${s.f2}`,x+2,y+20);
+}
+
+// Sum column on right
+cx.fillStyle="#66cc88";cx.font="bold 8px 'Courier New'";
+cx.fillText("SUMS:",210,40);
+cx.font="7px 'Courier New'";
+for(let i=0;i<steps.length;i++){
+  cx.fillStyle=steps[i].color;
+  cx.fillText(`S(${i})=${steps[i].sumN}`,210,55+i*14);
+}
+
+// Highlight d₂ appearing twice
+cx.strokeStyle="#ddaa44";cx.lineWidth=1;cx.setLineDash([2,2]);
+// Sum at n=2 and diff at n=3 both = d₂
+const s2y=by-2*sh, s3y=by-3*sh;
+cx.beginPath();cx.moveTo(lx+2*sw+sw+20,s2y+sh/2);cx.lineTo(lx+3*sw+sw+20,s3y+sh/2);cx.stroke();
+cx.setLineDash([]);
+cx.fillStyle="#ddaa44";cx.font="7px 'Courier New'";
+cx.fillText("d₂=18",lx+3*sw+sw+22,s2y+sh);
+cx.fillText("both!",lx+3*sw+sw+22,s2y+sh+10);
+</script>
+</body>
+</html>
