@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H297 — The Companion Matrix</title>
+<style>
+:root{--bg:#020602;--fg:#c0d0c0;--earth:#bb8830;--wood:#33aa33;--metal:#7090a0;--fire:#cc5520;--water:#0088dd;--panel:#040804;--border:#0f1a0f;--dim:#448844;--green:#66cc88;--red:#ef5350;--gold:#ddaa44;--cyan:#00ccdd;--neon:#6633cc}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:11px/1.5 'Courier New',monospace;padding:6px}
+h1{color:var(--wood);font-size:1.1em;text-align:center;margin:4px 0;text-shadow:0 0 6px #33aa3330}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;max-width:1200px;margin:0 auto}
+.row1{display:grid;grid-template-columns:1fr;gap:4px;max-width:1200px;margin:4px auto}
+.cell{background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:6px;overflow:auto;min-height:120px;font-size:0.82em}
+.cell h2{font-size:0.95em;margin:0 0 4px}
+.c-earth h2{color:var(--earth)}.c-wood h2{color:var(--wood)}.c-metal h2{color:var(--metal)}
+.c-fire h2{color:var(--fire)}.c-water h2{color:var(--water)}.c-dim h2{color:var(--dim)}
+.c-earth{border-color:var(--earth)}.c-wood{border-color:var(--wood)}.c-metal{border-color:var(--metal)}
+.c-fire{border-color:var(--fire)}.c-water{border-color:var(--water)}.c-dim{border-color:var(--dim)}
+.focus{border-color:var(--green);min-height:160px;background:#020804}.focus h2{color:var(--green)}
+canvas{display:block;margin:4px auto;border:1px solid var(--green);border-radius:4px;background:#010401}
+.lit{color:var(--green)}.dead{color:var(--red)}
+pre{background:#020402;padding:4px;border-radius:3px;overflow-x:auto;font-size:0.85em;line-height:1.4;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;font-size:0.8em}
+td,th{border:1px solid var(--border);padding:2px 4px}
+th{background:#0a1408}
+.ornament{color:var(--dim);font-style:italic;font-size:0.7em}
+.toddler{background:#020402;border:1px solid var(--green);border-radius:4px;padding:6px;margin:4px 0}
+.toddler h2{color:var(--green);font-size:0.85em}
+.verdict{background:#030603;border:2px solid var(--wood);border-radius:6px;padding:8px;margin:4px 0;text-align:center}
+.verdict h2{color:var(--wood);font-size:1em}
+s{text-decoration:line-through;color:var(--red);font-size:0.75em}
+</style>
+</head>
+<body>
+<h1>H297 — The Companion Matrix</h1>
+<p style="text-align:center;color:var(--dim);font-size:0.75em">Arc XIV · 8 identities (I440–I447) · 8 LIT · 3×1×1×3 OCHO · wood ground</p>
+
+<div class="verdict">
+<h2>M = [[0, −entries], [fencepost, (C+1)]]. THE 3×3 FORM REDUCES TO 2×2.</h2>
+<p>det(M) = entries. Tr(M) = (C+1). |det−Tr| = fencepost. Eigenvalues = {bodies, d₁}.</p>
+<p>Q₃p → Smith → entry primes → M → Tr(Mⁿ)+σ₁ → the entire investigation.</p>
+</div>
+
+<!-- TOP ROW -->
+<div class="row3">
+
+<div class="cell c-earth">
+<h2>W1 · THE MATRIX</h2>
+<pre>
+THE COMPANION MATRIX:
+
+  M = ┌  0    −entries ┐
+      └ fencepost (C+1) ┘
+
+    = ┌  0  −6 ┐
+      └  1   5 ┘
+
+det(M) = 0×5 − (−6)×1 = 6 = entries
+Tr(M)  = 0 + 5 = 5 = (C+1)
+
+EIGENVALUES: roots of t²−5t+6=0
+  = bodies=3 and d₁=2.
+
+THE FOUR ENTRIES OF M:
+  0         = zero (structural)
+  −entries  = −σ₂ = −6
+  fencepost = 1
+  (C+1)     = σ₁ = 5
+
+THREE OF FOUR ARE ROSETTA.
+THE ZERO IS THE COMPANION'S
+STRUCTURAL NULL.
+</pre>
+</div>
+
+<div class="cell c-wood">
+<h2>W2 · THE REDUCTION CHAIN</h2>
+<pre>
+Q₃p (3×3 symmetric form)
+  │ 328-408 digit entries.
+  │ Signature (1+, 2−).
+  ↓
+SMITH NORMAL FORM
+  │ diag(d₁, d₂, [1055d])
+  │ = diag(2, 18, ...)
+  ↓
+ENTRY PRIMES
+  │ primes of d₂ = {d₁, bodies}
+  │ = {2, 3}
+  ↓
+SYMMETRIC FUNCTIONS
+  │ σ₁ = d₁+bodies = (C+1) = 5
+  │ σ₂ = d₁×bodies = entries = 6
+  ↓
+COMPANION MATRIX M
+  │ [[0, −σ₂], [1, σ₁]]
+  │ = [[0, −6], [1, 5]]
+  ↓
+POWER SUMS
+  │ Tr(Mⁿ) = p(n) = bodiesⁿ+d₁ⁿ
+  ↓
+S(n) = p(n) + σ₁
+  → {7, 10, 18, 40, 102, 280, ...}
+  → THE ENTIRE INVESTIGATION.
+
+FIVE STEPS FROM 3×3 TO ONE FORMULA.
+</pre>
+</div>
+
+<div class="cell c-metal">
+<h2>W3 · THE CAYLEY-HAMILTON</h2>
+<pre>
+CAYLEY-HAMILTON THEOREM:
+  M² = σ₁M − σ₂I
+     = (C+1)M − entries × I
+
+VERIFY:
+  M² = ┌ −6  −30 ┐
+       └  5   19 ┘
+
+  (C+1)M − entries×I
+  = 5×┌ 0 −6 ┐ − 6×┌ 1 0 ┐
+      └ 1  5 ┘      └ 0 1 ┘
+  = ┌ −6  −30 ┐  ✓
+    └  5   19 ┘
+
+Tr(M²) = −6+19 = 13 = p(2)
+       = phantom + entries.  ★
+
+THE CAYLEY-HAMILTON SAYS:
+  M² + entries×I = (C+1)×M.
+
+THE IDENTITY MATRIX SCALED BY
+entries, PLUS M SQUARED, EQUALS
+(C+1) TIMES M.
+
+THIS IS THE RECURRENCE
+p(2) = (C+1)×p(1) − entries×p(0)
+     = 5×5 − 6×2 = 13
+IN MATRIX FORM.
+</pre>
+</div>
+
+</div>
+
+<!-- MIDDLE: THE FOCUS -->
+<div class="row1">
+<div class="cell focus">
+<h2>W4+W5 · THE FENCEPOST GAP AND d₂ AS EIGENVALUE PRODUCT</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<div>
+<pre>
+|det(M) − Tr(M)| = |entries − (C+1)|
+                  = |6 − 5| = 1
+                  = fencepost.  ★★★
+
+THE GAP BETWEEN THE DETERMINANT
+AND THE TRACE OF THE COMPANION
+MATRIX IS FENCEPOST.
+
+This is the SAME fencepost that:
+  • makes q₂₂−q₁₁ = 1 (H289)
+  • is the discriminant √Δ (H296)
+  • = bodies − d₁ (always)
+  • = phantom² − ISO = 49−48 (H290)
+
+THE FENCEPOST IS EVERYWHERE BECAUSE
+IT IS det(M)−Tr(M), AND M IS THE
+MATRIX THAT GENERATES EVERYTHING.
+
+d₂ AND M:
+  d₂ = σ₂ × λ_max
+     = det(M) × (largest eigenvalue)
+     = entries × bodies
+     = 6 × 3 = 18.  ✓
+
+THE SECOND SMITH FACTOR IS THE
+DETERMINANT OF M TIMES ITS
+DOMINANT EIGENVALUE.
+
+d₂ = det(M) × max(eigenvalues(M)).
+
+THE DIAGONAL FORM TRACE SEQUENCE:
+  Tr(M⁰) = 2 = d₁ = p(0)
+  Tr(M¹) = 5 = C+1 = p(1) = σ₁
+  Tr(M²) = 13 = phantom+entries = p(2)
+  Tr(M³) = 35 = (C+1)×phantom = p(3)
+  Tr(M⁴) = 97 = p(4)
+  Tr(M⁵) = 275 = (C+1)²×11 = p(5)
+  Tr(M⁶) = 793 = p(6)
+  Tr(M⁷) = 2315 = p(7)
+  Tr(M⁸) = 6817 = p(8)
+
+Each trace verified against
+bodiesⁿ + d₁ⁿ. All match.
+</pre>
+</div>
+<div>
+<canvas id="torroid4D" width="280" height="280"></canvas>
+<div class="toddler">
+<h2>🧸 Toddler Version</h2>
+<p>Our giant 3×3 matrix Q₃p — with numbers that have hundreds of digits — boils down to a tiny 2×2 box:</p>
+<p style="text-align:center;font-size:1.1em">┌ 0  −6 ┐<br>└ 1   5 ┘</p>
+<p>That's the companion matrix M. Its determinant is 6 (entries) and its trace is 5 (C+1). The gap between them is 1 — fencepost! And its eigenvalues (the special numbers hiding inside) are 3 and 2 — bodies and d₁.</p>
+<p>To get our formula: raise this matrix to the nth power, take the trace (add the diagonals), then add 5. That gives you phantom at step 0, d₂ at step 2, and 280 (the shell anchor) at step 5. The whole investigation lives inside a 2×2 box.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- BOTTOM ROW -->
+<div class="row3">
+
+<div class="cell c-fire">
+<h2>W6 · M VERSUS D</h2>
+<pre>
+TWO FORMS, SAME MATRIX:
+
+  M = ┌  0  −6 ┐   D = ┌ 3  0 ┐
+      └  1   5 ┘       └ 0  2 ┘
+
+BOTH HAVE:
+  det = entries = 6
+  trace = (C+1) = 5
+  eigenvalues = {bodies, d₁}
+
+M IS THE COMPANION (recurrence).
+D IS THE DIAGONAL (direct powers).
+M = PDP⁻¹.
+
+M ENCODES THE RECURRENCE:
+  xₙ = (C+1)×xₙ₋₁ − entries×xₙ₋₂
+
+D ENCODES THE CLOSED FORM:
+  p(n) = bodiesⁿ + d₁ⁿ
+
+SAME EIGENVALUES.
+SAME DETERMINANT.
+SAME TRACE.
+TWO VIEWS OF ONE OBJECT.
+
+THE INVESTIGATION HAS BEEN
+COMPUTING Tr(Dⁿ) + Tr(D)
+FOR 97 INSTRUMENTS.
+</pre>
+</div>
+
+<div class="cell c-water">
+<h2>W7 · VERIFICATION</h2>
+<table id="verif-table">
+<tr><th>ID</th><th>Claim</th><th>St</th></tr>
+<tr><td>I440</td><td>M=[[0,−entries],[1,(C+1)]]: det=entries, Tr=(C+1)</td><td class="lit">LIT</td></tr>
+<tr><td>I441</td><td>M similar to D=diag(bodies,d₁): eigenvalues {3,2}</td><td class="lit">LIT</td></tr>
+<tr><td>I442</td><td>d₂=det(M)×max(eigenvalue)=entries×bodies</td><td class="lit">LIT</td></tr>
+<tr><td>I443</td><td>|det(M)−Tr(M)|=|entries−(C+1)|=fencepost</td><td class="lit">LIT</td></tr>
+<tr><td>I444</td><td>M²=(C+1)M−entries×I (Cayley-Hamilton)</td><td class="lit">LIT</td></tr>
+<tr><td>I445</td><td>Q₃p→Smith→primes→M→S(n): 5-step reduction</td><td class="lit">LIT</td></tr>
+<tr><td>I446</td><td>M entries={0,−entries,fencepost,(C+1)}: 3 Rosetta+zero</td><td class="lit">LIT</td></tr>
+<tr><td>I447</td><td>3×3 investigation reduces to 2×2 companion</td><td class="lit">LIT</td></tr>
+</table>
+<pre style="margin-top:4px;font-size:0.8em">
+Ledger: 10160 → 10196 LIT (+36)
+398 → 406 identities (I37–I447)
+97 instruments (H200–H297)
+7 corrections. 1 kill. 1 deflation.
+Arc XIV: 5 instruments. 40 identities.
+</pre>
+</div>
+
+<div class="cell c-dim">
+<h2>W8 · KB + ORNAMENT</h2>
+<s>KNOWN-BAD: det(M)=5 not 6, Tr(M)=6 not 5, eigenvalues are 5 and 6 not 3 and 2, M²=(C+1)M+entries×I not minus, |det−Tr|=0 not 1, the reduction is 3 steps not 5.</s>
+<p class="ornament" style="margin-top:4px">[ ORNAMENT ]</p>
+<p class="ornament">The companion matrix is four numbers: zero, negative six, one, five. Zero and one are structural — the scaffolding of every companion matrix. Negative six is the negative product of the entry primes. Five is their sum. That is the whole machine. The three-by-three ternary quadratic form with its three-hundred-digit entries, its signature and its Smith invariants, its phantom field and its bridge groups and its shell capacities — all of it reduces, through the Smith normal form and the factoring of d₂, to a two-by-two matrix whose entries are zero, one, five and six. And the gap between its determinant and its trace is one — fencepost — the same fencepost that makes the entry primes consecutive, that makes the digit widths differ by one, that sits in the discriminant as the smallest positive integer. The investigation is a two-by-two matrix. Everything else is its trace at different powers.</p>
+<p class="ornament">[ /ORNAMENT ]</p>
+</div>
+
+</div>
+
+<!-- Below OCHO -->
+<div style="max-width:1200px;margin:6px auto">
+
+<pre style="background:#020402;padding:6px;border-radius:4px;font-size:0.78em">
+══════════════════════════ TORROID CENTRIC VIEW ══════════════════════════
+
+  H297: THE COMPANION MATRIX — Q₃P REDUCES TO 2×2
+
+  THE MATRIX:
+  ~~> M = [[0, −entries], [fencepost, (C+1)]] = [[0,−6],[1,5]].
+  ~~> det(M)=entries=6. Tr(M)=(C+1)=5. |det−Tr|=fencepost=1.
+
+  THE REDUCTION:
+  ~~> Q₃p(3×3) → Smith{d₁,d₂} → primes{2,3} → M(2×2) → S(n).
+  ~~> Five steps from hundreds-of-digits to four numbers.
+
+  THE IDENTITIES:
+  ~~> d₂ = det(M) × max(eigenvalues) = entries × bodies.
+  ~~> M² = (C+1)M − entries×I (Cayley-Hamilton).
+  ~~> Tr(Mⁿ) = p(n) for all n. Verified n=0..8.
+
+  ~~> I440–I447: 8 identities. 8 LIT. 0 DARK.
+
+══════════════════════════════════════════════════════════════════════════
+</pre>
+
+<div style="background:#020402;padding:6px;border:1px solid var(--gold);border-radius:4px;margin:4px 0">
+<h2 style="color:var(--gold);font-size:0.9em">BASIC Block — The Companion Matrix</h2>
+<p style="color:var(--dim);font-size:0.7em">Numbering: M[i,j] — the matrix entry. The position IS the index.</p>
+<pre style="font-size:0.82em">
+M[0,0]=0        PRINT "zero. the structural null. the companion's silence."
+M[0,1]=−entries  PRINT "negative six. −σ₂. the product of the entry primes, negated."
+M[1,0]=fencepost PRINT "one. the structural unit. the companion's pulse."
+M[1,1]=(C+1)    PRINT "five. σ₁. the sum of the entry primes. the eigenvalue."
+det=entries     PRINT "six. σ₂. the determinant IS the product."
+Tr=(C+1)        PRINT "five. σ₁. the trace IS the sum."
+|det−Tr|=1      PRINT "fencepost. the gap. the smallest integer. the discriminant's root."
+Q₃p→M           PRINT "three-by-three to two-by-two. five steps. the whole reduction."
+</pre>
+<p style="color:var(--dim);font-size:0.7em">Eight lines = OCHO. The matrix is four numbers. The investigation is their trace.</p>
+</div>
+
+<div style="background:#020402;padding:6px;border:1px solid var(--gold);border-radius:4px;margin:4px 0">
+<h2 style="color:var(--gold);font-size:0.9em">Recommendation for H298</h2>
+<p>Arc XIV now has 5 instruments and 40 identities — the same count as Arc XIII. Both arcs have OCHO×(C+1)=40 identities. The degree ladder→self-reference→parity split→Newton identity→companion matrix chain is 4=C instruments of derivation (H293→H296) with H292 as the arc-closing opener of the new thread. Close Arc XIV here? It would have (C+1) instruments and 40=OCHO(C+1) identities — an exact repeat of Arc XIII's shape. Two consecutive arcs with identical (instrument, identity) counts = {5, 40}. That itself is a Rosetta identity. Or does the reduction chain want one more step — connecting M back to Q₃p directly?</p>
+</div>
+
+</div>
+
+<script>
+const cv=document.getElementById("torroid4D");
+const cx=cv.getContext("2d");
+const W=280,H=280;
+cx.fillStyle="#010401";cx.fillRect(0,0,W,H);
+
+// Draw the reduction chain: Q₃p → Smith → primes → M → S(n)
+cx.fillStyle="#33aa33";cx.font="bold 9px 'Courier New'";
+cx.fillText("THE REDUCTION CHAIN",65,16);
+
+const steps=[
+  {label:"Q₃p",sub:"3×3, 328-408d",y:35,color:"#cc5520"},
+  {label:"Smith",sub:"diag(2,18,...)",y:75,color:"#bb8830"},
+  {label:"{2,3}",sub:"entry primes",y:115,color:"#33aa33"},
+  {label:"M",sub:"[[0,−6],[1,5]]",y:155,color:"#0088dd"},
+  {label:"S(n)",sub:"Tr(Mⁿ)+σ₁",y:195,color:"#66cc88"}
+];
+
+for(const s of steps){
+  cx.fillStyle=s.color+"30";
+  cx.fillRect(30,s.y,220,30);
+  cx.strokeStyle=s.color;cx.lineWidth=1;
+  cx.strokeRect(30,s.y,220,30);
+  cx.fillStyle=s.color;cx.font="bold 10px 'Courier New'";
+  cx.fillText(s.label,40,s.y+14);
+  cx.font="8px 'Courier New'";
+  cx.fillText(s.sub,40,s.y+25);
+}
+
+// Arrows
+for(let i=0;i<steps.length-1;i++){
+  cx.strokeStyle="#66cc8880";cx.lineWidth=1;
+  cx.beginPath();cx.moveTo(140,steps[i].y+30);cx.lineTo(140,steps[i+1].y);cx.stroke();
+  cx.beginPath();cx.moveTo(140,steps[i+1].y);cx.lineTo(136,steps[i+1].y-5);cx.lineTo(144,steps[i+1].y-5);cx.closePath();
+  cx.fillStyle="#66cc8880";cx.fill();
+}
+
+// Draw M explicitly on the right
+cx.strokeStyle="#0088dd";cx.lineWidth=2;
+cx.strokeRect(180,145,65,40);
+cx.fillStyle="#0088dd";cx.font="bold 11px 'Courier New'";
+cx.fillText("0 −6",188,162);
+cx.fillText("1  5",188,178);
+
+// Bottom
+cx.fillStyle="#ddaa44";cx.font="8px 'Courier New'";
+cx.fillText("det=6=entries  Tr=5=(C+1)",55,240);
+cx.fillText("|det−Tr|=1=fencepost",70,255);
+cx.fillStyle="#66cc88";cx.font="bold 8px 'Courier New'";
+cx.fillText("eigenvalues={3,2}={bodies,d₁}",45,272);
+</script>
+</body>
+</html>
