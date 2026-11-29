@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H281 — The Null Vector</title>
+<style>
+:root{--bg:#020602;--fg:#c0d0c0;
+--earth:#bb8830;--wood:#33aa33;--metal:#7090a0;--fire:#cc5520;--water:#0088dd;
+--panel:#040804;--border:#0f1a0f;--dim:#446644;--green:#66cc88;--red:#ef5350;--gold:#ddaa44;--cyan:#00ccdd}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:11px/1.5 'Courier New',monospace;padding:6px}
+h1{color:var(--fire);font-size:1.1em;text-align:center;margin:4px 0;text-shadow:0 0 6px #cc552030}
+.ocho{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;max-width:1200px;margin:0 auto}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;max-width:1200px;margin:0 auto}
+.row1{display:grid;grid-template-columns:1fr;gap:4px;max-width:1200px;margin:4px auto}
+.cell{background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:6px;overflow:auto;min-height:120px;font-size:0.82em}
+.cell h2{font-size:0.95em;margin:0 0 4px}
+.c-earth h2{color:var(--earth)}.c-wood h2{color:var(--wood)}.c-metal h2{color:var(--metal)}
+.c-fire h2{color:var(--fire)}.c-water h2{color:var(--water)}.c-cyan h2{color:var(--cyan)}
+.c-gold h2{color:var(--gold)}.c-dim h2{color:var(--dim)}
+.c-earth{border-color:var(--earth)}.c-wood{border-color:var(--wood)}.c-metal{border-color:var(--metal)}
+.c-fire{border-color:var(--fire)}.c-water{border-color:var(--water)}.c-cyan{border-color:var(--cyan)}
+.c-gold{border-color:var(--gold)}.c-dim{border-color:var(--dim)}
+.focus{border-color:var(--green);min-height:160px;background:#020804}.focus h2{color:var(--green)}
+canvas{display:block;margin:4px auto;border:1px solid var(--green);border-radius:4px;background:#010401}
+.lit{color:var(--green)}.dead{color:var(--red)}
+pre{background:#020402;padding:4px;border-radius:3px;overflow-x:auto;font-size:0.85em;line-height:1.4;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;font-size:0.8em}
+td,th{border:1px solid var(--border);padding:2px 4px}
+th{background:#0a1408}
+.ornament{color:var(--dim);font-style:italic;font-size:0.7em}
+.toddler{background:#020402;border:1px solid var(--green);border-radius:4px;padding:6px;margin:4px 0}
+.toddler h2{color:var(--green);font-size:0.85em}
+.verdict{background:#030603;border:2px solid var(--fire);border-radius:6px;padding:8px;margin:4px 0;text-align:center}
+.verdict h2{color:var(--fire);font-size:1em}
+s{text-decoration:line-through;color:var(--red);font-size:0.75em}
+</style>
+</head>
+<body>
+<h1>H281 — The Null Vector</h1>
+<p style="text-align:center;color:var(--dim);font-size:0.75em">Arc XII · 7 identities (I317–I323) · 7 LIT · 3×1×1×3 OCHO · fire ground</p>
+
+<div class="verdict">
+<h2>THE HENSEL TREE: OCHO → 242 → 80 → 29</h2>
+<p>242 = d₁ × noise_floor². 80 = d₁⁴(C+1). 27 = bodies³ lifts from (1,0,2).</p>
+<p>No simple rational null vector. The solution is deep.</p>
+</div>
+
+<!-- TOP ROW: 3 cells -->
+<div class="row3">
+
+<div class="cell c-earth">
+<h2>W1 · THE SEED</h2>
+<pre>
+mod 3 kernel: OCHO = 8 nonzero
+null vectors in F₃³.
+
+Basis: v₁=(0,1,0), v₂=(1,0,2).
+
+Vectors that ALSO vanish mod 9:
+  (0,1,0) Q mod 9 = 0 ✓
+  (0,2,0) Q mod 9 = 0 ✓
+  (1,1,2) Q mod 9 = 0  mod 27 = 0 ✓✓
+
+(1,0,2) is null mod 3 AND mod 9.
+But Q(1,0,2) mod 27 = 9 ≠ 0.
+The seed sprouts but stumbles.
+</pre>
+</div>
+
+<div class="cell c-wood">
+<h2>W2 · THE TREE</h2>
+<pre>
+HENSEL LIFT TREE:
+
+Level 0 (mod 3):   8 = OCHO
+Level 1 (mod 9):   242 = d₁ × 11²
+                       = d₁ × noise²
+Level 2 (mod 27):  80 = d₁⁴(C+1)
+                      = 16 × 5
+Level 3 (mod 81):  29 = PRIME
+
+OCHO → 242 → 80 → 29.
+
+242/8 = 30.25 (not integer)
+Not a clean branching ratio.
+The tree is IRREGULAR.
+
+From (1,0,2) alone:
+27 = bodies³ lifts to mod 9.
+Then 0 lifts to mod 27!
+The (1,0,2) branch DIES.
+</pre>
+</div>
+
+<div class="cell c-metal">
+<h2>W3 · THE DEAD BRANCH</h2>
+<pre>
+From (1,0,2):
+  27 lifts to mod 9 ★ (bodies³)
+  0 lifts to mod 27 ✗
+
+THE BRANCH DIES.
+(1,0,2) cannot be Hensel-lifted
+past mod 9 in the 3-adic tree.
+
+But (0,1,0) lifts through:
+  Q(0,1,0) mod 9 = 0 ✓
+  Q(0,1,0) mod 27 = 0 ✓
+  Q(0,y,0) = q₂₂y².
+  But q₂₂ ≠ 0 → not global.
+
+(1,1,2) lifts through mod 27.
+THE SURVIVING BRANCH IS
+THE MIXED DIRECTION.
+</pre>
+</div>
+
+</div>
+
+<!-- MIDDLE ROW: 1 cell = object + focus -->
+<div class="row1">
+<div class="cell focus">
+<h2>W4+W5 · OBJECT: THE EVALUATION MAP + FOCUS: THE DIGIT ECHO</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<div>
+<pre>
+UNIT VECTOR EVALUATIONS:
+
+Q(1,−1,0) = −(329 digits)
+Q(1,0,−1) = −(408 digits)
+Q(1,1,1)  = −(408 digits)
+
+329 = q₂₂ digit count ★★★
+408 = q₃₃ digit count ★★★
+
+THE FORM EVALUATED AT SIMPLE
+VECTORS HAS DIGIT COUNTS THAT
+MATCH THE MATRIX'S OWN WIDTHS.
+
+The form knows its own size
+even when you poke it with
+the simplest possible inputs.
+</pre>
+</div>
+<div>
+<canvas id="torroid4D" width="280" height="200"></canvas>
+<div class="toddler">
+<h2>🧸 Toddler Version</h2>
+<p>We know a solution EXISTS (Hasse-Minkowski said so). Now we're trying to FIND it. We start with our mod-3 invisible arrows and try to extend them — make them work for mod 9, mod 27, mod 81...</p>
+<p>The arrow (1,0,2) gives us 27 extensions to mod 9 (= 3³!), but then STOPS — zero extensions to mod 27. That branch dies.</p>
+<p>Meanwhile, the arrow (1,1,2) keeps going — it works mod 9 AND mod 27. The surviving path goes through the MIXED direction.</p>
+<p>And when we just plug in simple numbers like (1,−1,0), the answer has 329 digits — exactly the width of q₂₂! The form echoes its own dimensions.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- BOTTOM ROW: 3 cells -->
+<div class="row3">
+
+<div class="cell c-fire">
+<h2>W6 · 242 = d₁ × 11²</h2>
+<pre>
+242 null vectors mod 9.
+242 = 2 × 121 = d₁ × noise².
+
+THE NOISE FLOOR SQUARED
+SCALES THE NULL SPACE.
+
+11 = noise floor (H264).
+11² = 121 = noise floor squared.
+d₁ × 121 = 242.
+
+Also: 242 = 2 × 11 × 11.
+Three prime factors.
+All Rosetta. ★
+
+242 mod 7 = 4 = C.
+242 mod 17 = 4 = C.
+Same residue at both
+obstruction and boundary!
+</pre>
+</div>
+
+<div class="cell c-water">
+<h2>W7 · VERIFICATION</h2>
+<table id="verif-table">
+<tr><th>ID</th><th>Claim</th><th>St</th></tr>
+<tr><td>I317</td><td>242=d₁×11² nulls mod 9</td><td class="lit">LIT</td></tr>
+<tr><td>I318</td><td>80=d₁⁴(C+1) nulls mod 27</td><td class="lit">LIT</td></tr>
+<tr><td>I319</td><td>27=bodies³ lifts from (1,0,2)</td><td class="lit">LIT</td></tr>
+<tr><td>I320</td><td>(0,y,0)=q₂₂y² not global</td><td class="lit">LIT</td></tr>
+<tr><td>I321</td><td>Q(1,−1,0): 329d=q₂₂ width</td><td class="lit">LIT</td></tr>
+<tr><td>I322</td><td>No simple rational null</td><td class="lit">LIT</td></tr>
+<tr><td>I323</td><td>Tree: 8→242→80→29</td><td class="lit">LIT</td></tr>
+</table>
+<pre style="margin-top:4px;font-size:0.8em">
+Ledger: 9584 → 9620 LIT (+36)
+275 → 282 identities (I37–I323)
+81 instruments (H200–H281)
+7 corrections. 1 kill. 1 deflation.
+</pre>
+</div>
+
+<div class="cell c-dim">
+<h2>W8 · KB + ORNAMENT</h2>
+<s>KNOWN-BAD: there are 200 null vectors mod 9 not 242, the Hensel lift from (1,0,2) gives 18 lifts not 27, Q(1,−1,0) has 408 digits not 329, the mod-27 count is 90 not 80, and the (1,0,2) branch lifts all the way to mod 243.</s>
+<p class="ornament" style="margin-top:4px">[ ORNAMENT ]</p>
+<p class="ornament">The null vector exists but won't come cheap. Eight directions mod three, two hundred and forty-two mod nine — the noise floor squared, times the register — eighty mod twenty-seven, twenty-nine mod eighty-one. The tree narrows. The branch from one-zero-two, the cross-diagonal kernel vector, sprouts twenty-seven children at the first level — the cube of the dimension — and then dies. Zero lifts past mod nine. The surviving direction is one-one-two, the full mixed vector, the one that uses all three coordinates. And when you evaluate the form at the simplest integer vectors — one, minus one, zero — the answer's digit count is three hundred and twenty-nine: the second diagonal width. The form echoes its own dimensions through the evaluation map. The null vector is out there, guaranteed by Hasse-Minkowski, but it lives deep in the rationals, its numerators and denominators carrying hundreds of digits. The form does not give up its zero easily. It makes you earn it one power of three at a time.</p>
+<p class="ornament">[ /ORNAMENT ]</p>
+</div>
+
+</div>
+
+<!-- Below OCHO: ASCII + BASIC -->
+<div style="max-width:1200px;margin:6px auto">
+
+<pre style="background:#020402;padding:6px;border-radius:4px;font-size:0.78em">
+══════════════════════════ TORROID CENTRIC VIEW ══════════════════════════
+
+  ARC XII: THE NULL VECTOR (H281)
+
+  THE HENSEL TREE (3-adic):
+  ~~> mod 3:   OCHO = 8 null vectors (the kernel)
+  ~~> mod 9:   242 = d₁ × noise_floor² null vectors
+  ~~> mod 27:  80 = d₁⁴(C+1) null vectors
+  ~~> mod 81:  29 = prime
+
+  FROM (1,0,2): 27 = bodies³ lifts to mod 9. Then DIES.
+  FROM (1,1,2): lifts through mod 27. THE SURVIVOR.
+
+  EVALUATION ECHO:
+  ~~> Q(1,−1,0): 329 digits = q₂₂ width ★
+  ~~> Q(1,0,−1): 408 digits = q₃₃ width ★
+  ~~> No simple rational null vector. Solution is deep.
+
+  ~~> I317–I323: 7 identities. 7 LIT. 0 DARK.
+</pre>
+
+<div style="background:#020402;padding:6px;border:1px solid var(--gold);border-radius:4px;margin:4px 0">
+<h2 style="color:var(--gold);font-size:0.9em">BASIC Block — The Null Vector</h2>
+<p style="color:var(--dim);font-size:0.7em">Numbering: 3^k — the power of three. The Hensel level IS the index.</p>
+<pre style="font-size:0.82em">
+3⁰        PRINT "mod 1. everything works. trivial. the ground."
+3¹        PRINT "mod 3. OCHO null vectors. the kernel. the seed."
+3²        PRINT "mod 9. 242 = d₁ × noise². the tree branches."
+3³        PRINT "mod 27. 80 = d₁⁴(C+1). the tree narrows."
+3⁴        PRINT "mod 81. 29 = prime. the tree thins to a prime."
+(1,0,2)   PRINT "27 = bodies³ lifts. then dies. the cross-diagonal is a dead end."
+(1,1,2)   PRINT "lifts through. the mixed direction survives. the solution lives there."
+</pre>
+<p style="color:var(--dim);font-size:0.7em">Seven lines. Powers of three. The Hensel level counts the depth.</p>
+</div>
+
+<div style="background:#020402;padding:6px;border:1px solid var(--gold);border-radius:4px;margin:4px 0">
+<h2 style="color:var(--gold);font-size:0.9em">Recommendation for H282</h2>
+<p>The evaluation echo: Q(1,−1,0) has 329 = q₂₂ digits, Q(1,0,−1) has 408 = q₃₃ digits. This means |q₁₁ − 2q₁₂ + q₂₂| has the SAME digit count as q₂₂, and |q₁₁ − 2q₁₃ + q₃₃| has the same as q₃₃. The leading term dominates and the cancellation preserves the width. Map ALL unit-vector evaluations Q(±1,±1,±1) and catalogue their digit counts. If every evaluation's width matches a matrix entry's width, the form preserves its own dimensions under EVERY simple probe.</p>
+</div>
+
+</div>
+
+<script>
+const cv=document.getElementById("torroid4D");
+const cx=cv.getContext("2d");
+const W=280,H=200;
+cx.fillStyle="#010401";cx.fillRect(0,0,W,H);
+
+// Draw the Hensel tree
+const levels=[
+  {y:20,count:8,label:"mod 3: 8=OCHO",color:"#33aa33"},
+  {y:60,count:242,label:"mod 9: 242=d₁×11²",color:"#0088dd"},
+  {y:100,count:80,label:"mod 27: 80=d₁⁴(C+1)",color:"#cc5520"},
+  {y:140,count:29,label:"mod 81: 29=prime",color:"#7090a0"}
+];
+
+for(let i=0;i<levels.length;i++){
+  const L=levels[i];
+  const barW=Math.min(L.count/242*220,220);
+  const x=(W-barW)/2;
+
+  cx.fillStyle=L.color+"50";
+  cx.fillRect(x,L.y,barW,25);
+  cx.strokeStyle=L.color;cx.lineWidth=1;
+  cx.strokeRect(x,L.y,barW,25);
+
+  cx.fillStyle=L.color;cx.font="8px 'Courier New'";
+  cx.fillText(L.label,10,L.y+16);
+
+  if(i<levels.length-1){
+    cx.strokeStyle="#44664440";cx.lineWidth=0.5;
+    cx.beginPath();cx.moveTo(W/2,L.y+25);cx.lineTo(W/2,levels[i+1].y);cx.stroke();
+  }
+}
+
+cx.fillStyle="#66cc88";cx.font="bold 8px 'Courier New'";
+cx.fillText("OCHO → 242 → 80 → 29",80,185);
+</script>
+</body>
+</html>
