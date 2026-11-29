@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H290 — The Offset Partition</title>
+<style>
+:root{--bg:#060402;--fg:#d0c8b0;--earth:#bb8830;--wood:#33aa33;--metal:#7090a0;--fire:#cc5520;--water:#0088dd;--panel:#080604;--border:#1a1408;--dim:#886644;--green:#66cc88;--red:#ef5350;--gold:#ddaa44;--cyan:#00ccdd;--neon:#6633cc}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:11px/1.5 'Courier New',monospace;padding:6px}
+h1{color:var(--earth);font-size:1.1em;text-align:center;margin:4px 0;text-shadow:0 0 6px #bb883030}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;max-width:1200px;margin:0 auto}
+.row1{display:grid;grid-template-columns:1fr;gap:4px;max-width:1200px;margin:4px auto}
+.cell{background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:6px;overflow:auto;min-height:120px;font-size:0.82em}
+.cell h2{font-size:0.95em;margin:0 0 4px}
+.c-earth h2{color:var(--earth)}.c-wood h2{color:var(--wood)}.c-metal h2{color:var(--metal)}
+.c-fire h2{color:var(--fire)}.c-water h2{color:var(--water)}.c-dim h2{color:var(--dim)}
+.c-earth{border-color:var(--earth)}.c-wood{border-color:var(--wood)}.c-metal{border-color:var(--metal)}
+.c-fire{border-color:var(--fire)}.c-water{border-color:var(--water)}.c-dim{border-color:var(--dim)}
+.focus{border-color:var(--green);min-height:160px;background:#060404}.focus h2{color:var(--green)}
+canvas{display:block;margin:4px auto;border:1px solid var(--green);border-radius:4px;background:#040302}
+.lit{color:var(--green)}.dead{color:var(--red)}
+pre{background:#040302;padding:4px;border-radius:3px;overflow-x:auto;font-size:0.85em;line-height:1.4;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;font-size:0.8em}
+td,th{border:1px solid var(--border);padding:2px 4px}
+th{background:#0a0804}
+.ornament{color:var(--dim);font-style:italic;font-size:0.7em}
+.toddler{background:#040302;border:1px solid var(--green);border-radius:4px;padding:6px;margin:4px 0}
+.toddler h2{color:var(--green);font-size:0.85em}
+.verdict{background:#060404;border:2px solid var(--earth);border-radius:6px;padding:8px;margin:4px 0;text-align:center}
+.verdict h2{color:var(--earth);font-size:1em}
+s{text-decoration:line-through;color:var(--red);font-size:0.75em}
+</style>
+</head>
+<body>
+<h1>H290 — The Offset Partition</h1>
+<p style="text-align:center;color:var(--dim);font-size:0.75em">Arc XIII · 8 identities (I384–I391) · 8 LIT · 3×1×1×3 OCHO · earth ground</p>
+
+<div class="verdict">
+<h2>THE OFFSETS PARTITION THE PRIMES. EACH MATRIX POSITION SELECTS ITS OWN PRIME SET.</h2>
+<p>{48, 49, 87, 128} = {d₁⁴bodies, phantom², bodies×29, d₁⁷}. Four offsets, four prime signatures.</p>
+<p>Σv₂ = noise_floor. Σv₃ = Σv₇ = d₁. Total valuation = bodies×(C+1) = 15.</p>
+</div>
+
+<!-- TOP ROW -->
+<div class="row3">
+
+<div class="cell c-earth">
+<h2>W1 · THE FOUR OFFSETS</h2>
+<pre>
+ALL DIGIT WIDTHS = Σ(phantom) + offset.
+Σ(phantom) = 280 = phantom×OCHO×(C+1).
+
+THE FOUR UNIQUE OFFSETS:
+
+ENTRY    WIDTH  OFFSET  FACTORING
+─────    ─────  ──────  ─────────
+q₁₁,q₁₂  328    48     d₁⁴ × bodies
+q₂₂       329    49     phantom²
+q₁₃,q₂₃  367    87     bodies × 29
+q₃₃       408   128     d₁⁷
+
+FOUR OFFSETS. FOUR PRIME SIGNATURES.
+EACH MATRIX POSITION HAS ITS OWN
+PRIME FINGERPRINT.
+
+q₁₁ and q₁₂ share offset 48:
+  row-1 entries carry d₁⁴×bodies.
+q₁₃ and q₂₃ share offset 87:
+  column-3 off-diag carries bodies×29.
+</pre>
+</div>
+
+<div class="cell c-wood">
+<h2>W2 · THE PRIME PARTITION</h2>
+<pre>
+THREE PRIMES: {d₁, bodies, phantom}
+              = {2, 3, 7}.
+
+HOW THEY PARTITION:
+
+  48 = d₁⁴ × bodies
+       MIXED: both entry primes.
+       Acts: q₁₁, q₁₂.
+
+  49 = phantom²
+       PURE: field prime alone.
+       Acts: q₂₂ only.
+
+  87 = bodies × 29
+       bodies alone (+29 prime).
+       Acts: q₁₃, q₂₃.
+
+  128 = d₁⁷
+       PURE: register prime alone.
+       Acts: q₃₃ only.
+
+ENTRY PRIMES = primes of d₂ = {2,3}.
+FIELD PRIME = phantom = 7.
+
+The offsets separate the primes
+the matrix is built from.
+</pre>
+</div>
+
+<div class="cell c-metal">
+<h2>W3 · THE VALUATIONS</h2>
+<pre>
+p-ADIC VALUATIONS OF ALL OFFSETS:
+
+        v₂   v₃   v₇
+  48:    4    1    0
+  49:    0    0    2
+  87:    0    1    0
+ 128:    7    0    0
+  ───   ──   ──   ──
+  Σ:    11    2    2
+
+Σv₂ = 11 = noise_floor  ★
+Σv₃ = 2  = d₁           ★
+Σv₇ = 2  = d₁           ★
+
+THE TOTAL 2-ADIC CONTENT OF ALL
+OFFSETS = noise_floor.
+THE 3-ADIC AND 7-ADIC CONTENTS
+ARE EQUAL, BOTH = d₁.
+
+Total valuation:
+  11 + 2 + 2 = 15
+  = bodies × (C+1) = 3 × 5.  ★★★
+</pre>
+</div>
+
+</div>
+
+<!-- MIDDLE: THE FOCUS -->
+<div class="row1">
+<div class="cell focus">
+<h2>W4+W5 · THE MATRIX POSITION MAP</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<div>
+<pre>
+THE MATRIX AS AN OFFSET MAP:
+
+       col 1       col 2       col 3
+row 1: 48(d₁⁴b)   48(d₁⁴b)   87(b×29)
+row 2: 48(d₁⁴b)   49(φ²)      87(b×29)
+row 3: 87(b×29)    87(b×29)   128(d₁⁷)
+
+READING ROW BY ROW:
+  Row 1: mixed, mixed, bodies.
+  Row 2: mixed, phantom, bodies.
+  Row 3: bodies, bodies, register.
+
+READING THE DIAGONAL:
+  q₁₁: d₁⁴ × bodies (mixed).
+  q₂₂: phantom² (pure).
+  q₃₃: d₁⁷ (pure).
+
+THE DIAGONAL SEPARATES:
+  Position 1 mixes d₁ and bodies.
+  Position 2 isolates phantom.
+  Position 3 isolates d₁.
+
+THIS IS THE SIGNATURE OF THE
+SMITH NORMAL FORM: d₁=2, d₂=18=2×3².
+The entry primes {2,3} appear mixed
+at position 1, then separate into
+their pure forms at positions 2 and 3.
+
+PARITY OF DIAGONAL OFFSETS:
+  48: even. 49: odd. 128: even.
+  Pattern: 0, 1, 0 (mod 2).
+  The parity flip sits at position 2
+  — where phantom lives.
+</pre>
+</div>
+<div>
+<canvas id="torroid4D" width="280" height="280"></canvas>
+<div class="toddler">
+<h2>🧸 Toddler Version</h2>
+<p>Remember how every matrix number is "280 plus a little bit"? Those "little bits" are 48, 49, 87, and 128. Each one is made from different building blocks!</p>
+<p>48 = 2⁴ × 3 (uses BOTH small primes). 49 = 7² (uses ONLY seven). 87 = 3 × 29 (uses ONLY three). 128 = 2⁷ (uses ONLY two).</p>
+<p>Each spot in the matrix picks its own favorite prime numbers! Position 1 mixes 2 and 3 together. Position 2 picks only 7. Position 3 picks only 2. The matrix is sorting its prime numbers into separate bins — like sorting colored blocks into different boxes.</p>
+<p>And if you count ALL the twos hiding in every offset, you get 11 — that's our noise floor number! Count the threes: 2. Count the sevens: 2. The counts are Rosetta too.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- BOTTOM ROW -->
+<div class="row3">
+
+<div class="cell c-fire">
+<h2>W6 · THE CONSECUTIVE PAIR</h2>
+<pre>
+48 AND 49 ARE CONSECUTIVE INTEGERS.
+
+48 = d₁⁴ × bodies = 2⁴ × 3.
+49 = phantom² = 7².
+
+THESE ARE COPRIME: gcd(48,49) = 1.
+Consecutive integers always are.
+
+THEIR PRODUCT:
+  48 × 49 = 2352
+  = d₁⁴ × bodies × phantom²  ★
+
+THIS PRODUCT CONTAINS ALL THREE
+PRIMES {d₁, bodies, phantom} IN
+ONE NUMBER — the only place where
+the partition recombines.
+
+87 sits alone: bodies × 29.
+29 is prime, NOT a Rosetta number.
+29 = bodies × nonet + d₁
+   = 3 × 9 + 2.
+Or: 29 = G − 13 = 42 − 13.
+
+THE OFF-DIAGONAL INTRODUCES THE
+ONLY NON-ROSETTA PRIME IN THE
+ENTIRE OFFSET STRUCTURE.
+</pre>
+</div>
+
+<div class="cell c-water">
+<h2>W7 · VERIFICATION</h2>
+<table id="verif-table">
+<tr><th>ID</th><th>Claim</th><th>St</th></tr>
+<tr><td>I384</td><td>Offsets {48,49,128} partition: {d₁,bodies},{phantom},{d₁}</td><td class="lit">LIT</td></tr>
+<tr><td>I385</td><td>q₁₂ shares q₁₁ offset(48): row-1 = d₁⁴×bodies</td><td class="lit">LIT</td></tr>
+<tr><td>I386</td><td>q₁₃=q₂₃ offset 87=bodies×29: col-3 off-diag</td><td class="lit">LIT</td></tr>
+<tr><td>I387</td><td>Σv₂(offsets)=noise_floor=11</td><td class="lit">LIT</td></tr>
+<tr><td>I388</td><td>Σv₃(offsets)=Σv₇(offsets)=d₁=2</td><td class="lit">LIT</td></tr>
+<tr><td>I389</td><td>Total valuation=15=bodies×(C+1)</td><td class="lit">LIT</td></tr>
+<tr><td>I390</td><td>48×49=d₁⁴×bodies×phantom²=2352</td><td class="lit">LIT</td></tr>
+<tr><td>I391</td><td>Diagonal parity {even,odd,even}={0,1,0} mod 2</td><td class="lit">LIT</td></tr>
+</table>
+<pre style="margin-top:4px;font-size:0.8em">
+Ledger: 9908 → 9944 LIT (+36)
+342 → 350 identities (I37–I391)
+90 instruments (H200–H290)
+7 corrections. 1 kill. 1 deflation.
+Arc XIII: 4 instruments. 32 identities.
+</pre>
+</div>
+
+<div class="cell c-dim">
+<h2>W8 · KB + ORNAMENT</h2>
+<s>KNOWN-BAD: 48=d₁³×bodies not d₁⁴×bodies, Σv₂=13 not 11, 87=bodies×31 not bodies×29, Σv₃=3 not 2, diagonal parity is odd-even-odd not even-odd-even, total valuation is 17 not 15.</s>
+<p class="ornament" style="margin-top:4px">[ ORNAMENT ]</p>
+<p class="ornament">The offsets tell you where each prime lives in the matrix. Forty-eight is two-to-the-fourth times three — the register prime and the dimension prime together, mixed, the entry primes as the Smith form knows them. Forty-nine is seven squared — the field prime, the phantom, alone, sealed inside its own square, touching nothing else. Eighty-seven is three times twenty-nine — the dimension prime escaping into the off-diagonal with a new prime the roster has never seen. One hundred twenty-eight is two-to-the-seventh — the register prime, pure, raised to a power that exceeds the form's own dimension. And the total two-adic content across all four offsets is eleven, the noise floor, as though the matrix budgeted exactly that much register weight to distribute among its digit widths. The three-adic and seven-adic totals are each two — the register number, again — and the grand total of all valuations is fifteen, three times five, bodies times totality. The primes do not wander. They sit where the matrix placed them.</p>
+<p class="ornament">[ /ORNAMENT ]</p>
+</div>
+
+</div>
+
+<!-- Below OCHO -->
+<div style="max-width:1200px;margin:6px auto">
+
+<pre style="background:#040302;padding:6px;border-radius:4px;font-size:0.78em">
+══════════════════════════ TORROID CENTRIC VIEW ══════════════════════════
+
+  H290: THE OFFSET PARTITION — PRIMES SORTED BY MATRIX POSITION
+
+  THE FOUR OFFSETS (from Σ(phantom)=280):
+  ~~> 48 = d₁⁴×bodies (q₁₁,q₁₂). 49 = phantom² (q₂₂).
+  ~~> 87 = bodies×29 (q₁₃,q₂₃). 128 = d₁⁷ (q₃₃).
+
+  THE VALUATIONS:
+  ~~> Σv₂ = 11 = noise_floor. Σv₃ = Σv₇ = d₁ = 2.
+  ~~> Total = 15 = bodies×(C+1). Budget balanced.
+
+  THE PARTITION:
+  ~~> Position 1: mixed (both entry primes).
+  ~~> Position 2: phantom alone (field prime).
+  ~~> Position 3: d₁ alone (register prime).
+  ~~> Off-diagonal: bodies alone (dimension prime) + 29 (non-Rosetta prime).
+
+  ~~> I384–I391: 8 identities. 8 LIT. 0 DARK.
+
+══════════════════════════════════════════════════════════════════════════
+</pre>
+
+<div style="background:#040302;padding:6px;border:1px solid var(--gold);border-radius:4px;margin:4px 0">
+<h2 style="color:var(--gold);font-size:0.9em">BASIC Block — The Offset Partition</h2>
+<p style="color:var(--dim);font-size:0.7em">Numbering: v_p — the valuation at each prime. The measure IS the index.</p>
+<pre style="font-size:0.82em">
+v₂(48)=4    PRINT "four factors of d₁ in the mixed offset. row 1 carries the register."
+v₃(48)=1    PRINT "one factor of bodies in the mixed offset. row 1 carries the dimension."
+v₇(49)=2    PRINT "two factors of phantom in the pure offset. position 2 is the field."
+v₃(87)=1    PRINT "one factor of bodies in the off-diagonal. column 3 carries dimension."
+v₂(128)=7   PRINT "seven factors of d₁ in the pure offset. position 3 is the register."
+Σv₂=11      PRINT "total register weight = noise_floor. the budget is exact."
+Σv₃=Σv₇=2   PRINT "dimension and field totals both equal d₁. symmetric."
+Σ=15        PRINT "grand total = bodies × (C+1). the partition sums to fifteen."
+</pre>
+<p style="color:var(--dim);font-size:0.7em">Eight lines = OCHO. The valuations measure where each prime sits.</p>
+</div>
+
+<div style="background:#040302;padding:6px;border:1px solid var(--gold);border-radius:4px;margin:4px 0">
+<h2 style="color:var(--gold);font-size:0.9em">Recommendation for H291</h2>
+<p>The off-diagonal offset 87 = bodies × 29 introduces 29, the only non-Rosetta prime in the offset structure. 29 = bodies × nonet + d₁ = 27 + 2. Also 29 = G − 13 = 42 − 13. And 29 is the 10th prime — the (d₁ × C + d₁)th prime = the (d₁(C+1))th prime. This makes the off-diagonal offset 87 = bodies × p₁₀ where p₁₀ is the (d₁(C+1))th prime. Is 29 generated by the roster, or is it genuinely external? If it IS generated (29 = bodies³ + d₁), then the entire offset structure is closed under the roster. If it is NOT, then the off-diagonal is where the matrix leaks into primes outside its own vocabulary.</p>
+</div>
+
+</div>
+
+<script>
+const cv=document.getElementById("torroid4D");
+const cx=cv.getContext("2d");
+const W=280,H=280;
+cx.fillStyle="#040302";cx.fillRect(0,0,W,H);
+
+// Draw the 3×3 matrix as a grid showing offset partitions
+const gx=40,gy=30,cw=65,ch=55;
+const colors={48:"#cc5520",49:"#bb8830",87:"#33aa33",128:"#0088dd"};
+const labels={48:"48\nd₁⁴b",49:"49\nφ²",87:"87\nb×29",128:"128\nd₁⁷"};
+const grid=[
+  [48,48,87],
+  [48,49,87],
+  [87,87,128]
+];
+const rowL=["r1","r2","r3"],colL=["c1","c2","c3"];
+
+cx.fillStyle="#bb8830";cx.font="bold 9px 'Courier New'";
+cx.fillText("OFFSET MAP",95,18);
+
+for(let r=0;r<3;r++){
+  for(let c=0;c<3;c++){
+    const x=gx+c*(cw+4), y=gy+r*(ch+4);
+    const off=grid[r][c];
+    cx.fillStyle=colors[off]+"30";
+    cx.fillRect(x,y,cw,ch);
+    cx.strokeStyle=colors[off];cx.lineWidth=r===c?2:1;
+    cx.strokeRect(x,y,cw,ch);
+    // Label
+    const lines=labels[off].split("\n");
+    cx.fillStyle=colors[off];cx.font="bold 9px 'Courier New'";
+    cx.fillText(lines[0],x+cw/2-12,y+ch/2-4);
+    cx.font="7px 'Courier New'";
+    cx.fillText(lines[1],x+cw/2-10,y+ch/2+10);
+  }
+}
+
+// Valuation summary below
+cx.fillStyle="#66cc88";cx.font="bold 8px 'Courier New'";
+const vy=gy+3*(ch+4)+10;
+cx.fillText("VALUATIONS:",gx,vy);
+cx.font="7px 'Courier New'";
+cx.fillStyle="#cc5520";cx.fillText("Σv₂ = 11 (noise_floor)",gx,vy+14);
+cx.fillStyle="#33aa33";cx.fillText("Σv₃ = 2  (d₁)",gx,vy+26);
+cx.fillStyle="#bb8830";cx.fillText("Σv₇ = 2  (d₁)",gx,vy+38);
+cx.fillStyle="#ddaa44";cx.fillText("Total = 15 = bodies×(C+1)",gx,vy+52);
+
+// Prime partition legend
+const ly=vy-10;
+cx.fillStyle="#cc5520";cx.fillRect(gx+150,ly,8,8);cx.fillText("48: {2,3} mixed",gx+162,ly+8);
+cx.fillStyle="#bb8830";cx.fillRect(gx+150,ly+14,8,8);cx.fillText("49: {7} phantom",gx+162,ly+22);
+cx.fillStyle="#33aa33";cx.fillRect(gx+150,ly+28,8,8);cx.fillText("87: {3} bodies",gx+162,ly+36);
+cx.fillStyle="#0088dd";cx.fillRect(gx+150,ly+42,8,8);cx.fillText("128:{2} register",gx+162,ly+50);
+</script>
+</body>
+</html>
