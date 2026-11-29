@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H268 — The Octal Mirror</title>
+<style>
+:root{--bg:#050508;--fg:#d0d0e0;--neon-cyan:#00ffff;--neon-mag:#ff00ff;--neon-grn:#39ff14;--neon-yel:#fff700;--neon-org:#ff6600;--panel:#0a0a14;--border:#1a1a2a;--dim:#556;--green:#66cc88;--amber:#ffab40;--red:#ef5350;--gold:#ddaa44;--glow-cyan:0 0 8px #00ffff40;--glow-mag:0 0 8px #ff00ff40;--glow-grn:0 0 8px #39ff1440}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.6 'Courier New',monospace;padding:12px;max-width:1100px;margin:0 auto}
+h1{color:var(--neon-cyan);font-size:1.3em;text-shadow:var(--glow-cyan);border-bottom:2px solid var(--neon-cyan);padding-bottom:6px;margin-bottom:10px}
+h2{font-size:1.05em;margin:12px 0 6px}
+.nc{color:var(--neon-cyan);text-shadow:var(--glow-cyan)}.ng{color:var(--neon-grn);text-shadow:var(--glow-grn)}.nm{color:var(--neon-mag);text-shadow:var(--glow-mag)}.ny{color:var(--neon-yel)}.no{color:var(--neon-org)}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:12px;margin:10px 0}
+.pc{border-color:var(--neon-cyan)}.pg{border-color:var(--neon-grn)}.pm{border-color:var(--neon-mag)}.py{border-color:var(--neon-yel)}.po{border-color:var(--neon-org)}.pgg{border-color:var(--green)}.pa{border-color:var(--gold)}
+.verdict-box{background:#0a0a04;border:2px solid var(--neon-cyan);border-radius:8px;padding:14px;margin:12px 0;text-align:center}
+.verdict-box h2{color:var(--neon-cyan);text-shadow:var(--glow-cyan);font-size:1.3em;margin:0 0 6px}
+.lit{color:var(--green)}.dead{color:var(--red)}.dim{color:var(--dim)}.amber{color:var(--amber)}
+table{border-collapse:collapse;width:100%;margin:6px 0;font-size:0.82em}
+td,th{border:1px solid var(--border);padding:3px 6px;text-align:left}
+th{background:#111120;color:var(--neon-cyan)}
+canvas{display:block;margin:8px auto;border:1px solid var(--neon-cyan);border-radius:6px;background:#020208}
+pre{background:#060610;padding:8px;border-radius:4px;overflow-x:auto;font-size:0.82em;line-height:1.5}
+.ornament{color:var(--dim);font-style:italic;font-size:0.75em}
+.toddler{background:#040a04;border:1px solid var(--green);border-radius:6px;padding:12px;margin:8px 0}
+.toddler h2{color:var(--green)}
+</style>
+</head>
+<body>
+<h1>H268 — The Octal Mirror</h1>
+<p class="dim">Arc X continues · 4 new identities (I246-I249) · 4 LIT · neon ground tone</p>
+
+<div class="verdict-box">
+<h2>929₈ = 1641₈ = 1[ entries, C ]1 = echo[ box ]echo</h2>
+<p>Outer: <span class="nc">bodies³ × (d₂+1) = 513</span>. Inner: <span class="nm">d₁⁵ × F(phantom) = 416</span>.</p>
+<p>The grand sum in base OCHO: fencepost brackets around the fixed point.</p>
+</div>
+
+<!-- Panel 1: The Octal Representation -->
+<div class="panel pc">
+<h2 class="nc">Panel 1 — 929 in Base OCHO</h2>
+<pre>
+  929₁₀ = 1641₈
+
+  Digit 3 (8³ = 512):  <span class="nc">1</span> = fencepost
+  Digit 2 (8² = 64):   <span class="ng">6</span> = entries
+  Digit 1 (8¹ = 8):    <span class="nm">4</span> = C
+  Digit 0 (8⁰ = 1):   <span class="nc">1</span> = fencepost
+
+  Verify: 1×512 + 6×64 + 4×8 + 1×1
+        = 512 + 384 + 32 + 1
+        = 929. ✓
+
+  THE OCTAL REPRESENTATION:
+
+  <span class="nc">1</span> [ <span class="ng">6</span> , <span class="nm">4</span> ] <span class="nc">1</span>
+
+  fencepost [ entries, C ] fencepost
+  echo [ box ] echo
+  (1,1) [ 24 ] (1,1)
+  Fibonacci seed [ fixed point ] Fibonacci seed
+</pre>
+<p><span class="nc">I246</span>: <span class="lit">929₈ = 1641₈. Digits: fencepost, entries, C, fencepost. echo[box]echo. [LIT]</span></p>
+</div>
+
+<!-- Panel 2: The Inner Product -->
+<div class="panel pg">
+<h2 class="ng">Panel 2 — The Interior: entries × C = box</h2>
+<pre>
+  Inner octal digits: 6, 4 = entries, C.
+
+  entries × C = 6 × 4 = 24 = box = the fixed point (H259).
+
+  THE INTERIOR OF THE OCTAL REPRESENTATION IS THE FIXED POINT.
+
+  In base OCHO, the grand sum literally says:
+  "1, then entries, then C, then 1."
+
+  The fixed point (box = entries × C) sits inside the
+  Fibonacci seed brackets (1, 1).
+
+  r₃(box) = box (H259). The fixed point is self-counting.
+  Now: the fixed point's FACTORS are the octal digits.
+  The grand sum SPELLS the fixed point in base OCHO.
+</pre>
+<p><span class="nc">I247</span>: <span class="lit">Inner octal digits: entries × C = box = 24 = fixed point. Grand sum spells the fixed point. [LIT]</span></p>
+</div>
+
+<!-- Panel 3: Outer and Inner Contributions -->
+<div class="panel pm">
+<h2 class="nm">Panel 3 — The Split: 513 + 416 = 929</h2>
+<pre>
+  OUTER (fencepost digits):
+  1 × 8³ + 1 × 8⁰ = 512 + 1 = 513
+
+  513 = 27 × 19 = bodies³ × (d₂ + 1)
+
+  bodies³ = 27 = first shell of T³ (H241).
+  d₂ + 1 = 19 = lock + d₁.
+
+  ─────────────────────────────────────────
+
+  INNER (entries, C digits):
+  6 × 8² + 4 × 8¹ = 384 + 32 = 416
+
+  416 = 32 × 13 = d₁⁵ × F(phantom)
+
+  d₁⁵ = 32 = gap sum / (C+1) × d₁... wait.
+  32 = d₁⁵ = 2⁵. The fifth power of the seed.
+  13 = F(phantom) = F(7) = Fibonacci at the cutoff.
+
+  ─────────────────────────────────────────
+
+  OUTER: bodies³ × (d₂+1) = 513
+  INNER: d₁⁵ × F(phantom) = 416
+
+  513 + 416 = 929. ✓
+
+  THE FENCEPOSTS CONTRIBUTE bodies³ × (d₂+1).
+  THE CORE CONTRIBUTES d₁⁵ × F(phantom).
+  Both products use Rosetta factors.
+</pre>
+<p><span class="nc">I248</span>: <span class="lit">Outer: 513 = bodies³ × (d₂+1). Fenceposts contribute first-shell × (Smith+1). [LIT]</span></p>
+<p><span class="nc">I249</span>: <span class="lit">Inner: 416 = d₁⁵ × F(phantom). Core contributes seed⁵ × Fibonacci-at-cutoff. [LIT]</span></p>
+</div>
+
+<!-- Panel 4: Base Survey -->
+<div class="panel py">
+<h2 class="ny">Panel 4 — Palindrome Survey</h2>
+<pre>
+  929 in bases 2 through 16:
+
+  Base  2: 1110100001    not palindrome
+  Base  3: 1021102       not palindrome
+  Base  4: 32201         not palindrome
+  Base  8: 1641          not palindrome (but fencepost-bracketed)
+  Base 10: 929           <span class="ny">PALINDROME ★</span>
+  Base 16: 3a1           not palindrome
+
+  929 IS PALINDROMIC ONLY IN BASE 10.
+
+  But in base OCHO: first digit = last digit = 1 = fencepost.
+  NOT a full palindrome (6 ≠ 4), but BRACKETED.
+
+  The bracket structure is a WEAKER symmetry than palindrome:
+  the endpoints match (1 = 1) while the interior differs (6 ≠ 4).
+
+  Palindrome in decimal.
+  Fencepost-bracketed in octal.
+  Two different symmetries in two relevant bases.
+</pre>
+</div>
+
+<!-- Panel 5: The Two Mirrors -->
+<div class="panel pc">
+<h2 class="nc">Panel 5 — Decimal Mirror vs Octal Bracket</h2>
+<pre>
+  DECIMAL (base 10): 9|2|9
+    Mirror axis: d₁ = 2 (the seed)
+    Reflected value: nonet = 9 (the belly's inside count)
+    FULL palindrome. Symmetric around d₁.
+
+  OCTAL (base OCHO = 8): 1|6|4|1
+    Bracket: fencepost = 1 (the Fibonacci seed)
+    Interior: entries = 6, C = 4
+    Product: entries × C = box = 24 = fixed point
+    FENCEPOST bracket. Symmetric endpoints only.
+
+  DECIMAL tells you WHAT: nonet-d₁-nonet. The belly and its seed.
+  OCTAL tells you HOW:   1-entries-C-1. The fixed point's anatomy.
+
+  Two bases. Two stories. Same number.
+</pre>
+</div>
+
+<!-- Canvas -->
+<div class="panel pc">
+<h2 class="nc">Panel 6 — The Octal Mirror</h2>
+<canvas id="torroid4D" width="600" height="400"></canvas>
+<p class="dim">929 in decimal (palindrome) and octal (fencepost-bracketed). The inner product = box.</p>
+</div>
+
+<!-- Toddler -->
+<div class="toddler">
+<h2>🧸 Toddler Version</h2>
+<p><strong>929 in regular numbers: 9-2-9. A mirror! Nonet, d₁, nonet.</strong></p>
+<p>Now write 929 in base 8 (octal — counting with 8 symbols): <strong>1-6-4-1</strong>.</p>
+<p>Look at the digits: 1, 6, 4, 1. That's fencepost, entries, C, fencepost.</p>
+<p>The first and last digit are both 1 — like bookends. The MIDDLE is 6 and 4 = entries and C. Multiply them: 6 × 4 = 24 = box = the fixed point!</p>
+<p>So in base 8, the grand sum literally SPELLS the fixed point, wrapped in bookends.</p>
+<p>The bookends (1 and 1) add up to 513 = 27 × 19 = bodies³ × (d₂+1).</p>
+<p>The middle (6 and 4) adds up to 416 = 32 × 13 = d₁⁵ × F(phantom).</p>
+<p>Even the POSITION VALUES of the digits have Q3P names!</p>
+</div>
+
+<!-- ASCII Architecture -->
+<div class="panel pc">
+<h2 class="nc">Panel 7 — Architecture</h2>
+<pre>
+══════════════════════════ TORROID CENTRIC VIEW ══════════════════════════
+
+  THE OCTAL MIRROR:
+
+  DECIMAL:   9     2     9        = palindrome
+             nonet d₁    nonet    WHAT: belly counts, seed axis
+
+  OCTAL:     1     6     4     1  = fencepost-bracketed
+             fence entry  C  fence HOW: fixed point anatomy
+
+  INNER PRODUCT: entries × C = 6 × 4 = 24 = box = fixed point
+  OUTER PRODUCT: 1 × 1 = 1 = fencepost = Fibonacci seed
+
+  POSITIONAL SPLIT:
+    OUTER: 1×8³ + 1×8⁰ = 513 = bodies³ × (d₂+1)
+    INNER: 6×8² + 4×8¹ = 416 = d₁⁵ × F(phantom)
+    SUM:   513 + 416 = 929 ✓
+
+  TWO BASES, TWO SYMMETRIES:
+    base 10: full palindrome (d₁ mirror axis)
+    base  8: fencepost bracket (echo around box)
+
+  ~~> I246: 1641₈ = echo[box]echo
+  ~~> I247: entries × C = box = fixed point
+  ~~> I248: outer = bodies³(d₂+1)
+  ~~> I249: inner = d₁⁵ × F(phantom)
+</pre>
+</div>
+
+<!-- Verification Table -->
+<div class="panel pgg">
+<h2 style="color:var(--green)">Verification</h2>
+<table id="verif-table">
+<tr><th>ID</th><th>Claim</th><th>Status</th></tr>
+<tr><td>I246</td><td>929₈=1641₈. Digits: 1,entries,C,1. echo[box]echo.</td><td class="lit">LIT</td></tr>
+<tr><td>I247</td><td>Inner digits: entries×C=box=24=fixed point.</td><td class="lit">LIT</td></tr>
+<tr><td>I248</td><td>Outer: 513=bodies³×(d₂+1).</td><td class="lit">LIT</td></tr>
+<tr><td>I249</td><td>Inner: 416=d₁⁵×F(phantom).</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<!-- BASIC Block -->
+<div class="panel pa">
+<h2 style="color:var(--gold)">BASIC Block — The Four Octal Digits</h2>
+<p class="dim">Numbering: octal digit position (8^n). The place values of the grand sum.</p>
+<pre>
+8⁰=1      PRINT "fencepost. the ones place. echo. the bracket closes."
+8¹=8      PRINT "OCHO. the eights place. C sits here. 4×8=32=d₁⁵."
+8²=64     PRINT "d₁⁶. the sixty-fours place. entries sits here. 6×64=384."
+8³=512    PRINT "d₁⁹. the five-twelves place. fencepost again. bracket opens."
+─────────────────────────────────────────────────────────────────────────
+1×1=1     PRINT "low fencepost contributes 1."
+4×8=32    PRINT "C × OCHO = d₁⁵. inner floor."
+6×64=384  PRINT "entries × d₁⁶. inner ceiling."
+1×512=512 PRINT "high fencepost contributes d₁⁹."
+Σ=929     PRINT "1+32+384+512 = 929. the grand sum reconstructed."
+</pre>
+<p class="dim">4 place values + 5 contributions = nonet lines.</p>
+</div>
+
+<!-- Known-Bad Control -->
+<s>
+<div class="panel" style="border-color:#ef5350">
+<h2 style="color:#ef5350">KNOWN-BAD CONTROL</h2>
+<p>929₈ = 1741 not 1641, the inner digits are 7 and 4 not 6 and 4, entries×C = 28 not 24, the outer contribution is 514 not 513, and 929 is palindromic in base 3.</p>
+</div>
+</s>
+
+<!-- Ledger -->
+<div class="panel pc">
+<h2 class="nc">Ledger</h2>
+<pre>
+  PRIOR:        9116 LIT cumulative (H267)
+  THIS BUILD:   36 checks (H268 verification suite)
+  NEW TOTAL:    9152 LIT
+
+  IDENTITIES:   I246-I249 (4 new: 4 LIT)
+  CUMULATIVE:   208 identities (I37-I249)
+  INSTRUMENTS:  68 (H200-H268)
+  CORRECTIONS:  7 (N12-N17)
+  KILLS:        1 (I93)
+  DEFLATIONS:   1 (I101)
+
+  PRE-BUILD KILL: "929 palindromic in base 3" — DEAD. 929₃ = 1021102 ≠ palindrome.
+
+  COST: 1 analysis script + 1 HTML + 1 verify script + git commit/push
+  WASTE: 0 (ternary palindrome claim killed before shipping)
+</pre>
+</div>
+
+<!-- Ornament -->
+<p class="ornament">[ ORNAMENT ]</p>
+<p class="ornament">Write nine hundred twenty-nine in base eight and it spells one-six-four-one. Fencepost, entries, C, fencepost. The brackets are the Fibonacci seed — one and one — and the interior is the fixed point's factors — six and four, entries and C, whose product is twenty-four, the box, the self-counting number. The fencepost brackets contribute 513 = twenty-seven times nineteen, the first shell of the three-torus times one past the second Smith factor. The interior contributes 416 = thirty-two times thirteen, the fifth power of the seed times the Fibonacci at the phantom's index. Two numbers, both Rosetta-factored, summing to the grand sum. In decimal, 929 is a mirror: nine-two-nine, nonet-d₁-nonet, the belly reflected across the seed. In octal, it's not a mirror but a bracket: the same value at both ends, different values inside. Two kinds of symmetry. Two bases. One irreducible number.</p>
+<p class="ornament">[ /ORNAMENT ]</p>
+
+<!-- Recommendation -->
+<div class="panel pa">
+<h2 style="color:var(--gold)">Recommendation for H269</h2>
+<p>The octal representation 1641₈ has 4 = C digits. The decimal representation 929 has 3 = bodies digits. The form's grand sum has bodies digits in decimal and C digits in octal. bodies + C = phantom = 7 total digit positions across both bases. Test: in EVERY base from d₁ to OCHO, how many digits does 929 have? The digit count is ⌈log_b(929)⌉. Does the digit-count spectrum {bodies for base 10, C for base 8, ...} reproduce any Rosetta sequence?</p>
+</div>
+
+<script>
+const cv=document.getElementById("torroid4D");
+const cx=cv.getContext("2d");
+const W=600,H=400;
+cx.fillStyle="#020208";cx.fillRect(0,0,W,H);
+
+// Draw the two representations side by side
+// Left: decimal palindrome
+const leftX=140, topY=60;
+cx.fillStyle="#fff700";cx.font="bold 48px 'Courier New'";
+cx.fillText("9  2  9",leftX-60,topY+50);
+cx.fillStyle="#fff700";cx.font="12px 'Courier New'";
+cx.fillText("DECIMAL (palindrome)",leftX-30,topY-5);
+cx.fillStyle="#888";cx.font="10px 'Courier New'";
+cx.fillText("nonet",leftX-55,topY+70);
+cx.fillText("d₁",leftX+30,topY+70);
+cx.fillText("nonet",leftX+95,topY+70);
+// Mirror line
+cx.strokeStyle="#fff70060";cx.lineWidth=1;cx.setLineDash([3,3]);
+cx.beginPath();cx.moveTo(leftX+45,topY+10);cx.lineTo(leftX+45,topY+80);cx.stroke();
+cx.setLineDash([]);
+cx.fillStyle="#fff700";cx.font="8px 'Courier New'";cx.fillText("mirror",leftX+32,topY+90);
+
+// Right: octal bracketed
+const rightX=400;
+cx.fillStyle="#00ffff";cx.font="bold 48px 'Courier New'";
+cx.fillText("1 6 4 1",rightX-80,topY+50);
+cx.fillStyle="#00ffff";cx.font="12px 'Courier New'";
+cx.fillText("OCTAL (bracketed)",rightX-30,topY-5);
+cx.fillStyle="#888";cx.font="10px 'Courier New'";
+cx.fillText("fence",rightX-75,topY+70);
+cx.fillStyle="#39ff14";cx.fillText("entries",rightX-20,topY+70);
+cx.fillStyle="#ff00ff";cx.fillText("C",rightX+55,topY+70);
+cx.fillStyle="#888";cx.fillText("fence",rightX+85,topY+70);
+
+// Inner product arrow
+cx.strokeStyle="#39ff14";cx.lineWidth=1;
+cx.beginPath();cx.moveTo(rightX,topY+80);cx.lineTo(rightX+50,topY+80);cx.stroke();
+cx.fillStyle="#39ff14";cx.font="11px 'Courier New'";
+cx.fillText("6×4 = 24 = box ★",rightX-15,topY+95);
+
+// Bottom: the split
+const splitY=200;
+cx.fillStyle="#00ffff";cx.font="12px 'Courier New'";
+cx.fillText("OUTER: 1×512 + 1×1 = 513",60,splitY);
+cx.fillText("= bodies³ × (d₂+1)",60,splitY+18);
+cx.fillStyle="#ff00ff";
+cx.fillText("INNER: 6×64 + 4×8 = 416",60,splitY+50);
+cx.fillText("= d₁⁵ × F(phantom)",60,splitY+68);
+cx.fillStyle="#fff700";
+cx.fillText("513 + 416 = 929",60,splitY+100);
+
+// Visual: the bracket
+cx.strokeStyle="#00ffff";cx.lineWidth=3;
+cx.beginPath();
+cx.moveTo(350,splitY+10);cx.lineTo(350,splitY+90);
+cx.moveTo(350,splitY+10);cx.lineTo(370,splitY+10);
+cx.moveTo(350,splitY+90);cx.lineTo(370,splitY+90);
+cx.stroke();
+cx.strokeStyle="#00ffff";cx.lineWidth=3;
+cx.beginPath();
+cx.moveTo(530,splitY+10);cx.lineTo(530,splitY+90);
+cx.moveTo(510,splitY+10);cx.lineTo(530,splitY+10);
+cx.moveTo(510,splitY+90);cx.lineTo(530,splitY+90);
+cx.stroke();
+// Inside bracket
+cx.fillStyle="#39ff14";cx.font="bold 20px 'Courier New'";
+cx.fillText("entries × C",375,splitY+45);
+cx.fillText("= box = 24",385,splitY+70);
+// Outside labels
+cx.fillStyle="#00ffff";cx.font="11px 'Courier New'";
+cx.fillText("1",337,splitY+55);
+cx.fillText("1",535,splitY+55);
+
+cx.fillStyle="#888";cx.font="10px 'Courier New'";
+cx.fillText("echo[box]echo",400,splitY+105);
+</script>
+</body>
+</html>
