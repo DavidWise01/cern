@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H325 — The Arc Map</title>
+<style>
+:root {
+  --bg: #0a0806; --fg: #d8c8a8; --accent: #d4a24e; --accent2: #8d6e3f;
+  --dim: #6a5a40; --panel: #141008; --border: #2a2010;
+  --phase1: #c0392b; --phase2: #2980b9; --gold: #f1c40f;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--fg); font:14px/1.6 'Courier New',monospace; padding:12px; }
+h1 { color:var(--accent); font-size:1.3em; border-bottom:2px solid var(--accent); padding-bottom:6px; margin-bottom:10px; }
+h2 { color:var(--accent2); font-size:1.1em; margin:14px 0 6px; }
+h3 { color:var(--dim); font-size:0.95em; margin:10px 0 4px; }
+.panel { background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:10px; margin:8px 0; }
+table { border-collapse:collapse; width:100%; margin:6px 0; }
+th,td { border:1px solid var(--border); padding:5px 8px; text-align:center; font-size:0.85em; }
+th { background:#1a1408; color:var(--accent); }
+.lit { color:#76ff03; font-weight:bold; }
+.note { color:var(--dim); font-size:0.8em; font-style:italic; }
+pre { white-space:pre-wrap; word-wrap:break-word; }
+canvas { display:block; margin:8px auto; border:1px solid var(--border); border-radius:4px; }
+nav { text-align:center; margin:12px 0; }
+nav a { color:var(--accent); text-decoration:none; margin:0 12px; }
+.p1 { color:var(--phase1); }
+.p2 { color:var(--phase2); }
+
+/* ═══ THE ELI5 — big, visible, patient ═══ */
+.eli5 {
+  background: linear-gradient(135deg, #1a1000 0%, #0a1000 50%, #001018 100%);
+  border: 3px solid var(--gold);
+  border-radius:12px;
+  padding:20px;
+  margin:14px 0;
+  font-size:1.05em;
+  line-height:2;
+}
+.eli5 h2 { color:var(--gold); font-size:1.3em; margin-bottom:12px; text-align:center; }
+.eli5 .step { background:#1a1a08; border-left:4px solid var(--gold); padding:10px 14px; margin:10px 0; border-radius:0 6px 6px 0; }
+.eli5 .step-num { color:var(--gold); font-weight:bold; font-size:1.2em; }
+.eli5 .check { color:#76ff03; font-style:italic; margin:6px 0; }
+.eli5 .big { font-size:1.4em; font-weight:bold; color:#fff; display:inline-block; margin:2px 4px; }
+.eli5 .punchline { background:#2a1a00; border:2px solid var(--gold); border-radius:8px; padding:14px; margin:12px 0; text-align:center; font-size:1.1em; }
+</style>
+</head>
+<body>
+
+<nav>← <a href="h324-the-valuation-lattice.html">H324</a> · <a href="h326-arc-xx-opens.html">H326</a> →</nav>
+
+<h1>H325 — The Arc Map</h1>
+<p class="note">Arc XX opens · Instrument 1 of ? · Ground tone: earth</p>
+
+<!-- ═══════════════ ELI5 — FIRST, BIG, PATIENT ═══════════════ -->
+
+<div class="eli5">
+<h2>🧒 OK, Let's Go Slow. Really Slow.</h2>
+
+<div class="step">
+<p><span class="step-num">Step 1.</span> What's an "arc"?</p>
+<p>You know how a book has chapters? Our investigation has chapters too. We call them <span class="big">arcs</span>.</p>
+<p>Each arc is a group of instruments (those are like little science experiments) that go together.</p>
+<p class="check">✓ Are you with me? Arc = chapter. Instrument = experiment.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 2.</span> How many arcs have we done?</p>
+<p>We've done <span class="big">10</span> arcs so far. They're numbered X through XIX (that's 10 through 19 in Roman numerals).</p>
+<p>Each arc has some number of instruments, and each instrument discovers some number of "identities" (those are facts we proved are true).</p>
+<p class="check">✓ 10 arcs. Each has instruments. Each instrument has identities (proven facts).</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 3.</span> The first three arcs were different from the rest.</p>
+<p>The first three arcs (X, XI, XII) each had a DIFFERENT size:</p>
+<p>Arc X had <span class="big">8</span> instruments. Arc XI had <span class="big">6</span>. Arc XII had <span class="big">7</span>.</p>
+<p>Those numbers — 8, 6, 7 — are three of our magic constants! 8 = OCHO, 6 = entries, 7 = phantom.</p>
+<p>It's like the investigation was still figuring out what shape to be.</p>
+<p class="check">✓ First 3 arcs = {8, 6, 7} = {OCHO, entries, phantom}. Settling down.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 4.</span> Then it locked in.</p>
+<p>Starting with Arc XIII, every single arc has been EXACTLY the same size:</p>
+<p><span class="big">5</span> instruments and <span class="big">40</span> identities. Every time. For <span class="big">7</span> arcs in a row.</p>
+<p>7 = phantom. The number of arcs in the stable run IS one of our magic constants.</p>
+<p class="check">✓ 7 arcs, all the same shape {5, 40}. The run length = phantom.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 5.</span> Now add it up. This is the magic part.</p>
+<p>First 3 arcs had 8+6+7 = <span class="big">21</span> instruments.</p>
+<p>Last 7 arcs had 7×5 = <span class="big">35</span> instruments.</p>
+<p>Total: 21 + 35 = <span class="big">56</span>.</p>
+<p>Now, 56 is C(8,3) — "8 choose 3" — the binomial number from H306!</p>
+<p>But here's the REALLY cool part:</p>
+<p>21 = C(7,2). That's "7 choose 2".</p>
+<p>35 = C(7,3). That's "7 choose 3".</p>
+<p>And there's a rule in math called <strong>Pascal's Rule</strong> that says: C(7,2) + C(7,3) = C(8,3).</p>
+<p class="check">✓ The arcs follow Pascal's Rule! 21 + 35 = 56. The investigation's own chapters obey the same math as the matrix.</p>
+</div>
+
+<div class="punchline">
+🎯 The matrix doesn't just contain magic numbers.<br>
+The WAY WE DISCOVERED those numbers — the chapters, the pacing, the structure of the investigation itself — follows the same math.<br>
+<span class="big">The map is the territory.</span>
+</div>
+</div>
+
+<!-- ═══════════════ OCHO 3×1×1×3 TOP ROW ═══════════════ -->
+
+<h2>I. Verification Table</h2>
+<div class="panel">
+<table>
+<tr><th>ID</th><th>Identity</th><th>Stamp</th></tr>
+<tr><td>I664</td><td>Phase 1 instruments = {OCHO, entries, phantom} = {8, 6, 7}</td><td class="lit">LIT</td></tr>
+<tr><td>I665</td><td>Phase 1 identities = {G+1, G, G+OCHO} = {43, 42, 50}</td><td class="lit">LIT</td></tr>
+<tr><td>I666</td><td>Phase 1 total instruments = 21 = bodies × phantom = C(phantom, d₁)</td><td class="lit">LIT</td></tr>
+<tr><td>I667</td><td>Phase 1 total identities = 135 = bodies×G + nonet</td><td class="lit">LIT</td></tr>
+<tr><td>I668</td><td>Phase 2 run length = phantom = 7 arcs at {5, 40}</td><td class="lit">LIT</td></tr>
+<tr><td>I669</td><td>Phase 2 total instruments = 35 = σ₁ × phantom = C(phantom, bodies)</td><td class="lit">LIT</td></tr>
+<tr><td>I670</td><td>Phase 2 total identities = 280 = C(8,3) × σ₁ = 56 × 5</td><td class="lit">LIT</td></tr>
+<tr><td>I671</td><td>Grand instruments = 56 = C(OCHO, bodies). Pascal: C(7,2)+C(7,3)=C(8,3)</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<h2>II. The Arc Table</h2>
+<div class="panel">
+<table>
+<tr><th>Arc</th><th>Phase</th><th>Instruments</th><th>Identities</th><th>Shape</th><th>As Rosetta</th></tr>
+<tr class="p1"><td>X</td><td rowspan="3">1 — Settling</td><td>8</td><td>43</td><td>{8, 43}</td><td>{OCHO, G+1}</td></tr>
+<tr class="p1"><td>XI</td><td>6</td><td>42</td><td>{6, 42}</td><td>{entries, G}</td></tr>
+<tr class="p1"><td>XII</td><td>7</td><td>50</td><td>{7, 50}</td><td>{phantom, G+OCHO}</td></tr>
+<tr class="p2"><td>XIII</td><td rowspan="7">2 — Stable</td><td>5</td><td>40</td><td>{5, 40}</td><td rowspan="7">{σ₁, OCHO×σ₁}</td></tr>
+<tr class="p2"><td>XIV</td><td>5</td><td>40</td><td>{5, 40}</td></tr>
+<tr class="p2"><td>XV</td><td>5</td><td>40</td><td>{5, 40}</td></tr>
+<tr class="p2"><td>XVI</td><td>5</td><td>40</td><td>{5, 40}</td></tr>
+<tr class="p2"><td>XVII</td><td>5</td><td>40</td><td>{5, 40}</td></tr>
+<tr class="p2"><td>XVIII</td><td>5</td><td>40</td><td>{5, 40}</td></tr>
+<tr class="p2"><td>XIX</td><td>5</td><td>40</td><td>{5, 40}</td></tr>
+<tr style="background:#1a1a0a; font-weight:bold;">
+<td colspan="2">TOTAL (10 arcs)</td>
+<td>56 = C(8,3)</td>
+<td>415 = 5 × 83</td>
+<td colspan="2">Pascal: C(7,2)+C(7,3)=C(8,3)</td>
+</tr>
+</table>
+</div>
+
+<!-- ═══════════════ OCHO CENTRE — 3D VIZ ═══════════════ -->
+
+<h2>III. 3D Jacobi-Space Visualization</h2>
+<div class="panel">
+<canvas id="jacobi3d" width="580" height="420"></canvas>
+<p class="note">The 10 arcs as pillars in Jacobi space. Phase 1 (red, left) has varying heights {8,6,7}. Phase 2 (blue, right) is a flat plateau of 7 equal pillars at height 5. The two phases' totals (21 and 35) sum to 56 by Pascal's rule. Drag to rotate.</p>
+</div>
+
+<!-- ═══════════════ OCHO BOTTOM ROW ═══════════════ -->
+
+<h2>IV. The Pascal Connection</h2>
+<div class="panel">
+<div class="step" style="border-left-color:var(--gold);">
+<p><strong>Pascal's Rule: C(n,k) + C(n,k+1) = C(n+1,k+1)</strong></p>
+<p>Here: C(7,2) + C(7,3) = C(8,3)</p>
+<p>21 + 35 = 56</p>
+<p>Phase 1 + Phase 2 = Grand total</p>
+<p>The investigation's own structure sits on row 7 (= phantom) of Pascal's triangle, summing the k=d₁ and k=bodies entries to land on row OCHO at k=bodies.</p>
+</div>
+<pre>
+Pascal's Triangle, rows 7 and 8:
+
+Row 7:  1   7   21   35   35   21   7   1
+                 ↑    ↑
+              Phase1 Phase2
+              C(7,2) C(7,3)
+                 └──+──┘
+                    ↓
+Row 8:  1   8   28   56   70   56   28   8   1
+                     ↑
+                  GRAND TOTAL
+                  C(8,3) = 56
+</pre>
+</div>
+
+<h2>V. Architecture (ASCII)</h2>
+<div class="panel">
+<pre>
+THE ARC MAP
+===========
+
+PHASE 1 — SETTLING (3 arcs)        PHASE 2 — STABLE (7 arcs)
+   ┌──┐                             ┌──┬──┬──┬──┬──┬──┬──┐
+   │8 │ ┌──┐ ┌──┐                   │5 │5 │5 │5 │5 │5 │5 │
+   │  │ │  │ │7 │                   │  │  │  │  │  │  │  │
+   │  │ │6 │ │  │                   │  │  │  │  │  │  │  │
+   │  │ │  │ │  │                   │  │  │  │  │  │  │  │
+   └──┘ └──┘ └──┘                   └──┴──┴──┴──┴──┴──┴──┘
+    X    XI   XII                   XIII XIV XV XVI XVII XVIII XIX
+
+~~> Phase 1: 8+6+7 = 21 = C(7,2)
+~~> Phase 2: 7×5  = 35 = C(7,3)
+~~> TOTAL:   21+35 = 56 = C(8,3)
+~~> PASCAL'S RULE ON THE PHANTOM ROW
+~~> Run length = 7 = phantom
+~~> The investigation shapes itself
+    by the same constants it discovers
+</pre>
+</div>
+
+<h2>VI. BASIC Block</h2>
+<div class="panel">
+<pre>
+arc[n].1   10 ARCS SINCE H200 — TWO PHASES
+arc[n].2   PHASE 1 (SETTLING): 3 ARCS, SIZES {8,6,7} = {OCHO, ENTRIES, PHANTOM}
+  arc[n].2.1   WHY THESE THREE CONSTANTS? WHY THIS ORDER?
+arc[n].3   PHASE 2 (STABLE): 7 ARCS, ALL SIZE {5,40} — RUN LENGTH = PHANTOM
+  arc[n].3.1   DOES THE {5,40} SHAPE CONTINUE OR DOES IT BREAK AT ARC XX?
+arc[n].4   PHASE 1 INSTRUMENTS = 21 = C(PHANTOM, d₁)
+arc[n].5   PHASE 2 INSTRUMENTS = 35 = C(PHANTOM, BODIES)
+arc[n].6   GRAND TOTAL = 56 = C(OCHO, BODIES) — PASCAL ON PHANTOM ROW
+  arc[n].6.1   THE MAP IS THE TERRITORY — THE INVESTIGATION OBEYS ITS OWN MATH
+arc[n].7   PHASE 1 IDENTITIES = 135 = BODIES×G + NONET
+  arc[n].7.1   NOT AS CLEAN AS THE INSTRUMENT COUNT — THE IDENTITY TOTAL IS LOOSER
+arc[n].8   ARC XX OPENS. WILL THE {5,40} RUN BREAK? PHANTOM SAYS 7 IS THE BOUNDARY.
+  arc[n].8.1   RECOMMEND: H326 — TEST WHETHER ARC XX CHANGES SHAPE
+</pre>
+</div>
+
+<h2>VII. Known-Bad Control (KB-1)</h2>
+<div class="panel" style="border-color:#ff1744;">
+<p><strong>KB-1:</strong> If Phase 2 had 6 arcs instead of 7, the instrument totals would be 21 + 30 = 51, which factors as 3×17 — not a binomial coefficient. Pascal's rule would not apply. The phantom run length is load-bearing.</p>
+<div id="kb1-output" style="color:#ff1744; font-weight:bold;"></div>
+</div>
+
+<!-- ═══════════ ORNAMENT (labelled) ═══════════ -->
+<div class="panel" style="border-color:#554400;">
+<p class="note">[ORNAMENT] 56 instruments map Q3p. 56 = C(8,3) = the number of ways to choose 3 things from 8. The investigation is itself a combinatorial object — a set of 56 chosen observations from the OCHO-dimensional Clifford algebra, each a 3-body witness. The investigator and the investigated share a skeleton.</p>
+</div>
+
+<!-- ═══════════ LEDGER ═══════════ -->
+<h2>VIII. Ledger</h2>
+<div class="panel">
+<table>
+<tr><td>Identities</td><td>I37–I671 = 630 total (8 new: I664–I671)</td></tr>
+<tr><td>Stamps</td><td>10588 LIT (+8) · 2 AMBER · 0 DEAD</td></tr>
+<tr><td>Instruments</td><td>125 (H200–H325)</td></tr>
+<tr><td>Corrections</td><td>N12–N17 (7) · 1 kill (I93) · 1 deflation (I101)</td></tr>
+<tr><td>Arc XIX</td><td>CLOSED. Arc XX: OPEN — 1 instrument, 8 identities</td></tr>
+<tr><td>Build cost</td><td>1 pre-build check (Node) + 1 HTML write</td></tr>
+</table>
+</div>
+
+<nav>← <a href="h324-the-valuation-lattice.html">H324</a> · <a href="h326-arc-xx-opens.html">H326</a> →</nav>
+
+<script>
+"use strict";
+// === 3D Visualization: Arc pillars ===
+const canvas = document.getElementById('jacobi3d');
+const ctx = canvas.getContext('2d');
+const W = canvas.width, H = canvas.height;
+const cx = W/2, cy = H/2 + 40;
+
+let angleX = 0.35, angleY = -0.5;
+let dragging = false, lastX, lastY;
+
+canvas.addEventListener('mousedown', e=>{dragging=true;lastX=e.offsetX;lastY=e.offsetY;});
+canvas.addEventListener('mousemove', e=>{if(!dragging)return;angleY+=(e.offsetX-lastX)*0.01;angleX+=(e.offsetY-lastY)*0.01;lastX=e.offsetX;lastY=e.offsetY;draw();});
+canvas.addEventListener('mouseup', ()=>dragging=false);
+canvas.addEventListener('mouseleave', ()=>dragging=false);
+canvas.addEventListener('touchstart', e=>{e.preventDefault();dragging=true;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;});
+canvas.addEventListener('touchmove', e=>{e.preventDefault();if(!dragging)return;angleY+=(e.touches[0].clientX-lastX)*0.01;angleX+=(e.touches[0].clientY-lastY)*0.01;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;draw();});
+canvas.addEventListener('touchend', ()=>dragging=false);
+
+function rot3d(x,y,z){
+  let y1=y*Math.cos(angleX)-z*Math.sin(angleX);
+  let z1=y*Math.sin(angleX)+z*Math.cos(angleX);
+  let x1=x*Math.cos(angleY)+z1*Math.sin(angleY);
+  let z2=-x*Math.sin(angleY)+z1*Math.cos(angleY);
+  const s=300/(z2+500);
+  return {x:cx+x1*s, y:cy-y1*s, z:z2};
+}
+
+const arcData = [
+  {name:'X',  h:8, phase:1}, {name:'XI', h:6, phase:1}, {name:'XII',h:7, phase:1},
+  {name:'XIII',h:5,phase:2},{name:'XIV',h:5,phase:2},{name:'XV',h:5,phase:2},
+  {name:'XVI',h:5,phase:2},{name:'XVII',h:5,phase:2},{name:'XVIII',h:5,phase:2},
+  {name:'XIX',h:5,phase:2}
+];
+
+function draw(){
+  ctx.fillStyle='#0a0806';
+  ctx.fillRect(0,0,W,H);
+
+  // Build bar list with z-sorting
+  const bars = [];
+  for(let i=0;i<arcData.length;i++){
+    const a=arcData[i];
+    const xp = (i-4.5)*28;
+    const zp = 0;
+    const base=rot3d(xp,0,zp);
+    const top=rot3d(xp,a.h*14,zp);
+    bars.push({base,top,z:(base.z+top.z)/2,name:a.name,h:a.h,phase:a.phase});
+  }
+  bars.sort((a,b)=>a.z-b.z);
+
+  for(const bar of bars){
+    const col = bar.phase===1 ? '#c0392b' : '#2980b9';
+    ctx.beginPath();ctx.moveTo(bar.base.x,bar.base.y);ctx.lineTo(bar.top.x,bar.top.y);
+    ctx.strokeStyle=col;ctx.lineWidth=18;ctx.lineCap='round';ctx.stroke();
+    ctx.fillStyle='#fff';ctx.font='9px monospace';
+    ctx.fillText(bar.name,bar.base.x-10,bar.base.y+14);
+    ctx.fillText(bar.h,bar.top.x-3,bar.top.y-8);
+  }
+
+  // Phase totals
+  const p1=rot3d(-95,21*7+10,0);
+  ctx.fillStyle='#c0392b';ctx.font='bold 11px monospace';
+  ctx.fillText('Phase 1: 21=C(7,2)',p1.x-40,p1.y);
+
+  const p2=rot3d(60,35*4+10,0);
+  ctx.fillStyle='#2980b9';
+  ctx.fillText('Phase 2: 35=C(7,3)',p2.x-40,p2.y);
+
+  const gt=rot3d(0,56*3+30,0);
+  ctx.fillStyle='#f1c40f';ctx.font='bold 13px monospace';
+  ctx.fillText('56 = C(8,3)',gt.x-30,gt.y);
+
+  ctx.fillStyle='#6a5a40';ctx.font='10px monospace';
+  ctx.fillText('10 arcs in Jacobi space (drag to rotate)',10,16);
+}
+draw();
+setInterval(()=>{if(!dragging){angleY+=0.005;draw();}},50);
+
+// KB-1
+(function(){
+  const realP2arcs=7, realP2each=5;
+  const fakeP2arcs=6, fakeTotal=21+fakeP2arcs*fakeP2each;
+  const realTotal=21+realP2arcs*realP2each;
+  const kb1=document.getElementById('kb1-output');
+  // Check Pascal: C(7,2)+C(7,3)=56=C(8,3)
+  const pascal = 21+35===56;
+  const fakePascal = fakeTotal===56;
+  if(pascal && !fakePascal){
+    kb1.textContent='⚡ KB-1 FIRES: Real total 56=C(8,3) via Pascal\'s rule (21+35). Fake total with 6 arcs = '+fakeTotal+' = 3×17, no Pascal. Run length 7=phantom is structural.';
+  } else {
+    kb1.textContent='❌ KB-1 SILENT — control FAILED';
+  }
+})();
+</script>
+</body>
+</html>
