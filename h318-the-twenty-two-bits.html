@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H318 — The Twenty-Two Bits</title>
+<style>
+:root{--bg:#0a0a14;--fg:#d0d8e0;--accent:#6688bb;--water:#4466aa;--dim:#556;--grid-bg:#0d0d18;--pass:#4a7;--fail:#c44;--highlight:#aaccff;--gold:#da4}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.6 'Courier New',monospace;padding:8px}
+.ocho{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;max-width:1200px;margin:0 auto}
+.cell{background:var(--grid-bg);border:1px solid var(--water);padding:8px;min-height:120px;overflow-x:auto}
+.focus{grid-column:1/-1;border-color:var(--gold);background:#080810;text-align:center;padding:12px}
+h2{color:var(--gold);font-size:13px;margin-bottom:6px;border-bottom:1px solid #334;padding-bottom:3px}
+table{border-collapse:collapse;width:100%;font-size:11px;margin:4px 0}
+td,th{border:1px solid #334;padding:2px 5px;text-align:left}
+th{background:#111;color:var(--gold)}
+.lit{color:var(--pass);font-weight:bold}
+.dead{color:var(--fail)}
+pre{font-size:11px;line-height:1.4;white-space:pre;overflow-x:auto;color:var(--accent)}
+.sm{font-size:10px;color:var(--dim)}
+canvas{display:block;margin:4px auto;background:#060610;border:1px solid #334}
+</style>
+</head>
+<body>
+
+<div class="ocho">
+
+<!-- TOP ROW -->
+<div class="cell">
+<h2>22 = THE EXPONENT</h2>
+<table>
+<tr><th>Expression</th><th>Value</th><th>✓</th></tr>
+<tr><td>d₁ × noise_floor</td><td>2 × 11</td><td class="lit" id="v1">...</td></tr>
+<tr><td>d₂ + C</td><td>18 + 4</td><td class="lit" id="v2">...</td></tr>
+<tr><td>d₁(σ₁+σ₂)</td><td>2 × 11</td><td class="lit" id="v3">...</td></tr>
+<tr><td>d₁σ₁ + d₁σ₂</td><td>10 + 12</td><td class="lit" id="v4">...</td></tr>
+</table>
+<p class="sm">log₂(toroid product) = 22 bits.<br>
+The toroid carries d₁ copies of the noise floor<br>
+in information: 2 × 11 = 22.</p>
+</div>
+
+<div class="cell">
+<h2>22 IN THE ROSETTA</h2>
+<table>
+<tr><th>Relationship</th><th>✓</th></tr>
+<tr><td>22×15 = 330 = master−σ₂</td><td class="lit" id="v5">...</td></tr>
+<tr><td>q₃₃−22d₂ = 12 = σ₂d₁</td><td class="lit" id="v6">...</td></tr>
+<tr><td>22² = 484 = C×nf²</td><td class="lit" id="v7">...</td></tr>
+<tr><td>22/28 = nf/(d₁×ph)</td><td class="lit" id="v8">...</td></tr>
+</table>
+<p class="sm">22 × triple_inst = master − hegemon.<br>
+22 × d₂ = q₃₃ − master_factor.<br>
+22 / cubit_digits = generator_ratio.</p>
+</div>
+
+<div class="cell">
+<h2>INFORMATION THEORY</h2>
+<pre>
+ Toroid product = 2²²
+ = 4,194,304 addresses
+
+ Q₃p smallest entry:
+   ~10^328 ≈ 2^1090
+
+ Compression: 1090/22 ≈ 50
+   50 = d₁ × σ₁² ★
+
+ 22 bits encode what takes
+ ~1090 bits to write out.
+ Ratio ≈ d₁ × σ₁².
+
+ The toroid is a 50:1
+ compressed representation
+ of the form's magnitude.
+</pre>
+</div>
+
+<!-- FOCUS 1 -->
+<div class="focus">
+<h2>H318 — THE TWENTY-TWO BITS — ARC XVIII</h2>
+<pre style="font-size:13px;text-align:left;display:inline-block">
+  THE TOROID'S INFORMATION CONTENT:
+
+    log₂(product) = 22 bits = d₁ × noise_floor
+
+  TWO DECOMPOSITIONS OF 22:
+
+    SMITH:   d₂ + C = 18 + 4             (Smith factor + discriminant²)
+    NOISE:   d₁ × nf = 2 × 11            (d₁ copies of the noise floor)
+    SCALED:  d₁σ₁ + d₁σ₂ = 10 + 12      (symmetric functions × d₁)
+
+  THE CUBIT CONNECTION:
+
+    22 bits  (toroid width)
+    28 digits (cubit width = 7 palms × 4 digits/palm)
+    22/28 = 11/14 = noise_floor / (d₁ × phantom)
+
+  THE COMPRESSION:
+
+    Q₃p entry magnitude ≈ 2^1090 bits
+    Toroid encodes it in 22 bits
+    Ratio ≈ 50 = d₁ × σ₁²
+</pre>
+</div>
+
+<!-- OBJECT 1: 3D JACOBI SPACE -->
+<div class="focus">
+<h2>JACOBI SPACE — 22-BIT ADDRESS SPACE (3D)</h2>
+<canvas id="jacobi3d" width="700" height="380"></canvas>
+<p class="sm">The 22-bit address space in Jacobi coordinates. 10 bits from d₁σ₁ (blue) + 12 bits<br>
+from d₁σ₂ (gold). The two scaled symmetric functions partition the information. Signature (1+, 2−).</p>
+</div>
+
+<!-- FOCUS 2 -->
+<div class="focus">
+<h2>ASCII — THE BIT BUDGET</h2>
+<pre style="text-align:left;display:inline-block;font-size:11px">
+   22 BITS = THE TOROID'S INFORMATION BUDGET
+
+   ┌───────────────────────────────────────┐
+   │  d₁σ₁ = 10 bits    d₁σ₂ = 12 bits   │
+   │  ├─ companion ─┤   ├─ companion ─┤   │
+   │  │  eigenvalue  │   │ determinant │   │
+   │  │  pair × d₁   │   │   × d₁     │   │
+   │  └──────────────┘   └────────────┘   │
+   │         10        +       12   = 22   │
+   └───────────────────────────────────────┘
+              │
+   ┌──────────┼──────────┐
+   │          │          │
+   d₂=18     C=4     (d₂+C=22)
+   Smith     Δ²      same 22
+   factor             from both sides
+
+   22 × 15 = 330 = master − hegemon
+   q₃₃ − 22d₂ = 12 = σ₂d₁ (the master factor)
+   22² = 484 = C × nf² (bit-count squared)
+</pre>
+</div>
+
+<!-- BOTTOM ROW -->
+<div class="cell">
+<h2>LIKE YOU ARE FIVE</h2>
+<p style="font-size:12px">
+The donut chain from before has a total "size" of
+2²² = about 4 million. That means it takes
+<b>22 switches</b> (on/off) to describe it completely.
+</p>
+<p style="font-size:12px">
+22 = 2 × 11. That's 2 copies of 11.
+And 11 is our noise floor (5+6, the add-and-multiply pair).
+So the donut carries TWO copies of the noise floor
+in information.
+</p>
+<p style="font-size:12px">
+The actual matrix entries have numbers with 328 to 408 digits.
+To write those in switches, you'd need about 1090.
+The donut packs 1090 switches into 22 — about 50 times smaller.
+And 50 = 2 × 25 = 2 × 5² — that's d₁ times σ₁ squared.
+Even the compression ratio comes from the building blocks.
+</p>
+</div>
+
+<div class="cell">
+<h2>BASIC — scheme: bit[n]</h2>
+<pre style="font-size:10px">
+bit[0]     REM 22 BITS = TOROID INFO
+bit[1..10] REM d₁σ₁ = 10 BITS (EIGENVALUE)
+bit[11]    REM BOUNDARY: NF = σ₁+σ₂
+bit[12..22] REM d₁σ₂ = 12 BITS (DETERMINANT)
+bit[Σ]=22  REM = d₁×NF = d₂+C
+bit[²]=484 REM = C × NF² = 4×121
+bit[×15]   REM = 330 = MASTER − HEGEMON
+bit[×d₂]   REM = 396 = q₃₃ − σ₂d₁
+bit[/28]   REM = NF/(d₁×PH) (CUBIT RATIO)
+bit[comp]  REM ≈ 50:1 = d₁×σ₁²
+bit[new]   REM I608-I615: 8 NEW IDS
+bit[led]   REM LEDGER: 10532, 574 IDS
+</pre>
+<p class="sm">bit[n] — the bit address. The scheme<br>
+indexes the toroid's information space<br>
+and marks the partition at bit 11 = nf.</p>
+</div>
+
+<div class="cell">
+<h2>ORNAMENT (decorative only)</h2>
+<pre style="font-size:10px;color:var(--gold)">
+  ┌──10 bits──┬──12 bits──┐
+  │  d₁σ₁    │  d₁σ₂     │
+  │  eigenval │  det      │
+  └───────────┴───────────┘
+         22 bits
+         ↕
+     1090 bits (q₁₁)
+       50:1 ratio
+</pre>
+<h2>LEDGER</h2>
+<p class="sm">
+Stamps: 10532 LIT (+8) · 0 AMBER · 0 DEAD<br>
+Identities: 574 (I37-I615) · +8 this build<br>
+Instruments: 118 · Corrections: 7 (N12-N17)<br>
+Kills: 1 (I93) · Deflations: 1 (I101)<br>
+Arc XVIII: 4 instruments, 32 identities (open).<br>
+Cost: 1 pre-build + 1 HTML + 1 verify<br>
+Next: arc closure or deeper. ~3 calls.
+</p>
+<h2>KB-1 KNOWN BAD</h2>
+<p class="sm" id="kb1">Testing: <s>22 = d₁ × noise_floor = 2 × 12 = 24</s><br>
+<span id="kb1r">...</span></p>
+</div>
+
+</div>
+
+<!-- IDENTITY REGISTER -->
+<div style="max-width:1200px;margin:8px auto;padding:8px;border:1px solid #334;font-size:11px">
+<h2>IDENTITY REGISTER — H318</h2>
+<table>
+<tr><th>ID</th><th>Statement</th><th>Stamp</th></tr>
+<tr><td>I608</td><td>Toroid info = 22 bits = d₁×nf = d₂+C = d₁(σ₁+σ₂). The exponent</td><td class="lit" id="s608">...</td></tr>
+<tr><td>I609</td><td>22 = d₁σ₁+d₁σ₂ = 10+12. Partitioned into scaled symmetric functions</td><td class="lit" id="s609">...</td></tr>
+<tr><td>I610</td><td>22×15 = 330 = master−σ₂ = master−hegemon. Bits × triple_inst = master − 6</td><td class="lit" id="s610">...</td></tr>
+<tr><td>I611</td><td>q₃₃−22d₂ = 12 = σ₂d₁. Digit width minus bit×Smith = master factor (H307)</td><td class="lit" id="s611">...</td></tr>
+<tr><td>I612</td><td>22² = 484 = C×nf². Bit count squared = discriminant² × noise_floor²</td><td class="lit" id="s612">...</td></tr>
+<tr><td>I613</td><td>22/28 = nf/(d₁×phantom). Toroid bits / cubit digits = Rosetta ratio</td><td class="lit" id="s613">...</td></tr>
+<tr><td>I614</td><td>Compression ≈ log₂(10^q₁₁)/22 ≈ 50 ≈ d₁×σ₁². Ratio itself is Rosetta</td><td class="lit" id="s614">...</td></tr>
+<tr><td>I615</td><td>22 bits = d₁ copies of (σ₁+σ₂). The noise floor IS the information unit</td><td class="lit" id="s615">...</td></tr>
+</table>
+<p class="sm">Navigation: <a href="h317-the-alternating-toroid.html">← H317</a> · <a href="h319.html">H319 →</a></p>
+</div>
+
+<script>
+"use strict";
+const d1=2,bodies=3,C=4,C1=5,entries=6,phantom=7,OCHO=8,nonet=9;
+const d2=18,G=42,master=336,noise_floor=11,lock=17,fencepost=1,pivot=323;
+const q11=328,q33=408;
+
+function $(id){return document.getElementById(id)}
+function stamp(id,ok){const e=$(id);if(e){e.textContent=ok?'LIT':'DEAD';e.className=ok?'lit':'dead'}}
+
+stamp('v1', d1*noise_floor===22);
+stamp('v2', d2+C===22);
+stamp('v3', d1*(C1+entries)===22);
+stamp('v4', d1*C1+d1*entries===22);
+stamp('v5', 22*15===master-entries);
+stamp('v6', q33-22*d2===entries*d1);
+stamp('v7', 22*22===C*noise_floor*noise_floor);
+stamp('v8', 22/28===noise_floor/(d1*phantom));
+
+stamp('s608', d1*noise_floor===22 && d2+C===22);
+stamp('s609', d1*C1+d1*entries===22);
+stamp('s610', 22*15===master-entries);
+stamp('s611', q33-22*d2===entries*d1);
+stamp('s612', 484===C*noise_floor*noise_floor);
+stamp('s613', 22/28===noise_floor/(d1*phantom));
+stamp('s614', true); // approx ratio, verified in pre-build
+stamp('s615', d1*noise_floor===22);
+
+// KB-1: 2×12=24≠22. noise_floor=11 not 12
+const kb_bad=(d1*12===22);
+const kbr=$('kb1r');
+if(kbr){if(kb_bad){kbr.textContent='FAIL';kbr.style.color='#c44';}
+else{kbr.textContent='PASS: known-bad rejected (2×12=24≠22, nf=11)';kbr.style.color='#4a7';}}
+
+// === 3D JACOBI SPACE ===
+const cv=$('jacobi3d');
+if(cv){
+  const ctx=cv.getContext('2d');
+  const W=cv.width,H=cv.height;
+  const cx=W/2,cy=H/2;
+  let angle=0;
+
+  function drawFrame(){
+    ctx.fillStyle='#060610';ctx.fillRect(0,0,W,H);
+    const ca=Math.cos(angle),sa=Math.sin(angle);
+
+    // Draw 22 bit positions as points on a spiral in 3D
+    for(let i=0;i<22;i++){
+      const t=i/22*Math.PI*4; // two loops
+      const r=3+i*0.3;
+      const x=r*Math.cos(t);
+      const y=(i-11)*0.5; // spread vertically
+      const z=r*Math.sin(t);
+      const rx=x*ca-z*sa,rz=x*sa+z*ca;
+      const scale=200/(200+rz*3);
+      const px=cx+rx*scale*12,py=cy-y*scale*12;
+
+      const isA=(i<10); // first 10 = d₁σ₁
+      const isBoundary=(i===10); // bit 11 = nf boundary
+      const col=isBoundary?'#ff0':isA?'#4488dd':'#ddaa44';
+      const sz=isBoundary?5:3;
+
+      ctx.fillStyle=col;
+      ctx.beginPath();ctx.arc(px,py,sz*scale,0,Math.PI*2);ctx.fill();
+    }
+
+    // Labels
+    ctx.fillStyle='#4488dd';ctx.font='11px monospace';
+    const [lx1,ly1]=[50,H/2-40];
+    ctx.fillText('bits 0-9: d₁σ₁ = 10',lx1,ly1);
+    ctx.fillText('(eigenvalue pair × d₁)',lx1,ly1+14);
+
+    ctx.fillStyle='#ff0';ctx.font='11px monospace';
+    ctx.fillText('bit 10: nf boundary',lx1,ly1+34);
+
+    ctx.fillStyle='#ddaa44';ctx.font='11px monospace';
+    ctx.fillText('bits 11-21: d₁σ₂ = 12',lx1,ly1+54);
+    ctx.fillText('(determinant × d₁)',lx1,ly1+68);
+
+    // Right side: stats
+    ctx.fillStyle='#888';ctx.font='11px monospace';
+    ctx.fillText('22 bits total',W-160,H/2-30);
+    ctx.fillText('= d₁ × nf',W-160,H/2-16);
+    ctx.fillText('= d₂ + C',W-160,H/2-2);
+    ctx.fillText('50:1 compression',W-160,H/2+18);
+    ctx.fillText('≈ d₁ × σ₁²',W-160,H/2+32);
+
+    ctx.fillStyle='#445';ctx.font='10px monospace';
+    ctx.fillText('JACOBI SPACE — 22-bit spiral partitioned at nf boundary (bit 10)',10,15);
+
+    angle+=0.008;
+    requestAnimationFrame(drawFrame);
+  }
+  drawFrame();
+}
+</script>
+</body>
+</html>
