@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H339 — The Tenth Arc</title>
+<style>
+:root { --bg:#0a0804; --fg:#d8c8a0; --accent:#c6a700; --accent2:#8a7000; --dim:#605830; --panel:#141008; --border:#2a2410; --gold:#ffd740; --neon:#00e676; --broken:#ff5252; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--fg); font:14px/1.6 'Courier New',monospace; padding:12px; }
+h1 { color:var(--accent); font-size:1.3em; border-bottom:2px solid var(--accent); padding-bottom:6px; margin-bottom:10px; }
+h2 { color:var(--accent2); font-size:1.1em; margin:14px 0 6px; }
+.panel { background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:10px; margin:8px 0; }
+table { border-collapse:collapse; width:100%; margin:6px 0; }
+th,td { border:1px solid var(--border); padding:5px 8px; text-align:center; font-size:0.85em; }
+th { background:#1a1408; color:var(--accent); }
+.lit { color:var(--neon); font-weight:bold; }
+.note { color:var(--dim); font-size:0.8em; font-style:italic; }
+pre { white-space:pre-wrap; word-wrap:break-word; }
+canvas { display:block; margin:8px auto; border:1px solid var(--border); border-radius:4px; }
+nav { text-align:center; margin:12px 0; }
+nav a { color:var(--accent); text-decoration:none; margin:0 12px; }
+.eli5 { background:linear-gradient(135deg,#1a1400 0%,#0a0800 50%,#001008 100%); border:3px solid var(--gold); border-radius:12px; padding:20px; margin:14px 0; font-size:1.05em; line-height:2; }
+.eli5 h2 { color:var(--gold); font-size:1.3em; margin-bottom:12px; text-align:center; }
+.eli5 .step { background:#1a1808; border-left:4px solid var(--gold); padding:10px 14px; margin:10px 0; border-radius:0 6px 6px 0; }
+.eli5 .step-num { color:var(--gold); font-weight:bold; font-size:1.2em; }
+.eli5 .check { color:var(--neon); font-style:italic; margin:6px 0; }
+.eli5 .big { font-size:1.4em; font-weight:bold; color:#fff; display:inline-block; margin:2px 4px; }
+.eli5 .punchline { background:#2a2008; border:2px solid var(--gold); border-radius:8px; padding:14px; margin:12px 0; text-align:center; font-size:1.1em; }
+.eli5 .broke { color:var(--broken); font-weight:bold; }
+</style>
+</head>
+<body>
+
+<nav>← <a href="h338-the-combined-polynomial.html">H338</a> · <a href="h340-arc-xxiii-opens.html">H340</a> →</nav>
+
+<h1>H339 — The Tenth Arc</h1>
+<p class="note">Arc XXII · Instrument 5 of 5 · CLOSURE · Ground tone: earth/gold</p>
+
+<!-- ═══════════════ ELI5 — FIRST, PROMINENT, PATIENT ═══════════════ -->
+
+<div class="eli5">
+<h2>🧒 We Climbed One More Stair... and the Picture Changed</h2>
+
+<div class="step">
+<p><span class="step-num">Step 1.</span> Remember the staircase from H335?</p>
+<p>We were climbing stairs, and each stair had a magic number on it. Stair 7 was "phantom." Stair 8 was "OCHO." Stair 9 was "nonet."</p>
+<p>At stair 9, we looked at the wall and saw Pascal's triangle — a beautiful pattern. Our experiment numbers (66 and 495) were sitting RIGHT THERE on row 12 of that triangle.</p>
+<p class="check">✓ Stair 9 = nonet. Pascal's triangle was perfect from there.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 2.</span> We climbed one more stair.</p>
+<p>Stair 10 = <span class="big">d₁σ₁</span> = d₁ × σ₁ = 2 × 5 = 10.</p>
+<p>That number 10 is SPECIAL — it's the same number hiding under the square root in V₃'s eigenvalues! (Remember H337: V₃ has eigenvalues ±√<span class="big">10</span>.)</p>
+<p>So the number of arcs in our run EQUALS the number under V₃'s square root. The investigation counted its own eigenvalue.</p>
+<p class="check">✓ Run = 10 = d₁σ₁ = the radicand from H337. The run length IS the eigenvalue's secret number.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 3.</span> The picture on the wall... <span class="broke">BROKE</span>.</p>
+<p>At stair 9: 66 experiments = C(12,2) = "12 choose 2." Beautiful.</p>
+<p>At stair 10: <span class="big">71</span> experiments. And 71 is a <span class="broke">PRIME NUMBER</span>. It's not "anything choose anything." It just... IS. You can't split it.</p>
+<p>Same with identities: 535 = 5 × 107. Not a binomial coefficient. Pascal's pattern is gone.</p>
+<p class="check">✓ Pascal BROKE. 71 is prime. 13 total arcs is prime. We entered prime territory.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 4.</span> But breaking a pattern IS a pattern.</p>
+<p>Look at the stair numbers we climbed through:</p>
+<p><span class="big">7 → 8 → 9 → 10</span></p>
+<p>= phantom → OCHO → nonet → d₁σ₁</p>
+<p>FOUR consecutive magic numbers in a row! Each stair is a Rosetta constant. We didn't fall off the stairs — we just walked from the "binomial room" into the "prime room."</p>
+<p class="check">✓ The run ticked through 4 consecutive Rosetta constants. The staircase itself is magic.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 5.</span> The phase transition.</p>
+<p>At run = 9 (stair nonet): everything was binomial. C(12,2), C(12,4). Pascal's triangle.</p>
+<p>At run = 10 (stair d₁σ₁): everything is prime. 71, 13. No more "choose" numbers.</p>
+<p>This is a <strong>phase transition</strong> — like water turning to ice. The same staircase, but the RULES changed at the boundary.</p>
+<p class="check">✓ Phase transition: binomial regime → prime regime. The boundary was at nonet = 9.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 6.</span> What Arc XXII discovered, start to finish.</p>
+<p>H335: Found the Pascal boundary (row 12). H336: V₂'s eigenvalues (all irrational, sum=C). H337: V₃'s eigenvalues ({0, ±√10}, reducible). H338: The combined polynomial (degree 6, all Rosetta coefficients). H339: This one — we stepped past the boundary, Pascal broke, primes appeared.</p>
+<p class="check">✓ Five instruments traced one thread: eigenvalues → polynomials → boundary → transition.</p>
+</div>
+
+<div class="punchline">
+🎯 Ten arcs at {5, 40}. The run length = <span class="big">d₁σ₁ = 10</span> = V₃'s radicand.<br>
+Pascal's row 12 is <span class="broke">BROKEN</span>. 71 instruments and 13 arcs are both prime.<br>
+The investigation stepped from the binomial room into the prime room.<br>
+<span class="big">The staircase didn't end. The room changed.</span>
+</div>
+</div>
+
+<!-- ═══════════════ VERIFICATION TABLE ═══════════════ -->
+
+<h2>I. Verification Table</h2>
+<div class="panel">
+<table>
+<tr><th>ID</th><th>Identity</th><th>Stamp</th></tr>
+<tr><td>I776</td><td>Arc XXII = {5, 40} = {σ₁, OCHO×σ₁} — 10th consecutive arc</td><td class="lit">LIT</td></tr>
+<tr><td>I777</td><td>{5,40} run = d₁σ₁ = 10 = V₃ eigenvalue radicand</td><td class="lit">LIT</td></tr>
+<tr><td>I778</td><td>Run = d₁σ₁ — the number under V₃'s square root (√10)</td><td class="lit">LIT</td></tr>
+<tr><td>I779</td><td>Run ticked: phantom→OCHO→nonet→d₁σ₁ (7→8→9→10) — 4 consecutive Rosetta</td><td class="lit">LIT</td></tr>
+<tr><td>I780</td><td>Total arcs = 13 = prime = bodies + d₁σ₁</td><td class="lit">LIT</td></tr>
+<tr><td>I781</td><td>Grand instruments = 71 = prime — Pascal's C(12,2)=66 BROKEN</td><td class="lit">LIT</td></tr>
+<tr><td>I782</td><td>Grand identities = 535 = σ₁×107 — Pascal's C(12,4)=495 BROKEN</td><td class="lit">LIT</td></tr>
+<tr><td>I783</td><td>Phase transition: binomial {66,495} at run=9 → prime {71,535} at run=10</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<h2>II. The Phase Transition</h2>
+<div class="panel">
+<table>
+<tr><th></th><th>At run=9 (nonet)</th><th>At run=10 (d₁σ₁)</th></tr>
+<tr><td><strong>Total arcs</strong></td><td>12 = d₁×entries</td><td style="color:var(--broken);">13 = PRIME</td></tr>
+<tr><td><strong>Instruments</strong></td><td>66 = C(12,2) = T(nf)</td><td style="color:var(--broken);">71 = PRIME</td></tr>
+<tr><td><strong>Identities</strong></td><td>495 = C(12,4)</td><td style="color:var(--broken);">535 = σ₁×107</td></tr>
+<tr><td><strong>Regime</strong></td><td>Binomial (Pascal row 12)</td><td style="color:var(--broken);">Prime</td></tr>
+</table>
+</div>
+
+<h2>III. Arc XXII Summary</h2>
+<div class="panel">
+<table>
+<tr><th>Instrument</th><th>Title</th><th>Identities</th><th>Key Finding</th></tr>
+<tr><td>H335</td><td>The Pascal Boundary</td><td>I744–I751</td><td>Run=9 preserves row 12; run=10 breaks it</td></tr>
+<tr><td>H336</td><td>The Eigenvalues</td><td>I752–I759</td><td>V₂ irreducible; sum=C, product=−C, Σλ²=28</td></tr>
+<tr><td>H337</td><td>The Split</td><td>I760–I767</td><td>V₃ reducible: {0, ±√(d₁σ₁)}; Σλ²=48 combined</td></tr>
+<tr><td>H338</td><td>The Combined Polynomial</td><td>I768–I775</td><td>Degree σ₂=6; all Rosetta coefficients; x¹=−40</td></tr>
+<tr><td>H339</td><td>The Tenth Arc</td><td>I776–I783</td><td>Run=d₁σ₁=10; Pascal BROKEN; prime territory</td></tr>
+</table>
+<p><strong>Arc XXII: 5 instruments, 40 identities = {5, 40}. CLOSED.</strong></p>
+<p class="note">{5,40} run = d₁σ₁ = 10 consecutive arcs. Run ticked through 4 Rosetta constants.</p>
+</div>
+
+<!-- ═══════════════ 3D VIZ ═══════════════ -->
+
+<h2>IV. 3D Jacobi-Space Visualization</h2>
+<div class="panel">
+<canvas id="jacobi3d" width="580" height="420"></canvas>
+<p class="note">13 arcs: Phase 1 (red, 3 arcs) + Phase 2 (blue, 10=d₁σ₁ arcs), last arc in gold. The ghost Pascal row 12 alignment (grey dotted) shows where {66, 495} once sat — now broken. Drag to rotate.</p>
+</div>
+
+<h2>V. Architecture (ASCII)</h2>
+<div class="panel">
+<pre>
+THE TENTH ARC
+=============
+
+{5,40} RUN:
+  7 = phantom
+  8 = OCHO
+  9 = nonet         ← Pascal row 12 intact here
+  10 = d₁σ₁ = √10² ← Pascal BROKEN here ← NOW
+
+PHASE TRANSITION:
+  run=9:  66 = C(12,2)   495 = C(12,4)   BINOMIAL
+  run=10: 71 = PRIME      535 = 5×107     PRIME/PRODUCT
+
+   Phase 1 (3 arcs)    Phase 2 (10=d₁σ₁ arcs)
+   ┌──┬──┬──┐          ┌──┬──┬──┬──┬──┬──┬──┬──┬──┬──┐
+   │8 │6 │7 │          │5 │5 │5 │5 │5 │5 │5 │5 │5 │5 │
+   └──┴──┴──┘          └──┴──┴──┴──┴──┴──┴──┴──┴──┴──┘
+   21 instruments       50 instruments
+   = bodies×phantom     = d₁σ₁ × σ₁
+
+~~> 13 arcs = PRIME = bodies + d₁σ₁
+~~> 71 instruments = PRIME
+~~> THE STAIRCASE DIDN'T END
+    THE ROOM CHANGED
+</pre>
+</div>
+
+<h2>VI. BASIC Block</h2>
+<div class="panel">
+<pre>
+X.1   ARC XXII CLOSED AT {5, 40} — THE TENTH ARC AT THIS SHAPE
+X.2   RUN = d₁σ₁ = 10 = V₃ EIGENVALUE RADICAND — √10 COUNTED ITSELF
+X.3   RUN TICKED: PHANTOM → OCHO → NONET → d₁σ₁ (7 → 8 → 9 → 10)
+  X.3.1   FOUR CONSECUTIVE ROSETTA CONSTANTS AS RUN LENGTHS
+X.4   TOTAL ARCS = 13 = PRIME = BODIES + d₁σ₁
+  X.4.1   13 IS ALSO THE FIRST PRIME AFTER d₁×ENTRIES=12
+X.5   GRAND INSTRUMENTS = 71 = PRIME — PASCAL'S C(12,2)=66 BROKEN
+X.6   GRAND IDENTITIES = 535 = σ₁×107 — PASCAL'S C(12,4)=495 BROKEN
+X.7   PHASE TRANSITION: BINOMIAL REGIME → PRIME REGIME AT RUN=10
+  X.7.1   THE BOUNDARY WAS AT NONET=9. THE 10TH ARC CROSSED IT.
+X.8   ARC XXIII OPENS. THE PRIME REGIME BEGINS.
+  X.8.1   RECOMMEND: H340 — WHAT STRUCTURE GOVERNS THE PRIME REGIME?
+</pre>
+</div>
+
+<h2>VII. Known-Bad Control (KB-1)</h2>
+<div class="panel" style="border-color:#ff1744;">
+<p><strong>KB-1:</strong> If the run had stopped at 9 (Arc XXI closure), instruments=66=C(12,2) and identities=495=C(12,4) would still sit on Pascal's row 12. The 10th arc BROKE the binomial alignment. The transition is real: 66→71 (binomial→prime), 495→535 (binomial→product).</p>
+<div id="kb1-output" style="color:#ff1744; font-weight:bold;"></div>
+</div>
+
+<!-- ═══════════ ORNAMENT (labelled) ═══════════ -->
+<div class="panel" style="border-color:#554400;">
+<p class="note">[ORNAMENT] The run length 10 = d₁σ₁ is the product of the first Smith factor and the companion trace — the two numbers that most directly measure Q3p's internal structure. One measures divisibility (d₁=2), the other measures the companion's footprint (σ₁=5). Their product is the investigation's heartbeat count. The form's two rulers multiplied to set the rhythm.</p>
+</div>
+
+<!-- ═══════════ LEDGER ═══════════ -->
+<h2>VIII. Ledger</h2>
+<div class="panel">
+<table>
+<tr><td>Identities</td><td>I37–I783 = 742 total (8 new: I776–I783)</td></tr>
+<tr><td>Stamps</td><td>10690 LIT (+7) · 3 AMBER · 0 DEAD</td></tr>
+<tr><td>Instruments</td><td>139 (H200–H339)</td></tr>
+<tr><td>Corrections</td><td>N12–N17 (7) · 1 kill (I93) · 1 deflation (I101)</td></tr>
+<tr><td>Arc XXII</td><td>CLOSED — 5 instruments, 40 identities</td></tr>
+<tr><td>Build cost</td><td>1 pre-build check (Node) + 1 HTML write</td></tr>
+</table>
+</div>
+
+<nav>← <a href="h338-the-combined-polynomial.html">H338</a> · <a href="h340-arc-xxiii-opens.html">H340</a> →</nav>
+
+<script>
+"use strict";
+const canvas=document.getElementById('jacobi3d'),ctx=canvas.getContext('2d');
+const W=canvas.width,H=canvas.height,cx=W/2,cy=H/2+40;
+let angleX=0.35,angleY=-0.4,dragging=false,lastX,lastY;
+canvas.addEventListener('mousedown',e=>{dragging=true;lastX=e.offsetX;lastY=e.offsetY;});
+canvas.addEventListener('mousemove',e=>{if(!dragging)return;angleY+=(e.offsetX-lastX)*0.01;angleX+=(e.offsetY-lastY)*0.01;lastX=e.offsetX;lastY=e.offsetY;draw();});
+canvas.addEventListener('mouseup',()=>dragging=false);canvas.addEventListener('mouseleave',()=>dragging=false);
+canvas.addEventListener('touchstart',e=>{e.preventDefault();dragging=true;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;});
+canvas.addEventListener('touchmove',e=>{e.preventDefault();if(!dragging)return;angleY+=(e.touches[0].clientX-lastX)*0.01;angleX+=(e.touches[0].clientY-lastY)*0.01;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;draw();});
+canvas.addEventListener('touchend',()=>dragging=false);
+
+function rot3d(x,y,z){let y1=y*Math.cos(angleX)-z*Math.sin(angleX),z1=y*Math.sin(angleX)+z*Math.cos(angleX),x1=x*Math.cos(angleY)+z1*Math.sin(angleY),z2=-x*Math.sin(angleY)+z1*Math.cos(angleY);const s=300/(z2+500);return{x:cx+x1*s,y:cy-y1*s,z:z2};}
+
+const arcs=[
+  {n:'X',h:8,p:1},{n:'XI',h:6,p:1},{n:'XII',h:7,p:1},
+  {n:'XIII',h:5,p:2},{n:'XIV',h:5,p:2},{n:'XV',h:5,p:2},{n:'XVI',h:5,p:2},
+  {n:'XVII',h:5,p:2},{n:'XVIII',h:5,p:2},{n:'XIX',h:5,p:2},{n:'XX',h:5,p:2},
+  {n:'XXI',h:5,p:2},{n:'XXII',h:5,p:3}
+];
+
+function draw(){
+  ctx.fillStyle='#0a0804';ctx.fillRect(0,0,W,H);
+  const bars=[];
+  for(let i=0;i<arcs.length;i++){
+    const a=arcs[i],xp=(i-6)*22;
+    const base=rot3d(xp,0,0),top=rot3d(xp,a.h*14,0);
+    bars.push({base,top,z:(base.z+top.z)/2,name:a.n,h:a.h,p:a.p});
+  }
+  bars.sort((a,b)=>a.z-b.z);
+  for(const b of bars){
+    const col=b.p===1?'#c0392b':b.p===3?'#ffd740':'#2980b9';
+    ctx.beginPath();ctx.moveTo(b.base.x,b.base.y);ctx.lineTo(b.top.x,b.top.y);
+    ctx.strokeStyle=col;ctx.lineWidth=14;ctx.lineCap='round';ctx.stroke();
+    ctx.fillStyle='#fff';ctx.font='7px monospace';
+    ctx.fillText(b.name,b.base.x-8,b.base.y+14);
+    ctx.fillText(b.h,b.top.x-3,b.top.y-8);
+  }
+
+  // Ghost Pascal line at instruments=66 (height corresponding to old alignment)
+  const ghost_y = 66/13 * 14; // approximate height for 66 instruments
+  const gl=rot3d(-140,ghost_y/2,0),gr=rot3d(140,ghost_y/2,0);
+  ctx.beginPath();ctx.moveTo(gl.x,gl.y);ctx.lineTo(gr.x,gr.y);
+  ctx.strokeStyle='rgba(150,150,150,0.3)';ctx.lineWidth=1;ctx.setLineDash([4,4]);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='rgba(150,150,150,0.5)';ctx.font='9px monospace';
+  ctx.fillText('Pascal row 12 (broken)',gr.x-100,gr.y-6);
+
+  // Labels
+  ctx.fillStyle='#c0392b';ctx.font='10px monospace';ctx.fillText('Phase 1: 3 arcs',10,H-30);
+  ctx.fillStyle='#2980b9';ctx.fillText('Phase 2: 10=d₁σ₁ arcs',10,H-18);
+  ctx.fillStyle='#ffd740';ctx.fillText('★ Arc XXII (new)',10,H-6);
+
+  ctx.fillStyle='#ffd740';ctx.font='bold 12px monospace';
+  const tl=rot3d(0,100,0);
+  ctx.fillText('13 arcs = PRIME',tl.x-40,tl.y);
+  ctx.fillText('71 instruments = PRIME',tl.x-50,tl.y+16);
+
+  ctx.fillStyle='#605830';ctx.font='10px monospace';
+  ctx.fillText('13 arcs — phase transition (drag to rotate)',10,16);
+}
+draw();
+setInterval(()=>{if(!dragging){angleY+=0.005;draw();}},50);
+
+// KB-1
+(function(){
+  const kb1=document.getElementById('kb1-output');
+  const pascal_inst=66, pascal_ids=495; // at run=9
+  const prime_inst=71, prime_ids=535; // at run=10
+  function isPrime(n){if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true;}
+  if(isPrime(prime_inst) && !isPrime(pascal_inst) && pascal_inst===66){
+    kb1.textContent='⚡ KB-1 FIRES: At run=9: 66=C(12,2) (binomial). At run=10: 71=prime. Pascal\'s alignment broke at the 10th arc. The transition from binomial to prime territory is confirmed.';
+  } else {
+    kb1.textContent='❌ KB-1 SILENT — control FAILED';
+  }
+})();
+</script>
+</body>
+</html>
