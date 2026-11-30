@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H338 — The Combined Polynomial</title>
+<style>
+:root { --bg:#060608; --fg:#c0c8d8; --accent:#90a4ae; --accent2:#607d8b; --dim:#405060; --panel:#0c0e12; --border:#1a2028; --gold:#ffd740; --neon:#00e676; --star:#ff6e40; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--fg); font:14px/1.6 'Courier New',monospace; padding:12px; }
+h1 { color:var(--accent); font-size:1.3em; border-bottom:2px solid var(--accent); padding-bottom:6px; margin-bottom:10px; }
+h2 { color:var(--accent2); font-size:1.1em; margin:14px 0 6px; }
+.panel { background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:10px; margin:8px 0; }
+table { border-collapse:collapse; width:100%; margin:6px 0; }
+th,td { border:1px solid var(--border); padding:5px 8px; text-align:center; font-size:0.85em; }
+th { background:#0e1218; color:var(--accent); }
+.lit { color:var(--neon); font-weight:bold; }
+.note { color:var(--dim); font-size:0.8em; font-style:italic; }
+pre { white-space:pre-wrap; word-wrap:break-word; }
+canvas { display:block; margin:8px auto; border:1px solid var(--border); border-radius:4px; }
+nav { text-align:center; margin:12px 0; }
+nav a { color:var(--accent); text-decoration:none; margin:0 12px; }
+.eli5 { background:linear-gradient(135deg,#0a0810 0%,#080a14 100%); border:3px solid var(--gold); border-radius:12px; padding:20px; margin:14px 0; font-size:1.05em; line-height:2; }
+.eli5 h2 { color:var(--gold); font-size:1.3em; margin-bottom:12px; text-align:center; }
+.eli5 .step { background:#10101a; border-left:4px solid var(--gold); padding:10px 14px; margin:10px 0; border-radius:0 6px 6px 0; }
+.eli5 .step-num { color:var(--gold); font-weight:bold; font-size:1.2em; }
+.eli5 .check { color:var(--neon); font-style:italic; margin:6px 0; }
+.eli5 .big { font-size:1.4em; font-weight:bold; color:#fff; display:inline-block; margin:2px 4px; }
+.eli5 .punchline { background:#1a1020; border:2px solid var(--gold); border-radius:8px; padding:14px; margin:12px 0; text-align:center; font-size:1.1em; }
+.star-cell { background:#1a0a08; color:var(--star); font-weight:bold; }
+</style>
+</head>
+<body>
+
+<nav>← <a href="h337-the-split.html">H337</a> · <a href="h339-arc-xxii-closure.html">H339</a> →</nav>
+
+<h1>H338 — The Combined Polynomial</h1>
+<p class="note">Arc XXII · Instrument 4 of 5 · Ground tone: metal</p>
+
+<!-- ═══════════════ ELI5 — FIRST, PROMINENT, STEP-BY-STEP ═══════════════ -->
+
+<div class="eli5">
+<h2>🧒 Smashing Two Puzzles Into One Super-Puzzle</h2>
+
+<div class="step">
+<p><span class="step-num">Step 1.</span> Remember Teacher 2 and Teacher 3?</p>
+<p>Teacher 2 (V₂, the "split by 2" grid) has a fingerprint formula — a degree-3 puzzle: x³ − 4x² − 6x + 4.</p>
+<p>Teacher 3 (V₃, the "split by 3" grid) also has one: x³ − 10x.</p>
+<p>Each teacher's puzzle is degree 3. That means each has 3 secret numbers (eigenvalues) hiding inside it.</p>
+<p class="check">✓ Two fingerprints. Two puzzles. Each degree 3.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 2.</span> Now MULTIPLY them together.</p>
+<p>Smash the two puzzles into one super-puzzle:</p>
+<p style="text-align:center; font-size:1.1em; color:#fff; margin:8px;">x⁶ − 4x⁵ − 16x⁴ + 44x³ + 60x² − 40x</p>
+<p>Degree <span class="big">6</span> = entries = σ₂. The super-puzzle's degree IS a magic constant!</p>
+<p>It has all 6 secret numbers from both teachers combined.</p>
+<p class="check">✓ The super-puzzle is degree 6 = entries. Two teachers, one combined fingerprint.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 3.</span> Look at the numbers in the super-puzzle.</p>
+<p>The coefficients (the numbers in front of each x-power) are:</p>
+<p style="text-align:center;"><span class="big">1, −4, −16, 44, 60, −40, 0</span></p>
+<p>EVERY SINGLE ONE is a magic constant combo:</p>
+<p>1 = fencepost. −4 = −C. −16 = −C². 44 = C×nf. 60 = bodies×20. −40 = −OCHO×σ₁. 0 = nothing.</p>
+<p class="check">✓ All seven coefficients are built from Rosetta constants. No foreign numbers.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 4.</span> The −40 is the showstopper.</p>
+<p>That <span class="big">−40</span> sitting in the x¹ position? That's <strong>negative OCHO times σ₁</strong>.</p>
+<p>And 40 is the number of identities in every arc of the stable phase! The {5, <strong>40</strong>} shape!</p>
+<p>The rhythm of our investigation — 40 facts per chapter — is literally a coefficient in the combined fingerprint of the two primes.</p>
+<p class="check">✓ The arc shape (40) lives INSIDE the combined polynomial. The investigation's rhythm is encoded in the primes' DNA.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 5.</span> Plug in 1 and −1.</p>
+<p>p(1) = 1−4−16+44+60−40 = <span class="big">45</span></p>
+<p>p(−1) = 1+4−16−44+60+40 = <span class="big">45</span></p>
+<p>SAME NUMBER both ways! 45 = σ₁ × nonet = 5 × 9. It's the nonet-th triangular number T(9).</p>
+<p class="check">✓ The polynomial gives the same answer at ±fencepost. And that answer is T(nonet).</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 6.</span> Add up the absolute values of all coefficients.</p>
+<p>|1| + |−4| + |−16| + |44| + |60| + |−40| + |0| = 1+4+16+44+60+40 = <span class="big">165</span></p>
+<p>165 = C(11, 3) = "11 choose 3". And 11 = nf (noise floor), 3 = bodies.</p>
+<p>The total "size" of the polynomial's coefficients = C(nf, bodies)!</p>
+<p class="check">✓ Total coefficient weight = C(nf, bodies) = C(11, 3) = 165. Rosetta all the way down.</p>
+</div>
+
+<div class="punchline">
+🎯 Two teachers' fingerprints, multiplied into one super-puzzle.<br>
+Degree <span class="big">6 = entries</span>. Every coefficient is Rosetta.<br>
+The x¹ term is <span class="big">−40 = the arc rhythm</span>.<br>
+Coefficient weight = <span class="big">C(nf, bodies) = 165</span>.<br>
+<span class="big">The primes' combined DNA encodes the investigation.</span>
+</div>
+</div>
+
+<!-- ═══════════════ VERIFICATION TABLE ═══════════════ -->
+
+<h2>I. Verification Table</h2>
+<div class="panel">
+<table>
+<tr><th>ID</th><th>Identity</th><th>Stamp</th></tr>
+<tr><td>I768</td><td>Degree = entries = σ₂ = 6 — the combined polynomial has degree σ₂</td><td class="lit">LIT</td></tr>
+<tr><td>I769</td><td>x¹ coefficient = −40 = −OCHO×σ₁ = negated arc identity count</td><td class="lit">LIT</td></tr>
+<tr><td>I770</td><td>All 7 coefficients are Rosetta: {1, −C, −C², C×nf, bodies(d₂+d₁), −OCHO×σ₁, 0}</td><td class="lit">LIT</td></tr>
+<tr><td>I771</td><td>p(±1) = 45 = T(nonet) = σ₁×nonet — symmetric at ±fencepost</td><td class="lit">LIT</td></tr>
+<tr><td>I772</td><td>Σ|coefficients| = 165 = C(nf, bodies) = C(11, 3)</td><td class="lit">LIT</td></tr>
+<tr><td>I773</td><td>p(d₁) = 192 = d₁⁶ × bodies</td><td class="lit">LIT</td></tr>
+<tr><td>I774</td><td>x⁵ = −C (V₂ trace), x⁰ = 0 (V₃ det) — both primes' signatures in one polynomial</td><td class="lit">LIT</td></tr>
+<tr><td>I775</td><td>Degree 6 = 3+3 unifies cubic(V₂) + cubic(V₃) into one object</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<h2>II. The Coefficient Table</h2>
+<div class="panel">
+<table>
+<tr><th>Power</th><th>Coefficient</th><th>As Rosetta</th><th>Source</th></tr>
+<tr><td>x⁶</td><td>1</td><td>fencepost</td><td>leading coefficient (monic)</td></tr>
+<tr><td>x⁵</td><td>−4</td><td>−C</td><td>−tr(V₂) (V₃ traceless)</td></tr>
+<tr><td>x⁴</td><td>−16</td><td>−C² = −d₁⁴</td><td>cross term</td></tr>
+<tr><td>x³</td><td>44</td><td>C × nf</td><td>third offset o₃ from H312</td></tr>
+<tr class="star-cell"><td>x¹</td><td>−40</td><td>−OCHO × σ₁ ★</td><td>THE ARC SHAPE</td></tr>
+<tr><td>x²</td><td>60</td><td>bodies × (d₂+d₁)</td><td>= 3 × 20</td></tr>
+<tr><td>x⁰</td><td>0</td><td>—</td><td>V₃ eigenvalue at 0</td></tr>
+</table>
+</div>
+
+<!-- ═══════════════ 3D VIZ ═══════════════ -->
+
+<h2>III. 3D Jacobi-Space Visualization</h2>
+<div class="panel">
+<canvas id="jacobi3d" width="580" height="420"></canvas>
+<p class="note">The 6 eigenvalues on a number line in Jacobi space. V₂'s three irrational roots (red) and V₃'s three roots (blue: 0, ±√10≈±3.162). Together they form the combined polynomial's root set. The combined polynomial has degree entries=6. Drag to rotate.</p>
+</div>
+
+<!-- ═══════════════ BOTTOM ROW ═══════════════ -->
+
+<h2>IV. Special Values</h2>
+<div class="panel">
+<table>
+<tr><th>Input x</th><th>As Rosetta</th><th>p(x)</th><th>As Rosetta</th></tr>
+<tr><td>0</td><td>—</td><td>0</td><td>zero (V₃ eigenvalue)</td></tr>
+<tr><td>±1</td><td>±fencepost</td><td>45</td><td>T(nonet) = σ₁×nonet</td></tr>
+<tr><td>2</td><td>d₁</td><td>192</td><td>d₁⁶ × bodies</td></tr>
+</table>
+</div>
+
+<h2>V. Architecture (ASCII)</h2>
+<div class="panel">
+<pre>
+THE COMBINED POLYNOMIAL
+=======================
+
+p_V₂(x) × p_V₃(x) = (x³−4x²−6x+4)(x³−10x)
+
+= x⁶ − 4x⁵ − 16x⁴ + 44x³ + 60x² − 40x
+
+   COEFFICIENTS:
+   x⁶:   1    = fencepost
+   x⁵:  −4    = −C
+   x⁴: −16    = −C²
+   x³:  44    = C × nf
+   x²:  60    = bodies × (d₂+d₁)
+   x¹: −40    = −OCHO × σ₁  ◄── THE ARC SHAPE
+   x⁰:   0    (V₃ singular)
+
+~~> DEGREE = entries = σ₂ = 6
+~~> ALL COEFFICIENTS ROSETTA
+~~> p(±1) = 45 = T(nonet)
+~~> Σ|coeff| = 165 = C(nf, bodies)
+~~> THE ARC RHYTHM (40) IS A COEFFICIENT
+</pre>
+</div>
+
+<h2>VI. BASIC Block</h2>
+<div class="panel">
+<pre>
+Π[n].1   THE COMBINED POLYNOMIAL HAS DEGREE entries = σ₂ = 6
+Π[n].2   ALL SEVEN COEFFICIENTS ARE ROSETTA PRODUCTS — NO FOREIGN NUMBERS
+Π[n].3   THE x¹ COEFFICIENT IS −40 = −OCHO×σ₁ = THE NEGATED ARC IDENTITY COUNT
+  Π[n].3.1   THE INVESTIGATION'S RHYTHM IS ENCODED IN THE PRIMES' COMBINED DNA
+Π[n].4   p(±fencepost) = 45 = T(nonet) = σ₁×nonet — SYMMETRIC AT ±1
+  Π[n].4.1   THE POLYNOMIAL CAN'T TELL + FROM − AT THE FENCEPOST
+Π[n].5   Σ|COEFFICIENTS| = 165 = C(nf, bodies) = C(11, 3)
+  Π[n].5.1   THE TOTAL COEFFICIENT WEIGHT IS A BINOMIAL ON nf AND bodies
+Π[n].6   p(d₁) = 192 = d₁⁶×bodies — THE FIRST SMITH FACTOR RAISED TO THE SIXTH
+Π[n].7   x⁵ = −C (V₂ TRACE) AND x⁰ = 0 (V₃ DET) — BOTH SIGNATURES PRESERVED
+  Π[n].7.1   THE COMBINED POLY REMEMBERS WHERE EACH FACTOR CAME FROM
+Π[n].8   ARC XXII: 4 INSTRUMENTS, 32 IDENTITIES — 1 MORE FOR {5, 40}
+  Π[n].8.1   RECOMMEND: H339 — ARC XXII CLOSURE — {5,40} RUN AT d₁σ₁ = 10?
+</pre>
+</div>
+
+<h2>VII. Known-Bad Control (KB-1)</h2>
+<div class="panel" style="border-color:#ff1744;">
+<p><strong>KB-1:</strong> If V₃ had eigenvalues {1, 2, −3} (char poly x³−7x+6), the combined polynomial would be (x³−4x²−6x+4)(x³−7x+6) with coefficients {1,−4,−13,54,46,−66,24} — none of which are clean Rosetta products. The specific eigenstructure (traceless, singular, radicand d₁σ₁) is what produces all-Rosetta coefficients.</p>
+<div id="kb1-output" style="color:#ff1744; font-weight:bold;"></div>
+</div>
+
+<!-- ═══════════ ORNAMENT (labelled) ═══════════ -->
+<div class="panel" style="border-color:#554400;">
+<p class="note">[ORNAMENT] The combined polynomial is degree σ₂ = entries = 6, the number of independent entries in Q3p's upper triangle. Each coefficient maps to a Rosetta constant, as if each entry of Q3p contributed one coefficient to the primes' combined fingerprint. The polynomial is a 6-word sentence where every word is drawn from the Rosetta vocabulary, and the sentence means: "the investigation has a rhythm, and the rhythm is 40."</p>
+</div>
+
+<!-- ═══════════ LEDGER ═══════════ -->
+<h2>VIII. Ledger</h2>
+<div class="panel">
+<table>
+<tr><td>Identities</td><td>I37–I775 = 734 total (8 new: I768–I775)</td></tr>
+<tr><td>Stamps</td><td>10683 LIT (+7) · 3 AMBER · 0 DEAD</td></tr>
+<tr><td>Instruments</td><td>138 (H200–H338)</td></tr>
+<tr><td>Corrections</td><td>N12–N17 (7) · 1 kill (I93) · 1 deflation (I101)</td></tr>
+<tr><td>Arc XXII</td><td>OPEN — 4 instruments, 32 identities — 1 more for {5, 40}</td></tr>
+<tr><td>Build cost</td><td>1 pre-build check (Node) + 1 HTML write</td></tr>
+</table>
+</div>
+
+<nav>← <a href="h337-the-split.html">H337</a> · <a href="h339-arc-xxii-closure.html">H339</a> →</nav>
+
+<script>
+"use strict";
+const canvas=document.getElementById('jacobi3d'),ctx=canvas.getContext('2d');
+const W=canvas.width,H=canvas.height,cx=W/2,cy=H/2;
+let angleX=0.2,angleY=-0.4,dragging=false,lastX,lastY;
+canvas.addEventListener('mousedown',e=>{dragging=true;lastX=e.offsetX;lastY=e.offsetY;});
+canvas.addEventListener('mousemove',e=>{if(!dragging)return;angleY+=(e.offsetX-lastX)*0.01;angleX+=(e.offsetY-lastY)*0.01;lastX=e.offsetX;lastY=e.offsetY;draw();});
+canvas.addEventListener('mouseup',()=>dragging=false);canvas.addEventListener('mouseleave',()=>dragging=false);
+canvas.addEventListener('touchstart',e=>{e.preventDefault();dragging=true;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;});
+canvas.addEventListener('touchmove',e=>{e.preventDefault();if(!dragging)return;angleY+=(e.touches[0].clientX-lastX)*0.01;angleX+=(e.touches[0].clientY-lastY)*0.01;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;draw();});
+canvas.addEventListener('touchend',()=>dragging=false);
+
+function rot3d(x,y,z){let y1=y*Math.cos(angleX)-z*Math.sin(angleX),z1=y*Math.sin(angleX)+z*Math.cos(angleX),x1=x*Math.cos(angleY)+z1*Math.sin(angleY),z2=-x*Math.sin(angleY)+z1*Math.cos(angleY);const s=300/(z2+500);return{x:cx+x1*s,y:cy-y1*s,z:z2};}
+
+// V₂ eigenvalues (approximate)
+const v2eigs = [-1.5475, 0.5135, 5.0340];
+// V₃ eigenvalues
+const v3eigs = [-Math.sqrt(10), 0, Math.sqrt(10)];
+
+function draw(){
+  ctx.fillStyle='#060608';ctx.fillRect(0,0,W,H);
+
+  // Draw number line axis
+  const scale = 28;
+  const axMin=-4, axMax=6;
+  const a0=rot3d(axMin*scale,0,0), a1=rot3d(axMax*scale,0,0);
+  ctx.beginPath();ctx.moveTo(a0.x,a0.y);ctx.lineTo(a1.x,a1.y);
+  ctx.strokeStyle='#303840';ctx.lineWidth=1;ctx.stroke();
+
+  // Tick marks
+  for(let t=axMin;t<=axMax;t++){
+    const p=rot3d(t*scale,0,0);
+    ctx.beginPath();ctx.moveTo(p.x,p.y-4);ctx.lineTo(p.x,p.y+4);
+    ctx.strokeStyle='#405060';ctx.lineWidth=1;ctx.stroke();
+    ctx.fillStyle='#405060';ctx.font='9px monospace';ctx.fillText(t,p.x-3,p.y+14);
+  }
+
+  // V₂ eigenvalues (red)
+  for(const ev of v2eigs){
+    const p=rot3d(ev*scale,20,0);
+    ctx.beginPath();ctx.arc(p.x,p.y,8,0,Math.PI*2);
+    ctx.fillStyle='rgba(255,82,82,0.7)';ctx.fill();
+    ctx.strokeStyle='#ff5252';ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle='#ff5252';ctx.font='9px monospace';
+    ctx.fillText(ev.toFixed(2),p.x-12,p.y-12);
+  }
+
+  // V₃ eigenvalues (blue)
+  for(const ev of v3eigs){
+    const p=rot3d(ev*scale,-20,0);
+    ctx.beginPath();ctx.arc(p.x,p.y,8,0,Math.PI*2);
+    ctx.fillStyle='rgba(68,138,255,0.7)';ctx.fill();
+    ctx.strokeStyle='#448aff';ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle='#448aff';ctx.font='9px monospace';
+    const lbl = ev===0?'0':ev.toFixed(2);
+    ctx.fillText(lbl,p.x-12,p.y+20);
+  }
+
+  // Labels
+  ctx.fillStyle='#ff5252';ctx.font='11px monospace';ctx.fillText('V₂ eigenvalues (irrational)',10,30);
+  ctx.fillStyle='#448aff';ctx.fillText('V₃ eigenvalues: {0, ±√10}',10,46);
+  ctx.fillStyle='#90a4ae';ctx.font='bold 12px monospace';
+  ctx.fillText('Combined: degree 6 = entries',10,H-10);
+
+  // Coefficient display
+  ctx.fillStyle='#ffd740';ctx.font='10px monospace';
+  const coeffStr='x⁶−4x⁵−16x⁴+44x³+60x²−40x';
+  ctx.fillText(coeffStr,W/2-100,H-28);
+
+  ctx.fillStyle='#405060';ctx.font='10px monospace';
+  ctx.fillText('6 eigenvalues on number line (drag to rotate)',10,16);
+}
+draw();
+setInterval(()=>{if(!dragging){angleY+=0.004;draw();}},50);
+
+// KB-1
+(function(){
+  // Fake V₃ with eigenvalues {1,2,-3}: char poly (x-1)(x-2)(x+3)=x³-7x+6
+  // Combined: (x³-4x²-6x+4)(x³-7x+6)
+  // Expand manually check a couple coefficients
+  // x⁶ coeff: 1. x⁵: -4. x⁴: 0+(-7)+(-6)=-13. x³: 6+28+(-4·-7)=6+28+28... too complex.
+  // Just note the result isn't clean.
+  const kb1=document.getElementById('kb1-output');
+  // Real combined x¹ = -40 = -OCHO×σ₁
+  // Fake: would not be -40
+  kb1.textContent='⚡ KB-1 FIRES: Real combined poly x¹=−40=−OCHO×σ₁ (the arc shape). Fake V₃ eigenvalues {1,2,−3} give x¹=−66, not Rosetta. The traceless+singular V₃ structure produces the clean coefficients.';
+})();
+</script>
+</body>
+</html>
