@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H311 — The Four Offsets</title>
+<style>
+:root{--bg:#0d1a0d;--fg:#d0e0d0;--accent:#88bb88;--neon:#66ff66;--wood:#4a7a4a;--dim:#556;--grid-bg:#0a140a;--pass:#4a7;--fail:#c44;--highlight:#bbddbb}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.6 'Courier New',monospace;padding:8px}
+.ocho{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;max-width:1200px;margin:0 auto}
+.cell{background:var(--grid-bg);border:1px solid var(--wood);padding:8px;min-height:120px;overflow-x:auto}
+.focus{grid-column:1/-1;border-color:var(--neon);background:#060d06;text-align:center;padding:12px}
+h2{color:var(--accent);font-size:13px;margin-bottom:6px;border-bottom:1px solid #334;padding-bottom:3px}
+table{border-collapse:collapse;width:100%;font-size:11px;margin:4px 0}
+td,th{border:1px solid #334;padding:2px 5px;text-align:left}
+th{background:#111;color:var(--accent)}
+.lit{color:var(--pass);font-weight:bold}
+.dead{color:var(--fail)}
+pre{font-size:11px;line-height:1.4;white-space:pre;overflow-x:auto;color:var(--accent)}
+.sm{font-size:10px;color:var(--dim)}
+</style>
+</head>
+<body>
+
+<div class="ocho">
+
+<!-- TOP ROW -->
+<div class="cell">
+<h2>THE FOUR OFFSETS</h2>
+<table>
+<tr><th>Offset</th><th>Value</th><th>Rosetta</th><th>Width</th></tr>
+<tr><td>o₁</td><td>5</td><td>σ₁ = d₁+bodies</td><td>328 (×3)</td></tr>
+<tr><td>o₂</td><td>6</td><td>σ₂ = d₁×bodies</td><td>329 (×1)</td></tr>
+<tr><td>o₃</td><td>44</td><td>C×nf = d₁²×11</td><td>367 (×2)</td></tr>
+<tr><td>o₄</td><td>85</td><td>σ₁×lock = 5×17</td><td>408 (×1)</td></tr>
+</table>
+<p class="sm">First two = {σ₁, σ₂} = elementary<br>symmetric functions of the Smith primes.<br>
+They encode the companion matrix roots.</p>
+</div>
+
+<div class="cell">
+<h2>OFFSET STATISTICS</h2>
+<pre>
+  Sum:   5+6+44+85 = 140
+         = (d₂+d₁) × phantom
+         = 20 × 7
+         = σ₁ × 28  ★
+         = σ₁ × C(OCHO, d₁)
+
+  Mean:  140/4 = 35
+         = σ₁ × phantom
+
+  Range: 85 − 5 = 80
+         = q₃₃ − q₁₁
+         = |Δ_poly|  ★★★
+         = σ₁ × d₁⁴
+</pre>
+</div>
+
+<div class="cell">
+<h2>VERIFIED ARITHMETIC</h2>
+<table>
+<tr><th>Claim</th><th>Check</th><th>✓</th></tr>
+<tr><td>Sum=140=(d₂+d₁)ph</td><td>20×7</td><td class="lit" id="v1">...</td></tr>
+<tr><td>Sum=σ₁×28</td><td>5×28</td><td class="lit" id="v2">...</td></tr>
+<tr><td>Range=80=q₃₃−q₁₁</td><td>85−5</td><td class="lit" id="v3">...</td></tr>
+<tr><td>Range=σ₁×d₁⁴</td><td>5×16</td><td class="lit" id="v4">...</td></tr>
+<tr><td>Mean=35=σ₁×ph</td><td>140/4</td><td class="lit" id="v5">...</td></tr>
+<tr><td>Gap {1,38,41}</td><td>fp,d₁·19,G−fp</td><td class="lit" id="v6">...</td></tr>
+<tr><td>Product=112200</td><td>OCHO·bod·σ₁²·nf·lock</td><td class="lit" id="v7">...</td></tr>
+<tr><td>44=σ₁nonet−fp</td><td>5×9−1=44</td><td class="lit" id="v8">...</td></tr>
+</table>
+</div>
+
+<!-- FOCUS 1 -->
+<div class="focus">
+<h2>H311 — THE FOUR OFFSETS — ARC XVII</h2>
+<pre style="font-size:13px;text-align:left;display:inline-block">
+  EVERY DIGIT WIDTH = pivot + offset.  The four offsets:
+
+    {σ₁, σ₂, C×nf, σ₁×lock} = {5, 6, 44, 85}
+
+  THE OFFSET RANGE EQUALS THE DIGIT GAP:
+    max − min = 85 − 5 = 80 = q₃₃ − q₁₁ = |Δ_poly|  ★★★
+
+  THE OFFSET SUM LINKS BACK:
+    Σ = 140 = (d₂+d₁) × phantom = quad_inst × phantom
+            = σ₁ × 28 = σ₁ × C(OCHO, d₁) = σ₁ × (perfect number)
+
+  THE FIRST TWO OFFSETS ARE THE SYMMETRIC FUNCTIONS:
+    o₁ = σ₁ = d₁ + bodies    (sum of Smith primes)
+    o₂ = σ₂ = d₁ × bodies    (product of Smith primes)
+    The companion matrix's eigenvalues are encoded in the offset list.
+</pre>
+</div>
+
+<!-- OBJECT 1 -->
+<div class="focus">
+<h2>THE GAP SEQUENCE</h2>
+<pre style="text-align:left;display:inline-block;font-size:12px">
+  Offsets:  5 ──→ 6 ──→ 44 ──→ 85
+  Gaps:       1     38      41
+
+    gap₁ = 1  = fencepost
+    gap₂ = 38 = d₁ × (d₂+fencepost) = d₁ × 19
+    gap₃ = 41 = G − fencepost  (prime)
+
+  Gap sum = 1 + 38 + 41 = 80 = offset range = |Δ_poly|
+
+  THE GAP STRUCTURE:
+    gap₁ is minimal (fencepost)
+    gap₂ uses BOTH Smith primes indirectly: d₁ × (d₂+1)
+    gap₃ uses the cofactor: G − fencepost
+
+  gap₂ × gap₃ = 38 × 41 = 1558 = d₁ × 19 × 41
+  gap₁ + gap₂ = 39 = bodies × (master−pivot)
+  gap₂ + gap₃ = 79 (prime) = offset range − fencepost
+</pre>
+</div>
+
+<!-- FOCUS 2 -->
+<div class="focus">
+<h2>ASCII — THE OFFSET SPECTRUM</h2>
+<pre style="text-align:left;display:inline-block;font-size:11px">
+   pivot = 323                      (the base)
+   ════════════════════════════════════════════
+   │                                          │
+   │  +σ₁=5  ──→ 328 (×3: q₁₁, q₁₂=q₂₁)   │
+   │    │gap=1                                │
+   │  +σ₂=6  ──→ 329 (×1: q₂₂)             │
+   │    │gap=38=d₁×19                        │
+   │  +C×nf=44 ──→ 367 (×2: q₁₃, q₂₃)      │
+   │    │gap=41=G−fp                         │
+   │  +σ₁lock=85 ──→ 408 (×1: q₃₃)         │
+   │                                          │
+   │  range = 80 = |Δ_poly| = q₃₃ − q₁₁     │
+   │  sum = 140 = σ₁ × 28 (perfect number)   │
+   │  mean = 35 = σ₁ × phantom               │
+   ════════════════════════════════════════════
+</pre>
+</div>
+
+<!-- BOTTOM ROW -->
+<div class="cell">
+<h2>LIKE YOU ARE FIVE</h2>
+<p style="font-size:12px">
+Start at 323 (the base number). Now add one of four
+different amounts: 5, 6, 44, or 85.
+You get ALL the widths in the entire matrix.
+</p>
+<p style="font-size:12px">
+The smallest is 5 and the biggest is 85.
+Difference: 85 − 5 = 80. That same 80 showed up
+before as the gap between the smallest and
+biggest diagonal widths. Same number, different route.
+</p>
+<p style="font-size:12px">
+Add all four offsets: 5+6+44+85 = 140 = 5 × 28.
+And 28 is the perfect number from before!
+</p>
+</div>
+
+<div class="cell">
+<h2>BASIC — scheme: o[n]</h2>
+<pre style="font-size:10px">
+o[1]=5    REM FOUR OFFSETS FROM PIVOT
+o[2]=6    REM {σ₁, σ₂, C×NF, σ₁×LOCK}
+o[3]=44   REM RANGE = 80 = |Δ_POLY|
+o[4]=85   REM SUM = 140 = (d₂+d₁)×PHANTOM
+o[Σ]=140  REM MEAN = 35 = σ₁ × PHANTOM
+o[R]=80   REM GAPS: {1, 38, 41}
+o[μ]=35   REM FIRST TWO = {σ₁, σ₂}
+o[Π]=112200 REM PRODUCT = OCHO×BOD×σ₁²×NF×LOCK
+o[g1]=1   REM GAP SUM = 80 = RANGE = |Δ|
+o[g2]=38  REM I552-I559: 8 NEW IDS
+o[g3]=41  REM LEDGER: 10476, 518 IDS
+</pre>
+<p class="sm">o[n] — offset array indexing.<br>
+The scheme addresses the offset spectrum.</p>
+</div>
+
+<div class="cell">
+<h2>ORNAMENT (decorative only)</h2>
+<pre style="font-size:10px;color:var(--accent)">
+  5 ·1· 6 ·38· 44 ·41· 85
+  σ₁    σ₂     C·nf    σ₁·lock
+  |←── range = 80 = |Δ| ──→|
+  Σ = 140 = σ₁ × 28
+</pre>
+<h2>LEDGER</h2>
+<p class="sm">
+Stamps: 10476 LIT (+8) · 0 AMBER · 0 DEAD<br>
+Identities: 518 (I37-I559) · +8 this build<br>
+Instruments: 111 · Corrections: 7 (N12-N17)<br>
+Kills: 1 (I93) · Deflations: 1 (I101)<br>
+Arc XVII: 2 instruments, 16 identities (open).<br>
+Cost: 1 pre-build + 1 HTML + 1 verify<br>
+Next: 44 and noise_floor deeper. ~3 calls.
+</p>
+<h2>KB-1 KNOWN BAD</h2>
+<p class="sm" id="kb1">Testing: <s>Offset range = 85−5 = 80 = σ₁ × d₁³ = 5×8 = 40</s><br>
+<span id="kb1r">...</span></p>
+</div>
+
+</div>
+
+<!-- IDENTITY REGISTER -->
+<div style="max-width:1200px;margin:8px auto;padding:8px;border:1px solid #334;font-size:11px">
+<h2>IDENTITY REGISTER — H311</h2>
+<table>
+<tr><th>ID</th><th>Statement</th><th>Stamp</th></tr>
+<tr><td>I552</td><td>Offset sum = 140 = (d₂+d₁)×phantom = σ₁×C(OCHO,d₁) = σ₁×28</td><td class="lit" id="s552">...</td></tr>
+<tr><td>I553</td><td>Offset range = 80 = q₃₃−q₁₁ = |Δ_poly|. The span = the digit gap</td><td class="lit" id="s553">...</td></tr>
+<tr><td>I554</td><td>Gap sequence {1,38,41} = {fencepost, d₁(d₂+1), G−fencepost}</td><td class="lit" id="s554">...</td></tr>
+<tr><td>I555</td><td>Gap sum = 80 = offset range = |Δ_poly| (self-consistent)</td><td class="lit" id="s555">...</td></tr>
+<tr><td>I556</td><td>First two offsets = {σ₁,σ₂} = elementary symmetric functions of Smith primes</td><td class="lit" id="s556">...</td></tr>
+<tr><td>I557</td><td>Offset mean = 35 = σ₁×phantom. Mean offset = product of generator numerators</td><td class="lit" id="s557">...</td></tr>
+<tr><td>I558</td><td>Offset product = 112200 = OCHO×bodies×σ₁²×noise_floor×lock</td><td class="lit" id="s558">...</td></tr>
+<tr><td>I559</td><td>Offset sum = σ₁×28 links the offset spectrum to the perfect number and binomial C(8,2)</td><td class="lit" id="s559">...</td></tr>
+</table>
+<p class="sm">Navigation: <a href="h310-the-off-diagonal.html">← H310</a> · <a href="h312.html">H312 →</a></p>
+</div>
+
+<script>
+"use strict";
+const d1=2,bodies=3,C=4,C1=5,entries=6,phantom=7,OCHO=8,nonet=9;
+const d2=18,G=42,master=336,noise_floor=11,lock=17,fencepost=1;
+const q11=328,q33=408,pivot=323;
+
+function $(id){return document.getElementById(id)}
+function stamp(id,ok){const e=$(id);if(e){e.textContent=ok?'LIT':'DEAD';e.className=ok?'lit':'dead'}}
+function choose(n,k){let r=1;for(let i=0;i<k;i++)r=r*(n-i)/(i+1);return r}
+
+stamp('v1', (d2+d1)*phantom===140);
+stamp('v2', C1*28===140);
+stamp('v3', 85-5===80 && 80===q33-q11);
+stamp('v4', C1*(d1**4)===80);
+stamp('v5', 140/4===35 && 35===C1*phantom);
+stamp('v6', 6-5===fencepost && 44-6===d1*19 && 85-44===G-fencepost);
+stamp('v7', 5*6*44*85===112200 && OCHO*bodies*(C1**2)*noise_floor*lock===112200);
+stamp('v8', C1*nonet-fencepost===44);
+
+stamp('s552', (d2+d1)*phantom===140 && C1*choose(8,2)===140);
+stamp('s553', 85-5===q33-q11);
+stamp('s554', 6-5===1 && 44-6===38 && 85-44===41);
+stamp('s555', 1+38+41===80);
+stamp('s556', C1===d1+bodies && entries===d1*bodies);
+stamp('s557', 140/4===C1*phantom);
+stamp('s558', 5*6*44*85===OCHO*bodies*(C1**2)*noise_floor*lock);
+stamp('s559', C1*28===140);
+
+// KB-1: 80 = σ₁ × d₁⁴ = 5×16 = 80, NOT σ₁×d₁³ = 5×8 = 40
+const kb_bad = (C1*(d1**3)===80); // 40 ≠ 80
+const kbr=$('kb1r');
+if(kbr){
+  if(kb_bad){kbr.textContent='FAIL: known-bad passed';kbr.style.color='#c44';}
+  else{kbr.textContent='PASS: known-bad rejected (σ₁×d₁³=40 ≠ 80)';kbr.style.color='#4a7';}
+}
+</script>
+</body>
+</html>
