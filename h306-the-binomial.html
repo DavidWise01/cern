@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H306 — The Binomial</title>
+<style>
+:root{--bg:#0a0a14;--fg:#d0d8e0;--accent:#6688bb;--water:#4466aa;--deep:#223355;--dim:#556;--grid-bg:#0d0d18;--pass:#4a7;--fail:#c44;--highlight:#aaccff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.6 'Courier New',monospace;padding:8px}
+.ocho{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;max-width:1200px;margin:0 auto}
+.cell{background:var(--grid-bg);border:1px solid var(--water);padding:8px;min-height:120px;overflow-x:auto}
+.focus{grid-column:1/-1;border-color:var(--water);background:#080810;text-align:center;padding:12px}
+h2{color:var(--accent);font-size:13px;margin-bottom:6px;border-bottom:1px solid #334;padding-bottom:3px}
+table{border-collapse:collapse;width:100%;font-size:11px;margin:4px 0}
+td,th{border:1px solid #334;padding:2px 5px;text-align:left}
+th{background:#111;color:var(--accent)}
+.lit{color:var(--pass);font-weight:bold}
+.dead{color:var(--fail)}
+pre{font-size:11px;line-height:1.4;white-space:pre;overflow-x:auto;color:var(--accent)}
+.sm{font-size:10px;color:var(--dim)}
+.hl{color:var(--highlight);font-weight:bold}
+</style>
+</head>
+<body>
+
+<div class="ocho">
+
+<!-- ============ TOP ROW ============ -->
+
+<div class="cell">
+<h2>56 = C(OCHO, bodies) = C(8,3)</h2>
+<table>
+<tr><th>Expression</th><th>Value</th><th>✓</th></tr>
+<tr><td>C(8,3) = 8!/(3!×5!)</td><td>56</td><td class="lit" id="v1">...</td></tr>
+<tr><td>phantom × OCHO</td><td>7 × 8 = 56</td><td class="lit" id="v2">...</td></tr>
+<tr><td>σ₂² + d₂ + d₁</td><td>36+18+2 = 56</td><td class="lit" id="v3">...</td></tr>
+<tr><td>C(8,5) = C(8,σ₁)</td><td>56</td><td class="lit" id="v4">...</td></tr>
+</table>
+<p class="sm">Pascal symmetry: C(8,3)=C(8,5)<br>
+because bodies + σ₁ = 3 + 5 = 8 = OCHO.</p>
+</div>
+
+<div class="cell">
+<h2>THE BINOMIAL LADDER</h2>
+<table>
+<tr><th>C(n,k)</th><th>n,k</th><th>Value</th><th>Rosetta</th></tr>
+<tr><td>C(C,d₁)</td><td>C(4,2)</td><td>6</td><td>entries = σ₂</td></tr>
+<tr><td>C(entries,d₁)</td><td>C(6,2)</td><td>15</td><td>triple inst</td></tr>
+<tr><td>C(nonet,d₁)</td><td>C(9,2)</td><td>36</td><td>entries² = σ₂²</td></tr>
+<tr><td>C(OCHO,bodies)</td><td>C(8,3)</td><td>56</td><td>ph × OCHO</td></tr>
+<tr><td>C(d₁σ₁,bodies)</td><td>C(10,3)</td><td>120</td><td>(C+1)! = 5!</td></tr>
+</table>
+<p class="sm">Each rung: Rosetta constants as both<br>
+the pool size and the selection size.</p>
+</div>
+
+<div class="cell">
+<h2>VERIFIED ARITHMETIC</h2>
+<table>
+<tr><th>Claim</th><th>Check</th><th>✓</th></tr>
+<tr><td>master=C(8,3)×σ₂</td><td>56×6=336</td><td class="lit" id="v5">...</td></tr>
+<tr><td>master=σ₂³+σ₂d₂+σ₂d₁</td><td>216+108+12</td><td class="lit" id="v6">...</td></tr>
+<tr><td>C(10,3)=120=5!</td><td>10×9×8/6</td><td class="lit" id="v7">...</td></tr>
+<tr><td>C(4,2)=entries</td><td>6</td><td class="lit" id="v8">...</td></tr>
+<tr><td>C(6,2)=15=bod×σ₁</td><td>15</td><td class="lit" id="v9">...</td></tr>
+<tr><td>C(9,2)=σ₂²=36</td><td>36</td><td class="lit" id="v10">...</td></tr>
+</table>
+</div>
+
+<!-- ============ FOCUS 1 ============ -->
+<div class="focus">
+<h2>H306 — THE BINOMIAL — ARC XVI</h2>
+<pre style="font-size:13px;text-align:left;display:inline-block">
+  THE MASTER EQUATION, BINOMIAL FORM:
+
+    master = C(OCHO, bodies) × σ₂
+           = C(8, 3) × 6
+           = 56 × 6
+           = 336
+
+  PASCAL SYMMETRY:
+
+    C(OCHO, bodies) = C(OCHO, σ₁)
+    C(  8  ,   3  ) = C(  8  ,  5 )
+                        └─ bodies + σ₁ = OCHO ─┘
+
+  THE THREE-TERM EXPANSION:
+
+    master = σ₂³  +  σ₂×d₂  +  σ₂×d₁
+           = 216  +   108   +    12
+             │        │          │
+           cube    entries×d₂  entries×d₁
+          (H305)
+</pre>
+</div>
+
+<!-- ============ OBJECT 1 ============ -->
+<div class="focus">
+<h2>THE BINOMIAL LADDER</h2>
+<pre style="text-align:left;display:inline-block;font-size:12px">
+  Rosetta constants as binomial coefficients:
+
+    C(C, d₁)        = C(4,2)  =   6 = entries = σ₂
+    C(entries, d₁)   = C(6,2)  =  15 = bodies × σ₁ (triple)
+    C(OCHO, bodies)  = C(8,3)  =  56 = phantom × OCHO
+    C(nonet, d₁)     = C(9,2)  =  36 = entries² = σ₂²
+    C(d₁σ₁, bodies)  = C(10,3) = 120 = (C+1)! = 5!
+
+  THE PATTERN IN THE LADDER:
+    k=d₁ rungs: n goes {C, entries, nonet} = {4, 6, 9}
+                gaps: {d₁, bodies} = the Smith primes themselves
+    k=bodies rungs: n goes {OCHO, d₁σ₁} = {8, 10}
+                gap: d₁
+
+  Row 8 of Pascal's triangle:
+    1  8  28  [56]  70  [56]  28  8  1
+                ↑              ↑
+            k=bodies        k=σ₁
+    The same value at BOTH Smith-prime positions.
+</pre>
+</div>
+
+<!-- ============ FOCUS 2 ============ -->
+<div class="focus">
+<h2>ASCII — THE BINOMIAL STRUCTURE</h2>
+<pre style="text-align:left;display:inline-block;font-size:11px">
+   σ₂² + d₂ + d₁ = phantom × OCHO = C(OCHO, bodies)
+   ════════════════════════════════════════════════
+              │
+      THREE readings of 56:
+              │
+   ALGEBRAIC: σ₂² + d₂ + d₁ = 36 + 18 + 2
+              │
+   PRODUCT:   phantom × OCHO = 7 × 8
+              │
+   BINOMIAL:  C(8, 3) = "8 choose 3"
+              │
+   ~~> × σ₂ ~~> master = 336
+              │
+   EXPANSION: master = σ₂(σ₂² + d₂ + d₁)
+                     = σ₂³ + σ₂d₂ + σ₂d₁
+                     = 216 + 108  + 12
+                       cube  bond   base
+</pre>
+</div>
+
+<!-- ============ BOTTOM ROW ============ -->
+
+<div class="cell">
+<h2>LIKE YOU ARE FIVE</h2>
+<p style="font-size:12px">
+You have 8 crayons and want to pick 3 of them.
+How many different groups of 3 can you make? <b>56</b>.
+</p>
+<p style="font-size:12px">
+That same 56 = 7 × 8 (the two special numbers from before).
+And 56 × 6 = 336, which is the magic number.
+</p>
+<p style="font-size:12px">
+Here's the cool part: picking 3 from 8 is the SAME as
+picking 5 from 8 (because whatever 3 you pick, the other 5
+are left). And 3 and 5 are our building blocks!
+</p>
+<p style="font-size:12px">
+The magic number = "ways to pick 3 from 8" × 6.
+</p>
+</div>
+
+<div class="cell">
+<h2>BASIC — scheme: C(n,k)</h2>
+<pre style="font-size:10px">
+C(1,1) REM 56 = C(OCHO,BODIES) = C(8,3)
+C(2,1) REM PASCAL SYMMETRY C(8,3)=C(8,5)
+C(3,1) REM BODIES + σ₁ = OCHO
+C(4,2) REM MASTER = C(8,3) × σ₂ = 56×6
+C(5,2) REM σ₂³ + σ₂×d₂ + σ₂×d₁ = 336
+C(6,3) REM LADDER: C(4,2)=6, C(6,2)=15
+C(7,3) REM C(9,2)=36, C(10,3)=120
+C(8,3) REM C(8,3) = 56 = THE BINOMIAL
+C(9,4) REM I512-I519: 8 NEW IDENTITIES
+C(10,5) REM LEDGER: 10436, 478 IDS
+</pre>
+<p class="sm">C(n,k) — lines numbered by binomial<br>
+coefficients. C(8,3)=56 at line 8.</p>
+</div>
+
+<div class="cell">
+<h2>ORNAMENT (decorative only)</h2>
+<pre style="font-size:10px;color:var(--accent)">
+  Row 8 of Pascal:
+  1 8 28 [56] 70 [56] 28 8 1
+         bod→↑      ↑←σ₁
+           mirror
+</pre>
+<h2>LEDGER</h2>
+<p class="sm">
+Stamps: 10436 LIT (+8) · 0 AMBER · 0 DEAD<br>
+Identities: 478 (I37-I519) · +8 this build<br>
+Instruments: 106 · Corrections: 7 (N12-N17)<br>
+Kills: 1 (I93) · Deflations: 1 (I101)<br>
+Arc XVI: 2 instruments, 16 identities (open).<br>
+Cost: 1 pre-build + 1 HTML + 1 verify<br>
+Next: the three-term expansion 216+108+12. ~3 calls.
+</p>
+<h2>KB-1 KNOWN BAD</h2>
+<p class="sm" id="kb1">Testing: <s>C(7,3) = 56 = C(phantom, bodies)</s><br>
+<span id="kb1r">...</span></p>
+</div>
+
+</div>
+
+<!-- IDENTITY REGISTER -->
+<div style="max-width:1200px;margin:8px auto;padding:8px;border:1px solid #334;font-size:11px">
+<h2>IDENTITY REGISTER — H306</h2>
+<table>
+<tr><th>ID</th><th>Statement</th><th>Stamp</th></tr>
+<tr><td>I512</td><td>56 = C(OCHO, bodies) = C(8,3) — the binomial coefficient</td><td class="lit" id="s512">...</td></tr>
+<tr><td>I513</td><td>C(OCHO, bodies) = C(OCHO, σ₁) by Pascal symmetry (bodies+σ₁=OCHO)</td><td class="lit" id="s513">...</td></tr>
+<tr><td>I514</td><td>master = C(OCHO, bodies) × σ₂ = 56 × 6 = 336</td><td class="lit" id="s514">...</td></tr>
+<tr><td>I515</td><td>master = σ₂³ + σ₂×d₂ + σ₂×d₁ = 216 + 108 + 12 (three-term expansion)</td><td class="lit" id="s515">...</td></tr>
+<tr><td>I516</td><td>C(d₁×σ₁, bodies) = C(10,3) = 120 = (C+1)! — the triple as a binomial</td><td class="lit" id="s516">...</td></tr>
+<tr><td>I517</td><td>C(nonet, d₁) = C(9,2) = 36 = entries² = σ₂²</td><td class="lit" id="s517">...</td></tr>
+<tr><td>I518</td><td>C(entries, d₁) = C(6,2) = 15 = bodies×σ₁ = triple instrument count</td><td class="lit" id="s518">...</td></tr>
+<tr><td>I519</td><td>C(C, d₁) = C(4,2) = 6 = entries = σ₂ — base rung of the ladder</td><td class="lit" id="s519">...</td></tr>
+</table>
+<p class="sm">Navigation: <a href="h305-the-cube.html">← H305</a> · <a href="h307.html">H307 →</a></p>
+</div>
+
+<script>
+"use strict";
+const d1=2,bodies=3,C=4,C1=5,entries=6,phantom=7,OCHO=8,nonet=9;
+const d2=18,G=42,master=336;
+
+function $(id){return document.getElementById(id)}
+function stamp(id,ok){const e=$(id);if(e){e.textContent=ok?'LIT':'DEAD';e.className=ok?'lit':'dead'}}
+function choose(n,k){let r=1;for(let i=0;i<k;i++)r=r*(n-i)/(i+1);return r}
+
+stamp('v1', choose(8,3)===56);
+stamp('v2', phantom*OCHO===56);
+stamp('v3', entries**2+d2+d1===56);
+stamp('v4', choose(8,5)===56);
+stamp('v5', choose(8,3)*entries===master);
+stamp('v6', entries**3+entries*d2+entries*d1===master);
+stamp('v7', choose(10,3)===120);
+stamp('v8', choose(4,2)===entries);
+stamp('v9', choose(6,2)===15 && 15===bodies*C1);
+stamp('v10', choose(9,2)===36 && 36===entries**2);
+
+stamp('s512', choose(OCHO,bodies)===56);
+stamp('s513', choose(OCHO,bodies)===choose(OCHO,C1));
+stamp('s514', choose(OCHO,bodies)*entries===master);
+stamp('s515', entries**3+entries*d2+entries*d1===master);
+stamp('s516', choose(d1*C1,bodies)===120);
+stamp('s517', choose(nonet,d1)===entries**2);
+stamp('s518', choose(entries,d1)===bodies*C1);
+stamp('s519', choose(C,d1)===entries);
+
+// KB-1: C(7,3) = 35, NOT 56
+const kb_bad = (choose(7,3)===56); // 35 ≠ 56
+const kbr=$('kb1r');
+if(kbr){
+  if(kb_bad){kbr.textContent='FAIL: known-bad passed';kbr.style.color='#c44';}
+  else{kbr.textContent='PASS: known-bad rejected (C(7,3)=35 ≠ 56)';kbr.style.color='#4a7';}
+}
+</script>
+</body>
+</html>
