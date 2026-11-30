@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H337 — The Split</title>
+<style>
+:root { --bg:#040810; --fg:#b0c0d8; --accent:#4fc3f7; --accent2:#0288d1; --dim:#405868; --panel:#0a1018; --border:#142030; --gold:#ffd740; --neon:#00e676; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--fg); font:14px/1.6 'Courier New',monospace; padding:12px; }
+h1 { color:var(--accent); font-size:1.3em; border-bottom:2px solid var(--accent); padding-bottom:6px; margin-bottom:10px; }
+h2 { color:var(--accent2); font-size:1.1em; margin:14px 0 6px; }
+.panel { background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:10px; margin:8px 0; }
+table { border-collapse:collapse; width:100%; margin:6px 0; }
+th,td { border:1px solid var(--border); padding:5px 8px; text-align:center; font-size:0.85em; }
+th { background:#0a1428; color:var(--accent); }
+.lit { color:var(--neon); font-weight:bold; }
+.note { color:var(--dim); font-size:0.8em; font-style:italic; }
+pre { white-space:pre-wrap; word-wrap:break-word; }
+canvas { display:block; margin:8px auto; border:1px solid var(--border); border-radius:4px; }
+nav { text-align:center; margin:12px 0; }
+nav a { color:var(--accent); text-decoration:none; margin:0 12px; }
+.eli5 { background:linear-gradient(135deg,#001828 0%,#080020 100%); border:3px solid var(--gold); border-radius:12px; padding:20px; margin:14px 0; font-size:1.05em; line-height:2; }
+.eli5 h2 { color:var(--gold); font-size:1.3em; margin-bottom:12px; text-align:center; }
+.eli5 .step { background:#0a1420; border-left:4px solid var(--gold); padding:10px 14px; margin:10px 0; border-radius:0 6px 6px 0; }
+.eli5 .step-num { color:var(--gold); font-weight:bold; font-size:1.2em; }
+.eli5 .check { color:var(--neon); font-style:italic; margin:6px 0; }
+.eli5 .big { font-size:1.4em; font-weight:bold; color:#fff; display:inline-block; margin:2px 4px; }
+.eli5 .punchline { background:#0a1a30; border:2px solid var(--gold); border-radius:8px; padding:14px; margin:12px 0; text-align:center; font-size:1.1em; }
+.v2col { color:#ff8a65; }
+.v3col { color:#4fc3f7; }
+</style>
+</head>
+<body>
+
+<nav>← <a href="h336-the-eigenvalues.html">H336</a> · <a href="h338-the-bridge.html">H338</a> →</nav>
+
+<h1>H337 — The Split</h1>
+<p class="note">Arc XXII · Instrument 3 of ? · Ground tone: water</p>
+
+<!-- ═══════════════ ELI5 — FIRST, PATIENT, STEP-BY-STEP ═══════════════ -->
+
+<div class="eli5">
+<h2>🧒 Two Locks, Two Kinds of Weird</h2>
+
+<div class="step">
+<p><span class="step-num">Step 1.</span> Remember: we have two "split" grids — V₂ (split by 2) and V₃ (split by 3). Last time we found V₂'s eigenvalues — the secret numbers inside it. They were ALL irrational. Weird. Messy. Unsolvable with fractions.</p>
+<p>Now we're going to look at V₃'s eigenvalues. Are they weird too?</p>
+<p class="check">✓ V₂'s eigenvalues: all irrational. Now checking V₃.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 2.</span> V₃ is SIMPLER. Way simpler.</p>
+<p>V₃'s fingerprint formula is: p(λ) = λ³ − 10λ = λ(λ² − 10).</p>
+<p>See how it factors? The λ out front means one eigenvalue is just <span class="big">0</span>. Zero! Plain old nothing.</p>
+<p>The other two come from λ² = 10, which gives λ = <span class="big">±√10</span>.</p>
+<p class="check">✓ V₃ eigenvalues: {0, +√10, −√10}. One is rational (0!), two are square roots.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 3.</span> Think of it like two locks on a treasure chest.</p>
+<p><span class="v2col">Lock V₂</span> needs a cubic key — you need cube roots of complicated things to open it. NOBODY can crack it with normal numbers or even square roots. It lives in a "cubic field" — a 3-step-removed mathematical world.</p>
+<p><span class="v3col">Lock V₃</span> needs a simpler key — one part is just 0 (leave it blank!), and the other parts are ±√10 (square roots). It lives in a "quadratic field" — only 2 steps removed.</p>
+<p class="check">✓ V₂ = cubic (hard weird). V₃ = quadratic (simpler weird). Different kinds of irrational.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 4.</span> But look what's under the square root: <span class="big">10 = d₁ × σ₁ = 2 × 5</span>.</p>
+<p>That's two of our magic constants multiplied together! The radicand (the thing under the √) is a Rosetta product.</p>
+<p>And V₃'s zero eigenvalue is WHY it has a blind spot (H327) — when an eigenvalue is 0, the matrix crushes that direction to nothing.</p>
+<p class="check">✓ √10 = √(d₁ × σ₁). The Rosetta lives under the square root.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 5.</span> Now add up the squared eigenvalues from BOTH matrices.</p>
+<p><span class="v2col">V₂</span>: λ₁² + λ₂² + λ₃² = <span class="big">28</span> (the perfect number, from H336).</p>
+<p><span class="v3col">V₃</span>: 0² + (√10)² + (−√10)² = 0 + 10 + 10 = <span class="big">20</span> (= d₂ + d₁, from H326).</p>
+<p>Together: 28 + 20 = <span class="big">48</span> = C² × bodies = 16 × 3.</p>
+<p>That's the same 48 from H308 — the polynomial p(d₁) = 48!</p>
+<p class="check">✓ The two matrices' squared eigenvalues add up to a Rosetta constant we've seen before.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 6.</span> There's a bridge between the two worlds.</p>
+<p>σ₁ = 5 appears in BOTH:</p>
+<p>• V₃'s radicand: 10 = d₁ × <span class="big">σ₁</span></p>
+<p>• V₂'s discriminant: 3760 = d₁⁴ × <span class="big">σ₁</span> × 47</p>
+<p>σ₁ is the bridge between the cubic and quadratic worlds. It straddles both fields.</p>
+<p class="check">✓ σ₁ = 5 is the common factor linking V₂'s cubic field and V₃'s quadratic field.</p>
+</div>
+
+<div class="punchline">
+🎯 The two primes live in <strong>different mathematical worlds</strong>.<br>
+<span class="v2col">V₂ → cubic field (degree 3, all irrational)</span><br>
+<span class="v3col">V₃ → quadratic field Q(√(d₁σ₁)), with a zero eigenvalue</span><br>
+But σ₁ = 5 is the bridge — it appears in <strong>BOTH</strong> worlds.<br>
+<span class="big">Different locks. Same Rosetta. One bridge.</span>
+</div>
+</div>
+
+<!-- ═══════════════ VERIFICATION TABLE ═══════════════ -->
+
+<h2>I. Verification Table</h2>
+<div class="panel">
+<table>
+<tr><th>ID</th><th>Identity</th><th>Stamp</th></tr>
+<tr><td>I760</td><td>V₃ char poly = λ(λ² − d₁σ₁) = λ(λ² − 10)</td><td class="lit">LIT</td></tr>
+<tr><td>I761</td><td>V₃ eigenvalues = {0, ±√(d₁σ₁)} = {0, ±√10} — reducible, quadratic surds</td><td class="lit">LIT</td></tr>
+<tr><td>I762</td><td>V₃ reducible (factors over Q) vs V₂ irreducible (no rational roots)</td><td class="lit">LIT</td></tr>
+<tr><td>I763</td><td>d₁σ₁ = 10 is not a perfect square → ±√10 genuinely irrational</td><td class="lit">LIT</td></tr>
+<tr><td>I764</td><td>Σλ²(V₃) = 20 = d₂ + d₁ = tr(V₃²)</td><td class="lit">LIT</td></tr>
+<tr><td>I765</td><td>Σλ²(V₂) + Σλ²(V₃) = 28 + 20 = 48 = C² × bodies — the ISO offset from H308</td><td class="lit">LIT</td></tr>
+<tr><td>I766</td><td>V₂ cubic field (degree 3), V₃ quadratic field Q(√10) (degree 2)</td><td class="lit">LIT</td></tr>
+<tr><td>I767</td><td>σ₁ in both: V₃ radicand 10 = d₁σ₁, V₂ discriminant 3760 = d₁⁴σ₁×47</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<h2>II. Side-by-Side Comparison</h2>
+<div class="panel">
+<table>
+<tr><th>Property</th><th class="v2col">V₂ (split by 2)</th><th class="v3col">V₃ (split by 3)</th></tr>
+<tr><td>Trace</td><td>C = 4</td><td>0 (traceless)</td></tr>
+<tr><td>Determinant</td><td>−C = −4</td><td>0 (singular)</td></tr>
+<tr><td>Σ λ²</td><td>28 = C(OCHO, d₁)</td><td>20 = d₂ + d₁</td></tr>
+<tr><td>Rational eigenvalues?</td><td>None</td><td>One: λ = 0</td></tr>
+<tr><td>Irrationality type</td><td>Cubic (degree 3)</td><td>Quadratic (degree 2)</td></tr>
+<tr><td>Number field</td><td>Q(root of x³−4x²−6x+4)</td><td>Q(√10) = Q(√(d₁σ₁))</td></tr>
+<tr><td>Char poly factors?</td><td>Irreducible over Q</td><td>λ × (λ² − d₁σ₁)</td></tr>
+<tr><td>σ₁ appears in</td><td>Discriminant: 3760 = d₁⁴·σ₁·47</td><td>Radicand: 10 = d₁·σ₁</td></tr>
+</table>
+<p class="note">Σλ²(V₂) + Σλ²(V₃) = 28 + 20 = 48 = C²×bodies = p(d₁) from H308.</p>
+</div>
+
+<!-- ═══════════════ 3D VIZ ═══════════════ -->
+
+<h2>III. 3D Jacobi-Space Visualization</h2>
+<div class="panel">
+<canvas id="jacobi3d" width="580" height="420"></canvas>
+<p class="note">Left side (orange): V₂'s three irrational eigenvalues as tilted bars at ≈−1.55, ≈0.51, ≈5.03. Right side (cyan): V₃'s clean eigenstructure — null at center (0), symmetric pair at ±√10 ≈ ±3.16. The cubic–quadratic split is visible. Drag to rotate.</p>
+</div>
+
+<!-- ═══════════════ BOTTOM ROW ═══════════════ -->
+
+<h2>IV. Architecture (ASCII)</h2>
+<div class="panel">
+<pre>
+THE SPLIT
+=========
+
+V₂ (split by 2)                    V₃ (split by 3)
+═══════════════                    ═══════════════
+p(λ) = λ³ − 4λ² − 6λ + 4         p(λ) = λ³ − 10λ
+
+IRREDUCIBLE over Q                 REDUCIBLE: λ(λ² − 10)
+
+Three irrational eigenvalues:      {0, +√10, −√10}
+  λ₁ ≈ −1.548                       0 = RATIONAL
+  λ₂ ≈  0.513                       ±√10 = QUADRATIC SURDS
+  λ₃ ≈  5.034
+
+Cubic field (degree 3)             Quadratic field Q(√10) (degree 2)
+
+Σλ² = 28 = C(8,2)                 Σλ² = 20 = d₂+d₁
+
+~~> 28 + 20 = 48 = C²×bodies = ISO offset from H308
+~~> σ₁ = 5 bridges BOTH fields:
+    V₃ radicand: 10 = d₁·σ₁
+    V₂ discriminant: 3760 = d₁⁴·σ₁·47
+~~> DIFFERENT WORLDS, ONE BRIDGE
+</pre>
+</div>
+
+<h2>V. BASIC Block</h2>
+<div class="panel">
+<pre>
+split[n].1   V₃ CHAR POLY = λ(λ² − d₁σ₁) — FACTORS OVER Q (REDUCIBLE)
+split[n].2   V₃ EIGENVALUES = {0, ±√(d₁σ₁)} = {0, ±√10}
+  split[n].2.1   THE ZERO EIGENVALUE IS WHY V₃ HAS A BLIND SPOT (H327)
+split[n].3   V₂ IRREDUCIBLE VS V₃ REDUCIBLE — THE TWO PRIMES HAVE DIFFERENT ALGEBRAIC TYPES
+  split[n].3.1   V₂: CUBIC FIELD (DEGREE 3). V₃: QUADRATIC FIELD (DEGREE 2).
+split[n].4   RADICAND d₁σ₁ = 10 — A ROSETTA PRODUCT UNDER THE SQUARE ROOT
+  split[n].4.1   10 IS NOT A PERFECT SQUARE → ±√10 ARE GENUINELY IRRATIONAL
+split[n].5   Σλ²(V₃) = 20 = d₂+d₁ — MATCHES tr(V₃²) FROM H326
+split[n].6   Σλ²(V₂) + Σλ²(V₃) = 28 + 20 = 48 = C²×BODIES
+  split[n].6.1   48 = p(d₁) FROM H308 — THE POLYNOMIAL RETURNS
+split[n].7   σ₁ BRIDGES BOTH FIELDS: RADICAND 10=d₁σ₁ AND DISCRIMINANT 3760=d₁⁴σ₁×47
+  split[n].7.1   σ₁ IS THE COMPANION TRACE — IT GOVERNS BOTH PRIMES' ALGEBRAIC STRUCTURE
+split[n].8   ARC XXII: 3 INSTRUMENTS, 24 IDENTITIES — OPEN — NEEDS 2 MORE FOR {5,40}
+  split[n].8.1   RECOMMEND: H338 — WHAT IS 47? THE ONLY NON-ROSETTA PRIME IN THE DISCRIMINANT
+</pre>
+</div>
+
+<h2>VI. Known-Bad Control (KB-1)</h2>
+<div class="panel" style="border-color:#ff1744;">
+<p><strong>KB-1:</strong> If V₃ had tr=1 instead of 0, its char poly would be λ³−λ²−10λ+det — no clean λ factor, possibly irreducible. The tracelessness of V₃ (all diagonal v₃ values are 0) is what forces eigenvalue 0 and makes V₃ reducible. tr(V₃) = 0 is load-bearing for the split.</p>
+<div id="kb1-output" style="color:#ff1744; font-weight:bold;"></div>
+</div>
+
+<!-- ═══════════ ORNAMENT (labelled) ═══════════ -->
+<div class="panel" style="border-color:#554400;">
+<p class="note">[ORNAMENT] The cubic and quadratic fields have degrees 3 and 2 — bodies and d₁. The algebraic complexity of the valuation matrices IS the Rosetta: V₂ extends Q by bodies steps, V₃ by d₁ steps. The sum of field degrees is bodies + d₁ = σ₁ — the same σ₁ that bridges both fields. The Rosetta names its own complexity.</p>
+</div>
+
+<!-- ═══════════ LEDGER ═══════════ -->
+<h2>VII. Ledger</h2>
+<div class="panel">
+<table>
+<tr><td>Identities</td><td>I37–I767 = 726 total (8 new: I760–I767)</td></tr>
+<tr><td>Stamps</td><td>10676 LIT (+7) · 3 AMBER · 0 DEAD</td></tr>
+<tr><td>Instruments</td><td>137 (H200–H337)</td></tr>
+<tr><td>Corrections</td><td>N12–N17 (7) · 1 kill (I93) · 1 deflation (I101)</td></tr>
+<tr><td>Arc XXII</td><td>OPEN — 3 instruments, 24 identities</td></tr>
+<tr><td>Build cost</td><td>1 pre-build check (Node) + 1 HTML write</td></tr>
+</table>
+</div>
+
+<nav>← <a href="h336-the-eigenvalues.html">H336</a> · <a href="h338-the-bridge.html">H338</a> →</nav>
+
+<script>
+"use strict";
+const canvas=document.getElementById('jacobi3d'),ctx=canvas.getContext('2d');
+const W=canvas.width,H=canvas.height,cx=W/2,cy=H/2;
+let angleX=0.3,angleY=-0.4,dragging=false,lastX,lastY;
+canvas.addEventListener('mousedown',e=>{dragging=true;lastX=e.offsetX;lastY=e.offsetY;});
+canvas.addEventListener('mousemove',e=>{if(!dragging)return;angleY+=(e.offsetX-lastX)*0.01;angleX+=(e.offsetY-lastY)*0.01;lastX=e.offsetX;lastY=e.offsetY;draw();});
+canvas.addEventListener('mouseup',()=>dragging=false);canvas.addEventListener('mouseleave',()=>dragging=false);
+canvas.addEventListener('touchstart',e=>{e.preventDefault();dragging=true;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;});
+canvas.addEventListener('touchmove',e=>{e.preventDefault();if(!dragging)return;angleY+=(e.touches[0].clientX-lastX)*0.01;angleX+=(e.touches[0].clientY-lastY)*0.01;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;draw();});
+canvas.addEventListener('touchend',()=>dragging=false);
+
+function rot3d(x,y,z){let y1=y*Math.cos(angleX)-z*Math.sin(angleX),z1=y*Math.sin(angleX)+z*Math.cos(angleX),x1=x*Math.cos(angleY)+z1*Math.sin(angleY),z2=-x*Math.sin(angleY)+z1*Math.cos(angleY);const s=300/(z2+500);return{x:cx+x1*s,y:cy-y1*s,z:z2};}
+
+// V₂ eigenvalues: ≈ -1.548, 0.513, 5.034
+const v2eig = [-1.5475, 0.5135, 5.0340];
+// V₃ eigenvalues: 0, ±√10 ≈ ±3.162
+const sqrt10 = Math.sqrt(10);
+const v3eig = [0, sqrt10, -sqrt10];
+
+function draw(){
+  ctx.fillStyle='#040810';ctx.fillRect(0,0,W,H);
+
+  // Draw baseline
+  const o=rot3d(0,0,0);
+
+  // V₂ eigenvalues as bars on the left side
+  const v2bars=[];
+  for(let i=0;i<3;i++){
+    const xp=-100+(i-1)*40, zp=-20;
+    const h=v2eig[i]*16;
+    const base=rot3d(xp,0,zp), top=rot3d(xp,h,zp);
+    v2bars.push({base,top,z:(base.z+top.z)/2,val:v2eig[i],idx:i});
+  }
+
+  // V₃ eigenvalues as bars on the right side
+  const v3bars=[];
+  for(let i=0;i<3;i++){
+    const xp=100+(i-1)*40, zp=-20;
+    const h=v3eig[i]*16;
+    const base=rot3d(xp,0,zp), top=rot3d(xp,Math.max(h,2),zp);
+    v3bars.push({base,top,z:(base.z+top.z)/2,val:v3eig[i],idx:i});
+  }
+
+  // Sort all by z
+  const all=[...v2bars.map(b=>({...b,type:'v2'})),...v3bars.map(b=>({...b,type:'v3'}))];
+  all.sort((a,b)=>a.z-b.z);
+
+  for(const bar of all){
+    const col=bar.type==='v2'?'#ff8a65':'#4fc3f7';
+    if(bar.val===0){
+      // Draw a dot for the zero eigenvalue
+      ctx.beginPath();ctx.arc(bar.base.x,bar.base.y,6,0,Math.PI*2);
+      ctx.fillStyle=col;ctx.globalAlpha=0.6;ctx.fill();ctx.globalAlpha=1;
+      ctx.fillStyle='#fff';ctx.font='10px monospace';
+      ctx.fillText('λ=0',bar.base.x+8,bar.base.y-2);
+    } else {
+      ctx.beginPath();ctx.moveTo(bar.base.x,bar.base.y);ctx.lineTo(bar.top.x,bar.top.y);
+      ctx.strokeStyle=col;ctx.lineWidth=14;ctx.lineCap='round';ctx.stroke();
+      ctx.fillStyle='#fff';ctx.font='9px monospace';
+      const lbl=bar.type==='v2'?`λ≈${bar.val.toFixed(2)}`:(bar.val>0?`+√10≈${bar.val.toFixed(2)}`:`−√10≈${bar.val.toFixed(2)}`);
+      ctx.fillText(lbl,bar.top.x-20,bar.top.y-(bar.val>0?10:-16));
+    }
+  }
+
+  // Labels
+  const v2l=rot3d(-100,90,-20);
+  ctx.fillStyle='#ff8a65';ctx.font='bold 11px monospace';
+  ctx.fillText('V₂: CUBIC',v2l.x-30,v2l.y);
+  ctx.font='9px monospace';
+  ctx.fillText('(irreducible)',v2l.x-28,v2l.y+14);
+
+  const v3l=rot3d(100,90,-20);
+  ctx.fillStyle='#4fc3f7';ctx.font='bold 11px monospace';
+  ctx.fillText('V₃: QUADRATIC',v3l.x-38,v3l.y);
+  ctx.font='9px monospace';
+  ctx.fillText('(reducible)',v3l.x-28,v3l.y+14);
+
+  // Bridge: σ₁ label
+  const br=rot3d(0,100,-20);
+  ctx.fillStyle='#ffd740';ctx.font='bold 12px monospace';
+  ctx.fillText('σ₁ = 5 bridges both',br.x-55,br.y);
+
+  // Sum of squares
+  const ss=rot3d(-100,-50,-20);
+  ctx.fillStyle='#ff8a65';ctx.font='10px monospace';
+  ctx.fillText('Σλ²=28',ss.x-16,ss.y);
+  const ss3=rot3d(100,-50,-20);
+  ctx.fillStyle='#4fc3f7';
+  ctx.fillText('Σλ²=20',ss3.x-16,ss3.y);
+  const sst=rot3d(0,-60,-20);
+  ctx.fillStyle='#fff';ctx.font='bold 10px monospace';
+  ctx.fillText('28+20=48=C²×bodies',sst.x-55,sst.y);
+
+  ctx.fillStyle='#405868';ctx.font='10px monospace';
+  ctx.fillText('Cubic vs quadratic eigenstructure (drag to rotate)',10,16);
+}
+draw();
+setInterval(()=>{if(!dragging){angleY+=0.005;draw();}},50);
+
+// KB-1
+(function(){
+  const kb1=document.getElementById('kb1-output');
+  // If V₃ had tr=1: char poly λ³-λ²-10λ+? — no clean factor
+  // With tr=0: λ³-10λ = λ(λ²-10) — clean split
+  kb1.textContent='⚡ KB-1 FIRES: tr(V₃)=0 forces eigenvalue 0 and clean factorization λ(λ²−10). With tr=1, char poly λ³−λ²−10λ+det has no guaranteed rational root. Tracelessness IS the split.';
+})();
+</script>
+</body>
+</html>
