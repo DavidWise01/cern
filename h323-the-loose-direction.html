@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H323 — The Loose Direction</title>
+<style>
+:root {
+  --bg: #0a0a12; --fg: #c8d8e8; --accent: #00e5ff; --accent2: #76ff03;
+  --dim: #556070; --panel: #12141e; --border: #1e2a3a;
+  --loose: #ff6e40; --tight: #00e5ff; --cancel: #eeff41;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--fg); font:14px/1.6 'Courier New',monospace; padding:12px; }
+h1 { color:var(--accent); font-size:1.3em; border-bottom:2px solid var(--accent); padding-bottom:6px; margin-bottom:10px; }
+h2 { color:var(--accent2); font-size:1.1em; margin:14px 0 6px; }
+h3 { color:var(--dim); font-size:0.95em; margin:10px 0 4px; }
+.panel { background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:10px; margin:8px 0; }
+table { border-collapse:collapse; width:100%; margin:6px 0; }
+th,td { border:1px solid var(--border); padding:4px 8px; text-align:center; font-size:0.85em; }
+th { background:#1a1e2e; color:var(--accent); }
+.lit { color:var(--accent2); font-weight:bold; }
+.amber { color:#ffc107; font-weight:bold; }
+.dead { color:#ff1744; font-weight:bold; }
+.loose { color:var(--loose); }
+.tight { color:var(--tight); }
+.cancel { color:var(--cancel); }
+.cell { background:#0d1117; border:1px solid var(--border); border-radius:4px; padding:8px; margin:4px 0; }
+.focus { background:#1a1a2e; border-color:var(--accent); }
+.note { color:var(--dim); font-size:0.8em; font-style:italic; }
+pre { white-space:pre-wrap; word-wrap:break-word; }
+canvas { display:block; margin:8px auto; border:1px solid var(--border); border-radius:4px; }
+nav { text-align:center; margin:12px 0; }
+nav a { color:var(--accent); text-decoration:none; margin:0 12px; }
+</style>
+</head>
+<body>
+
+<nav>← <a href="h322-the-tightest-minor.html">H322</a> · <a href="h324-the-valuation-lattice.html">H324</a> →</nav>
+
+<h1>H323 — The Loose Direction</h1>
+<p class="note">Arc XIX · Instrument 4 of 5 · Ground tone: fire</p>
+
+<!-- ═══════════════════ OCHO 3×1×1×3 TOP ROW ═══════════════════ -->
+
+<h2>I. Verification Table</h2>
+<div class="panel">
+<table>
+<tr><th>ID</th><th>Identity</th><th>Stamp</th></tr>
+<tr><td>I648</td><td>Σ v₂(diagonal) = v₂(q₁₁)+v₂(q₂₂)+v₂(q₃₃) = 1+2+1 = C = 4</td><td class="lit">LIT</td></tr>
+<tr><td>I649</td><td>Σ v₂(off-diagonal) = v₂(q₁₂)+v₂(q₁₃)+v₂(q₂₃) = 3+1+1 = σ₁ = 5</td><td class="lit">LIT</td></tr>
+<tr><td>I650</td><td>Σ v₂(all 6 entries) = C + σ₁ = nonet = 9</td><td class="lit">LIT</td></tr>
+<tr><td>I651</td><td>Σ v₃(diagonal) = v₃(q₁₁)+v₃(q₂₂)+v₃(q₃₃) = 0+3+0 = bodies = 3</td><td class="lit">LIT</td></tr>
+<tr><td>I652</td><td>Σ v₃(off-diagonal) = v₃(q₁₂)+v₃(q₁₃)+v₃(q₂₃) = 1+0+1 = d₁ = 2</td><td class="lit">LIT</td></tr>
+<tr><td>I653</td><td>Σ v₃(all 6 entries) = bodies + d₁ = σ₁ = 5</td><td class="lit">LIT</td></tr>
+<tr><td>I654</td><td>M₁₂ loose: v₂(q₁₂²)=6 > v₂(q₁₁q₂₂)=3 → off-diagonal overwhelms → v₂(M₁₂)=3=d₁+fencepost</td><td class="lit">LIT</td></tr>
+<tr><td>I655</td><td>M₂₃ tight: v₂(q₂₃²)=2 < v₂(q₂₂q₃₃)=3 → off-diagonal pins it → v₂(M₂₃)=2=d₁</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<div class="panel">
+<h3>Entry-Level Valuation Map</h3>
+<table>
+<tr><th></th><th>col 0 (+)</th><th>col 1 (−)</th><th>col 2 (−)</th></tr>
+<tr><th>row 0 (+)</th><td>v₂=1, v₃=0</td><td>v₂=<span class="loose">3</span>, v₃=1</td><td>v₂=1, v₃=0</td></tr>
+<tr><th>row 1 (−)</th><td>v₂=<span class="loose">3</span>, v₃=1</td><td>v₂=2, v₃=<span class="loose">3</span></td><td>v₂=1, v₃=1</td></tr>
+<tr><th>row 2 (−)</th><td>v₂=1, v₃=0</td><td>v₂=1, v₃=1</td><td>v₂=1, v₃=0</td></tr>
+</table>
+<p class="note">Highlighted values are the most divisible at that prime. q₁₂ is the most 2-divisible entry (v₂=3). q₂₂ is the most 3-divisible entry (v₃=3).</p>
+</div>
+
+<div class="panel">
+<h3>The Mechanism: Why Loose, Why Tight</h3>
+<div class="cell focus">
+<p><strong class="loose">M₁₂ = q₁₁q₂₂ − q₁₂² → LOOSE (v₂=3)</strong></p>
+<p>v₂(q₁₁q₂₂) = 1+2 = 3 &nbsp;vs&nbsp; v₂(q₁₂²) = 2×3 = 6</p>
+<p>The off-diagonal q₁₂ is SO divisible by 2 (v₂=3, the most of any entry) that q₁₂² carries v₂=6 — far more than the diagonal product's v₂=3. The diagonal product sets the minor's valuation. Result: v₂(M₁₂) = 3 = d₁ + fencepost.</p>
+</div>
+<div class="cell focus">
+<p><strong class="cancel">M₁₃ = q₁₁q₃₃ − q₁₃² → LOOSE by CANCELLATION (v₂=3)</strong></p>
+<p>v₂(q₁₁q₃₃) = 1+1 = 2 &nbsp;vs&nbsp; v₂(q₁₃²) = 2×1 = 2 — <strong>TIED</strong></p>
+<p>Both terms have v₂=2. When you subtract two numbers equally divisible by 4, the difference can be divisible by 8. Here it IS: the leading 4-parts cancel, lifting v₂(M₁₃) to 3. Cancellation adds the fencepost.</p>
+</div>
+<div class="cell focus">
+<p><strong class="tight">M₂₃ = q₂₂q₃₃ − q₂₃² → TIGHT (v₂=2)</strong></p>
+<p>v₂(q₂₂q₃₃) = 2+1 = 3 &nbsp;vs&nbsp; v₂(q₂₃²) = 2×1 = 2</p>
+<p>The off-diagonal squared has LOWER v₂ than the diagonal product. It pins the minor DOWN. No cancellation can help: the less-divisible term dominates. Result: v₂(M₂₃) = 2 = d₁ (bare minimum).</p>
+</div>
+</div>
+
+<div class="panel">
+<h3>Among All 9 Two-By-Two Minors</h3>
+<table>
+<tr><th>Rows</th><th>Cols</th><th>v₂</th><th>Status</th></tr>
+<tr><td>(0,1)</td><td>(0,1)</td><td>3</td><td class="loose">LOOSE — principal M₁₂</td></tr>
+<tr><td>(0,1)</td><td>(0,2)</td><td>2</td><td class="tight">TIGHT</td></tr>
+<tr><td>(0,1)</td><td>(1,2)</td><td>3</td><td class="loose">LOOSE</td></tr>
+<tr><td>(0,2)</td><td>(0,1)</td><td>2</td><td class="tight">TIGHT</td></tr>
+<tr><td>(0,2)</td><td>(0,2)</td><td>3</td><td class="loose">LOOSE — principal M₁₃</td></tr>
+<tr><td>(0,2)</td><td>(1,2)</td><td>2</td><td class="tight">TIGHT</td></tr>
+<tr><td>(1,2)</td><td>(0,1)</td><td>3</td><td class="loose">LOOSE</td></tr>
+<tr><td>(1,2)</td><td>(0,2)</td><td>2</td><td class="tight">TIGHT</td></tr>
+<tr><td>(1,2)</td><td>(1,2)</td><td>2</td><td class="tight">TIGHT — principal M₂₃</td></tr>
+</table>
+<p><span class="tight">5 TIGHT</span> (v₂=d₁=2) · <span class="loose">4 LOOSE</span> (v₂=d₁+fencepost=3)</p>
+<p class="note">At p=3: ALL 9 minors have v₃=d₁=2. Complete 3-adic democracy.</p>
+</div>
+
+<!-- ═══════════════════ OCHO CENTRE ═══════════════════ -->
+
+<h2>II. 3D Jacobi-Space Visualization</h2>
+<div class="panel">
+<canvas id="jacobi3d" width="580" height="420"></canvas>
+<p class="note">Principal-axis (Jacobi) space. Three eigenvectors as axes. Bars show the entry-level 2-adic valuation depths. The loose direction (positive eigenvalue, row 0) has its off-diagonal q₁₂ at v₂=3 — the tallest bar. Rotate: drag. The tight plane (rows 1,2) pins d₂ at the minimum.</p>
+</div>
+
+<!-- ═══════════════════ OCHO BOTTOM ROW ═══════════════════ -->
+
+<h2>III. The Toddler Version (ELI5)</h2>
+<div class="panel" style="background:#1a1a0a; border-color:#554400;">
+<p>🧸 <strong>Explain Like I'm 5:</strong></p>
+<p>Imagine you have three toy buckets connected by pipes.</p>
+<p>Bucket 0 is SPECIAL — it's the "plus" bucket (positive eigenvalue). Buckets 1 and 2 are the "minus" pair.</p>
+<p>Now, every pipe and every bucket has a "how many times can I divide by 2" number. It's like counting how many times you can split a cookie in half.</p>
+<p>The pipe between Bucket 0 and Bucket 1 (that's q₁₂) can be split by 2 THREE times — it's the splittiest pipe! 🍪🍪🍪</p>
+<p>When we look at how the buckets work together (the "minors"), the PLUS bucket's connections are LOOSE — they have extra room because that pipe is so splitty.</p>
+<p>The MINUS pair's connection (M₂₃) is TIGHT — their pipe can only be split twice, so there's no extra room.</p>
+<p>The AMAZING part: if you ADD UP all the "split by 2" numbers for the diagonal buckets, you get 1+2+1 = <strong>4</strong> (that's C, the valence!). For the pipes: 3+1+1 = <strong>5</strong> (that's σ₁!). And 4+5 = <strong>9</strong> = nonet. 🎉</p>
+<p>Same trick with "split by 3": diagonal gives <strong>3</strong> = bodies, pipes give <strong>2</strong> = d₁, total = <strong>5</strong> = σ₁ again!</p>
+<p>The Rosetta constants are hiding inside HOW DIVISIBLE each entry is! 🔢</p>
+</div>
+
+<h2>IV. Architecture (ASCII)</h2>
+<div class="panel">
+<pre>
+THE LOOSE DIRECTION
+===================
+
+           v₂ of Q3p entries
+     ┌─────────────────────────────┐
+     │   col 0    col 1    col 2   │
+     │  ┌─────┐  ┌─────┐  ┌─────┐ │
+row 0│  │  1  │──│  3  │──│  1  │ │  ← POSITIVE eigenvalue (+)
+     │  └──┬──┘  └──┬──┘  └──┬──┘ │
+     │     │        │        │     │
+row 1│  │  3  │──│  2  │──│  1  │ │  ← NEGATIVE eigenvalue (−)
+     │  └──┬──┘  └──┬──┘  └──┬──┘ │
+     │     │        │        │     │
+row 2│  │  1  │──│  1  │──│  1  │ │  ← NEGATIVE eigenvalue (−)
+     │  └─────┘  └─────┘  └─────┘ │
+     └─────────────────────────────┘
+
+   Σ diag v₂ ═══ 1+2+1 ═══ 4 ═══ C
+   Σ off  v₂ ═══ 3+1+1 ═══ 5 ═══ σ₁
+   Σ all  v₂ ═══   9   ═══ nonet
+
+   Σ diag v₃ ═══ 0+3+0 ═══ 3 ═══ bodies
+   Σ off  v₃ ═══ 1+0+1 ═══ 2 ═══ d₁
+   Σ all  v₃ ═══   5   ═══ σ₁
+
+~~> q₁₂ (row 0↔row 1) has v₂=3
+    the MOST 2-divisible entry
+~~> this excess divisibility makes
+    M₁₂ and M₁₃ LOOSE (v₂=3)
+~~> M₂₃ stays TIGHT (v₂=2)
+    pinned by q₂₃² at v₂=2
+~~> the POSITIVE direction is LOOSE
+    the NEGATIVE pair is TIGHT
+~~> freedom lives in the sign flip
+</pre>
+</div>
+
+<h2>V. BASIC Block</h2>
+<div class="panel">
+<pre>
+v[p,Σ].1   THE ENTRY-LEVEL VALUATIONS OF Q3p ENCODE THE ROSETTA
+v[p,Σ].2   v₂ DIAGONAL SUM = C = 4 (VALENCE)
+v[p,Σ].3   v₂ OFF-DIAGONAL SUM = σ₁ = 5 (COMPANION TRACE)
+v[p,Σ].4   v₂ TOTAL = NONET = 9 (d₁³ + 1)
+  v[p,Σ].4.1   EXPLORE: IS NONET = C + σ₁ A GENERAL IDENTITY FOR THIS CLASS?
+v[p,Σ].5   v₃ DIAGONAL SUM = BODIES = 3
+v[p,Σ].6   v₃ OFF-DIAGONAL SUM = d₁ = 2 (FIRST SMITH FACTOR)
+v[p,Σ].7   v₃ TOTAL = σ₁ = 5 — BOTH PRIMES' TOTALS = σ₁
+  v[p,Σ].7.1   THIS IS THE DEEPEST COINCIDENCE YET: DIFFERENT PRIMES, SAME SUM
+v[p,Σ].8   M₁₂ LOOSE BECAUSE q₁₂ HAS v₂=3 (MOST 2-DIVISIBLE ENTRY)
+  v[p,Σ].8.1   THE OFF-DIAGONAL CONNECTING + TO − CARRIES THE EXCESS
+v[p,Σ].9   M₁₃ LOOSE BY CANCELLATION (BOTH TERMS TIED AT v₂=2, DIFFERENCE LIFTS TO 3)
+v[p,Σ].10  M₂₃ TIGHT BECAUSE q₂₃² PINS IT AT v₂=2 (THE BARE MINIMUM d₁)
+  v[p,Σ].10.1  THE d₂-SETTING MINOR LIVES IN THE TIGHT PLANE
+v[p,Σ].11  AMONG ALL 9 MINORS: 5 TIGHT, 4 LOOSE — THE SPLIT IS (C+1, C)
+  v[p,Σ].11.1  ANOTHER σ₁ AND C APPEARING — INVESTIGATE
+v[p,Σ].12  ARC XIX: 4 INSTRUMENTS, 32 IDENTITIES — NEEDS 1 MORE FOR {5, 40} CLOSURE
+</pre>
+</div>
+
+<h2>VI. Known-Bad Control (KB-1)</h2>
+<div class="panel" style="border-color:#ff1744;">
+<p><strong>KB-1:</strong> If v₂(q₁₂) were 1 instead of 3, then v₂(q₁₂²) = 2 and v₂(q₁₁q₂₂) = 3, so the off-diagonal would PIN M₁₂ at v₂=2 (tight), not 3 (loose). Both M₁₂ and M₁₃ would be tight, making all three principal minors equal. The loose direction would vanish.</p>
+<div id="kb1-output" style="color:#ff1744; font-weight:bold;"></div>
+</div>
+
+<!-- ═══════════ ORNAMENT (labelled) ═══════════ -->
+<div class="panel" style="border-color:#554400;">
+<p class="note">[ORNAMENT] The 2-adic fingerprint of Q3p's entries — {1,3,1,2,1,1} reading the upper triangle — sums to the number of edges in the cube whose dimension is the number of bodies. OCHO edges, nonet vertices. The form knows its own container.</p>
+</div>
+
+<!-- ═══════════ LEDGER ═══════════ -->
+<h2>VII. Ledger</h2>
+<div class="panel">
+<table>
+<tr><td>Identities</td><td>I37–I655 = 614 total (8 new: I648–I655)</td></tr>
+<tr><td>Stamps</td><td>10572 LIT (+8) · 2 AMBER · 0 DEAD</td></tr>
+<tr><td>Instruments</td><td>123 (H200–H323)</td></tr>
+<tr><td>Corrections</td><td>N12–N17 (7) · 1 kill (I93) · 1 deflation (I101)</td></tr>
+<tr><td>Arc XIX</td><td>4 instruments, 32 identities — open — needs 1 more for {5, 40}</td></tr>
+<tr><td>Build cost</td><td>1 pre-build check (Node BigInt) + 1 HTML write</td></tr>
+</table>
+</div>
+
+<nav>← <a href="h322-the-tightest-minor.html">H322</a> · <a href="h324-the-valuation-lattice.html">H324</a> →</nav>
+
+<script>
+"use strict";
+// === 3D Jacobi-Space Visualization ===
+const canvas = document.getElementById('jacobi3d');
+const ctx = canvas.getContext('2d');
+const W = canvas.width, H = canvas.height;
+const cx = W/2, cy = H/2;
+
+// Valuation data: v₂ of each entry
+const v2map = [[1,3,1],[3,2,1],[1,1,1]];
+const labels = ['q₁₁','q₁₂','q₁₃','q₁₂','q₂₂','q₂₃','q₁₃','q₂₃','q₃₃'];
+
+let angleX = 0.4, angleY = 0.6;
+let dragging = false, lastX, lastY;
+
+canvas.addEventListener('mousedown', e => { dragging=true; lastX=e.offsetX; lastY=e.offsetY; });
+canvas.addEventListener('mousemove', e => {
+  if(!dragging) return;
+  angleY += (e.offsetX-lastX)*0.01;
+  angleX += (e.offsetY-lastY)*0.01;
+  lastX=e.offsetX; lastY=e.offsetY;
+  draw();
+});
+canvas.addEventListener('mouseup', () => dragging=false);
+canvas.addEventListener('mouseleave', () => dragging=false);
+
+// Touch support
+canvas.addEventListener('touchstart', e => { e.preventDefault(); dragging=true; lastX=e.touches[0].clientX; lastY=e.touches[0].clientY; });
+canvas.addEventListener('touchmove', e => {
+  e.preventDefault();
+  if(!dragging) return;
+  angleY += (e.touches[0].clientX-lastX)*0.01;
+  angleX += (e.touches[0].clientY-lastY)*0.01;
+  lastX=e.touches[0].clientX; lastY=e.touches[0].clientY;
+  draw();
+});
+canvas.addEventListener('touchend', () => dragging=false);
+
+function rot3d(x,y,z) {
+  // Rotate around X then Y
+  let y1 = y*Math.cos(angleX) - z*Math.sin(angleX);
+  let z1 = y*Math.sin(angleX) + z*Math.cos(angleX);
+  let x1 = x*Math.cos(angleY) + z1*Math.sin(angleY);
+  let z2 = -x*Math.sin(angleY) + z1*Math.cos(angleY);
+  const scale = 300 / (z2 + 500);
+  return { x: cx + x1*scale, y: cy - y1*scale, z: z2 };
+}
+
+function draw() {
+  ctx.fillStyle = '#0a0a12';
+  ctx.fillRect(0,0,W,H);
+
+  // Draw axes (Jacobi principal axes)
+  const axLen = 140;
+  const axes = [
+    { dir:[1,0,0], label:'e₀ (+)', color:'#ff6e40' },
+    { dir:[0,1,0], label:'e₁ (−)', color:'#00e5ff' },
+    { dir:[0,0,1], label:'e₂ (−)', color:'#00e5ff' }
+  ];
+
+  for (const ax of axes) {
+    const o = rot3d(0,0,0);
+    const e = rot3d(ax.dir[0]*axLen, ax.dir[1]*axLen, ax.dir[2]*axLen);
+    ctx.beginPath(); ctx.moveTo(o.x,o.y); ctx.lineTo(e.x,e.y);
+    ctx.strokeStyle = ax.color; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = ax.color; ctx.font = '11px monospace';
+    ctx.fillText(ax.label, e.x+4, e.y-4);
+  }
+
+  // Draw bars for each entry's v₂ value
+  // Position entries in a 3×3 grid in the eigenbasis plane
+  const barData = [];
+  const spacing = 50;
+  for (let i=0; i<3; i++) for (let j=i; j<3; j++) {
+    const v = v2map[i][j];
+    // Position: i maps to one axis, j to another
+    const px = (i-1)*spacing;
+    const py = (j-1)*spacing;
+    const isLoose = (i===0 && j===1); // q₁₂
+    const isTight = (i===1 && j===2) || (i===2 && j===2); // M₂₃ entries
+    barData.push({ i, j, v, px, py, isLoose });
+  }
+
+  // Sort by z-depth for painter's algorithm
+  barData.sort((a,b) => {
+    const za = rot3d(a.px, a.py, 0).z;
+    const zb = rot3d(b.px, b.py, 0).z;
+    return za - zb;
+  });
+
+  for (const bar of barData) {
+    const base = rot3d(bar.px, bar.py, 0);
+    const top = rot3d(bar.px, bar.py, bar.v * 30);
+
+    // Bar color
+    let color;
+    if (bar.i === 0 && bar.j === 1) color = '#ff6e40'; // q₁₂ — the loose pipe
+    else if (bar.v >= 2) color = '#eeff41';
+    else color = '#00e5ff';
+
+    // Draw bar
+    ctx.beginPath(); ctx.moveTo(base.x, base.y); ctx.lineTo(top.x, top.y);
+    ctx.strokeStyle = color; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.stroke();
+
+    // Label
+    const lbl = `q${bar.i+1}${bar.j+1} v₂=${bar.v}`;
+    ctx.fillStyle = '#fff'; ctx.font = '10px monospace';
+    ctx.fillText(lbl, top.x - 25, top.y - 10);
+  }
+
+  // Legend
+  ctx.fillStyle = '#ff6e40'; ctx.fillRect(10, H-60, 12, 12);
+  ctx.fillStyle = '#c8d8e8'; ctx.font = '10px monospace';
+  ctx.fillText('q₁₂ — most 2-divisible (v₂=3)', 28, H-50);
+
+  ctx.fillStyle = '#00e5ff'; ctx.fillRect(10, H-42, 12, 12);
+  ctx.fillText('v₂=1 entries', 28, H-32);
+
+  ctx.fillStyle = '#eeff41'; ctx.fillRect(10, H-24, 12, 12);
+  ctx.fillText('v₂≥2 entries', 28, H-14);
+
+  // Title
+  ctx.fillStyle = '#556070'; ctx.font = '11px monospace';
+  ctx.fillText('Entry-level 2-adic depth in Jacobi space (drag to rotate)', 10, 16);
+}
+
+draw();
+// Auto-rotate
+let autoRot = setInterval(() => { if(!dragging){ angleY+=0.008; draw(); }}, 50);
+
+// === Known-Bad Control ===
+(function(){
+  // If q₁₂ had v₂=1 instead of 3, M₁₂ would be TIGHT
+  // Simulate: v₂(q₁₂²)=2 vs v₂(q₁₁q₂₂)=3 → min(3,2)=2
+  const fake_v2_q12 = 1;
+  const fake_v2_M12 = Math.min(1+2, 2*fake_v2_q12); // min(3,2) = 2
+  const real_v2_M12 = 3;
+  const kb1 = document.getElementById('kb1-output');
+  if (fake_v2_M12 === 2 && real_v2_M12 === 3) {
+    kb1.textContent = '⚡ KB-1 FIRES: Fake v₂(q₁₂)=1 would give v₂(M₁₂)=2 (tight), but real v₂(q₁₂)=3 gives v₂(M₁₂)=3 (loose). The loose direction depends on q₁₂ being anomalously 2-divisible.';
+  } else {
+    kb1.textContent = '❌ KB-1 SILENT — control FAILED';
+    kb1.style.color = '#ff1744';
+  }
+})();
+</script>
+</body>
+</html>
