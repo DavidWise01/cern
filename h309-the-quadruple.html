@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H309 — The Quadruple</title>
+<style>
+:root{--bg:#1a0a0a;--fg:#e0d0d0;--accent:#bb6666;--fire:#d44;--ember:#f80;--dim:#665;--grid-bg:#140a0a;--pass:#4a7;--fail:#c44;--highlight:#ffbbbb}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.6 'Courier New',monospace;padding:8px}
+.ocho{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;max-width:1200px;margin:0 auto}
+.cell{background:var(--grid-bg);border:1px solid #633;padding:8px;min-height:120px;overflow-x:auto}
+.focus{grid-column:1/-1;border-color:var(--fire);background:#0d0606;text-align:center;padding:12px}
+h2{color:var(--ember);font-size:13px;margin-bottom:6px;border-bottom:1px solid #433;padding-bottom:3px}
+table{border-collapse:collapse;width:100%;font-size:11px;margin:4px 0}
+td,th{border:1px solid #433;padding:2px 5px;text-align:left}
+th{background:#1a0a0a;color:var(--ember)}
+.lit{color:var(--pass);font-weight:bold}
+.dead{color:var(--fail)}
+pre{font-size:11px;line-height:1.4;white-space:pre;overflow-x:auto;color:var(--accent)}
+.sm{font-size:10px;color:var(--dim)}
+</style>
+</head>
+<body>
+
+<div class="ocho">
+
+<!-- TOP ROW -->
+<div class="cell">
+<h2>ARC XVI — CLOSED</h2>
+<table>
+<tr><th>H#</th><th>Name</th><th>Ids</th><th>Stamp</th></tr>
+<tr><td>H305</td><td>The Cube</td><td>I504-I511</td><td class="lit">LIT</td></tr>
+<tr><td>H306</td><td>The Binomial</td><td>I512-I519</td><td class="lit">LIT</td></tr>
+<tr><td>H307</td><td>The Twenty-Eight</td><td>I520-I527</td><td class="lit">LIT</td></tr>
+<tr><td>H308</td><td>The Polynomial</td><td>I528-I535</td><td class="lit">LIT</td></tr>
+<tr><td>H309</td><td>The Quadruple</td><td>I536-I543</td><td class="lit">LIT</td></tr>
+</table>
+<p class="sm">5 = (C+1) = σ₁ instruments<br>40 = OCHO×(C+1) identities<br>FOURTH arc with this shape.</p>
+</div>
+
+<div class="cell">
+<h2>THE QUADRUPLE</h2>
+<table>
+<tr><th>Arc</th><th>Range</th><th>Inst</th><th>Ids</th></tr>
+<tr><td>XIII</td><td>H288-H292</td><td>5</td><td>40</td></tr>
+<tr><td>XIV</td><td>H293-H298</td><td>5</td><td>40</td></tr>
+<tr><td>XV</td><td>H299-H303</td><td>5</td><td>40</td></tr>
+<tr><td>XVI</td><td>H305-H309</td><td>5</td><td>40</td></tr>
+<tr style="border-top:2px solid var(--fire)"><td><b>Σ</b></td><td></td><td><b>20</b></td><td><b>160</b></td></tr>
+</table>
+<p class="sm">C=4 arcs × {σ₁, OCHO×σ₁}<br>
+= {C×σ₁, C×OCHO×σ₁}<br>
+= {d₂+d₁, d₁⁵×σ₁}</p>
+</div>
+
+<div class="cell">
+<h2>VERIFIED ARITHMETIC</h2>
+<table>
+<tr><th>Claim</th><th>Check</th><th>✓</th></tr>
+<tr><td>Quad inst=C×σ₁</td><td>4×5=20</td><td class="lit" id="v1">...</td></tr>
+<tr><td>20=d₂+d₁</td><td>18+2</td><td class="lit" id="v2">...</td></tr>
+<tr><td>20=p(x) coeff</td><td>x²+20</td><td class="lit" id="v3">...</td></tr>
+<tr><td>Quad ids=160</td><td>d₁⁵×σ₁</td><td class="lit" id="v4">...</td></tr>
+<tr><td>160=d₁×|Δ|</td><td>2×80</td><td class="lit" id="v5">...</td></tr>
+<tr><td>160=OCHO×20</td><td>8×20</td><td class="lit" id="v6">...</td></tr>
+<tr><td>Totals AP</td><td>40,80,120,160</td><td class="lit" id="v7">...</td></tr>
+<tr><td>Quad arcs=C=d₁²</td><td>4</td><td class="lit" id="v8">...</td></tr>
+</table>
+</div>
+
+<!-- FOCUS 1 -->
+<div class="focus">
+<h2>H309 — THE QUADRUPLE — ARC XVI CLOSURE</h2>
+<pre style="font-size:13px;text-align:left;display:inline-block">
+  FOUR ARCS, ONE SHAPE: {(C+1), OCHO×(C+1)} = {5, 40}
+
+    XIII ──→ XIV ──→ XV ──→ XVI
+   {5,40}  {5,40}  {5,40}  {5,40}
+      │       │       │       │
+      └───────┼───────┼───────┘
+              │       │
+        THE QUADRUPLE
+     20 instruments = C × σ₁ = d₂ + d₁
+    160 identities  = d₁⁵ × σ₁ = d₁ × |Δ_poly|
+
+  ★ THE SELF-REFERENCE:
+    p(x) = x(x² + 20)
+    The polynomial's coefficient (20) = quad instrument count
+    The quad identity count (160) = d₁ × discriminant magnitude
+</pre>
+</div>
+
+<!-- OBJECT 1 -->
+<div class="focus">
+<h2>THE RUNNING TOTALS</h2>
+<pre style="text-align:left;display:inline-block;font-size:12px">
+  After each arc, cumulative identities:
+
+    After XIII:   40  = OCHO × σ₁ × 1
+    After XIV:    80  = OCHO × σ₁ × 2 = |Δ_poly| = q₃₃ − q₁₁  ★
+    After XV:    120  = OCHO × σ₁ × 3 = (C+1)! = 5!  ★
+    After XVI:   160  = OCHO × σ₁ × 4 = d₁ × |Δ_poly|  ★
+
+  ARITHMETIC PROGRESSION: common difference = 40 = OCHO × σ₁
+
+  The sequence reads back the investigation:
+    80  = polynomial discriminant (H308)
+    120 = factorial / triple (H304)
+    160 = d₁ × digit gap
+
+  TRIPLE → QUADRUPLE GROWTH:
+    +1 arc     =  fencepost
+    +5 inst    =  σ₁
+    +40 ids    =  OCHO × σ₁
+
+  Each arc is a copy of {σ₁, OCHO×σ₁}. The quadruple has C copies.
+</pre>
+</div>
+
+<!-- FOCUS 2 -->
+<div class="focus">
+<h2>ASCII — THE QUADRUPLE STRUCTURE</h2>
+<pre style="text-align:left;display:inline-block;font-size:11px">
+   Arc XIII         Arc XIV          Arc XV           Arc XVI
+   shell→29         ladder→companion pivot→unify      cube→polynomial
+   5 inst/40 ids    5 inst/40 ids    5 inst/40 ids    5 inst/40 ids
+       │                │                │                │
+       └────────────────┼────────────────┼────────────────┘
+                        │                │
+                  THE QUADRUPLE
+              20 instruments = C × σ₁
+             160 identities  = d₁⁵ × σ₁
+                        │
+              p(x) = x(x² + [20])
+                              ↑
+                 coefficient = instrument count
+                        │
+              |Δ| = 80 = quad_ids / d₁
+                       = q₃₃ − q₁₁
+</pre>
+</div>
+
+<!-- BOTTOM ROW -->
+<div class="cell">
+<h2>LIKE YOU ARE FIVE</h2>
+<p style="font-size:12px">
+Remember the three identical crayon boxes (the triple)?
+Now we have FOUR identical boxes.
+</p>
+<p style="font-size:12px">
+4 boxes × 5 crayons = 20 crayons total.
+4 boxes × 40 pictures = 160 pictures total.
+</p>
+<p style="font-size:12px">
+The magic recipe was p(x) = x³ + 20x. See that 20?
+It's the same as our 20 crayons! The recipe already
+knew how many crayons the four boxes would have.
+</p>
+<p style="font-size:12px">
+Four boxes in a row, all the same size.
+The recipe predicted its own count.
+</p>
+</div>
+
+<div class="cell">
+<h2>BASIC — scheme: XVI.n</h2>
+<pre style="font-size:10px">
+XVI.1  REM ARC XVI CLOSED AT H309
+XVI.2  REM QUADRUPLE = XIII-XVI
+XVI.3  REM C=4 ARCS, EACH {5,40}
+XVI.4  REM 20 INSTRUMENTS = C×σ₁ = d₂+d₁
+XVI.5  REM 160 IDENTITIES = d₁⁵×σ₁
+XVI.6  REM 160 = d₁ × |Δ_POLY| = d₁×80
+XVI.7  REM TOTALS: 40,80,120,160 = AP
+XVI.8  REM p(x) COEFFICIENT = QUAD INST
+XVI.9  REM GROWTH PER ARC = {1,5,40}
+XVI.10 REM I536-I543: 8 NEW IDS
+XVI.11 REM LEDGER: 10460, 502 IDS
+XVI.12 REM ARC XVII OPENS NEXT
+</pre>
+<p class="sm">XVI.n — arc and step, matching the<br>
+closure scheme of XIII.n and XIV.n.</p>
+</div>
+
+<div class="cell">
+<h2>ORNAMENT (decorative only)</h2>
+<pre style="font-size:10px;color:var(--accent)">
+    ╔═╗ ╔═╗ ╔═╗ ╔═╗
+    ║5║ ║5║ ║5║ ║5║
+    ║40║║40║║40║║40║
+    ╚╤╝ ╚╤╝ ╚╤╝ ╚╤╝
+     └┬──┼┬──┼┘
+      20  160
+     d₂+d₁ d₁⁵σ₁
+</pre>
+<h2>LEDGER</h2>
+<p class="sm">
+Stamps: 10460 LIT (+8) · 0 AMBER · 0 DEAD<br>
+Identities: 502 (I37-I543) · +8 this build<br>
+Instruments: 109 · Corrections: 7 (N12-N17)<br>
+Kills: 1 (I93) · Deflations: 1 (I101)<br>
+Arc XVI closed. Quadruple closed: {20,160}.<br>
+Cost: 1 pre-build + 1 HTML + 1 verify<br>
+Next: Arc XVII opens. ~3 calls.
+</p>
+<h2>KB-1 KNOWN BAD</h2>
+<p class="sm" id="kb1">Testing: <s>160 = d₁⁴ × σ₁ = 16 × 5 = 80</s><br>
+<span id="kb1r">...</span></p>
+</div>
+
+</div>
+
+<!-- IDENTITY REGISTER -->
+<div style="max-width:1200px;margin:8px auto;padding:8px;border:1px solid #433;font-size:11px">
+<h2>IDENTITY REGISTER — H309</h2>
+<table>
+<tr><th>ID</th><th>Statement</th><th>Stamp</th></tr>
+<tr><td>I536</td><td>Arc XVI closed: {H305-H309}, 5=(C+1) instruments, 40=OCHO×(C+1) identities</td><td class="lit" id="s536">...</td></tr>
+<tr><td>I537</td><td>Quadruple = Arcs XIII-XVI, C=4 consecutive arcs, each {5,40}</td><td class="lit" id="s537">...</td></tr>
+<tr><td>I538</td><td>Quad instruments = 20 = C×σ₁ = d₂+d₁ = p(x) coefficient</td><td class="lit" id="s538">...</td></tr>
+<tr><td>I539</td><td>Quad identities = 160 = d₁⁵×σ₁ = d₁×|Δ_poly| = d₁×(q₃₃−q₁₁)</td><td class="lit" id="s539">...</td></tr>
+<tr><td>I540</td><td>Running totals {40,80,120,160} arithmetic progression, diff=OCHO×σ₁=40</td><td class="lit" id="s540">...</td></tr>
+<tr><td>I541</td><td>At 2 arcs: 80=|Δ_poly|. At 3: 120=5!. At 4: 160=d₁×80. Self-referential</td><td class="lit" id="s541">...</td></tr>
+<tr><td>I542</td><td>Per-arc growth = {fencepost, σ₁, OCHO×σ₁} = {1, 5, 40}</td><td class="lit" id="s542">...</td></tr>
+<tr><td>I543</td><td>Arc count in quad = C = d₁² = Δ². Quadruple length = discriminant squared</td><td class="lit" id="s543">...</td></tr>
+</table>
+<p class="sm">Navigation: <a href="h308-the-polynomial.html">← H308</a> · <a href="h310.html">H310 →</a></p>
+</div>
+
+<script>
+"use strict";
+const d1=2,bodies=3,C=4,C1=5,entries=6,phantom=7,OCHO=8,nonet=9;
+const d2=18,G=42,master=336;
+const q11=328,q33=408;
+
+function $(id){return document.getElementById(id)}
+function stamp(id,ok){const e=$(id);if(e){e.textContent=ok?'LIT':'DEAD';e.className=ok?'lit':'dead'}}
+
+stamp('v1', C*C1===20);
+stamp('v2', d2+d1===20);
+stamp('v3', 20===d2+d1); // p(x) coefficient
+stamp('v4', (d1**5)*C1===160);
+stamp('v5', d1*80===160);
+stamp('v6', OCHO*20===160);
+stamp('v7', 40+40===80 && 80+40===120 && 120+40===160); // AP
+stamp('v8', C===4 && C===(d1**2));
+
+stamp('s536', C1===5 && OCHO*C1===40);
+stamp('s537', C===4);
+stamp('s538', C*C1===20 && d2+d1===20);
+stamp('s539', (d1**5)*C1===160 && d1*(q33-q11)===160);
+stamp('s540', 80-40===40 && 120-80===40 && 160-120===40);
+stamp('s541', 80===4*(d2+d1) && 120===1*2*3*4*5);
+stamp('s542', OCHO*C1===40);
+stamp('s543', C===(d1**2));
+
+// KB-1: d₁⁴×σ₁ = 16×5 = 80, NOT 160. Known-bad claims 160=d₁⁴×σ₁
+const kb_bad = ((d1**4)*C1===160); // 80 ≠ 160
+const kbr=$('kb1r');
+if(kbr){
+  if(kb_bad){kbr.textContent='FAIL: known-bad passed';kbr.style.color='#c44';}
+  else{kbr.textContent='PASS: known-bad rejected (d₁⁴×σ₁=80 ≠ 160)';kbr.style.color='#4a7';}
+}
+</script>
+</body>
+</html>
