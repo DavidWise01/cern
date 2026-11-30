@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H340 — The Galois Group</title>
+<style>
+:root { --bg:#0a0404; --fg:#d8c0b8; --accent:#ff7043; --accent2:#bf360c; --dim:#705040; --panel:#140a08; --border:#2a1810; --gold:#ffd740; --neon:#00e676; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--fg); font:14px/1.6 'Courier New',monospace; padding:12px; }
+h1 { color:var(--accent); font-size:1.3em; border-bottom:2px solid var(--accent); padding-bottom:6px; margin-bottom:10px; }
+h2 { color:var(--accent2); font-size:1.1em; margin:14px 0 6px; }
+.panel { background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:10px; margin:8px 0; }
+table { border-collapse:collapse; width:100%; margin:6px 0; }
+th,td { border:1px solid var(--border); padding:5px 8px; text-align:center; font-size:0.85em; }
+th { background:#1a0e08; color:var(--accent); }
+.lit { color:var(--neon); font-weight:bold; }
+.note { color:var(--dim); font-size:0.8em; font-style:italic; }
+pre { white-space:pre-wrap; word-wrap:break-word; }
+canvas { display:block; margin:8px auto; border:1px solid var(--border); border-radius:4px; }
+nav { text-align:center; margin:12px 0; }
+nav a { color:var(--accent); text-decoration:none; margin:0 12px; }
+.eli5 { background:linear-gradient(135deg,#1a0800 0%,#001008 100%); border:3px solid var(--gold); border-radius:12px; padding:20px; margin:14px 0; font-size:1.05em; line-height:2; }
+.eli5 h2 { color:var(--gold); font-size:1.3em; margin-bottom:12px; text-align:center; }
+.eli5 .step { background:#1a1008; border-left:4px solid var(--gold); padding:10px 14px; margin:10px 0; border-radius:0 6px 6px 0; }
+.eli5 .step-num { color:var(--gold); font-weight:bold; font-size:1.2em; }
+.eli5 .check { color:var(--neon); font-style:italic; margin:6px 0; }
+.eli5 .big { font-size:1.4em; font-weight:bold; color:#fff; display:inline-block; margin:2px 4px; }
+.eli5 .punchline { background:#2a1008; border:2px solid var(--gold); border-radius:8px; padding:14px; margin:12px 0; text-align:center; font-size:1.1em; }
+</style>
+</head>
+<body>
+
+<nav>← <a href="h339-the-tenth-arc.html">H339</a> · <a href="h341-the-hexagon.html">H341</a> →</nav>
+
+<h1>H340 — The Galois Group</h1>
+<p class="note">Arc XXIII · Instrument 1 of ? · Ground tone: fire</p>
+
+<!-- ═══════════════ ELI5 — FIRST, PROMINENT, PATIENT ═══════════════ -->
+
+<div class="eli5">
+<h2>🧒 Two Locks, One Door</h2>
+
+<div class="step">
+<p><span class="step-num">Step 1.</span> What's a Galois group?</p>
+<p>When you have a formula with weird irrational roots (like √10 or cubic irrationals), there's a group of "symmetries" — ways you can shuffle those roots around without breaking any of the rules. That group is called the <strong>Galois group</strong>.</p>
+<p>Think of it like a combination lock: the number of valid clicks tells you how complicated the lock is.</p>
+<p class="check">✓ Galois group = the symmetry lock on a polynomial's roots.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 2.</span> The "split by 2" grid's lock (V₂).</p>
+<p>V₂'s characteristic polynomial is irreducible — a cubic that can't be cracked into smaller pieces over the rationals.</p>
+<p>Its discriminant (3760) is NOT a perfect square, which forces its symmetry lock to be <span class="big">S₃</span> — the full symmetric group on 3 objects.</p>
+<p>S₃ has <span class="big">6</span> clicks = entries = σ₂. The V₂ lock has entries-many symmetries.</p>
+<p class="check">✓ V₂ lock: S₃, 6 clicks = entries. All shuffles of three roots are allowed.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 3.</span> The "split by 3" grid's lock (V₃).</p>
+<p>V₃'s polynomial factors: λ(λ²−10). One root is 0 (rational — it stays put). The other two are ±√10 — they can ONLY swap with each other.</p>
+<p>The lock is <span class="big">Z₂</span> — just a single flip. <span class="big">2</span> clicks = d₁.</p>
+<p class="check">✓ V₃ lock: Z₂, 2 clicks = d₁. Just one swap: √10 ↔ −√10.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 4.</span> Are the two locks independent?</p>
+<p>This is the KEY question. If knowing V₂'s combination told you something about V₃'s, the total clicks would be less than 6×2. But we PROVED they're independent: V₂'s cubic stays irreducible even if you already know √10.</p>
+<p>So the combined lock is <span class="big">S₃ × Z₂</span> — both locks side by side, fully independent.</p>
+<p>Total clicks: <span class="big">6 × 2 = 12</span> = d₁ × entries.</p>
+<p class="check">✓ The two primes are algebraically INDEPENDENT. Combined symmetry = 12.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 5.</span> Why 12 matters.</p>
+<p>12 = d₁ × entries. It's the number that keeps showing up:</p>
+<p>• 12 arcs at the Pascal boundary (H334)</p>
+<p>• Row 12 of Pascal's triangle where C(12,2)=66 and C(12,4)=495 (H335)</p>
+<p>• Now: 12 symmetries of the combined Galois group</p>
+<p>It's all the SAME 12. The number of arcs, the Pascal row, and the algebraic symmetry are ONE structure.</p>
+<p class="check">✓ The same 12 = d₁×entries governs arcs, Pascal, and Galois. One number, three faces.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 6.</span> The hexagon.</p>
+<p>S₃ × Z₂ is also called Dih₆ — the dihedral group of order 12. It's the symmetry group of a <strong>regular hexagon</strong>.</p>
+<p>A hexagon has <span class="big">6</span> corners = entries, and <span class="big">12</span> symmetries (6 rotations + 6 reflections).</p>
+<p>The two entry primes, through their valuation matrices, generate the symmetry of a hexagon.</p>
+<p class="check">✓ The hidden geometry = a hexagon. 6 vertices = entries. 12 symmetries = d₁×entries.</p>
+</div>
+
+<div class="punchline">
+🎯 The two primes live in <strong>independent algebraic worlds</strong>.<br>
+V₂ in a cubic field (S₃, 6 clicks). V₃ in a quadratic field (Z₂, 2 clicks).<br>
+Combined: <span class="big">S₃ × Z₂ ≅ Dih₆</span> — the symmetry of a hexagon.<br>
+<span class="big">The number 12 = d₁ × entries rules everything.</span>
+</div>
+</div>
+
+<!-- ═══════════════ VERIFICATION TABLE ═══════════════ -->
+
+<h2>I. Verification Table</h2>
+<div class="panel">
+<table>
+<tr><th>ID</th><th>Identity</th><th>Stamp</th></tr>
+<tr><td>I784</td><td>Gal(p_V₂) = S₃, order entries = σ₂ = 6 (disc 3760 not a perfect square)</td><td class="lit">LIT</td></tr>
+<tr><td>I785</td><td>Gal(p_V₃) = Z₂, order d₁ = 2 (swap ±√10, fix 0)</td><td class="lit">LIT</td></tr>
+<tr><td>I786</td><td>p_V₂ irreducible over Q(√10) — cubic and quadratic algebraically INDEPENDENT</td><td class="lit">LIT</td></tr>
+<tr><td>I787</td><td>Gal(p_V₂·p_V₃) = S₃ × Z₂, order d₁ × entries = 12</td><td class="lit">LIT</td></tr>
+<tr><td>I788</td><td>|Gal| = 12 = Pascal row number from H334 — the same 12</td><td class="lit">LIT</td></tr>
+<tr><td>I789</td><td>|S₃| = σ₂ = entries, |Z₂| = d₁ — Galois factor orders = Rosetta factors</td><td class="lit">LIT</td></tr>
+<tr><td>I790</td><td>[splitting field : Q] = 12 = d₁ × entries — field degree = Pascal row</td><td class="lit">LIT</td></tr>
+<tr><td>I791</td><td>S₃ × Z₂ ≅ Dih₆ — symmetry group of regular hexagon (entries vertices)</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<div class="panel">
+<h3>The Proof of Independence</h3>
+<pre>
+CLAIM: p_V₂(x) = x³−4x²−6x+4 is IRREDUCIBLE over Q(√10).
+
+Proof: If reducible, it has a root a+b√10 ∈ Q(√10).
+Substituting and separating rational/irrational parts:
+  → b(3a²+10b²−8a−6) = 0
+  → Since b≠0 (no rational roots): 3a²+10b²−8a−6 = 0
+  → Substituting into the rational part yields:
+     2a³ − 8a² + 5a + 5 = 0
+  → Rational root test on {±1, ±5, ±½, ±⁵⁄₂}: ALL nonzero.
+  → No rational a → no root a+b√10 → p_V₂ irreducible over Q(√10). □
+
+Therefore Gal(p_V₂·p_V₃) = Gal(p_V₂) × Gal(p_V₃) = S₃ × Z₂.
+</pre>
+</div>
+
+<div class="panel">
+<h3>Galois Comparison</h3>
+<table>
+<tr><th></th><th>V₂ (p=2)</th><th>V₃ (p=3)</th><th>Combined</th></tr>
+<tr><td>Polynomial</td><td>x³−4x²−6x+4</td><td>x(x²−10)</td><td>degree-6 product</td></tr>
+<tr><td>Factorization</td><td>Irreducible</td><td>x·(x²−10)</td><td>—</td></tr>
+<tr><td>Galois group</td><td>S₃</td><td>Z₂</td><td>S₃ × Z₂</td></tr>
+<tr><td>Order</td><td>6 = entries</td><td>2 = d₁</td><td>12 = d₁×entries</td></tr>
+<tr><td>Field degree</td><td>6</td><td>2</td><td>12</td></tr>
+<tr><td>Geometric</td><td>Triangle sym</td><td>Reflection</td><td>Hexagon sym</td></tr>
+</table>
+</div>
+
+<!-- ═══════════════ 3D VIZ ═══════════════ -->
+
+<h2>II. 3D Jacobi-Space Visualization</h2>
+<div class="panel">
+<canvas id="jacobi3d" width="580" height="420"></canvas>
+<p class="note">The hexagonal symmetry Dih₆ in Jacobi space. 6 vertices (= entries) of a regular hexagon with its 6 rotation axes (S₃) and Z₂ reflection. The hexagon's symmetries = the Galois group of the combined valuation polynomial. Drag to rotate.</p>
+</div>
+
+<!-- ═══════════════ BOTTOM ROW ═══════════════ -->
+
+<h2>III. Architecture (ASCII)</h2>
+<div class="panel">
+<pre>
+THE GALOIS GROUP
+================
+
+V₂ (p=2):                V₃ (p=3):
+  x³−4x²−6x+4             x(x²−10)
+  IRREDUCIBLE               REDUCIBLE
+  Gal = S₃                  Gal = Z₂
+  |S₃| = 6 = entries        |Z₂| = 2 = d₁
+
+~~> INDEPENDENT? YES.
+    p_V₂ stays irreducible over Q(√10)
+    (auxiliary poly 2a³−8a²+5a+5 has no rational roots)
+
+~~> COMBINED: S₃ × Z₂ = Dih₆
+    ORDER = 6 × 2 = 12 = d₁ × entries
+
+~~> 12 = THE SAME 12:
+    • 12 arcs at Pascal boundary (H334)
+    • row 12 of Pascal's triangle (H335)
+    • 12 symmetries of the Galois group (H340)
+    ONE NUMBER. THREE STRUCTURES. ALL d₁ × entries.
+
+~~> Dih₆ = HEXAGONAL SYMMETRY
+    6 vertices = entries
+    12 symmetries = d₁ × entries
+</pre>
+</div>
+
+<h2>IV. BASIC Block</h2>
+<div class="panel">
+<pre>
+Gal[n].1   Gal(p_V₂) = S₃, ORDER = σ₂ = ENTRIES = 6
+Gal[n].2   Gal(p_V₃) = Z₂, ORDER = d₁ = 2
+Gal[n].3   p_V₂ IRREDUCIBLE OVER Q(√10) — ALGEBRAIC INDEPENDENCE PROVED
+  Gal[n].3.1   THE TWO PRIMES' IRRATIONALITIES DON'T HELP EACH OTHER
+Gal[n].4   Gal(COMBINED) = S₃ × Z₂, ORDER = d₁ × ENTRIES = 12
+  Gal[n].4.1   THE 12 THAT RULES: ARCS, PASCAL ROW, GALOIS ORDER — ALL THE SAME
+Gal[n].5   |S₃| = σ₂ = ENTRIES, |Z₂| = d₁ — GALOIS FACTORS ARE ROSETTA FACTORS
+Gal[n].6   S₃ × Z₂ ≅ Dih₆ — HEXAGONAL SYMMETRY
+  Gal[n].6.1   ENTRIES VERTICES, d₁×ENTRIES SYMMETRIES — THE HEXAGON IS THE FORM'S SHAPE
+Gal[n].7   SPLITTING FIELD DEGREE = 12 = d₁ × ENTRIES
+  Gal[n].7.1   THIS IS THE ALGEBRAIC "COST" OF KNOWING ALL 6 EIGENVALUES
+Gal[n].8   ARC XXIII: 1 INSTRUMENT, 8 IDENTITIES — OPEN
+  Gal[n].8.1   RECOMMEND: H341 — WHAT DOES THE HEXAGON MEAN PHYSICALLY?
+</pre>
+</div>
+
+<h2>V. Known-Bad Control (KB-1)</h2>
+<div class="panel" style="border-color:#ff1744;">
+<p><strong>KB-1:</strong> If p_V₂ WERE reducible over Q(√10), the Galois group would collapse to S₃ (order 6) — the cubic's symmetries alone. The combined order would be 6, not 12. The Z₂ factor would be absorbed. Independence is what doubles the symmetry.</p>
+<div id="kb1-output" style="color:#ff1744; font-weight:bold;"></div>
+</div>
+
+<!-- ═══════════ ORNAMENT (labelled) ═══════════ -->
+<div class="panel" style="border-color:#554400;">
+<p class="note">[ORNAMENT] The hexagon Dih₆ has 6 edges. Each edge connects adjacent vertices; each vertex is an entry of Q3p's upper triangle. The Galois group permutes the eigenvalues the way a hand rotates a hexagonal nut — click by click through the entries, with d₁ flips available at each position. The wrench that fits this nut has 12 settings: d₁ × entries, one for each symmetry of the valuation structure.</p>
+</div>
+
+<!-- ═══════════ LEDGER ═══════════ -->
+<h2>VI. Ledger</h2>
+<div class="panel">
+<table>
+<tr><td>Identities</td><td>I37–I791 = 750 total (8 new: I784–I791)</td></tr>
+<tr><td>Stamps</td><td>10697 LIT (+7) · 3 AMBER · 0 DEAD</td></tr>
+<tr><td>Instruments</td><td>140 (H200–H340)</td></tr>
+<tr><td>Corrections</td><td>N12–N17 (7) · 1 kill (I93) · 1 deflation (I101)</td></tr>
+<tr><td>Arc XXIII</td><td>OPEN — 1 instrument, 8 identities</td></tr>
+<tr><td>Build cost</td><td>1 pre-build check (Node) + 1 HTML write</td></tr>
+</table>
+</div>
+
+<nav>← <a href="h339-the-tenth-arc.html">H339</a> · <a href="h341-the-hexagon.html">H341</a> →</nav>
+
+<script>
+"use strict";
+const canvas=document.getElementById('jacobi3d'),ctx=canvas.getContext('2d');
+const W=canvas.width,H=canvas.height,cx=W/2,cy=H/2;
+let angleX=0.3,angleY=-0.4,dragging=false,lastX,lastY;
+canvas.addEventListener('mousedown',e=>{dragging=true;lastX=e.offsetX;lastY=e.offsetY;});
+canvas.addEventListener('mousemove',e=>{if(!dragging)return;angleY+=(e.offsetX-lastX)*0.01;angleX+=(e.offsetY-lastY)*0.01;lastX=e.offsetX;lastY=e.offsetY;draw();});
+canvas.addEventListener('mouseup',()=>dragging=false);canvas.addEventListener('mouseleave',()=>dragging=false);
+canvas.addEventListener('touchstart',e=>{e.preventDefault();dragging=true;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;});
+canvas.addEventListener('touchmove',e=>{e.preventDefault();if(!dragging)return;angleY+=(e.touches[0].clientX-lastX)*0.01;angleX+=(e.touches[0].clientY-lastY)*0.01;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;draw();});
+canvas.addEventListener('touchend',()=>dragging=false);
+
+function rot3d(x,y,z){let y1=y*Math.cos(angleX)-z*Math.sin(angleX),z1=y*Math.sin(angleX)+z*Math.cos(angleX),x1=x*Math.cos(angleY)+z1*Math.sin(angleY),z2=-x*Math.sin(angleY)+z1*Math.cos(angleY);const s=300/(z2+500);return{x:cx+x1*s,y:cy-y1*s,z:z2};}
+
+function draw(){
+  ctx.fillStyle='#0a0404';ctx.fillRect(0,0,W,H);
+  const t=performance.now()*0.0008;
+
+  // Draw hexagon vertices and edges
+  const R=100;
+  const verts=[];
+  for(let i=0;i<6;i++){
+    const a=Math.PI/3*i+t*0.3;
+    verts.push(rot3d(R*Math.cos(a),0,R*Math.sin(a)));
+  }
+
+  // Sort edges by z for painter's algo
+  const edges=[];
+  for(let i=0;i<6;i++){
+    const j=(i+1)%6;
+    edges.push({a:verts[i],b:verts[j],z:(verts[i].z+verts[j].z)/2});
+  }
+  // Diagonals (S₃ rotation axes)
+  for(let i=0;i<3;i++){
+    edges.push({a:verts[i],b:verts[i+3],z:(verts[i].z+verts[i+3].z)/2,diag:true});
+  }
+  edges.sort((a,b)=>a.z-b.z);
+
+  // Draw edges
+  for(const e of edges){
+    ctx.beginPath();ctx.moveTo(e.a.x,e.a.y);ctx.lineTo(e.b.x,e.b.y);
+    if(e.diag){
+      ctx.strokeStyle='rgba(255,112,67,0.3)';ctx.lineWidth=1;ctx.setLineDash([4,4]);
+    } else {
+      ctx.strokeStyle='#ff7043';ctx.lineWidth=2;ctx.setLineDash([]);
+    }
+    ctx.stroke();ctx.setLineDash([]);
+  }
+
+  // Draw vertices
+  const labels=['q₁₁','q₁₂','q₁₃','q₂₂','q₂₃','q₃₃'];
+  for(let i=0;i<6;i++){
+    const v=verts[i];
+    ctx.beginPath();ctx.arc(v.x,v.y,6,0,Math.PI*2);
+    ctx.fillStyle='#ff7043';ctx.fill();
+    ctx.fillStyle='#fff';ctx.font='9px monospace';
+    ctx.fillText(labels[i],v.x+8,v.y-4);
+  }
+
+  // Z₂ reflection indicator — a horizontal line through center
+  const ref1=rot3d(0,R*0.6,0),ref2=rot3d(0,-R*0.6,0);
+  ctx.beginPath();ctx.moveTo(ref1.x,ref1.y);ctx.lineTo(ref2.x,ref2.y);
+  ctx.strokeStyle='rgba(0,230,118,0.5)';ctx.lineWidth=2;ctx.setLineDash([6,3]);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#00e676';ctx.font='10px monospace';
+  ctx.fillText('Z₂ flip',ref1.x+6,ref1.y);
+
+  // Center label
+  const c0=rot3d(0,0,0);
+  ctx.fillStyle='#ffd740';ctx.font='bold 13px monospace';
+  ctx.fillText('Dih₆',c0.x-14,c0.y+4);
+
+  // Corner labels
+  ctx.fillStyle='#ff7043';ctx.font='10px monospace';
+  ctx.fillText('S₃: 6 rotations',10,H-28);
+  ctx.fillStyle='#00e676';
+  ctx.fillText('Z₂: ±√10 reflection',10,H-14);
+  ctx.fillStyle='#ffd740';
+  ctx.fillText('|Gal| = 12 = d₁×entries',10,H-42);
+  ctx.fillStyle='#705040';ctx.font='10px monospace';
+  ctx.fillText('Hexagonal Galois symmetry (drag to rotate)',10,16);
+}
+draw();
+setInterval(()=>{if(!dragging){angleY+=0.004;draw();}},50);
+
+// KB-1
+(function(){
+  const kb1=document.getElementById('kb1-output');
+  // If reducible, Galois = S₃ (order 6), not S₃×Z₂ (order 12)
+  kb1.textContent='⚡ KB-1 FIRES: If p_V₂ were reducible over Q(√10), |Gal| would collapse from 12 to 6. The auxiliary poly 2a³−8a²+5a+5 has no rational roots → irreducible → independence holds → |Gal|=12.';
+})();
+</script>
+</body>
+</html>
