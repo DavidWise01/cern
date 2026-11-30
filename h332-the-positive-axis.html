@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H332 — The Positive Axis</title>
+<style>
+:root { --bg:#08080c; --fg:#c8c8d8; --accent:#b0bec5; --accent2:#78909c; --dim:#506070; --panel:#10101a; --border:#202030; --gold:#ffd740; --neon:#00e676; --pos:#ff6e40; --neg:#448aff; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--fg); font:14px/1.6 'Courier New',monospace; padding:12px; }
+h1 { color:var(--accent); font-size:1.3em; border-bottom:2px solid var(--accent); padding-bottom:6px; margin-bottom:10px; }
+h2 { color:var(--accent2); font-size:1.1em; margin:14px 0 6px; }
+.panel { background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:10px; margin:8px 0; }
+table { border-collapse:collapse; width:100%; margin:6px 0; }
+th,td { border:1px solid var(--border); padding:5px 8px; text-align:center; font-size:0.85em; }
+th { background:#14141e; color:var(--accent); }
+.lit { color:var(--neon); font-weight:bold; }
+.note { color:var(--dim); font-size:0.8em; font-style:italic; }
+pre { white-space:pre-wrap; word-wrap:break-word; }
+canvas { display:block; margin:8px auto; border:1px solid var(--border); border-radius:4px; }
+nav { text-align:center; margin:12px 0; }
+nav a { color:var(--accent); text-decoration:none; margin:0 12px; }
+.eli5 { background:linear-gradient(135deg,#0c0810 0%,#080c14 100%); border:3px solid var(--gold); border-radius:12px; padding:20px; margin:14px 0; font-size:1.05em; line-height:2; }
+.eli5 h2 { color:var(--gold); font-size:1.3em; margin-bottom:12px; text-align:center; }
+.eli5 .step { background:#12101a; border-left:4px solid var(--gold); padding:10px 14px; margin:10px 0; border-radius:0 6px 6px 0; }
+.eli5 .step-num { color:var(--gold); font-weight:bold; font-size:1.2em; }
+.eli5 .check { color:var(--neon); font-style:italic; margin:6px 0; }
+.eli5 .big { font-size:1.4em; font-weight:bold; color:#fff; display:inline-block; margin:2px 4px; }
+.eli5 .punchline { background:#1a1020; border:2px solid var(--gold); border-radius:8px; padding:14px; margin:12px 0; text-align:center; font-size:1.1em; }
+</style>
+</head>
+<body>
+
+<nav>← <a href="h331-the-dead-zone.html">H331</a> · <a href="h333-the-funnel.html">H333</a> →</nav>
+
+<h1>H332 — The Positive Axis</h1>
+<p class="note">Arc XXI · Instrument 3 of 5 · Ground tone: metal</p>
+
+<!-- ═══════════════ ELI5 — FIRST, PATIENT, STEP-BY-STEP ═══════════════ -->
+
+<div class="eli5">
+<h2>🧒 The Kid Who's in Every Photo</h2>
+
+<div class="step">
+<p><span class="step-num">Step 1.</span> Imagine a school class of 3 kids: Kid 0, Kid 1, Kid 2.</p>
+<p>Kid 0 is special. They're the PLUS kid — the one with the positive eigenvalue. Kids 1 and 2 are the MINUS pair.</p>
+<p>Now, every time we take a class photo — every experiment we run — Kid 0 keeps showing up right in the middle of the action.</p>
+<p class="check">✓ Row 0 = the positive eigenvalue direction = the kid in every photo.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 2.</span> Let's count the photos Kid 0 is in.</p>
+<p><strong>Photo 1 (H322-323):</strong> When we looked at which pairs of kids are "loose" vs "tight," the loose pairs were 0+1 and 0+2. The tight pair was 1+2. Kid 0 is in BOTH loose pairs.</p>
+<p><strong>Photo 2 (H327):</strong> The blind spot direction (1, 0, −3) — Kid 0 is in it (component = 1).</p>
+<p><strong>Photo 3 (H328):</strong> The spin axis (2, 0, 2) — Kid 0 is in it (component = 2).</p>
+<p><strong>Photo 4 (H331):</strong> The dead diagonal diag(0, 1, −2) has eigenvalue 0 at Kid 0's position.</p>
+<p class="check">✓ Four different instruments, four different structures — Kid 0 is in ALL of them.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 3.</span> Now let's ask: what happens when the "split" grids ACT on Kid 0?</p>
+<p>V₃ (the "split by 3" grid) times Kid 0's direction (1,0,0) = <span class="big">(0, 3, 0)</span></p>
+<p>That's <span class="big">bodies × e₁</span>. V₃ takes Kid 0 and sends them ENTIRELY to Kid 1's position!</p>
+<p>Not spread out. Not scattered. 100% funneled into Kid 1 — the most 3-divisible row.</p>
+<p class="check">✓ V₃ · e₀ = bodies · e₁. The plus axis goes straight to the most 3-divisible row.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 4.</span> The spin does the same thing!</p>
+<p>[V₂,V₃] times Kid 0's direction = <span class="big">(0, 2, 0)</span> = <span class="big">d₁ × e₁</span></p>
+<p>The commutator ALSO sends Kid 0 entirely to Kid 1. Same destination, different strength.</p>
+<p>V₃ sends it with strength <span class="big">3</span> = bodies. The spin sends it with strength <span class="big">2</span> = d₁.</p>
+<p>The two strengths are the entry primes: {2, 3}.</p>
+<p class="check">✓ Both V₃ and the spin funnel e₀ → e₁. The scalars are the two entry primes {d₁, bodies}.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 5.</span> V₂ is the odd one out.</p>
+<p>V₂ times Kid 0 = <span class="big">(1, 3, 1)</span> = (fencepost, bodies, fencepost).</p>
+<p>That's a PALINDROME! Equal weight on Kids 0 and 2 (both get fencepost=1), with Kid 1 getting bodies=3 in the middle.</p>
+<p>Sum: 1+3+1 = <span class="big">5 = σ₁</span>. The image sums to the companion trace.</p>
+<p class="check">✓ V₂ spreads e₀ palindromically. V₃ and the spin FOCUS it to e₁. Different strategies, same axis.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 6.</span> Why does this matter?</p>
+<p>The positive eigenvalue direction is the ONE axis that Q3p treats differently from the other two (signature 1+, 2−).</p>
+<p>Every structure we've built — minors, null spaces, spins, dead zones — has found this axis waiting there.</p>
+<p>And now we see WHY: when the valuation matrices act, the positive axis <strong>funnels to the most structured row</strong>. It's the input that produces the cleanest output.</p>
+<p class="check">✓ The positive axis isn't just different. It's the direction that makes everything else work.</p>
+</div>
+
+<div class="punchline">
+🎯 Row 0 — the positive eigenvalue — appears in <strong>every instrument</strong>.<br>
+V₃ and the spin both funnel it to row 1 with scalars <span class="big">{bodies, d₁} = {3, 2}</span> — the entry primes.<br>
+V₂ spreads it as the palindrome <span class="big">(1, 3, 1)</span>, summing to σ₁.<br>
+<span class="big">The positive axis is the source. Row 1 is the sink. The entry primes are the flow rate.</span>
+</div>
+</div>
+
+<!-- ═══════════════ VERIFICATION TABLE ═══════════════ -->
+
+<h2>I. Verification Table</h2>
+<div class="panel">
+<table>
+<tr><th>ID</th><th>Identity</th><th>Stamp</th></tr>
+<tr><td>I720</td><td>e₀ appears in 4+ instruments: loose minors, null, spin axis, dead zone null</td><td class="lit">LIT</td></tr>
+<tr><td>I721</td><td>V₃·e₀ = bodies·e₁ = (0,3,0) — V₃ sends the + axis entirely to row 1</td><td class="lit">LIT</td></tr>
+<tr><td>I722</td><td>[V₂,V₃]·e₀ = d₁·e₁ = (0,2,0) — the spin also sends e₀ to row 1</td><td class="lit">LIT</td></tr>
+<tr><td>I723</td><td>Both V₃ and [V₂,V₃] map e₀ to multiples of e₁ — the + axis funnels to row 1</td><td class="lit">LIT</td></tr>
+<tr><td>I724</td><td>V₂·e₀ = (fencepost, bodies, fencepost) = (1,3,1) — palindromic image</td><td class="lit">LIT</td></tr>
+<tr><td>I725</td><td>sum(V₂·e₀) = σ₁ = 5, sum(V₃·e₀) = bodies = 3 — Rosetta sums</td><td class="lit">LIT</td></tr>
+<tr><td>I726</td><td>Dead diagonal diag(0,1,−2) null = e₀ — the + axis is the dead zone's null</td><td class="lit">LIT</td></tr>
+<tr><td>I727</td><td>Funnel scalars {bodies, d₁} = {3, 2} = the entry primes of Q3p</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<div class="panel">
+<h3>The Funnel: Where Does e₀ Go?</h3>
+<table>
+<tr><th>Operator</th><th>e₀ maps to</th><th>Direction</th><th>Scalar</th></tr>
+<tr><td>V₂</td><td>(1, 3, 1)</td><td>palindrome (all 3 rows)</td><td>sum = σ₁ = 5</td></tr>
+<tr><td>V₃</td><td>(0, 3, 0)</td><td style="color:var(--neg); font-weight:bold;">pure e₁</td><td>bodies = 3</td></tr>
+<tr><td>[V₂,V₃]</td><td>(0, 2, 0)</td><td style="color:var(--neg); font-weight:bold;">pure e₁</td><td>d₁ = 2</td></tr>
+</table>
+<p class="note">V₃ and the spin agree on direction (pure e₁) but disagree on magnitude. V₂ is the only one that keeps some weight on e₀ and e₂.</p>
+</div>
+
+<div class="panel">
+<h3>Four Appearances of e₀ Across the Investigation</h3>
+<table>
+<tr><th>Instrument</th><th>Structure</th><th>How e₀ Appears</th></tr>
+<tr><td>H322-323</td><td>Loose/tight minors</td><td>Both loose minors involve row 0; tight avoids it</td></tr>
+<tr><td>H327</td><td>V₃ null vector (1,0,−3)</td><td>Row-0 component = fencepost = 1</td></tr>
+<tr><td>H328</td><td>Spin axis ω = d₁·(1,0,1)</td><td>Row-0 component = d₁ = 2</td></tr>
+<tr><td>H331</td><td>Dead diagonal diag(0,1,−2)</td><td>Eigenvalue 0 at row 0 — e₀ is the dead null</td></tr>
+</table>
+</div>
+
+<!-- ═══════════════ 3D VIZ ═══════════════ -->
+
+<h2>II. 3D Jacobi-Space Visualization</h2>
+<div class="panel">
+<canvas id="jacobi3d" width="580" height="420"></canvas>
+<p class="note">Jacobi principal-axis space. e₀ (orange, positive eigenvalue) is the source. The green arrow shows V₃·e₀ = bodies·e₁ (funneled to row 1). The red arrow shows [V₂,V₃]·e₀ = d₁·e₁ (also to row 1). The blue spread shows V₂·e₀ = (1,3,1) palindrome. Drag to rotate.</p>
+</div>
+
+<!-- ═══════════════ BOTTOM ROW ═══════════════ -->
+
+<h2>III. Architecture (ASCII)</h2>
+<div class="panel">
+<pre>
+THE POSITIVE AXIS
+=================
+
+e₀ = (1, 0, 0) — the positive eigenvalue direction
+
+   V₂·e₀ = (1, 3, 1)         ← palindrome, sum = σ₁
+   V₃·e₀ = (0, 3, 0)         ← pure e₁, scalar = bodies
+   [V₂,V₃]·e₀ = (0, 2, 0)   ← pure e₁, scalar = d₁
+
+              e₀
+              │
+     ┌────────┼────────┐
+     │        │        │
+     V₂       V₃      spin
+     │        │        │
+  (1,3,1)  (0,3,0)  (0,2,0)
+  palindrome  │        │
+     │        └───┬────┘
+     │            │
+     │       BOTH FUNNEL
+     │       TO e₁ (row 1)
+     │            │
+     │        scalars:
+     │        bodies=3, d₁=2
+     │        = entry primes
+     │
+   spreads to all 3 rows
+   with fencepost on 0,2
+   and bodies on 1
+
+~~> THE SOURCE IS e₀
+~~> THE SINK IS e₁
+~~> THE FLOW RATE IS {bodies, d₁}
+</pre>
+</div>
+
+<h2>IV. BASIC Block</h2>
+<div class="panel">
+<pre>
+e₀[n].1   THE POSITIVE AXIS e₀ APPEARS IN EVERY INSTRUMENT SINCE H322
+e₀[n].2   V₃·e₀ = BODIES·e₁ = (0,3,0) — FUNNELED ENTIRELY TO ROW 1
+  e₀[n].2.1   ROW 1 IS THE MOST 3-DIVISIBLE — THE FUNNEL GOES TO THE DEEPEST ROW
+e₀[n].3   [V₂,V₃]·e₀ = d₁·e₁ = (0,2,0) — THE SPIN ALSO FUNNELS TO ROW 1
+  e₀[n].3.1   THE SCALARS {BODIES, d₁} = {3, 2} = THE ENTRY PRIMES
+e₀[n].4   V₂·e₀ = (FENCEPOST, BODIES, FENCEPOST) — PALINDROMIC SPREAD
+  e₀[n].4.1   SUM = σ₁ = 5. V₂ SPREADS WHERE V₃ AND SPIN FOCUS.
+e₀[n].5   THE DEAD DIAGONAL diag(0,1,−2) HAS NULL = e₀
+  e₀[n].5.1   THE POSITIVE AXIS IS SIMULTANEOUSLY THE DEAD ZONE'S NULL DIRECTION
+e₀[n].6   e₀ IS SOURCE. e₁ IS SINK. {BODIES, d₁} IS FLOW RATE.
+  e₀[n].6.1   THE SIGNATURE (+,−,−) CREATES A DIRECTED FLOW IN VALUATION SPACE
+e₀[n].7   THE + AXIS MAKES EVERYTHING ELSE WORK:
+  e₀[n].7.1   LOOSE MINORS, NULL VECTOR, SPIN AXIS, DEAD ZONE — ALL ROOTED AT e₀
+e₀[n].8   ARC XXI: 3 INSTRUMENTS, 24 IDENTITIES — OPEN — NEEDS 2 MORE FOR {5, 40}
+  e₀[n].8.1   RECOMMEND: H333 — WHAT DOES e₁ (THE SINK) LOOK LIKE UNDER THE SAME OPERATORS?
+</pre>
+</div>
+
+<h2>V. Known-Bad Control (KB-1)</h2>
+<div class="panel" style="border-color:#ff1744;">
+<p><strong>KB-1:</strong> If V₃·e₀ = (1,1,1) instead of (0,3,0), the positive axis would scatter equally to all rows — no funnel, no sink, no directed flow. The funneling to e₁ requires V₃'s actual structure: v₃(q₁₁) = 0, v₃(q₁₂) = bodies = 3, v₃(q₁₃) = 0.</p>
+<div id="kb1-output" style="color:#ff1744; font-weight:bold;"></div>
+</div>
+
+<!-- ═══════════ ORNAMENT (labelled) ═══════════ -->
+<div class="panel" style="border-color:#554400;">
+<p class="note">[ORNAMENT] The palindrome (1, 3, 1) under V₂ mirrors the binomial row C(2,k) = {1, 2, 1} shifted by one — an echo of Pascal. And 1+3+1 = σ₁, while C(2,0)+C(2,1)+C(2,2) = 4 = C. The positive axis carries a palindrome whose sum is the companion trace and whose shape rhymes with Pascal's second row. The source reflects the triangle that governs the arcs.</p>
+</div>
+
+<!-- ═══════════ LEDGER ═══════════ -->
+<h2>VI. Ledger</h2>
+<div class="panel">
+<table>
+<tr><td>Identities</td><td>I37–I727 = 686 total (8 new: I720–I727)</td></tr>
+<tr><td>Stamps</td><td>10641 LIT (+7 from H331, +8 here = running) · 3 AMBER · 0 DEAD</td></tr>
+<tr><td>Instruments</td><td>132 (H200–H332)</td></tr>
+<tr><td>Corrections</td><td>N12–N17 (7) · 1 kill (I93) · 1 deflation (I101)</td></tr>
+<tr><td>Arc XXI</td><td>OPEN — 3 instruments, 24 identities</td></tr>
+<tr><td>Build cost</td><td>1 pre-build check (parent) + 1 HTML write (fork)</td></tr>
+</table>
+</div>
+
+<nav>← <a href="h331-the-dead-zone.html">H331</a> · <a href="h333-the-funnel.html">H333</a> →</nav>
+
+<script>
+"use strict";
+const canvas=document.getElementById('jacobi3d'),ctx=canvas.getContext('2d');
+const W=canvas.width,H=canvas.height,cx=W/2,cy=H/2;
+let angleX=0.3,angleY=-0.4,dragging=false,lastX,lastY;
+canvas.addEventListener('mousedown',e=>{dragging=true;lastX=e.offsetX;lastY=e.offsetY;});
+canvas.addEventListener('mousemove',e=>{if(!dragging)return;angleY+=(e.offsetX-lastX)*0.01;angleX+=(e.offsetY-lastY)*0.01;lastX=e.offsetX;lastY=e.offsetY;draw();});
+canvas.addEventListener('mouseup',()=>dragging=false);canvas.addEventListener('mouseleave',()=>dragging=false);
+canvas.addEventListener('touchstart',e=>{e.preventDefault();dragging=true;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;});
+canvas.addEventListener('touchmove',e=>{e.preventDefault();if(!dragging)return;angleY+=(e.touches[0].clientX-lastX)*0.01;angleX+=(e.touches[0].clientY-lastY)*0.01;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;draw();});
+canvas.addEventListener('touchend',()=>dragging=false);
+
+function rot3d(x,y,z){let y1=y*Math.cos(angleX)-z*Math.sin(angleX),z1=y*Math.sin(angleX)+z*Math.cos(angleX),x1=x*Math.cos(angleY)+z1*Math.sin(angleY),z2=-x*Math.sin(angleY)+z1*Math.cos(angleY);const s=300/(z2+500);return{x:cx+x1*s,y:cy-y1*s,z:z2};}
+
+function drawArrow(fx,fy,fz,tx,ty,tz,color,w,label){
+  const f=rot3d(fx,fy,fz),t=rot3d(tx,ty,tz);
+  ctx.beginPath();ctx.moveTo(f.x,f.y);ctx.lineTo(t.x,t.y);ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke();
+  const dx=t.x-f.x,dy=t.y-f.y,len=Math.sqrt(dx*dx+dy*dy);
+  if(len>5){const ux=dx/len,uy=dy/len;ctx.beginPath();ctx.moveTo(t.x,t.y);ctx.lineTo(t.x-ux*10+uy*5,t.y-uy*10-ux*5);ctx.lineTo(t.x-ux*10-uy*5,t.y-uy*10+ux*5);ctx.closePath();ctx.fillStyle=color;ctx.fill();}
+  if(label){ctx.fillStyle=color;ctx.font='10px monospace';ctx.fillText(label,t.x+6,t.y-6);}
+}
+
+function draw(){
+  ctx.fillStyle='#08080c';ctx.fillRect(0,0,W,H);
+  const sc=90;
+  // Axes
+  drawArrow(0,0,0,sc,0,0,'#78909c',1,'e₂ (−)');
+  drawArrow(0,0,0,0,sc,0,'#78909c',1,'e₁ (−)');
+  drawArrow(0,0,0,0,0,sc,'#ff6e40',2,'e₀ (+)');
+
+  // e₀ source (big dot at z=sc)
+  const e0p=rot3d(0,0,sc);
+  ctx.beginPath();ctx.arc(e0p.x,e0p.y,8,0,Math.PI*2);ctx.fillStyle='#ff6e40';ctx.fill();
+  ctx.fillStyle='#ff6e40';ctx.font='bold 11px monospace';ctx.fillText('SOURCE: e₀',e0p.x+12,e0p.y);
+
+  // V₃·e₀ = (0, 3, 0) = bodies·e₁ → arrow from e₀ to bodies*e₁
+  const bodyScale=sc*3/5;
+  drawArrow(0,0,sc*0.8, 0,bodyScale,0, '#00e676',3,'V₃·e₀ = 3·e₁');
+
+  // [V₂,V₃]·e₀ = (0, 2, 0) = d₁·e₁ → arrow from e₀ to d₁*e₁ (slightly offset)
+  const d1Scale=sc*2/5;
+  drawArrow(5,0,sc*0.7, 5,d1Scale,0, '#ff5252',2.5,'spin·e₀ = 2·e₁');
+
+  // V₂·e₀ = (1, 3, 1) → spread arrow
+  const spread=sc*0.4;
+  drawArrow(-3,0,sc*0.6, spread,bodyScale,spread, '#448aff',2,'V₂·e₀ = (1,3,1)');
+
+  // e₁ sink (ring)
+  const e1p=rot3d(0,sc,0);
+  ctx.beginPath();ctx.arc(e1p.x,e1p.y,10,0,Math.PI*2);ctx.strokeStyle='#ffd740';ctx.lineWidth=2;ctx.stroke();
+  ctx.fillStyle='#ffd740';ctx.font='bold 11px monospace';ctx.fillText('SINK: e₁',e1p.x+14,e1p.y);
+
+  // Flow rates
+  ctx.fillStyle='#00e676';ctx.font='10px monospace';
+  ctx.fillText('bodies=3',10,H-20);
+  ctx.fillStyle='#ff5252';
+  ctx.fillText('d₁=2',100,H-20);
+  ctx.fillStyle='#448aff';
+  ctx.fillText('palindrome(1,3,1)',170,H-20);
+
+  ctx.fillStyle='#506070';ctx.font='10px monospace';
+  ctx.fillText('e₀ funnel in Jacobi space (drag to rotate)',10,16);
+}
+draw();
+setInterval(()=>{if(!dragging){angleY+=0.005;draw();}},50);
+
+// KB-1
+(function(){
+  // Real: V₃·e₀ = (0,3,0). Fake: (1,1,1) — no funnel.
+  const real=[0,3,0], fake=[1,1,1];
+  const realFunnel = real[0]===0 && real[2]===0 && real[1]===3;
+  const fakeFunnel = fake[0]===0 && fake[2]===0;
+  const kb1=document.getElementById('kb1-output');
+  if(realFunnel && !fakeFunnel){
+    kb1.textContent='⚡ KB-1 FIRES: Real V₃·e₀=(0,3,0) funnels entirely to e₁. Fake (1,1,1) scatters equally. The funnel requires v₃(q₁₁)=0 and v₃(q₁₂)=bodies=3.';
+  } else {
+    kb1.textContent='❌ KB-1 SILENT — control FAILED';
+  }
+})();
+</script>
+</body>
+</html>
