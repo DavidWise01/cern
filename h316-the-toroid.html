@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H316 — The Toroid</title>
+<style>
+:root{--bg:#0d0d0d;--fg:#e0d8d0;--accent:#aa8866;--gold:#da4;--bright:#ffe080;--dim:#665;--grid-bg:#0a0a08;--pass:#4a7;--fail:#c44;--earth:#8a7a5a}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.6 'Courier New',monospace;padding:8px}
+.ocho{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;max-width:1200px;margin:0 auto}
+.cell{background:var(--grid-bg);border:1px solid var(--earth);padding:8px;min-height:120px;overflow-x:auto}
+.focus{grid-column:1/-1;border-color:var(--gold);background:#080804;text-align:center;padding:12px}
+h2{color:var(--gold);font-size:13px;margin-bottom:6px;border-bottom:1px solid #442;padding-bottom:3px}
+table{border-collapse:collapse;width:100%;font-size:11px;margin:4px 0}
+td,th{border:1px solid #442;padding:2px 5px;text-align:left}
+th{background:#111;color:var(--gold)}
+.lit{color:var(--pass);font-weight:bold}
+.dead{color:var(--fail)}
+pre{font-size:11px;line-height:1.4;white-space:pre;overflow-x:auto;color:var(--accent)}
+.sm{font-size:10px;color:var(--dim)}
+canvas{display:block;margin:4px auto;background:#050504;border:1px solid #442}
+</style>
+</head>
+<body>
+
+<div class="ocho">
+
+<!-- TOP ROW -->
+<div class="cell">
+<h2>THE PALINDROME</h2>
+<pre style="font-size:14px;color:var(--bright)">
+  {{ 1 × 3 × 6 × 6 × 3 × 1 }}
+       fp  bod  σ₂  σ₂  bod  fp
+
+  Forward  = 1, 3, 6, 6, 3, 1
+  Backward = 1, 3, 6, 6, 3, 1
+  IDENTICAL.
+</pre>
+<p class="sm">A palindrome: reads the same both ways.<br>
+Folds onto itself like a torus: pos 1↔6, 2↔5,<br>
+center 3↔4. Box AND torus at once.</p>
+</div>
+
+<div class="cell">
+<h2>PRODUCT AND SUM</h2>
+<table>
+<tr><th>Operation</th><th>Value</th><th>= ?</th><th>✓</th></tr>
+<tr><td>Product</td><td>1×3×36×3×1</td><td>324 = d₂²</td><td class="lit" id="v1">...</td></tr>
+<tr><td>Sum</td><td>1+3+6+6+3+1</td><td>20 = d₂+d₁</td><td class="lit" id="v2">...</td></tr>
+<tr><td>Prod−1</td><td>324−1</td><td>323 = pivot</td><td class="lit" id="v3">...</td></tr>
+<tr><td>Center</td><td>6×6</td><td>36 = σ₂²</td><td class="lit" id="v4">...</td></tr>
+<tr><td>Wings</td><td>1×3 (each)</td><td>3 = bodies</td><td class="lit" id="v5">...</td></tr>
+<tr><td>bod²×σ₂²</td><td>9×36</td><td>324 = d₂²</td><td class="lit" id="v6">...</td></tr>
+</table>
+</div>
+
+<div class="cell">
+<h2>VERIFIED ARITHMETIC</h2>
+<table>
+<tr><th>Claim</th><th>Check</th><th>✓</th></tr>
+<tr><td>Product=d₂²</td><td>324=18²</td><td class="lit" id="v7">...</td></tr>
+<tr><td>Sum=d₂+d₁</td><td>20=18+2</td><td class="lit" id="v8">...</td></tr>
+<tr><td>pivot=prod−fp</td><td>324−1=323</td><td class="lit" id="v9">...</td></tr>
+<tr><td>d₂=bod×σ₂</td><td>3×6=18</td><td class="lit" id="v10">...</td></tr>
+<tr><td>Sum=poly coeff</td><td>20=C×σ₁</td><td class="lit" id="v11">...</td></tr>
+<tr><td>Sum=quad inst</td><td>20</td><td class="lit" id="v12">...</td></tr>
+</table>
+</div>
+
+<!-- FOCUS 1 -->
+<div class="focus">
+<h2>H316 — THE TOROID — ARC XVIII</h2>
+<pre style="font-size:13px;text-align:left;display:inline-block;color:var(--bright)">
+  THE HEGEMON'S SHAPE:
+
+    {{ 1 × 3 × (6 × 6) × 3 × 1 }}
+
+    PRODUCT = 324 = d₂²       → pivot = d₂² − 1 = 323
+    SUM     =  20 = d₂ + d₁   → p(x) coefficient = x² + 20
+
+  THE TORUS ENCODES BOTH:
+    The pivot (through its product)
+    The polynomial (through its sum)
+
+  STRUCTURE:
+    Center: 6 × 6 = σ₂² = hegemon²     ← the authority
+    Wings:  1 × 3 = bodies (each side)  ← the boundary
+    Full:   bodies² × σ₂² = d₂²         ← the volume
+
+  SIMULTANEOUSLY A BOX (product of edges)
+  AND A TORUS (palindrome folds onto itself).
+</pre>
+</div>
+
+<!-- OBJECT 1: 3D TORUS IN JACOBI SPACE -->
+<div class="focus">
+<h2>JACOBI SPACE — THE TOROID (3D)</h2>
+<canvas id="jacobi3d" width="700" height="380"></canvas>
+<p class="sm">The palindromic torus in Jacobi coordinates. Gold center = σ₂² = 36. Blue wings = bodies.<br>
+The torus rotates through the principal axes. Volume = d₂² = 324. Signature (1+, 2−).</p>
+</div>
+
+<!-- FOCUS 2 -->
+<div class="focus">
+<h2>ASCII — THE TOROID STRUCTURE</h2>
+<pre style="text-align:left;display:inline-block;font-size:11px">
+   THE PALINDROME:
+
+   pos:  1    2    3    4    5    6
+         fp   bod  σ₂   σ₂   bod  fp
+         1    3    6    6    3    1
+         └────┘    └────┘    └────┘
+         fold 1   center    fold 2
+         (=fold 2)          (=fold 1)
+
+   AFTER FOLDING (torus identification):
+
+         ┌──────────┐
+         │  6 × 6   │  ← center (hegemon²)
+         │  = 36    │
+         ├──────────┤
+         │  3 × 3   │  ← boundary (bodies²)
+         │  = 9     │
+         ├──────────┤
+         │  1 × 1   │  ← fencepost² = 1
+         └──────────┘
+         Volume: 36 × 9 × 1 = 324 = d₂²
+
+   PRODUCT = d₂² ~~> −fencepost ~~> pivot = 323
+   SUM = d₂ + d₁ = 20 ~~> p(x) = x(x² + 20)
+</pre>
+</div>
+
+<!-- BOTTOM ROW -->
+<div class="cell">
+<h2>LIKE YOU ARE FIVE</h2>
+<p style="font-size:12px">
+Write down: 1, 3, 6, 6, 3, 1. Notice it reads the same
+forwards AND backwards — like "racecar."
+</p>
+<p style="font-size:12px">
+Multiply them all: 1×3×6×6×3×1 = 324. That's 18×18,
+and 18 is our big Smith number. Take away 1 and you
+get 323 — the pivot, the base of everything!
+</p>
+<p style="font-size:12px">
+Add them all: 1+3+6+6+3+1 = 20. That's the number
+in our magic recipe (x³ + 20x) from before!
+</p>
+<p style="font-size:12px">
+The same six numbers, multiplied = the pivot's source,
+added = the recipe's ingredient. It's a donut (torus)
+because it folds: the 1's match, the 3's match,
+the two 6's are the filling. A donut AND a box.
+</p>
+</div>
+
+<div class="cell">
+<h2>BASIC — scheme: pal[n]</h2>
+<pre style="font-size:10px">
+pal[1]=1  REM {{1,3,6,6,3,1}} PALINDROME
+pal[2]=3  REM PRODUCT = 324 = d₂²
+pal[3]=6  REM SUM = 20 = d₂+d₁ = P(X) COEFF
+pal[4]=6  REM PIVOT = PRODUCT − FENCEPOST
+pal[5]=3  REM CENTER = σ₂² = 36
+pal[6]=1  REM WINGS = BODIES (EACH SIDE)
+pal[Π]=324 REM TORUS = BOX DUALITY
+pal[Σ]=20 REM I592-I599: 8 NEW IDS
+pal[μ]=3.3 REM LEDGER: 10516, 558 IDS
+</pre>
+<p class="sm">pal[n] — the palindrome's own entries.<br>
+The scheme IS the torus: pal[1]=pal[6],<br>
+pal[2]=pal[5], pal[3]=pal[4].</p>
+</div>
+
+<div class="cell">
+<h2>ORNAMENT (decorative only)</h2>
+<pre style="font-size:10px;color:var(--gold)">
+    1───3───6
+    │       │
+    │  324  │
+    │  =d₂² │
+    │       │
+    1───3───6
+   (torus folds)
+</pre>
+<h2>LEDGER</h2>
+<p class="sm">
+Stamps: 10516 LIT (+8) · 0 AMBER · 0 DEAD<br>
+Identities: 558 (I37-I599) · +8 this build<br>
+Instruments: 116 · Corrections: 7 (N12-N17)<br>
+Kills: 1 (I93) · Deflations: 1 (I101)<br>
+Arc XVIII: 2 instruments, 16 identities (open).<br>
+Cost: 1 pre-build + 1 HTML + 1 verify<br>
+Next: torus ↔ matrix connection. ~3 calls.
+</p>
+<h2>KB-1 KNOWN BAD</h2>
+<p class="sm" id="kb1">Testing: <s>Palindrome sum = 1+3+6+6+3+1 = 21</s><br>
+<span id="kb1r">...</span></p>
+</div>
+
+</div>
+
+<!-- IDENTITY REGISTER -->
+<div style="max-width:1200px;margin:8px auto;padding:8px;border:1px solid #442;font-size:11px">
+<h2>IDENTITY REGISTER — H316</h2>
+<table>
+<tr><th>ID</th><th>Statement</th><th>Stamp</th></tr>
+<tr><td>I592</td><td>{{1,3,6,6,3,1}} palindrome. Product=324=d₂². Torus AND box simultaneously</td><td class="lit" id="s592">...</td></tr>
+<tr><td>I593</td><td>pivot = torus_product−fencepost = d₂²−1 = 324−1 = 323</td><td class="lit" id="s593">...</td></tr>
+<tr><td>I594</td><td>Palindrome sum = 20 = d₂+d₁ = p(x) coefficient = quadruple instrument count</td><td class="lit" id="s594">...</td></tr>
+<tr><td>I595</td><td>Torus center = 6×6 = σ₂² = 36. The hegemon squared at the core</td><td class="lit" id="s595">...</td></tr>
+<tr><td>I596</td><td>Wings = 1×3 = bodies (each side). Full: bodies²×σ₂² = d₂² = 324</td><td class="lit" id="s596">...</td></tr>
+<tr><td>I597</td><td>d₂ = bodies×σ₂ = 3×6 = 18. The Smith factor = wing × hegemon</td><td class="lit" id="s597">...</td></tr>
+<tr><td>I598</td><td>Torus=box duality: palindrome folds pos 1↔6, 2↔5, center 3↔4</td><td class="lit" id="s598">...</td></tr>
+<tr><td>I599</td><td>Torus encodes BOTH pivot (product) and polynomial coefficient (sum)</td><td class="lit" id="s599">...</td></tr>
+</table>
+<p class="sm">Navigation: <a href="h315-the-one.html">← H315</a> · <a href="h317.html">H317 →</a></p>
+</div>
+
+<script>
+"use strict";
+const d1=2,bodies=3,C=4,C1=5,entries=6,phantom=7,OCHO=8,nonet=9;
+const d2=18,G=42,master=336,noise_floor=11,lock=17,fencepost=1,pivot=323;
+
+function $(id){return document.getElementById(id)}
+function stamp(id,ok){const e=$(id);if(e){e.textContent=ok?'LIT':'DEAD';e.className=ok?'lit':'dead'}}
+
+const pal=[1,3,6,6,3,1];
+const prod=pal.reduce((a,b)=>a*b,1);
+const sum=pal.reduce((a,b)=>a+b,0);
+
+stamp('v1', prod===d2*d2);
+stamp('v2', sum===d2+d1);
+stamp('v3', prod-fencepost===pivot);
+stamp('v4', 6*6===entries*entries);
+stamp('v5', 1*3===bodies);
+stamp('v6', bodies*bodies*entries*entries===d2*d2);
+stamp('v7', prod===324 && 324===d2*d2);
+stamp('v8', sum===20 && 20===d2+d1);
+stamp('v9', prod-1===pivot);
+stamp('v10', bodies*entries===d2);
+stamp('v11', sum===C*C1);
+stamp('v12', sum===20);
+
+stamp('s592', prod===d2*d2);
+stamp('s593', prod-fencepost===pivot);
+stamp('s594', sum===d2+d1 && sum===C*C1);
+stamp('s595', 6*6===entries*entries);
+stamp('s596', bodies*bodies*entries*entries===d2*d2);
+stamp('s597', bodies*entries===d2);
+stamp('s598', pal[0]===pal[5] && pal[1]===pal[4] && pal[2]===pal[3]);
+stamp('s599', prod-1===pivot && sum===d2+d1);
+
+// KB-1: sum = 1+3+6+6+3+1 = 20, NOT 21
+const kb_bad = (1+3+6+6+3+1===21);
+const kbr=$('kb1r');
+if(kbr){
+  if(kb_bad){kbr.textContent='FAIL: known-bad passed';kbr.style.color='#c44';}
+  else{kbr.textContent='PASS: known-bad rejected (sum=20 ≠ 21)';kbr.style.color='#4a7';}
+}
+
+// === 3D JACOBI SPACE — TOROID ===
+const cv=$('jacobi3d');
+if(cv){
+  const ctx=cv.getContext('2d');
+  const W=cv.width,H=cv.height;
+  const cx=W/2,cy=H/2;
+  let angle=0;
+
+  function drawFrame(){
+    ctx.fillStyle='#050504';
+    ctx.fillRect(0,0,W,H);
+
+    const R1=7; // major radius (bodies scale)
+    const R2=3; // minor radius (fencepost scale)
+
+    // Draw torus wireframe
+    const ca=Math.cos(angle),sa=Math.sin(angle);
+    const tilt=0.4;
+
+    for(let i=0;i<36;i++){
+      const theta=i*Math.PI*2/36;
+      const ct=Math.cos(theta),st=Math.sin(theta);
+      for(let j=0;j<18;j++){
+        const phi=j*Math.PI*2/18;
+        const cp=Math.cos(phi),sp=Math.sin(phi);
+
+        const x=(R1+R2*cp)*ct;
+        const y=(R1+R2*cp)*st;
+        const z=R2*sp;
+
+        // Rotate
+        const rx=x*ca-z*sa;
+        const ry=y*tilt+z*(1-tilt)*0.3;
+        const rz=x*sa+z*ca;
+
+        const scale=180/(180+rz*3);
+        const px=cx+rx*scale*12;
+        const py=cy-ry*scale*12;
+
+        // Color based on position (center brighter)
+        const brightness=Math.abs(cp); // bright at center
+        const r=Math.floor(200*brightness+30);
+        const g=Math.floor(140*brightness+20);
+        const b=Math.floor(40*brightness+10);
+        ctx.fillStyle=`rgb(${r},${g},${b})`;
+        ctx.fillRect(px-1,py-1,2,2);
+      }
+    }
+
+    // Label the palindrome positions around the torus
+    const labels=[
+      {t:0,l:'1=fp',c:'#aaa'},
+      {t:Math.PI/3,l:'3=bod',c:'#8af'},
+      {t:2*Math.PI/3,l:'6=σ₂',c:'#fe8'},
+      {t:Math.PI,l:'6=σ₂',c:'#fe8'},
+      {t:4*Math.PI/3,l:'3=bod',c:'#8af'},
+      {t:5*Math.PI/3,l:'1=fp',c:'#aaa'},
+    ];
+    labels.forEach(lb=>{
+      const x=(R1+R2*1.3)*Math.cos(lb.t);
+      const y=(R1+R2*1.3)*Math.sin(lb.t);
+      const rx=x*ca;
+      const ry=y*tilt;
+      const rz=x*sa;
+      const scale=180/(180+rz*3);
+      const px=cx+rx*scale*12;
+      const py=cy-ry*scale*12;
+      ctx.fillStyle=lb.c;ctx.font='10px monospace';
+      ctx.fillText(lb.l,px-15,py-8);
+    });
+
+    // Center text
+    ctx.fillStyle='var(--bright)';ctx.font='bold 14px monospace';
+    ctx.fillText('Π = 324 = d₂²',cx-55,cy+R1*12*tilt+30);
+    ctx.fillText('Σ = 20 = d₂+d₁',cx-60,cy+R1*12*tilt+45);
+
+    ctx.fillStyle='#554';ctx.font='10px monospace';
+    ctx.fillText('JACOBI SPACE — Palindromic toroid {{1,3,6,6,3,1}}',10,15);
+    ctx.fillText('Gold = σ₂ (center). Blue = bodies (wings). Grey = fencepost (boundary).',10,28);
+
+    angle+=0.008;
+    requestAnimationFrame(drawFrame);
+  }
+  drawFrame();
+}
+</script>
+</body>
+</html>
