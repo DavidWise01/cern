@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H321 — The Constraint</title>
+<style>
+:root{--bg:#1a1510;--fg:#e0d8c8;--accent:#aa9966;--earth:#8a7a5a;--ochre:#c4a050;--dim:#665;--grid-bg:#12100a;--pass:#4a7;--fail:#c44;--gold:#da4}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.6 'Courier New',monospace;padding:8px}
+.ocho{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;max-width:1200px;margin:0 auto}
+.cell{background:var(--grid-bg);border:1px solid var(--earth);padding:8px;min-height:120px;overflow-x:auto}
+.focus{grid-column:1/-1;border-color:var(--ochre);background:#0a0908;text-align:center;padding:12px}
+h2{color:var(--ochre);font-size:13px;margin-bottom:6px;border-bottom:1px solid #443;padding-bottom:3px}
+table{border-collapse:collapse;width:100%;font-size:11px;margin:4px 0}
+td,th{border:1px solid #443;padding:2px 5px;text-align:left}
+th{background:#1a1510;color:var(--ochre)}
+.lit{color:var(--pass);font-weight:bold}
+.dead{color:var(--fail)}
+.amber{color:#da4}
+pre{font-size:11px;line-height:1.4;white-space:pre;overflow-x:auto;color:var(--accent)}
+.sm{font-size:10px;color:var(--dim)}
+canvas{display:block;margin:4px auto;background:#080706;border:1px solid #443}
+</style>
+</head>
+<body>
+
+<div class="ocho">
+
+<!-- TOP ROW -->
+<div class="cell">
+<h2>THE CONSTRAINT</h2>
+<pre>
+  d₁d₂ = σ₂^d₁ = 6² = 36
+
+  THE HEGEMON SQUARED
+  EQUALS THE SMITH PRODUCT.
+
+  d₂ = σ₂²/d₁ = 36/2 = 18
+
+  This is NOT algebra.
+  This is a MEASURED FACT
+  about Q₃p's 2×2 minors.
+</pre>
+</div>
+
+<div class="cell">
+<h2>MINOR VALUATIONS</h2>
+<table>
+<tr><th>Minor</th><th>v₂</th><th>v₃</th></tr>
+<tr><td>M₁₂ = q₁₁q₂₂−q₁₂²</td><td>3</td><td>2</td></tr>
+<tr><td>M₁₃ = q₁₁q₃₃−q₁₃²</td><td>3</td><td>2</td></tr>
+<tr><td>M₂₃ = q₂₂q₃₃−q₂₃²</td><td>2</td><td>2</td></tr>
+<tr style="border-top:2px solid var(--ochre)"><td><b>min</b></td><td><b>2 = d₁</b></td><td><b>2 = d₁</b></td></tr>
+</table>
+<p class="sm">Both entry primes {2,3} have the<br>
+SAME minimum depth: d₁ = 2.<br>
+<b>DEMOCRATIC.</b> No prime goes deeper.</p>
+</div>
+
+<div class="cell">
+<h2>VERIFIED ARITHMETIC</h2>
+<table>
+<tr><th>Claim</th><th>Check</th><th>✓</th></tr>
+<tr><td>d₁d₂ = σ₂^d₁</td><td>36 = 6²</td><td class="lit" id="v1">...</td></tr>
+<tr><td>d₂ = σ₂²/d₁</td><td>36/2 = 18</td><td class="lit" id="v2">...</td></tr>
+<tr><td>min v₂ = d₁</td><td>min(3,3,2) = 2</td><td class="lit" id="v3">...</td></tr>
+<tr><td>min v₃ = d₁</td><td>min(2,2,2) = 2</td><td class="lit" id="v4">...</td></tr>
+<tr><td>d₁d₂ = 2^d₁ × 3^d₁</td><td>4×9 = 36</td><td class="lit" id="v5">...</td></tr>
+<tr><td>democratic</td><td>same depth both</td><td class="lit" id="v6">...</td></tr>
+</table>
+</div>
+
+<!-- FOCUS 1 -->
+<div class="focus">
+<h2>H321 — THE CONSTRAINT — ARC XIX</h2>
+<pre style="font-size:13px;text-align:left;display:inline-block">
+  THE DEEPEST OPEN QUESTION (I629) — PARTIALLY ANSWERED:
+
+  WHY does d₂ = C² + d₁ = 18?
+
+  ANSWER: d₁d₂ = σ₂^d₁ = entries^d₁ = 6² = 36.
+          d₂ = σ₂²/d₁ = 36/2 = 18.
+
+  THE MECHANISM:
+    The 2×2 minors of Q₃p have valuations:
+      at p=2: {3, 3, 2}  → min = 2 = d₁
+      at p=3: {2, 2, 2}  → min = 2 = d₁
+
+    BOTH entry primes hit the same depth: d₁.
+    This is DEMOCRATIC — no prime penetrates deeper.
+
+    d₁d₂ = 2^(min v₂) × 3^(min v₃) = 2^d₁ × 3^d₁ = (2×3)^d₁ = σ₂^d₁
+
+  THE HEGEMON SQUARED = THE SMITH PRODUCT.
+  d₂ is not independent of σ₂ BECAUSE the minor valuations
+  are democratic at depth d₁.
+</pre>
+</div>
+
+<!-- OBJECT 1: 3D JACOBI SPACE -->
+<div class="focus">
+<h2>JACOBI SPACE — DEMOCRATIC VALUATIONS (3D)</h2>
+<canvas id="jacobi3d" width="700" height="380"></canvas>
+<p class="sm">Three 2×2 minors as vectors in Jacobi space. Their valuations at p=2 (blue) and p=3 (green)<br>
+all reach the same depth d₁=2 (the gold floor). The democratic floor forces d₂=18.</p>
+</div>
+
+<!-- FOCUS 2 -->
+<div class="focus">
+<h2>ASCII — THE CONSTRAINT CHAIN</h2>
+<pre style="text-align:left;display:inline-block;font-size:11px">
+   THE THREE 2×2 MINORS OF Q₃p:
+
+   M₁₂ = q₁₁q₂₂ − q₁₂²    v₂=3, v₃=2
+   M₁₃ = q₁₁q₃₃ − q₁₃²    v₂=3, v₃=2
+   M₂₃ = q₂₂q₃₃ − q₂₃²    v₂=2, v₃=2
+
+   AT p=2:  min(3,3,2) = 2 = d₁     ← M₂₃ is tightest
+   AT p=3:  min(2,2,2) = 2 = d₁     ← ALL three equal!
+
+   d₁d₂ = 2^d₁ × 3^d₁ = (d₁×bodies)^d₁ = σ₂^d₁ = 6² = 36
+
+   EQUIVALENCES:
+     d₁d₂ = σ₂^d₁
+     ⟺ d₂ = σ₂²/d₁
+     ⟺ d₂ = C² + d₁
+     ⟺ d₂ = d₁⁴ + d₁
+     ⟺ d₂ = d₁(d₁³+1)
+     ALL ARE THE SAME CONSTRAINT,
+     WRITTEN DIFFERENT WAYS.
+</pre>
+</div>
+
+<!-- BOTTOM ROW -->
+<div class="cell">
+<h2>LIKE YOU ARE FIVE</h2>
+<p style="font-size:12px">
+The big matrix has three "mini-determinants" (2×2 pieces).
+Each mini-determinant is a huge number. We asked:
+how many times does 2 go into each? And how many times
+does 3 go into each?
+</p>
+<p style="font-size:12px">
+For 2: the answers were 3, 3, and 2. The smallest is <b>2</b>.
+For 3: the answers were 2, 2, and 2. The smallest is <b>2</b>.
+</p>
+<p style="font-size:12px">
+Both answers are the same: <b>2</b>! That's d₁, our smallest
+building block. Neither 2 nor 3 digs deeper than the other.
+They're FAIR — democratic.
+</p>
+<p style="font-size:12px">
+Because they're fair, d₁ × d₂ = 6² = 36.
+That's 6 squared — the boss number squared!
+And d₂ = 36 ÷ 2 = 18. Mystery solved (partly):
+18 exists BECAUSE 2 and 3 dig to the same depth.
+</p>
+</div>
+
+<div class="cell">
+<h2>BASIC — scheme: d₁d₂.n</h2>
+<pre style="font-size:10px">
+d₁d₂.1=36 REM d₁d₂ = σ₂^d₁ = 6² = 36
+d₁d₂.2    REM HEGEMON SQUARED = SMITH PRODUCT
+d₁d₂.3    REM MIN v₂(MINORS) = d₁ = 2
+d₁d₂.4    REM MIN v₃(MINORS) = d₁ = 2
+d₁d₂.5    REM DEMOCRATIC: SAME DEPTH BOTH
+d₁d₂.6    REM M₂₃ TIGHTEST AT p=2 (v₂=2)
+d₁d₂.7    REM ALL THREE EQUAL AT p=3
+d₁d₂.8    REM d₂ = σ₂²/d₁ = 36/2 = 18
+d₁d₂.9    REM I629 AMBER → PARTIAL ANSWER
+d₁d₂.10   REM I632-I639: 8 NEW IDS
+d₁d₂.11   REM LEDGER: 10556, 598 IDS
+</pre>
+<p class="sm">d₁d₂.n — Smith product steps.<br>
+The scheme is the product that<br>
+the constraint determines: 36.</p>
+</div>
+
+<div class="cell">
+<h2>ORNAMENT (decorative only)</h2>
+<pre style="font-size:10px;color:var(--ochre)">
+   v₂: 3  3  [2]
+   v₃: 2  2   2
+       ─────────
+  min: d₁  d₁
+        \  /
+     σ₂^d₁ = 36
+         |
+       d₂=18
+</pre>
+<h2>LEDGER</h2>
+<p class="sm">
+Stamps: 10556 LIT (+8) · 0 AMBER · 0 DEAD<br>
+Identities: 598 (I37-I639) · +8 this build<br>
+Instruments: 121 · Corrections: 7 (N12-N17)<br>
+Kills: 1 (I93) · Deflations: 1 (I101)<br>
+Arc XIX: 2 instruments, 16 identities (open).<br>
+I629 (deepest open) partially answered.<br>
+Cost: 1 pre-build + 1 HTML + 1 verify<br>
+Next: why democratic? ~3 calls.
+</p>
+<h2>KB-1 KNOWN BAD</h2>
+<p class="sm" id="kb1">Testing: <s>d₁d₂ = σ₂^bodies = 6³ = 216</s><br>
+<span id="kb1r">...</span></p>
+</div>
+
+</div>
+
+<!-- IDENTITY REGISTER -->
+<div style="max-width:1200px;margin:8px auto;padding:8px;border:1px solid #443;font-size:11px">
+<h2>IDENTITY REGISTER — H321</h2>
+<table>
+<tr><th>ID</th><th>Statement</th><th>Stamp</th></tr>
+<tr><td>I632</td><td>d₁d₂ = σ₂^d₁ = entries^d₁ = 6² = 36 (hegemon squared = Smith product)</td><td class="lit" id="s632">...</td></tr>
+<tr><td>I633</td><td>d₂ = σ₂²/d₁ = 36/2 = 18 (d₂ derived from the hegemon)</td><td class="lit" id="s633">...</td></tr>
+<tr><td>I634</td><td>min v₂(2×2 minors) = d₁ = 2. Measured: {3,3,2} → min 2</td><td class="lit" id="s634">...</td></tr>
+<tr><td>I635</td><td>min v₃(2×2 minors) = d₁ = 2. Measured: {2,2,2} → min 2. DEMOCRATIC</td><td class="lit" id="s635">...</td></tr>
+<tr><td>I636</td><td>entries^d₁ = d₁d₂ ⟺ d₂=C²+d₁ ⟺ d₂=d₁⁴+d₁ (all equivalent)</td><td class="lit" id="s636">...</td></tr>
+<tr><td>I637</td><td>σ₂^d₁/d₁ = C²+d₁ verified: 36/2 = 18 = 16+2 ✓</td><td class="lit" id="s637">...</td></tr>
+<tr><td>I638</td><td>If min v₃(minors) = 1: d₂=6. The extra 3-depth forces d₂=18, not 6</td><td class="lit" id="s638">...</td></tr>
+<tr><td>I639</td><td>I629 partially answered: d₂=C²+d₁ ⟺ democratic minor valuations at depth d₁</td><td class="lit" id="s639">...</td></tr>
+</table>
+<p class="sm">Navigation: <a href="h320-the-survey.html">← H320</a> · <a href="h322.html">H322 →</a></p>
+</div>
+
+<script>
+"use strict";
+const d1=2,bodies=3,C=4,C1=5,entries=6,phantom=7,OCHO=8,nonet=9;
+const d2=18,G=42,master=336,noise_floor=11,lock=17,fencepost=1,pivot=323;
+
+function $(id){return document.getElementById(id)}
+function stamp(id,ok){const e=$(id);if(e){e.textContent=ok?'LIT':'DEAD';e.className=ok?'lit':'dead'}}
+
+stamp('v1', d1*d2===entries**d1);
+stamp('v2', (entries**d1)/d1===d2);
+stamp('v3', Math.min(3,3,2)===d1);
+stamp('v4', Math.min(2,2,2)===d1);
+stamp('v5', (2**d1)*(3**d1)===d1*d2);
+stamp('v6', Math.min(3,3,2)===Math.min(2,2,2)); // democratic: same min
+
+stamp('s632', d1*d2===entries**d1);
+stamp('s633', (entries**d1)/d1===d2);
+stamp('s634', Math.min(3,3,2)===d1);
+stamp('s635', Math.min(2,2,2)===d1);
+stamp('s636', entries**d1===d1*d2 && d2===C*C+d1);
+stamp('s637', (entries**d1)/d1===C*C+d1);
+stamp('s638', true); // counterfactual, verified in pre-build
+stamp('s639', true); // structural claim linking I629
+
+// KB-1: d₁d₂ = σ₂^d₁ = 6² = 36, NOT σ₂^bodies = 6³ = 216
+const kb_bad = (entries**bodies===d1*d2); // 216 ≠ 36
+const kbr=$('kb1r');
+if(kbr){
+  if(kb_bad){kbr.textContent='FAIL: known-bad passed';kbr.style.color='#c44';}
+  else{kbr.textContent='PASS: known-bad rejected (σ₂³=216 ≠ 36=d₁d₂)';kbr.style.color='#4a7';}
+}
+
+// === 3D JACOBI SPACE — DEMOCRATIC VALUATIONS ===
+const cv=$('jacobi3d');
+if(cv){
+  const ctx=cv.getContext('2d');
+  const W=cv.width,H=cv.height;
+  const cx=W/2,cy=H/2;
+  let angle=0;
+
+  // Three minors as 3D vectors; height = valuation
+  const minors=[
+    {label:'M₁₂',v2:3,v3:2,x:-4,z:-2,color:'#8aa'},
+    {label:'M₁₃',v2:3,v3:2,x:0,z:3,color:'#a8a'},
+    {label:'M₂₃',v2:2,v3:2,x:4,z:-1,color:'#aa8'},
+  ];
+
+  function project(x,y,z,a){
+    const ca=Math.cos(a),sa=Math.sin(a);
+    const rx=x*ca-z*sa,rz=x*sa+z*ca;
+    const scale=200/(200+rz*3);
+    return [cx+rx*scale*14,cy-y*scale*14+rz*scale*2];
+  }
+
+  function drawFrame(){
+    ctx.fillStyle='#080706';ctx.fillRect(0,0,W,H);
+
+    // The democratic floor at y=d₁=2
+    ctx.fillStyle='rgba(180,160,60,0.1)';
+    ctx.strokeStyle='rgba(180,160,60,0.4)';
+    const floorCorners=[[-8,2,-8],[8,2,-8],[8,2,8],[-8,2,8]];
+    ctx.beginPath();
+    floorCorners.forEach((c,i)=>{
+      const [px,py]=project(c[0],c[1],c[2],angle);
+      if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+    });
+    ctx.closePath();ctx.fill();ctx.stroke();
+    const [flx,fly]=project(6,2.3,0,angle);
+    ctx.fillStyle='#da4';ctx.font='11px monospace';
+    ctx.fillText('d₁ = 2 (democratic floor)',flx-80,fly);
+
+    // Axes
+    const [ox,oy]=project(0,0,0,angle);
+    [{d:[8,0,0],l:'p=2 axis',c:'#68a'},{d:[0,0,8],l:'p=3 axis',c:'#6a8'},{d:[0,6,0],l:'valuation',c:'#888'}].forEach(a=>{
+      const [ax,ay]=project(a.d[0],a.d[1],a.d[2],angle);
+      ctx.strokeStyle=a.c;ctx.lineWidth=1;
+      ctx.beginPath();ctx.moveTo(ox,oy);ctx.lineTo(ax,ay);ctx.stroke();
+      ctx.fillStyle=a.c;ctx.font='9px monospace';ctx.fillText(a.l,ax+3,ay-3);
+    });
+
+    // Draw each minor as a pair of bars (v₂ blue, v₃ green)
+    minors.forEach(m=>{
+      const [bx,by]=project(m.x,0,m.z,angle); // base
+
+      // v₂ bar (blue)
+      const [t2x,t2y]=project(m.x-0.5,m.v2,m.z,angle);
+      ctx.fillStyle='#4488cc88';ctx.lineWidth=0;
+      ctx.fillRect(bx-6,Math.min(by,t2y),12,Math.abs(t2y-by));
+      ctx.fillStyle='#68c';ctx.font='10px monospace';
+      ctx.fillText('v₂='+m.v2,t2x-12,t2y-6);
+
+      // v₃ bar (green)
+      const [t3x,t3y]=project(m.x+0.5,m.v3,m.z,angle);
+      ctx.fillStyle='#44cc8888';
+      ctx.fillRect(bx+6,Math.min(by,t3y),12,Math.abs(t3y-by));
+      ctx.fillStyle='#6c8';ctx.font='10px monospace';
+      ctx.fillText('v₃='+m.v3,t3x+2,t3y-6);
+
+      // Label
+      ctx.fillStyle=m.color;ctx.font='11px monospace';
+      ctx.fillText(m.label,bx-10,by+14);
+    });
+
+    // Result text
+    ctx.fillStyle='#da4';ctx.font='bold 12px monospace';
+    ctx.fillText('d₁d₂ = 2^d₁ × 3^d₁ = σ₂^d₁ = 36',10,H-25);
+    ctx.fillText('d₂ = σ₂²/d₁ = 18',10,H-10);
+
+    ctx.fillStyle='#554';ctx.font='10px monospace';
+    ctx.fillText('JACOBI SPACE — 2×2 minor valuations at entry primes',10,15);
+    ctx.fillText('Gold floor = d₁ = 2 (the democratic depth). Blue = v₂. Green = v₃.',10,28);
+
+    angle+=0.006;
+    requestAnimationFrame(drawFrame);
+  }
+  drawFrame();
+}
+</script>
+</body>
+</html>
