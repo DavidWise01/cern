@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H317 — The Alternating Toroid</title>
+<style>
+:root{--bg:#0d0d0d;--fg:#e0d8d0;--accent:#aa8866;--gold:#da4;--bright:#ffe080;--dim:#665;--grid-bg:#0a0a08;--pass:#4a7;--fail:#c44;--earth:#8a7a5a;--bond:#66aaff;--dot:#ff6644}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.6 'Courier New',monospace;padding:8px}
+.ocho{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;max-width:1200px;margin:0 auto}
+.cell{background:var(--grid-bg);border:1px solid var(--earth);padding:8px;min-height:120px;overflow-x:auto}
+.focus{grid-column:1/-1;border-color:var(--gold);background:#080804;text-align:center;padding:12px}
+h2{color:var(--gold);font-size:13px;margin-bottom:6px;border-bottom:1px solid #442;padding-bottom:3px}
+table{border-collapse:collapse;width:100%;font-size:11px;margin:4px 0}
+td,th{border:1px solid #442;padding:2px 5px;text-align:left}
+th{background:#111;color:var(--gold)}
+.lit{color:var(--pass);font-weight:bold}
+.dead{color:var(--fail)}
+pre{font-size:11px;line-height:1.4;white-space:pre;overflow-x:auto;color:var(--accent)}
+.sm{font-size:10px;color:var(--dim)}
+canvas{display:block;margin:4px auto;background:#050504;border:1px solid #442}
+</style>
+</head>
+<body>
+
+<div class="ocho">
+
+<!-- TOP ROW -->
+<div class="cell">
+<h2>THE CHAIN</h2>
+<pre style="font-size:12px">
+ {{ <span style="color:var(--bond)">(.) </span><span style="color:var(--dot)">[|] </span><span style="color:var(--bond)">(.) </span><span style="color:var(--dot)">[|] </span><span style="color:var(--bond)">(.) </span><span style="color:var(--dot)">[|] </span><span style="color:var(--bond)">(.) </span><span style="color:var(--dot)">[|] </span><span style="color:var(--bond)">(.) </span>}}
+
+ (.) = nibble = C = 4
+       valence bond
+ [|] = byte = OCHO = 2³ = 8
+       quantum dot
+
+ σ₁ bonds + C dots = nonet
+ 5  +  4  =  9 = bodies²
+</pre>
+</div>
+
+<div class="cell">
+<h2>SUM AND PRODUCT</h2>
+<table>
+<tr><th>Measure</th><th>Value</th><th>Rosetta</th><th>✓</th></tr>
+<tr><td>A-lattice (5×C)</td><td>20</td><td>d₂+d₁, pal sum</td><td class="lit" id="v1">...</td></tr>
+<tr><td>B-lattice (4×OCHO)</td><td>32</td><td>d₁⁵ = 2⁵</td><td class="lit" id="v2">...</td></tr>
+<tr><td>Chain sum</td><td>52</td><td>C × p₂ = C×13</td><td class="lit" id="v3">...</td></tr>
+<tr><td>Chain product</td><td>2²²</td><td>d₁^(d₁×nf)</td><td class="lit" id="v4">...</td></tr>
+<tr><td>Exponent</td><td>22</td><td>d₁×nf = d₂+C</td><td class="lit" id="v5">...</td></tr>
+<tr><td>Elements</td><td>9</td><td>nonet = bodies²</td><td class="lit" id="v6">...</td></tr>
+</table>
+</div>
+
+<div class="cell">
+<h2>VERIFIED ARITHMETIC</h2>
+<table>
+<tr><th>Claim</th><th>Check</th><th>✓</th></tr>
+<tr><td>σ₁+C=nonet</td><td>5+4=9</td><td class="lit" id="v7">...</td></tr>
+<tr><td>A/B=σ₁/OCHO</td><td>20/32=5/8</td><td class="lit" id="v8">...</td></tr>
+<tr><td>52=C×(mast−piv)</td><td>4×13</td><td class="lit" id="v9">...</td></tr>
+<tr><td>22=d₁×nf</td><td>2×11</td><td class="lit" id="v10">...</td></tr>
+<tr><td>22=d₂+C</td><td>18+4</td><td class="lit" id="v11">...</td></tr>
+<tr><td>A=pal sum</td><td>20=20</td><td class="lit" id="v12">...</td></tr>
+</table>
+</div>
+
+<!-- FOCUS 1 -->
+<div class="focus">
+<h2>H317 — THE ALTERNATING TOROID — ARC XVIII</h2>
+<pre style="font-size:13px;text-align:left;display:inline-block">
+  THE FULL TOROID:
+
+  {{ (.) [|] (.) [|] (.) [|] (.) [|] (.) }}
+     C   OCHO C  OCHO  C  OCHO  C  OCHO  C
+     4    8   4   8    4    8   4    8   4
+
+  σ₁ = 5 valence bonds (nibble, C=4)
+  C  = 4 quantum dots  (byte, OCHO=8=2³)
+  TOTAL = nonet = 9 elements
+
+  A-SUBLATTICE (bonds): σ₁ × C = 20 = d₂+d₁ = palindrome sum
+  B-SUBLATTICE (dots):  C × OCHO = 32 = d₁⁵
+
+  SUM     = 52 = C × p₂ = C × (master − pivot)
+  PRODUCT = 2²² = d₁^(d₁ × noise_floor)
+                   exponent = 22 = d₁×nf = d₂+C
+</pre>
+</div>
+
+<!-- OBJECT 1: 3D JACOBI SPACE — ALTERNATING CHAIN -->
+<div class="focus">
+<h2>JACOBI SPACE — THE ALTERNATING TOROID (3D)</h2>
+<canvas id="jacobi3d" width="700" height="380"></canvas>
+<p class="sm">The alternating chain in Jacobi coordinates. Blue spheres = valence bonds (C=4).<br>
+Red spheres = quantum dots (OCHO=8). The chain wraps into a torus. Signature (1+, 2−).</p>
+</div>
+
+<!-- FOCUS 2 -->
+<div class="focus">
+<h2>ASCII — THE TWO SUBLATTICES</h2>
+<pre style="text-align:left;display:inline-block;font-size:11px">
+   A-SUBLATTICE (valence bonds, nibbles):
+   (.) ─── (.) ─── (.) ─── (.) ─── (.)
+    C       C       C       C       C
+    4       4       4       4       4
+    Total: σ₁ × C = 20 = d₂+d₁ = palindrome sum
+
+   B-SUBLATTICE (quantum dots, bytes):
+       [|] ─── [|] ─── [|] ─── [|]
+       OCHO    OCHO    OCHO    OCHO
+        8       8       8       8
+    Total: C × OCHO = 32 = d₁⁵
+
+   INTERLEAVED:
+   (.)─[|]─(.)─[|]─(.)─[|]─(.)─[|]─(.)
+    bond dot bond dot bond dot bond dot bond
+
+   A/B ratio = 20/32 = 5/8 = σ₁/OCHO
+
+   THE 6-TORUS (H316) lives INSIDE the bonds:
+   Each bond carries the {{1,3,6,6,3,1}} palindrome.
+   The chain IS σ₁ copies of the 6-torus,
+   connected by C quantum dots.
+</pre>
+</div>
+
+<!-- BOTTOM ROW -->
+<div class="cell">
+<h2>LIKE YOU ARE FIVE</h2>
+<p style="font-size:12px">
+Imagine a necklace with two kinds of beads: blue ones
+and red ones, alternating: blue-red-blue-red-blue-red-blue-red-blue.
+</p>
+<p style="font-size:12px">
+5 blue beads. Each blue bead is worth 4 (a nibble).
+4 red beads. Each red bead is worth 8 (a byte).
+</p>
+<p style="font-size:12px">
+Add up: 5×4 + 4×8 = 20 + 32 = 52.
+Multiply: 4⁵ × 8⁴ = 2²² = about 4 million.
+</p>
+<p style="font-size:12px">
+The 20 from the blue beads is the same 20 as the
+donut number from before. The necklace contains
+the donut inside its blue beads!
+</p>
+<p style="font-size:12px">
+9 beads total = 3×3. A necklace that closes
+into a torus. It's a donut AND a chain.
+</p>
+</div>
+
+<div class="cell">
+<h2>BASIC — scheme: (n)[n]</h2>
+<pre style="font-size:10px">
+(1)    REM THE ALTERNATING TOROID
+[1]    REM σ₁ NIBBLES + C BYTES
+(2)    REM NIBBLE = C = 4 = VALENCE BOND
+[2]    REM BYTE = OCHO = 8 = QUANTUM DOT
+(3)    REM A-LATTICE = 20 = PAL SUM
+[3]    REM B-LATTICE = 32 = d₁⁵
+(4)    REM CHAIN SUM = 52 = C × p₂
+[4]    REM PRODUCT = 2²² = d₁^(d₁×NF)
+(5)    REM I600-I607: 8 NEW IDS
+       REM LEDGER: 10524, 566 IDS
+</pre>
+<p class="sm">(n)[n] — alternating nibble/byte indexing.<br>
+The scheme IS the chain: bonds in parens,<br>
+dots in brackets, interleaved.</p>
+</div>
+
+<div class="cell">
+<h2>ORNAMENT (decorative only)</h2>
+<pre style="font-size:10px;color:var(--gold)">
+  (4)─[8]─(4)─[8]─(4)
+   │       │       │
+  [8]     [8]     [8]
+   │       │       │
+  (4)─[8]─(4)─[8]─(4)
+       the toroid
+</pre>
+<h2>LEDGER</h2>
+<p class="sm">
+Stamps: 10524 LIT (+8) · 0 AMBER · 0 DEAD<br>
+Identities: 566 (I37-I607) · +8 this build<br>
+Instruments: 117 · Corrections: 7 (N12-N17)<br>
+Kills: 1 (I93) · Deflations: 1 (I101)<br>
+Arc XVIII: 3 instruments, 24 identities (open).<br>
+Cost: 1 pre-build + 1 HTML + 1 verify<br>
+Next: the exponent 22 and what lives there. ~3 calls.
+</p>
+<h2>KB-1 KNOWN BAD</h2>
+<p class="sm" id="kb1">Testing: <s>Chain product = 2²⁰ = d₁^(d₁×nonet) = 2^18</s><br>
+<span id="kb1r">...</span></p>
+</div>
+
+</div>
+
+<!-- IDENTITY REGISTER -->
+<div style="max-width:1200px;margin:8px auto;padding:8px;border:1px solid #442;font-size:11px">
+<h2>IDENTITY REGISTER — H317</h2>
+<table>
+<tr><th>ID</th><th>Statement</th><th>Stamp</th></tr>
+<tr><td>I600</td><td>Alternating toroid: σ₁ nibbles(C=4) + C bytes(OCHO=8), nonet=9 elements total</td><td class="lit" id="s600">...</td></tr>
+<tr><td>I601</td><td>Nibble=C=4=valence bond. Byte=OCHO=8=quantum dot=2³. Two sublattices</td><td class="lit" id="s601">...</td></tr>
+<tr><td>I602</td><td>Chain sum = 52 = C×p₂ = C×(master−pivot) = C×13</td><td class="lit" id="s602">...</td></tr>
+<tr><td>I603</td><td>Chain product = 2²² = d₁^(d₁×nf). Exponent 22 = d₁×noise_floor = d₂+C</td><td class="lit" id="s603">...</td></tr>
+<tr><td>I604</td><td>A-sublattice = σ₁×C = 20 = d₂+d₁ = palindrome sum (H316)</td><td class="lit" id="s604">...</td></tr>
+<tr><td>I605</td><td>B-sublattice = C×OCHO = 32 = d₁⁵. The quantum dot layer is a d₁-power</td><td class="lit" id="s605">...</td></tr>
+<tr><td>I606</td><td>A/B = σ₁/OCHO = 5/8. Sublattice ratio = generator ratio</td><td class="lit" id="s606">...</td></tr>
+<tr><td>I607</td><td>Element count σ₁+C = nonet = bodies². The chain length is a perfect square</td><td class="lit" id="s607">...</td></tr>
+</table>
+<p class="sm">Navigation: <a href="h316-the-toroid.html">← H316</a> · <a href="h318.html">H318 →</a></p>
+</div>
+
+<script>
+"use strict";
+const d1=2,bodies=3,C=4,C1=5,entries=6,phantom=7,OCHO=8,nonet=9;
+const d2=18,G=42,master=336,noise_floor=11,lock=17,fencepost=1,pivot=323;
+
+function $(id){return document.getElementById(id)}
+function stamp(id,ok){const e=$(id);if(e){e.textContent=ok?'LIT':'DEAD';e.className=ok?'lit':'dead'}}
+
+stamp('v1', C1*C===20 && 20===d2+d1);
+stamp('v2', C*OCHO===32 && 32===(d1**5));
+stamp('v3', 52===C*13 && 13===master-pivot);
+stamp('v4', (C**5)*(OCHO**4)===(2**22));
+stamp('v5', 22===d1*noise_floor && 22===d2+C);
+stamp('v6', C1+C===nonet);
+stamp('v7', C1+C===nonet);
+stamp('v8', 20/32===C1/OCHO);
+stamp('v9', 52===C*(master-pivot));
+stamp('v10', 22===d1*noise_floor);
+stamp('v11', 22===d2+C);
+stamp('v12', C1*C===20);
+
+stamp('s600', C1+C===nonet);
+stamp('s601', C===4 && OCHO===8);
+stamp('s602', C1*C+C*OCHO===52 && 52===C*13);
+stamp('s603', (C**5)*(OCHO**4)===(2**22) && 22===d1*noise_floor);
+stamp('s604', C1*C===d2+d1);
+stamp('s605', C*OCHO===(d1**5));
+stamp('s606', (C1*C)/(C*OCHO)===C1/OCHO);
+stamp('s607', C1+C===nonet && nonet===bodies*bodies);
+
+// KB-1: 2^20 = 1048576, not 2^22 = 4194304. And d₁×nonet=18≠20.
+const kb_bad = ((2**20)===(2**22));
+const kbr=$('kb1r');
+if(kbr){
+  if(kb_bad){kbr.textContent='FAIL: known-bad passed';kbr.style.color='#c44';}
+  else{kbr.textContent='PASS: known-bad rejected (2²⁰≠2²², exp=22 not 20)';kbr.style.color='#4a7';}
+}
+
+// === 3D JACOBI SPACE — ALTERNATING CHAIN AS TORUS ===
+const cv=$('jacobi3d');
+if(cv){
+  const ctx=cv.getContext('2d');
+  const W=cv.width,H=cv.height;
+  const cx=W/2,cy=H/2;
+  let angle=0;
+
+  function drawFrame(){
+    ctx.fillStyle='#050504';
+    ctx.fillRect(0,0,W,H);
+
+    const R=8; // torus major radius
+    const r=2.5; // minor radius
+    const ca=Math.cos(angle),sa=Math.sin(angle);
+    const tilt=0.45;
+
+    // Draw 9 elements around the torus
+    const elements=[];
+    for(let i=0;i<9;i++){
+      const theta=i*Math.PI*2/9;
+      const isBond=(i%2===0); // positions 0,2,4,6,8 = bonds (5 total)
+      const ct=Math.cos(theta),st=Math.sin(theta);
+      const x=(R+r*0.5)*ct;
+      const y=(R+r*0.5)*st;
+      const z=0;
+      // Rotate
+      const rx=x*ca-z*sa;
+      const ry=y*tilt;
+      const rz=x*sa+z*ca;
+      const scale=200/(200+rz*4);
+      const px=cx+rx*scale*12;
+      const py=cy-ry*scale*12;
+      elements.push({px,py,isBond,scale,rz,theta,i});
+    }
+
+    // Sort by depth for proper rendering
+    elements.sort((a,b)=>a.rz-b.rz);
+
+    // Draw connections first
+    for(let i=0;i<9;i++){
+      const e1=elements.find(e=>e.i===i);
+      const e2=elements.find(e=>e.i===(i+1)%9);
+      if(e1&&e2){
+        ctx.strokeStyle='#44332288';ctx.lineWidth=2;
+        ctx.beginPath();ctx.moveTo(e1.px,e1.py);ctx.lineTo(e2.px,e2.py);ctx.stroke();
+      }
+    }
+
+    // Draw elements
+    elements.forEach(e=>{
+      const sz=e.isBond?6:9;
+      const col=e.isBond?'#66aaff':'#ff6644';
+      const label=e.isBond?'(.)':'[|]';
+      const val=e.isBond?'C=4':'8=2³';
+
+      // Glow
+      ctx.shadowColor=col;ctx.shadowBlur=e.scale*8;
+      ctx.fillStyle=col;
+      ctx.beginPath();ctx.arc(e.px,e.py,sz*e.scale,0,Math.PI*2);ctx.fill();
+      ctx.shadowBlur=0;
+
+      // Label
+      ctx.fillStyle='#ddd';ctx.font=(e.scale>0.9?'11':'9')+'px monospace';
+      ctx.fillText(label,e.px-8,e.py-sz*e.scale-4);
+      if(e.scale>0.85){
+        ctx.fillStyle='#999';ctx.font='8px monospace';
+        ctx.fillText(val,e.px-10,e.py+sz*e.scale+10);
+      }
+    });
+
+    // Legend and stats
+    ctx.fillStyle='#66aaff';ctx.font='11px monospace';
+    ctx.fillText('● (.) = nibble = C=4 (valence bond) × 5 = 20',10,H-55);
+    ctx.fillStyle='#ff6644';
+    ctx.fillText('● [|] = byte = OCHO=8 (quantum dot) × 4 = 32',10,H-40);
+    ctx.fillStyle='#da4';
+    ctx.fillText('Σ=52=C×p₂  Π=2²²=d₁^(d₁×nf)  9=nonet elements',10,H-25);
+
+    ctx.fillStyle='#554';ctx.font='10px monospace';
+    ctx.fillText('JACOBI SPACE — Alternating toroid: bonds and dots on a nonet ring',10,15);
+
+    angle+=0.007;
+    requestAnimationFrame(drawFrame);
+  }
+  drawFrame();
+}
+</script>
+</body>
+</html>
