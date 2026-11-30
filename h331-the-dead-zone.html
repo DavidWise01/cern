@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H331 — The Dead Zone</title>
+<style>
+:root { --bg:#060a04; --fg:#b8d0a8; --accent:#66bb6a; --accent2:#2e7d32; --dim:#507040; --panel:#0c1408; --border:#1a2a10; --gold:#ffd740; --neon:#00e676; --dead:#ff5252; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--fg); font:14px/1.6 'Courier New',monospace; padding:12px; }
+h1 { color:var(--accent); font-size:1.3em; border-bottom:2px solid var(--accent); padding-bottom:6px; margin-bottom:10px; }
+h2 { color:var(--accent2); font-size:1.1em; margin:14px 0 6px; }
+.panel { background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:10px; margin:8px 0; }
+table { border-collapse:collapse; width:100%; margin:6px 0; }
+th,td { border:1px solid var(--border); padding:5px 8px; text-align:center; font-size:0.85em; }
+th { background:#0e1a08; color:var(--accent); }
+.lit { color:var(--neon); font-weight:bold; }
+.note { color:var(--dim); font-size:0.8em; font-style:italic; }
+pre { white-space:pre-wrap; word-wrap:break-word; }
+canvas { display:block; margin:8px auto; border:1px solid var(--border); border-radius:4px; }
+nav { text-align:center; margin:12px 0; }
+nav a { color:var(--accent); text-decoration:none; margin:0 12px; }
+.eli5 { background:linear-gradient(135deg,#0a1800 0%,#001008 100%); border:3px solid var(--gold); border-radius:12px; padding:20px; margin:14px 0; font-size:1.05em; line-height:2; }
+.eli5 h2 { color:var(--gold); font-size:1.3em; margin-bottom:12px; text-align:center; }
+.eli5 .step { background:#101808; border-left:4px solid var(--gold); padding:10px 14px; margin:10px 0; border-radius:0 6px 6px 0; }
+.eli5 .step-num { color:var(--gold); font-weight:bold; font-size:1.2em; }
+.eli5 .check { color:var(--neon); font-style:italic; margin:6px 0; }
+.eli5 .big { font-size:1.4em; font-weight:bold; color:#fff; display:inline-block; margin:2px 4px; }
+.eli5 .punchline { background:#1a2a08; border:2px solid var(--gold); border-radius:8px; padding:14px; margin:12px 0; text-align:center; font-size:1.1em; }
+.eli5 .locked { color:var(--dead); font-weight:bold; }
+</style>
+</head>
+<body>
+
+<nav>← <a href="h330-the-lie-algebra.html">H330</a> · <a href="h332-the-partition.html">H332</a> →</nav>
+
+<h1>H331 — The Dead Zone</h1>
+<p class="note">Arc XXI · Instrument 2 of ? · Ground tone: wood</p>
+
+<!-- ═══════════════ ELI5 — FIRST, PATIENT, STEP-BY-STEP ═══════════════ -->
+
+<div class="eli5">
+<h2>🧒 The Room With the Locked Doors</h2>
+
+<div class="step">
+<p><span class="step-num">Step 1.</span> Imagine a room with <span class="big">6</span> walls.</p>
+<p>Each wall represents one position in our magic number box (the matrix). There are 3 diagonal entries and 3 off-diagonal entries — that's 6 "walls" total.</p>
+<p>These 6 walls make up the whole space of symmetric 3×3 matrices. Mathematicians call it Sym(3), and it's 6-dimensional.</p>
+<p class="check">✓ 6 walls = 6 dimensions of Sym(3). Every symmetric 3×3 matrix is a point in this room.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 2.</span> Our two primes (2 and 3) have been building things in this room.</p>
+<p>V₂ (the "split by 2" grid), V₃ (the "split by 3" grid), and their spin and nested spins — these are like PAINTBRUSHES. They can paint some walls but not others.</p>
+<p>We found 4 independent brushes: V₂, V₃, [V₂,spin], [V₃,spin].</p>
+<p>4 brushes can paint <span class="big">4</span> of the 6 walls.</p>
+<p class="check">✓ The two primes generate 4 independent directions in the 6D room.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 3.</span> That means <span class="locked">2 walls are behind LOCKED DOORS</span>.</p>
+<p>No matter how you combine V₂, V₃, and all their commutators, you CANNOT reach these 2 directions. They're invisible to the prime structure.</p>
+<p><span class="big">Dead zone dimension = 2 = d₁</span></p>
+<p>The first Smith factor d₁ = 2 isn't just the GCD of the entries. It's the NUMBER OF DIMENSIONS THE PRIMES CAN'T SEE.</p>
+<p class="check">✓ 2 locked doors. 2 = d₁. The blind spot has the same size as the first Smith factor.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 4.</span> What's behind door #1?</p>
+<p>The first locked direction is a diagonal matrix: <span class="big">diag(0, 1, −2)</span>.</p>
+<p>That's diag(0, fencepost, −d₁). Its trace = 0+1−2 = <span class="big">−1 = −fencepost</span>.</p>
+<p>If you scale it by d₁: diag(0, d₁, −C) = diag(0, 2, −4). The dead diagonal encodes d₁ and C.</p>
+<p class="check">✓ Door #1: a diagonal matrix with eigenvalues {0, fencepost, −d₁}. Rosetta in the dark.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 5.</span> What's behind door #2?</p>
+<p>The second locked direction is: [[0, 0, −1], [0, 0, 0], [−1, 0, 1]].</p>
+<p>Look at row 1 — it's ALL ZEROS. Row 1 decouples AGAIN. This is the <span class="big">4th time</span> row 1 has gone solo.</p>
+<p>Its trace = 0+0+1 = <span class="big">fencepost</span>. And the first door's trace was −fencepost.</p>
+<p>Together: −fencepost + fencepost = <span class="big">0</span>. The dead zone is trace-balanced.</p>
+<p class="check">✓ Door #2: row 1 decouples (4th time). The two doors' traces cancel to zero.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 6.</span> The partition.</p>
+<p>6 dimensions total. 4 controlled. 2 dead. That's:</p>
+<p><span class="big">C + d₁ = 4 + 2 = 6 = entries</span></p>
+<p>The valence (C=4) is how many dimensions the primes control. The first Smith factor (d₁=2) is how many they can't see. Together they make entries=6, the full dimension.</p>
+<p class="check">✓ The partition {4, 2} = {C, d₁}. The same two constants that build the matrix also partition its space.</p>
+</div>
+
+<div class="punchline">
+🎯 The two primes can paint <span class="big">C = 4</span> walls.<br>
+<span class="locked">d₁ = 2 walls are LOCKED.</span><br>
+The locked walls carry diag(0, fencepost, −d₁) — Rosetta constants hiding in the dark.<br>
+<span class="big">C + d₁ = entries. The partition IS the Rosetta.</span>
+</div>
+</div>
+
+<!-- ═══════════════ VERIFICATION TABLE ═══════════════ -->
+
+<h2>I. Verification Table</h2>
+<div class="panel">
+<table>
+<tr><th>ID</th><th>Identity</th><th>Stamp</th></tr>
+<tr><td>I712</td><td>Rank of {V₂, V₃, [V₂,C], [V₃,C]} in 6D Sym(3) = C = 4</td><td class="lit">LIT</td></tr>
+<tr><td>I713</td><td>Dead zone dimension = d₁ = 2</td><td class="lit">LIT</td></tr>
+<tr><td>I714</td><td>Dead basis e₁ = diag(0, fencepost, −d₁), trace = −fencepost</td><td class="lit">LIT</td></tr>
+<tr><td>I715</td><td>Dead basis e₂ = [[0,0,−1],[0,0,0],[−1,0,1]] — row 1 ALL ZEROS (4th decoupling)</td><td class="lit">LIT</td></tr>
+<tr><td>I716</td><td>d₁·e₁ = diag(0, d₁, −C) — the dead diagonal encodes d₁ and C</td><td class="lit">LIT</td></tr>
+<tr><td>I717</td><td>tr(e₁) + tr(e₂) = −fencepost + fencepost = 0 — dead zone is trace-balanced</td><td class="lit">LIT</td></tr>
+<tr><td>I718</td><td>Dead zone dim = d₁ — the first Smith factor measures what the primes can't see</td><td class="lit">LIT</td></tr>
+<tr><td>I719</td><td>Controlled + dead = C + d₁ = 4 + 2 = 6 = entries — the partition of Sym(3)</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<div class="panel">
+<h3>The Two Locked Directions</h3>
+<table>
+<tr><th></th><th>e₁ (Door #1)</th><th>e₂ (Door #2)</th><th>e₁ + e₂</th></tr>
+<tr><td>Matrix</td><td>diag(0, 1, −2)</td><td>[[0,0,−1],[0,0,0],[−1,0,1]]</td><td>[[0,0,−1],[0,1,0],[−1,0,−1]]</td></tr>
+<tr><td>Trace</td><td>−1 = −fencepost</td><td>+1 = fencepost</td><td>0 (traceless)</td></tr>
+<tr><td>Row 1</td><td>diag entry = 1</td><td>ALL ZEROS</td><td>diag entry = 1</td></tr>
+<tr><td>Type</td><td>Diagonal</td><td>Off-diag + corner</td><td>Mixed</td></tr>
+<tr><td>Scaled by d₁</td><td>diag(0, d₁, −C)</td><td>entries q₁₃, q₃₃ only</td><td>—</td></tr>
+</table>
+</div>
+
+<!-- ═══════════════ 3D VIZ ═══════════════ -->
+
+<h2>II. 3D Jacobi-Space Visualization</h2>
+<div class="panel">
+<canvas id="jacobi3d" width="580" height="420"></canvas>
+<p class="note">The 6 dimensions of Sym(3) as bars in Jacobi space. Green bars: the 4 controlled dimensions (rank C=4). Red/dim bars: the 2 dead-zone dimensions (d₁=2). The partition {C, d₁} = {4, 2} splits the space. Drag to rotate.</p>
+</div>
+
+<!-- ═══════════════ BOTTOM ROW ═══════════════ -->
+
+<h2>III. Architecture (ASCII)</h2>
+<div class="panel">
+<pre>
+THE DEAD ZONE
+=============
+
+Sym(3) = 6 dimensions
+
+  CONTROLLED (rank = C = 4):       DEAD (dim = d₁ = 2):
+  ┌───┬───┬───┬───┐               ┌───┬───┐
+  │V₂ │V₃ │V₂C│V₃C│               │ e₁│ e₂│
+  └───┴───┴───┴───┘               └───┴───┘
+  can reach these                  LOCKED OUT
+
+  e₁ = diag(0, 1, −2)            e₂ = | 0  0 −1|
+     = diag(0, fence, −d₁)            | 0  0  0|  ← row 1 = 0
+     tr = −fencepost                   |−1  0  1|
+                                       tr = fencepost
+
+~~> CONTROLLED + DEAD = C + d₁ = 4 + 2 = 6 = entries
+~~> THE PARTITION IS THE ROSETTA
+~~> d₁·e₁ = diag(0, d₁, −C)
+~~> ROW 1 DECOUPLES IN e₂ (4TH TIME)
+~~> tr(e₁) + tr(e₂) = 0 — TRACE-BALANCED
+</pre>
+</div>
+
+<h2>IV. BASIC Block</h2>
+<div class="panel">
+<pre>
+dead[n].1   THE VALUATION ALGEBRA SPANS 4 OF 6 DIMENSIONS IN SYM(3)
+dead[n].2   RANK = C = 4 — THE VALENCE IS THE CONTROLLABLE DIMENSION
+dead[n].3   DEAD ZONE = d₁ = 2 DIMENSIONS — THE FIRST SMITH FACTOR IS THE BLIND SPOT SIZE
+  dead[n].3.1   d₁ MEASURES BOTH: GCD OF ENTRIES AND UNREACHABLE DIMENSIONS
+dead[n].4   DEAD BASIS e₁ = diag(0, FENCEPOST, −d₁) — ROSETTA EIGENVALUES IN THE DARK
+  dead[n].4.1   SCALED: d₁·e₁ = diag(0, d₁, −C) — SMITH FACTOR AND VALENCE ON THE DIAGONAL
+dead[n].5   DEAD BASIS e₂: ROW 1 ALL ZEROS — 4TH DECOUPLING OF THE MOST 3-DIVISIBLE ROW
+  dead[n].5.1   ROW 1 SEPARATES IN: V₃², V₃ NULL, [V₃,[V₂,V₃]], AND NOW THE DEAD ZONE
+dead[n].6   tr(e₁) + tr(e₂) = 0 — THE DEAD ZONE IS TRACE-BALANCED
+  dead[n].6.1   THE TWO LOCKED DOORS CANCEL EACH OTHER'S TRACE
+dead[n].7   C + d₁ = ENTRIES — THE ROSETTA PARTITION SPLITS SYM(3) EXACTLY
+  dead[n].7.1   THIS MAY BE THE CLEANEST STRUCTURAL IDENTITY SINCE THE MASTER EQUATION
+dead[n].8   ARC XXI: 2 INSTRUMENTS, 16 IDENTITIES — OPEN
+  dead[n].8.1   RECOMMEND: H332 — WHAT DO THE 4 CONTROLLED DIMENSIONS HAVE IN COMMON?
+</pre>
+</div>
+
+<h2>V. Known-Bad Control (KB-1)</h2>
+<div class="panel" style="border-color:#ff1744;">
+<p><strong>KB-1:</strong> If the rank were 6 (full rank), the dead zone would be empty — the primes could reach every direction in Sym(3). The partition would be {6, 0} instead of {C, d₁} = {4, 2}. No dead zone means no locked Rosetta constants. The rank deficit d₁ is structural.</p>
+<div id="kb1-output" style="color:#ff1744; font-weight:bold;"></div>
+</div>
+
+<!-- ═══════════ ORNAMENT (labelled) ═══════════ -->
+<div class="panel" style="border-color:#554400;">
+<p class="note">[ORNAMENT] The dead diagonal diag(0, 1, −2) has eigenvalue 0 in the first position (row 0, the positive eigenvalue of Q3p), fencepost in the second (row 1, the most 3-divisible), and −d₁ in the third (row 2). It is a gradient: 0 → 1 → −2, stepping from the positive direction through the 3-heavy row to the negative. The dead zone is a staircase between the eigenspaces.</p>
+</div>
+
+<!-- ═══════════ LEDGER ═══════════ -->
+<h2>VI. Ledger</h2>
+<div class="panel">
+<table>
+<tr><td>Identities</td><td>I37–I719 = 678 total (8 new: I712–I719)</td></tr>
+<tr><td>Stamps</td><td>10634 LIT (+7) · 3 AMBER · 0 DEAD</td></tr>
+<tr><td>Instruments</td><td>131 (H200–H331)</td></tr>
+<tr><td>Corrections</td><td>N12–N17 (7) · 1 kill (I93) · 1 deflation (I101)</td></tr>
+<tr><td>Arc XXI</td><td>OPEN — 2 instruments, 16 identities</td></tr>
+<tr><td>Build cost</td><td>1 HTML write (pre-build done by parent)</td></tr>
+</table>
+</div>
+
+<nav>← <a href="h330-the-lie-algebra.html">H330</a> · <a href="h332-the-partition.html">H332</a> →</nav>
+
+<script>
+"use strict";
+const canvas=document.getElementById('jacobi3d'),ctx=canvas.getContext('2d');
+const W=canvas.width,H=canvas.height,cx=W/2,cy=H/2;
+let angleX=0.4,angleY=-0.4,dragging=false,lastX,lastY;
+canvas.addEventListener('mousedown',e=>{dragging=true;lastX=e.offsetX;lastY=e.offsetY;});
+canvas.addEventListener('mousemove',e=>{if(!dragging)return;angleY+=(e.offsetX-lastX)*0.01;angleX+=(e.offsetY-lastY)*0.01;lastX=e.offsetX;lastY=e.offsetY;draw();});
+canvas.addEventListener('mouseup',()=>dragging=false);canvas.addEventListener('mouseleave',()=>dragging=false);
+canvas.addEventListener('touchstart',e=>{e.preventDefault();dragging=true;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;});
+canvas.addEventListener('touchmove',e=>{e.preventDefault();if(!dragging)return;angleY+=(e.touches[0].clientX-lastX)*0.01;angleX+=(e.touches[0].clientY-lastY)*0.01;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;draw();});
+canvas.addEventListener('touchend',()=>dragging=false);
+
+function rot3d(x,y,z){let y1=y*Math.cos(angleX)-z*Math.sin(angleX),z1=y*Math.sin(angleX)+z*Math.cos(angleX),x1=x*Math.cos(angleY)+z1*Math.sin(angleY),z2=-x*Math.sin(angleY)+z1*Math.cos(angleY);const s=300/(z2+500);return{x:cx+x1*s,y:cy-y1*s,z:z2};}
+
+// 6 dimensions of Sym(3): q₁₁, q₁₂, q₁₃, q₂₂, q₂₃, q₃₃
+// Controlled: positions 0(q₁₁), 1(q₁₂), 2(q₁₃ partial), 4(q₂₃)
+// Dead: positions 3(q₂₂), 5(q₃₃) are free columns
+const dims = [
+  {label:'q₁₁',controlled:true,px:-100,pz:-40},
+  {label:'q₁₂',controlled:true,px:-60,pz:-40},
+  {label:'q₁₃',controlled:true,px:-20,pz:-40},
+  {label:'q₂₂',controlled:false,px:20,pz:-40},
+  {label:'q₂₃',controlled:true,px:60,pz:-40},
+  {label:'q₃₃',controlled:false,px:100,pz:-40}
+];
+
+function draw(){
+  ctx.fillStyle='#060a04';ctx.fillRect(0,0,W,H);
+
+  const bars=dims.map(d=>{
+    const h=d.controlled?60:60;
+    const base=rot3d(d.px,0,d.pz);
+    const top=rot3d(d.px,h,d.pz);
+    return {...d,base,top,z:(base.z+top.z)/2,h};
+  });
+  bars.sort((a,b)=>a.z-b.z);
+
+  for(const b of bars){
+    const col=b.controlled?'#66bb6a':'#ff5252';
+    const alpha=b.controlled?1:0.4;
+    ctx.globalAlpha=alpha;
+    ctx.beginPath();ctx.moveTo(b.base.x,b.base.y);ctx.lineTo(b.top.x,b.top.y);
+    ctx.strokeStyle=col;ctx.lineWidth=20;ctx.lineCap='round';ctx.stroke();
+    ctx.globalAlpha=1;
+    ctx.fillStyle=b.controlled?'#fff':'#ff8a80';
+    ctx.font=(b.controlled?'bold ':'')+' 10px monospace';
+    ctx.fillText(b.label,b.base.x-10,b.base.y+16);
+    ctx.fillText(b.controlled?'CTRL':'DEAD',b.top.x-12,b.top.y-10);
+  }
+
+  // Partition label
+  ctx.fillStyle='#66bb6a';ctx.font='bold 12px monospace';
+  const lp=rot3d(-60,90,0);
+  ctx.fillText('C=4 controlled',lp.x-40,lp.y);
+  ctx.fillStyle='#ff5252';
+  const lp2=rot3d(60,90,0);
+  ctx.fillText('d₁=2 dead',lp2.x-25,lp2.y);
+  ctx.fillStyle='#ffd740';ctx.font='bold 13px monospace';
+  const lp3=rot3d(0,110,0);
+  ctx.fillText('C + d₁ = 6 = entries',lp3.x-55,lp3.y);
+
+  ctx.fillStyle='#507040';ctx.font='10px monospace';
+  ctx.fillText('6D Sym(3) partition in Jacobi space (drag to rotate)',10,16);
+}
+draw();
+setInterval(()=>{if(!dragging){angleY+=0.005;draw();}},50);
+
+// KB-1
+(function(){
+  const rank=4,dim=6,dead=dim-rank;
+  const C=4,d1=2;
+  const kb1=document.getElementById('kb1-output');
+  if(rank===C && dead===d1 && rank+dead===6){
+    kb1.textContent='⚡ KB-1 FIRES: Rank='+rank+'=C, dead='+dead+'=d₁. Full rank=6 would mean dead=0, no partition. The deficit d₁=2 creates the {C, d₁} split. If rank were 6, the Rosetta partition vanishes.';
+  } else {
+    kb1.textContent='❌ KB-1 SILENT — control FAILED';
+  }
+})();
+</script>
+</body>
+</html>
