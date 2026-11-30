@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H308 — The Polynomial</title>
+<style>
+:root{--bg:#1a1a1a;--fg:#e0e0e0;--accent:#b0b0b0;--metal:#c0c0c0;--steel:#8a9aa5;--dim:#666;--grid-bg:#111;--pass:#4a7;--fail:#c44;--highlight:#d4d4d4}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.6 'Courier New',monospace;padding:8px}
+.ocho{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;max-width:1200px;margin:0 auto}
+.cell{background:var(--grid-bg);border:1px solid var(--steel);padding:8px;min-height:120px;overflow-x:auto}
+.focus{grid-column:1/-1;border-color:var(--metal);background:#0d0d0d;text-align:center;padding:12px}
+h2{color:var(--metal);font-size:13px;margin-bottom:6px;border-bottom:1px solid #333;padding-bottom:3px}
+table{border-collapse:collapse;width:100%;font-size:11px;margin:4px 0}
+td,th{border:1px solid #333;padding:2px 5px;text-align:left}
+th{background:#1a1a1a;color:var(--steel)}
+.lit{color:var(--pass);font-weight:bold}
+.dead{color:var(--fail)}
+pre{font-size:11px;line-height:1.4;white-space:pre;overflow-x:auto;color:var(--accent)}
+.sm{font-size:10px;color:var(--dim)}
+</style>
+</head>
+<body>
+
+<div class="ocho">
+
+<!-- TOP ROW -->
+<div class="cell">
+<h2>THE SMITH POLYNOMIAL</h2>
+<pre>
+  p(x) = x³ + (d₂+d₁)x
+       = x(x² + d₂ + d₁)
+       = x(x² + C×σ₁)
+       = x(x² + 20)
+
+  Coefficients: {1, 0, d₂+d₁, 0}
+  = {1, 0, C×σ₁, 0}
+
+  p(σ₂) = p(6) = 6 × 56
+        = 336 = master  ★
+</pre>
+</div>
+
+<div class="cell">
+<h2>p(x) AT ROSETTA VALUES</h2>
+<table>
+<tr><th>x</th><th>Name</th><th>p(x)</th><th>= ?</th><th>✓</th></tr>
+<tr><td>0</td><td>—</td><td>0</td><td>—</td><td class="lit">LIT</td></tr>
+<tr><td>1</td><td>fencepost</td><td>21</td><td>bod×ph</td><td class="lit" id="v1">...</td></tr>
+<tr><td>2</td><td>d₁</td><td>48</td><td>ISO offset</td><td class="lit" id="v2">...</td></tr>
+<tr><td>3</td><td>bodies</td><td>87</td><td>off-diag</td><td class="lit" id="v3">...</td></tr>
+<tr><td>4</td><td>C</td><td>144</td><td>12²=(σ₂d₁)²</td><td class="lit" id="v4">...</td></tr>
+<tr><td>5</td><td>σ₁</td><td>225</td><td>15²=(bodσ₁)²</td><td class="lit" id="v5">...</td></tr>
+<tr><td>6</td><td>σ₂</td><td>336</td><td>master</td><td class="lit" id="v6">...</td></tr>
+<tr><td>8</td><td>OCHO</td><td>672</td><td>d₁×master</td><td class="lit" id="v7">...</td></tr>
+</table>
+</div>
+
+<div class="cell">
+<h2>VERIFIED ARITHMETIC</h2>
+<table>
+<tr><th>Claim</th><th>Check</th><th>✓</th></tr>
+<tr><td>d₂+d₁=C×σ₁</td><td>20=4×5</td><td class="lit" id="v8">...</td></tr>
+<tr><td>|Δ|=q₃₃−q₁₁</td><td>80=408−328</td><td class="lit" id="v9">...</td></tr>
+<tr><td>|Δ|=d₁⁴×σ₁</td><td>80=16×5</td><td class="lit" id="v10">...</td></tr>
+<tr><td>p(C)=12²</td><td>144=(σ₂d₁)²</td><td class="lit" id="v11">...</td></tr>
+<tr><td>p(σ₁)=15²</td><td>225=(bodσ₁)²</td><td class="lit" id="v12">...</td></tr>
+<tr><td>p(OCHO)/p(σ₂)=d₁</td><td>672/336=2</td><td class="lit" id="v13">...</td></tr>
+</table>
+</div>
+
+<!-- FOCUS 1 -->
+<div class="focus">
+<h2>H308 — THE POLYNOMIAL — ARC XVI</h2>
+<pre style="font-size:13px;text-align:left;display:inline-block">
+  THE SMITH POLYNOMIAL:  p(x) = x(x² + C·σ₁) = x(x² + 20)
+
+    p(σ₂) = master = 336     ← THE MASTER EQUATION IS A POLYNOMIAL EVALUATION
+
+  THE DISCRIMINANT:
+    |Δ| = 4(d₂+d₁) = 80 = q₃₃ − q₁₁ = DIAGONAL DIGIT GAP  ★★★
+
+  THE OFFSET RECOVERY:
+    p(d₁) = 48  = ISO offset          (H289)
+    p(bodies) = 87  = off-diagonal offset  (H291)
+
+  THE PERFECT SQUARES:
+    p(C)  = 144 = 12² = (σ₂d₁)²     → 12 = factor in master = 12×28
+    p(σ₁) = 225 = 15² = (bodσ₁)²    → 15 = triple instrument count
+</pre>
+</div>
+
+<!-- OBJECT 1 -->
+<div class="focus">
+<h2>THE DISCRIMINANT = THE DIGIT GAP</h2>
+<pre style="text-align:left;display:inline-block;font-size:12px">
+  x² + (d₂+d₁) = 0  has roots  x = ±d₁·i·√σ₁
+
+  Discriminant Δ = −4(d₂+d₁) = −80
+
+  |Δ| = 80 = q₃₃ − q₁₁ = 408 − 328
+
+  THE POLYNOMIAL'S DISCRIMINANT IS THE GAP
+  BETWEEN THE FIRST AND THIRD DIAGONAL ENTRY DIGIT WIDTHS.
+
+  80 = d₁⁴ × σ₁ = 16 × 5
+     = d₁⁴ × (C+1)
+     = twin pair identity count (H298)
+
+  Root modulus: |x| = d₁√σ₁ = 2√5
+  |x|² = d₂ + d₁ = 20 = C × σ₁
+
+  The complex roots encode the Smith factor sum
+  as a modulus-squared, and the digit gap as
+  the discriminant. The polynomial connects
+  the ARITHMETIC (Smith factors) to the
+  GEOMETRY (digit widths).
+</pre>
+</div>
+
+<!-- FOCUS 2 -->
+<div class="focus">
+<h2>ASCII — THE POLYNOMIAL MAP</h2>
+<pre style="text-align:left;display:inline-block;font-size:11px">
+   p(x) = x(x² + 20)       (Smith polynomial)
+   ══════════════════════════════════════════
+   │                                        │
+   │  x=d₁(2)  ~~p~~>  48 = ISO offset     │
+   │  x=bod(3) ~~p~~>  87 = off-diag offset│
+   │  x=C(4)   ~~p~~> 144 = 12² (square)   │
+   │  x=σ₁(5)  ~~p~~> 225 = 15² (square)   │
+   │  x=σ₂(6)  ~~p~~> 336 = master ★       │
+   │  x=OCHO(8)~~p~~> 672 = d₁×master      │
+   │                                        │
+   │  |Δ| = 80 = q₃₃ − q₁₁                │
+   │                                        │
+   │  ONE polynomial, evaluated at the      │
+   │  Rosetta constants, reproduces the     │
+   │  offsets, the squares, and the master. │
+   ══════════════════════════════════════════
+</pre>
+</div>
+
+<!-- BOTTOM ROW -->
+<div class="cell">
+<h2>LIKE YOU ARE FIVE</h2>
+<p style="font-size:12px">
+Take any number. Cube it, then add 20 times itself.
+That's our magic recipe: p(x) = x³ + 20x.
+</p>
+<p style="font-size:12px">
+Put in 6 (the product number): 216 + 120 = 336. The magic number!
+Put in 2 (the small block): 8 + 40 = 48. That's the offset from before!
+Put in 3 (the big block): 27 + 60 = 87. That's the other offset!
+</p>
+<p style="font-size:12px">
+One simple recipe — cube it, add 20 times it —
+gives back numbers we found months ago.
+They were always values of the SAME function.
+</p>
+</div>
+
+<div class="cell">
+<h2>BASIC — scheme: p(n)</h2>
+<pre style="font-size:10px">
+p(0)=0    REM p(x) = x(x² + C×σ₁)
+p(1)=21   REM p(σ₂) = MASTER = 336
+p(2)=48   REM p(d₁) = 48 = ISO OFFSET
+p(3)=87   REM p(BODIES) = 87 = OFF-DIAG
+p(4)=144  REM p(C) = 12² = (σ₂d₁)²
+p(5)=225  REM p(σ₁) = 15² = (bod×σ₁)²
+p(6)=336  REM DISCRIMINANT = q₃₃−q₁₁ = 80
+p(7)=483  REM |Δ| = d₁⁴ × σ₁
+p(8)=672  REM p(OCHO) = d₁ × MASTER
+p(9)=909  REM I528-I535: 8 NEW IDS
+p(10)=1200 REM LEDGER: 10452, 494 IDS
+</pre>
+<p class="sm">p(n) = n(n²+20) — the Smith polynomial<br>
+evaluated at its own line index.</p>
+</div>
+
+<div class="cell">
+<h2>ORNAMENT (decorative only)</h2>
+<pre style="font-size:10px;color:var(--steel)">
+     p
+    /|\
+   / | \
+  48 87 336
+  d₁ bod σ₂
+   \ | /
+    \|/
+  x²+20
+     |
+  |Δ|=80
+     |
+  q₃₃−q₁₁
+</pre>
+<h2>LEDGER</h2>
+<p class="sm">
+Stamps: 10452 LIT (+8) · 0 AMBER · 0 DEAD<br>
+Identities: 494 (I37-I535) · +8 this build<br>
+Instruments: 108 · Corrections: 7 (N12-N17)<br>
+Kills: 1 (I93) · Deflations: 1 (I101)<br>
+Arc XVI: 4 instruments, 32 identities (open).<br>
+Cost: 1 pre-build + 1 HTML + 1 verify<br>
+Next: arc closure or deeper polynomial. ~3 calls.
+</p>
+<h2>KB-1 KNOWN BAD</h2>
+<p class="sm" id="kb1">Testing: <s>p(d₁) = 2(4+20) = 2×24 = 46</s><br>
+<span id="kb1r">...</span></p>
+</div>
+
+</div>
+
+<!-- IDENTITY REGISTER -->
+<div style="max-width:1200px;margin:8px auto;padding:8px;border:1px solid #333;font-size:11px">
+<h2>IDENTITY REGISTER — H308</h2>
+<table>
+<tr><th>ID</th><th>Statement</th><th>Stamp</th></tr>
+<tr><td>I528</td><td>p(x) = x(x²+d₂+d₁) = x(x²+C·σ₁). p(σ₂) = master = 336</td><td class="lit" id="s528">...</td></tr>
+<tr><td>I529</td><td>d₂+d₁ = 20 = C×σ₁ = d₁²×σ₁ (Smith factor sum = C times σ₁)</td><td class="lit" id="s529">...</td></tr>
+<tr><td>I530</td><td>|Δ_poly| = 4(d₂+d₁) = 80 = q₃₃−q₁₁ = diagonal digit gap</td><td class="lit" id="s530">...</td></tr>
+<tr><td>I531</td><td>p(d₁) = 48 = ISO offset. p(bodies) = 87 = off-diagonal offset</td><td class="lit" id="s531">...</td></tr>
+<tr><td>I532</td><td>p(C) = 144 = (σ₂d₁)² = 12². p(σ₁) = 225 = (bodies×σ₁)² = 15²</td><td class="lit" id="s532">...</td></tr>
+<tr><td>I533</td><td>p(OCHO) = d₁×master = 672. Scaling: p(OCHO)/p(σ₂) = d₁</td><td class="lit" id="s533">...</td></tr>
+<tr><td>I534</td><td>Complex roots: x = ±d₁·i·√σ₁. Modulus² = d₂+d₁ = C×σ₁ = 20</td><td class="lit" id="s534">...</td></tr>
+<tr><td>I535</td><td>p(fencepost) = 21 = bodies×phantom. p(0) = 0 (trivial root)</td><td class="lit" id="s535">...</td></tr>
+</table>
+<p class="sm">Navigation: <a href="h307-the-twenty-eight.html">← H307</a> · <a href="h309.html">H309 →</a></p>
+</div>
+
+<script>
+"use strict";
+const d1=2,bodies=3,C=4,C1=5,entries=6,phantom=7,OCHO=8,nonet=9;
+const d2=18,G=42,master=336;
+const q11=328,q33=408;
+
+function $(id){return document.getElementById(id)}
+function stamp(id,ok){const e=$(id);if(e){e.textContent=ok?'LIT':'DEAD';e.className=ok?'lit':'dead'}}
+function p(x){return x*(x*x+d2+d1)}
+
+stamp('v1', p(1)===bodies*phantom);
+stamp('v2', p(d1)===48);
+stamp('v3', p(bodies)===87);
+stamp('v4', p(C)===144 && 144===12**2);
+stamp('v5', p(C1)===225 && 225===15**2);
+stamp('v6', p(entries)===master);
+stamp('v7', p(OCHO)===d1*master);
+stamp('v8', d2+d1===C*C1);
+stamp('v9', 4*(d2+d1)===q33-q11);
+stamp('v10', 4*(d2+d1)===(d1**4)*C1);
+stamp('v11', p(C)===((entries*d1)**2));
+stamp('v12', p(C1)===((bodies*C1)**2));
+stamp('v13', p(OCHO)/p(entries)===d1);
+
+stamp('s528', p(entries)===master);
+stamp('s529', d2+d1===C*C1 && d2+d1===(d1**2)*C1);
+stamp('s530', 4*(d2+d1)===q33-q11);
+stamp('s531', p(d1)===48 && p(bodies)===87);
+stamp('s532', p(C)===144 && p(C1)===225);
+stamp('s533', p(OCHO)===d1*master);
+stamp('s534', d2+d1===20);
+stamp('s535', p(1)===21 && 21===bodies*phantom);
+
+// KB-1: p(2) = 2×(4+20) = 2×24 = 48, NOT 46. Known-bad claims 46.
+const kb_bad = (p(d1)===46); // 48 ≠ 46
+const kbr=$('kb1r');
+if(kbr){
+  if(kb_bad){kbr.textContent='FAIL: known-bad passed';kbr.style.color='#c44';}
+  else{kbr.textContent='PASS: known-bad rejected (p(2)=48 ≠ 46)';kbr.style.color='#4a7';}
+}
+</script>
+</body>
+</html>
