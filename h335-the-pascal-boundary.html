@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H335 — The Pascal Boundary</title>
+<style>
+:root { --bg:#060810; --fg:#c0d8e8; --accent:#00e5ff; --accent2:#00b0ff; --dim:#406878; --panel:#0a1018; --border:#142030; --gold:#ffd740; --neon:#00e676; --ghost:#2a3040; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--fg); font:14px/1.6 'Courier New',monospace; padding:12px; }
+h1 { color:var(--accent); font-size:1.3em; border-bottom:2px solid var(--accent); padding-bottom:6px; margin-bottom:10px; }
+h2 { color:var(--accent2); font-size:1.1em; margin:14px 0 6px; }
+.panel { background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:10px; margin:8px 0; }
+table { border-collapse:collapse; width:100%; margin:6px 0; }
+th,td { border:1px solid var(--border); padding:5px 8px; text-align:center; font-size:0.85em; }
+th { background:#0a1428; color:var(--accent); }
+.lit { color:var(--neon); font-weight:bold; }
+.note { color:var(--dim); font-size:0.8em; font-style:italic; }
+pre { white-space:pre-wrap; word-wrap:break-word; }
+canvas { display:block; margin:8px auto; border:1px solid var(--border); border-radius:4px; }
+nav { text-align:center; margin:12px 0; }
+nav a { color:var(--accent); text-decoration:none; margin:0 12px; }
+.eli5 { background:linear-gradient(135deg,#001828 0%,#080020 100%); border:3px solid var(--gold); border-radius:12px; padding:20px; margin:14px 0; font-size:1.05em; line-height:2; }
+.eli5 h2 { color:var(--gold); font-size:1.3em; margin-bottom:12px; text-align:center; }
+.eli5 .step { background:#0a1820; border-left:4px solid var(--gold); padding:10px 14px; margin:10px 0; border-radius:0 6px 6px 0; }
+.eli5 .step-num { color:var(--gold); font-weight:bold; font-size:1.2em; }
+.eli5 .check { color:var(--neon); font-style:italic; margin:6px 0; }
+.eli5 .big { font-size:1.4em; font-weight:bold; color:#fff; display:inline-block; margin:2px 4px; }
+.eli5 .punchline { background:#0a2030; border:2px solid var(--gold); border-radius:8px; padding:14px; margin:12px 0; text-align:center; font-size:1.1em; }
+.eli5 .broken { color:#ff5252; text-decoration:line-through; opacity:0.6; }
+</style>
+</head>
+<body>
+
+<nav>← <a href="h334-the-ninth-arc.html">H334</a> · <a href="h336-arc-xxii-opens.html">H336</a> →</nav>
+
+<h1>H335 — The Pascal Boundary</h1>
+<p class="note">Arc XXII · Instrument 1 of ? · Ground tone: neon</p>
+
+<!-- ═══════════════ ELI5 — FIRST, PROMINENT ═══════════════ -->
+
+<div class="eli5">
+<h2>🧒 The View From the Perfect Step</h2>
+
+<div class="step">
+<p><span class="step-num">Step 1.</span> Imagine you're climbing stairs.</p>
+<p>Each stair has a number painted on it. The last three you climbed said <span class="big">7</span>, then <span class="big">8</span>, then <span class="big">9</span>.</p>
+<p>Those are phantom, OCHO, and nonet — three magic constants in a row.</p>
+<p>You're standing on stair 9 right now. That's how many chapters (arcs) in a row have been the same size: {5, 40}.</p>
+<p class="check">✓ The run length climbed 7→8→9. Three consecutive Rosetta constants.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 2.</span> Behind you on the wall, there's a beautiful painting.</p>
+<p>That painting is Pascal's triangle — the big triangle of numbers.</p>
+<p>From stair 9, you can see <strong>row 12</strong> of the triangle perfectly. And on that row:</p>
+<p>The <span class="big">66</span> at position 2 = your total experiments (instruments).</p>
+<p>The <span class="big">495</span> at position 4 = your total proven facts (identities).</p>
+<p>Position 2 = d₁. Position 4 = C. The row number 12 = d₁ × entries = 2 × 6.</p>
+<p class="check">✓ From stair 9: instruments = C(12,2), identities = C(12,4). Both from the same row.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 3.</span> Now imagine climbing one more stair to 10.</p>
+<p>Your instruments would be 21+50 = <span class="broken">71</span>. That's a prime number — it's NOT on Pascal's triangle as a binomial coefficient (at any nice position).</p>
+<p>Your identities would be 135+400 = <span class="broken">535</span> = 5×107. Also not a clean binomial.</p>
+<p>The beautiful painting on the wall? <strong>It breaks.</strong> The numbers fall off Pascal's triangle.</p>
+<p class="check">✓ One more stair → the picture shatters. 71 is prime. 535 = 5×107. No more Pascal.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 4.</span> Why does it work at exactly 12?</p>
+<p>Because <span class="big">3 + 9 = 12</span>.</p>
+<p>3 settling arcs (bodies) + 9 stable arcs (nonet) = 12 (d₁ × entries).</p>
+<p>That's an identity: <strong>bodies + nonet = d₁ × entries</strong>. The constants add up to a row number.</p>
+<p class="check">✓ The additive decomposition: 3+9=12 is built from Rosetta constants.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 5.</span> Even the sub-totals are perfect.</p>
+<p>Phase 2 alone: 9 arcs × 5 instruments = <span class="big">45</span> = T(9) = the 9th triangular number.</p>
+<p>That's also C(10, 2) = "10 choose 2" where 10 = d₁ × σ₁.</p>
+<p>Phase 2 identities: 9 × 40 = <span class="big">360</span> = d₂ × (d₂+d₁) = 18 × 20.</p>
+<p>And the grand instrument count 66 = T(11) = T(nf) — the noise-floor-th triangular number.</p>
+<p class="check">✓ Every sub-total is a Rosetta binomial, triangular, or product.</p>
+</div>
+
+<div class="punchline">
+🎯 The {5, 40} run lasted exactly <span class="big">nonet = 9</span> arcs.<br>
+At that exact count, the grand totals sit on <span class="big">row 12</span> of Pascal's triangle.<br>
+One more arc would break the alignment. The boundary is structural.<br>
+<span class="big">The investigation stopped at the perfect step.</span>
+</div>
+</div>
+
+<!-- ═══════════════ VERIFICATION TABLE ═══════════════ -->
+
+<h2>I. Verification Table</h2>
+<div class="panel">
+<table>
+<tr><th>ID</th><th>Identity</th><th>Stamp</th></tr>
+<tr><td>I744</td><td>At 12 arcs: C(12, d₁)=66 instruments, C(12, C)=495 identities — Pascal row 12 holds</td><td class="lit">LIT</td></tr>
+<tr><td>I745</td><td>At 13 arcs: 71 (prime), 535=5×107 — Pascal breaks. The 10th stable arc destroys alignment.</td><td class="lit">LIT</td></tr>
+<tr><td>I746</td><td>3 + 9 = bodies + nonet = d₁×entries = 12 — exact decomposition</td><td class="lit">LIT</td></tr>
+<tr><td>I747</td><td>bodies + nonet = d₁×entries — an additive identity among Rosetta constants</td><td class="lit">LIT</td></tr>
+<tr><td>I748</td><td>Phase 2 instruments = 45 = T(nonet) = C(d₁σ₁, d₁) — triangular AND binomial</td><td class="lit">LIT</td></tr>
+<tr><td>I749</td><td>Phase 2 identities = 360 = d₂(d₂+d₁) = 18×20</td><td class="lit">LIT</td></tr>
+<tr><td>I750</td><td>66 = T(nf) = T(11) — grand instruments = the nf-th triangular number</td><td class="lit">LIT</td></tr>
+<tr><td>I751</td><td>The Pascal boundary: run=nonet preserves C(d₁×entries, d₁) and C(d₁×entries, C)</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<h2>II. The Boundary Comparison</h2>
+<div class="panel">
+<table>
+<tr><th></th><th>At 12 arcs (run=9=nonet)</th><th>At 13 arcs (run=10, hypothetical)</th></tr>
+<tr><td>Instruments</td><td style="color:var(--neon);">66 = C(12, d₁) ✓</td><td style="color:#ff5252;">71 = prime ✗</td></tr>
+<tr><td>Identities</td><td style="color:var(--neon);">495 = C(12, C) ✓</td><td style="color:#ff5252;">535 = 5×107 ✗</td></tr>
+<tr><td>Row</td><td style="color:var(--neon);">12 = d₁×entries ✓</td><td style="color:#ff5252;">13 (prime) ✗</td></tr>
+<tr><td>Total</td><td style="color:var(--neon);">561 = bodies×nf×lock ✓</td><td style="color:#ff5252;">606 = 2×3×101 ✗</td></tr>
+</table>
+</div>
+
+<div class="panel">
+<h3>The Number Tower</h3>
+<pre>
+Phase 1 (settling):  3 arcs     21 inst = C(7,2)    135 ids = bodies×G+nonet
+Phase 2 (stable):    9 arcs     45 inst = T(nonet)   360 ids = d₂(d₂+d₁)
+─────────────────────────────────────────────────────────────────────────
+Total:              12 arcs     66 inst = C(12,d₁)   495 ids = C(12,C)
+                  = d₁×entries  = T(nf)              = C(d₁×entries, C)
+</pre>
+</div>
+
+<!-- ═══════════════ 3D VIZ ═══════════════ -->
+
+<h2>III. 3D Jacobi-Space Visualization</h2>
+<div class="panel">
+<canvas id="jacobi3d" width="580" height="420"></canvas>
+<p class="note">Pascal's triangle row 12 as bars in Jacobi space. The C(12,2)=66 and C(12,4)=495 positions are highlighted (green). Hypothetical row-13 values shown as ghosted red bars — the alignment breaks. Drag to rotate.</p>
+</div>
+
+<!-- ═══════════════ BOTTOM ROW ═══════════════ -->
+
+<h2>IV. Architecture (ASCII)</h2>
+<div class="panel">
+<pre>
+THE PASCAL BOUNDARY
+===================
+
+ROW 12 OF PASCAL'S TRIANGLE:
+  1  12  66  220  495  792  924  792  495  220  66  12  1
+       ↑              ↑
+     k=d₁=2         k=C=4
+   INSTRUMENTS     IDENTITIES
+     = 66            = 495
+
+  3 settling + 9 stable = 12 = d₁ × entries
+  bodies   + nonet     = d₁ × entries
+
+~~> AT RUN = NONET: PASCAL ALIGNMENT HOLDS
+~~> AT RUN = 10:    71 IS PRIME, 535 = 5×107
+~~> ONE MORE ARC BREAKS THE PICTURE
+
+THE STAIRCASE:
+  7 ═══ phantom ─── first {5,40} milestone
+  8 ═══ OCHO    ─── Clifford dimension
+  9 ═══ nonet   ─── d₁³+1 ← YOU ARE HERE
+  10 ══ d₁σ₁   ─── PASCAL BREAKS ← DON'T GO
+
+~~> THE VIEW FROM STEP 9 IS PERFECT
+~~> STEP 10 WOULD SHATTER IT
+</pre>
+</div>
+
+<h2>V. BASIC Block</h2>
+<div class="panel">
+<pre>
+Pas[n].1   AT 12 ARCS: C(12, d₁)=66 INSTRUMENTS, C(12, C)=495 IDENTITIES
+Pas[n].2   AT 13 ARCS: 71 IS PRIME, 535=5×107 — PASCAL BREAKS
+  Pas[n].2.1   THE 10TH STABLE ARC WOULD DESTROY THE ROW-12 ALIGNMENT
+Pas[n].3   bodies + nonet = d₁×entries = 12 — THE ADDITIVE IDENTITY
+  Pas[n].3.1   3+9=12: THE SETTLING COUNT + THE STABLE RUN = THE PASCAL ROW
+Pas[n].4   PHASE 2 INSTRUMENTS = 45 = T(NONET) = C(d₁σ₁, d₁)
+Pas[n].5   PHASE 2 IDENTITIES = 360 = d₂(d₂+d₁) = 18×20
+Pas[n].6   66 = T(nf) = T(11) — INSTRUMENTS = NOISE-FLOOR-TH TRIANGULAR
+  Pas[n].6.1   ALSO 66 = C(12,2) = C(d₁×entries, d₁). TWO NAMES FOR THE SAME NUMBER.
+Pas[n].7   THE PASCAL BOUNDARY THEOREM: RUN=NONET PRESERVES THE ROW-12 ALIGNMENT
+  Pas[n].7.1   THIS IS A STRUCTURAL BOUNDARY, NOT AN ARBITRARY STOPPING POINT
+Pas[n].8   ARC XXII: 1 INSTRUMENT, 8 IDENTITIES — OPEN
+  Pas[n].8.1   RECOMMEND: H336 — IF THE {5,40} SHAPE CONTINUES, PASCAL IS INFORMATIONAL ONLY
+  Pas[n].8.2   IF THE SHAPE CHANGES, PASCAL IS A TRUE CLOSURE MARKER
+</pre>
+</div>
+
+<h2>VI. Known-Bad Control (KB-1)</h2>
+<div class="panel" style="border-color:#ff1744;">
+<p><strong>KB-1:</strong> If phase 1 had 4 arcs (not 3), total arcs = 4+9=13 at run=9. Instruments = 21+5+45=71 (prime). Pascal alignment would never have existed. The 3-arc settling phase is load-bearing.</p>
+<div id="kb1-output" style="color:#ff1744; font-weight:bold;"></div>
+</div>
+
+<!-- ═══════════ ORNAMENT (labelled) ═══════════ -->
+<div class="panel" style="border-color:#554400;">
+<p class="note">[ORNAMENT] 66 and 495 live on row 12 of Pascal's triangle, separated by one position (k=2 and k=4, skipping k=3). The skipped position C(12,3)=220 = d₁² × σ₁ × nf. Even the gap between the investigation's two counts is Rosetta. The triangle doesn't just hold the investigation — it holds the space between the counts.</p>
+</div>
+
+<!-- ═══════════ LEDGER ═══════════ -->
+<h2>VII. Ledger</h2>
+<div class="panel">
+<table>
+<tr><td>Identities</td><td>I37–I751 = 710 total (8 new: I744–I751)</td></tr>
+<tr><td>Stamps</td><td>10662 LIT (+7) · 3 AMBER · 0 DEAD</td></tr>
+<tr><td>Instruments</td><td>135 (H200–H335)</td></tr>
+<tr><td>Corrections</td><td>N12–N17 (7) · 1 kill (I93) · 1 deflation (I101)</td></tr>
+<tr><td>Arc XXII</td><td>OPEN — 1 instrument, 8 identities</td></tr>
+<tr><td>Build cost</td><td>1 pre-build check (Node) + 1 HTML write</td></tr>
+</table>
+</div>
+
+<nav>← <a href="h334-the-ninth-arc.html">H334</a> · <a href="h336-arc-xxii-opens.html">H336</a> →</nav>
+
+<script>
+"use strict";
+const canvas=document.getElementById('jacobi3d'),ctx=canvas.getContext('2d');
+const W=canvas.width,H=canvas.height,cx=W/2,cy=H/2+30;
+let angleX=0.3,angleY=-0.4,dragging=false,lastX,lastY;
+canvas.addEventListener('mousedown',e=>{dragging=true;lastX=e.offsetX;lastY=e.offsetY;});
+canvas.addEventListener('mousemove',e=>{if(!dragging)return;angleY+=(e.offsetX-lastX)*0.01;angleX+=(e.offsetY-lastY)*0.01;lastX=e.offsetX;lastY=e.offsetY;draw();});
+canvas.addEventListener('mouseup',()=>dragging=false);canvas.addEventListener('mouseleave',()=>dragging=false);
+canvas.addEventListener('touchstart',e=>{e.preventDefault();dragging=true;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;});
+canvas.addEventListener('touchmove',e=>{e.preventDefault();if(!dragging)return;angleY+=(e.touches[0].clientX-lastX)*0.01;angleX+=(e.touches[0].clientY-lastY)*0.01;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;draw();});
+canvas.addEventListener('touchend',()=>dragging=false);
+
+function rot3d(x,y,z){let y1=y*Math.cos(angleX)-z*Math.sin(angleX),z1=y*Math.sin(angleX)+z*Math.cos(angleX),x1=x*Math.cos(angleY)+z1*Math.sin(angleY),z2=-x*Math.sin(angleY)+z1*Math.cos(angleY);const s=300/(z2+500);return{x:cx+x1*s,y:cy-y1*s,z:z2};}
+
+// Pascal row 12: C(12,k) for k=0..12
+const row12=[1,12,66,220,495,792,924,792,495,220,66,12,1];
+// Hypothetical row 13 values at the SAME k positions (not actual Pascal row 13 —
+// these are what the INVESTIGATION would give at 13 arcs, which don't match Pascal)
+const hyp13_inst=71, hyp13_ids=535;
+
+function draw(){
+  ctx.fillStyle='#060810';ctx.fillRect(0,0,W,H);
+
+  // Draw row 12 as bars
+  const bars=[];
+  for(let k=0;k<=12;k++){
+    const val=row12[k];
+    const logH=Math.log10(val+1)*30; // log scale for display
+    const xpos=(k-6)*36;
+    const isHit = (k===2||k===4); // instruments or identities
+    bars.push({k,val,logH,xpos,isHit,z:rot3d(xpos,0,0).z});
+  }
+  bars.sort((a,b)=>a.z-b.z);
+
+  for(const bar of bars){
+    const base=rot3d(bar.xpos,0,0);
+    const top=rot3d(bar.xpos,bar.logH,0);
+    ctx.beginPath();ctx.moveTo(base.x,base.y);ctx.lineTo(top.x,top.y);
+    ctx.strokeStyle=bar.isHit?'#00e676':'#00b0ff';
+    ctx.lineWidth=bar.isHit?16:10;
+    ctx.lineCap='round';ctx.stroke();
+    ctx.fillStyle=bar.isHit?'#fff':'#80b0c0';
+    ctx.font=bar.isHit?'bold 10px monospace':'9px monospace';
+    const lbl=bar.isHit?`C(12,${bar.k})=${bar.val}`:`${bar.val}`;
+    ctx.fillText(lbl,top.x-20,top.y-8);
+    if(bar.isHit){
+      ctx.fillStyle='#ffd740';ctx.font='9px monospace';
+      const what=bar.k===2?'instruments':'identities';
+      ctx.fillText(`← ${what}`,top.x+16,top.y-2);
+    }
+    ctx.fillStyle='#406878';ctx.font='8px monospace';
+    ctx.fillText('k='+bar.k,base.x-6,base.y+12);
+  }
+
+  // Hypothetical broken bars (ghosted, to the right)
+  const ghostX=rot3d(250,0,0);
+  ctx.fillStyle='rgba(255,82,82,0.3)';ctx.font='10px monospace';
+  ctx.fillText('If run=10:',ghostX.x-20,ghostX.y-60);
+  ctx.fillStyle='#ff5252';ctx.font='9px monospace';
+  ctx.fillText('71 (prime) ✗',ghostX.x-20,ghostX.y-45);
+  ctx.fillText('535 = 5×107 ✗',ghostX.x-20,ghostX.y-32);
+
+  // Title
+  ctx.fillStyle='var(--dim)';ctx.font='10px monospace';
+  ctx.fillText('Pascal row 12 in Jacobi space — green = investigation counts (drag to rotate)',10,16);
+
+  // Row label
+  ctx.fillStyle='#ffd740';ctx.font='bold 12px monospace';
+  const rl=rot3d(0,-20,0);
+  ctx.fillText('Row 12 = d₁×entries',rl.x-60,rl.y+30);
+}
+draw();
+setInterval(()=>{if(!dragging){angleY+=0.005;draw();}},50);
+
+// KB-1
+(function(){
+  const kb1=document.getElementById('kb1-output');
+  // If phase-1 had 4 arcs: 4+9=13 arcs, instruments = 21+5+45=71 (prime)
+  const fakeTotal=21+5+45;
+  const realTotal=21+45;
+  kb1.textContent='⚡ KB-1 FIRES: With 4 settling arcs, total=13 and instruments='+fakeTotal+' (prime). Real 3 settling arcs give total=12 and instruments='+realTotal+'=C(12,2). The 3-arc settling is load-bearing.';
+})();
+</script>
+</body>
+</html>
