@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H326 — The Entry Depths</title>
+<style>
+:root {
+  --bg: #060810; --fg: #c0d0e8; --accent: #e040fb; --accent2: #7c4dff;
+  --dim: #506080; --panel: #0c0e18; --border: #1a2040;
+  --gold: #ffd740; --neon: #00e676;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--fg); font:14px/1.6 'Courier New',monospace; padding:12px; }
+h1 { color:var(--accent); font-size:1.3em; border-bottom:2px solid var(--accent); padding-bottom:6px; margin-bottom:10px; }
+h2 { color:var(--accent2); font-size:1.1em; margin:14px 0 6px; }
+h3 { color:var(--dim); font-size:0.95em; margin:10px 0 4px; }
+.panel { background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:10px; margin:8px 0; }
+table { border-collapse:collapse; width:100%; margin:6px 0; }
+th,td { border:1px solid var(--border); padding:5px 8px; text-align:center; font-size:0.85em; }
+th { background:#0e1028; color:var(--accent); }
+.lit { color:var(--neon); font-weight:bold; }
+.note { color:var(--dim); font-size:0.8em; font-style:italic; }
+pre { white-space:pre-wrap; word-wrap:break-word; }
+canvas { display:block; margin:8px auto; border:1px solid var(--border); border-radius:4px; }
+nav { text-align:center; margin:12px 0; }
+nav a { color:var(--accent); text-decoration:none; margin:0 12px; }
+
+/* ═══ ELI5 — patient, step-by-step, teacher-to-struggling-student ═══ */
+.eli5 {
+  background: linear-gradient(135deg, #18001a 0%, #001018 100%);
+  border: 3px solid var(--gold);
+  border-radius:12px;
+  padding:20px;
+  margin:14px 0;
+  font-size:1.05em;
+  line-height:2;
+}
+.eli5 h2 { color:var(--gold); font-size:1.3em; margin-bottom:12px; text-align:center; }
+.eli5 .step { background:#1a1020; border-left:4px solid var(--gold); padding:10px 14px; margin:10px 0; border-radius:0 6px 6px 0; }
+.eli5 .step-num { color:var(--gold); font-weight:bold; font-size:1.2em; }
+.eli5 .check { color:var(--neon); font-style:italic; margin:6px 0; }
+.eli5 .big { font-size:1.4em; font-weight:bold; color:#fff; display:inline-block; margin:2px 4px; }
+.eli5 .punchline { background:#2a0a2a; border:2px solid var(--gold); border-radius:8px; padding:14px; margin:12px 0; text-align:center; font-size:1.1em; }
+</style>
+</head>
+<body>
+
+<nav>← <a href="h325-the-arc-map.html">H325</a> · <a href="h327-the-char-poly.html">H327</a> →</nav>
+
+<h1>H326 — The Entry Depths</h1>
+<p class="note">Arc XX · Instrument 2 of ? · Ground tone: neon</p>
+
+<!-- ═══════════════ ELI5 — FIRST, PATIENT, STEP-BY-STEP ═══════════════ -->
+
+<div class="eli5">
+<h2>🧒 OK, Sit Down. We're Going to Go Through This Together.</h2>
+
+<div class="step">
+<p><span class="step-num">Step 1.</span> Remember the magic number box? (That's our matrix — 6 numbers arranged in a triangle.)</p>
+<p>Last time we counted how many times each number could be split by 2, and how many times by 3. We got two little grids of small numbers.</p>
+<p>The "split by 2" grid looks like this:</p>
+<pre style="color:#fff; font-size:1.2em; text-align:center; margin:8px;">
+  1  3  1
+  3  2  1
+  1  1  1
+</pre>
+<p>The "split by 3" grid looks like this:</p>
+<pre style="color:#fff; font-size:1.2em; text-align:center; margin:8px;">
+  0  3  0
+  3  0  1
+  0  1  0
+</pre>
+<p class="check">✓ Two little grids. Each one is 3×3. Got it? Good.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 2.</span> Here's the new idea: those little grids ARE matrices too.</p>
+<p>Last time we just added up their numbers. But a matrix has its own personality — a trace (add the diagonal), a determinant (a special multiplication thing), and a "fingerprint" called the characteristic polynomial.</p>
+<p>We're going to treat these little grids as their OWN matrices and ask: what's YOUR trace? What's YOUR determinant?</p>
+<p class="check">✓ The grids are matrices. We can analyze them like we analyze ANY matrix.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 3.</span> The "split by 2" grid: its personality.</p>
+<p>Trace (add the diagonal: 1+2+1) = <span class="big">4</span> = C. We knew that.</p>
+<p>Determinant = <span class="big">−4</span> = −C. The trace and the determinant are BOTH C! (Just with a sign flip on the det.)</p>
+<p>Now the really wild part. This grid has a "fingerprint formula" — its characteristic polynomial:</p>
+<p style="text-align:center; color:#fff; font-size:1.1em;">p(x) = x³ − 4x² − 6x + 4</p>
+<p class="check">✓ The coefficients are: 4 (=C), 6 (=entries), 4 (=C). Two C's and an entries. ALL Rosetta.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 4.</span> Now plug numbers into that formula. Watch what comes out.</p>
+<p>Plug in <span class="big">6</span> (that's σ₂ = entries): p(6) = 216 − 144 − 36 + 4 = <span class="big">40</span></p>
+<p>FORTY. That's the number of identities in every arc of Phase 2! The {5, <strong>40</strong>} pattern!</p>
+<p>Plug in 1: p(1) = <span class="big">−5</span> = −σ₁. Plug in −1: p(−1) = <span class="big">5</span> = σ₁.</p>
+<p>Plug in 5: p(5) = <span class="big">−1</span> = −fencepost. Plug in 4: p(4) = <span class="big">−20</span> = −(d₂+d₁).</p>
+<p class="check">✓ Every time you plug in a Rosetta number, you get ANOTHER Rosetta number back. The formula is a Rosetta-to-Rosetta transformer.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 5.</span> The "split by 3" grid is even weirder.</p>
+<p>Its trace = <span class="big">0</span>. The diagonal is all zeros. Mathematicians call this "traceless."</p>
+<p>Its determinant = <span class="big">0</span>. This means the grid is "broken" (singular) — it has a direction that gets crushed to nothing.</p>
+<p>But when you SQUARE it (multiply it by itself), the trace of THAT = <span class="big">20</span> = d₂ + d₁.</p>
+<p class="check">✓ V₃ is traceless AND singular. But its square has trace = 20, the polynomial coefficient from H308.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 6.</span> And the "split by 2" grid squared?</p>
+<p>When you square V₂ and take its trace, you get <span class="big">28</span>.</p>
+<p>Twenty-eight. The PERFECT NUMBER. C(8,2). It keeps coming back!</p>
+<p class="check">✓ tr(V₂²) = 28. The twenty-eight. Third time it's appeared.</p>
+</div>
+
+<div class="punchline">
+🎯 The little grids that count "how divisible" each entry is<br>
+are THEMSELVES matrices with Rosetta personalities.<br>
+The "split by 2" grid's fingerprint formula <strong>produces the arc shape</strong> when you plug in 6.<br>
+<span class="big">The divisibility pattern knows the investigation's rhythm.</span>
+</div>
+</div>
+
+<!-- ═══════════════ VERIFICATION TABLE ═══════════════ -->
+
+<h2>I. Verification Table</h2>
+<div class="panel">
+<table>
+<tr><th>ID</th><th>Identity</th><th>Stamp</th></tr>
+<tr><td>I672</td><td>tr(V₂) = C = 4</td><td class="lit">LIT</td></tr>
+<tr><td>I673</td><td>det(V₂) = −C = −4 (trace and |det| share value C)</td><td class="lit">LIT</td></tr>
+<tr><td>I674</td><td>tr(V₃) = 0 — the 3-adic valuation matrix is TRACELESS</td><td class="lit">LIT</td></tr>
+<tr><td>I675</td><td>det(V₃) = 0 — V₃ is SINGULAR (rank ≤ 2)</td><td class="lit">LIT</td></tr>
+<tr><td>I676</td><td>tr(V₂²) = 28 = C(OCHO, d₁) — the twenty-eight</td><td class="lit">LIT</td></tr>
+<tr><td>I677</td><td>tr(V₃²) = 20 = d₂ + d₁ — the polynomial coefficient from H308</td><td class="lit">LIT</td></tr>
+<tr><td>I678</td><td>p_V₂(±1) = ∓σ₁ — antisymmetric pair at ±fencepost</td><td class="lit">LIT</td></tr>
+<tr><td>I679</td><td>p_V₂(σ₂) = p_V₂(6) = 40 = OCHO×σ₁ — the stable arc identity count</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<div class="panel">
+<h3>V₂ Characteristic Polynomial: p(x) = x³ − Cx² − entries·x + C</h3>
+<table>
+<tr><th>Input x</th><th>As Rosetta</th><th>p(x)</th><th>As Rosetta</th></tr>
+<tr><td>−1</td><td>−fencepost</td><td>5</td><td>σ₁</td></tr>
+<tr><td>0</td><td>—</td><td>4</td><td>C</td></tr>
+<tr><td>1</td><td>fencepost</td><td>−5</td><td>−σ₁</td></tr>
+<tr><td>4</td><td>C</td><td>−20</td><td>−(d₂+d₁)</td></tr>
+<tr><td>5</td><td>σ₁</td><td>−1</td><td>−fencepost</td></tr>
+<tr><td>6</td><td>σ₂ = entries</td><td style="color:var(--gold); font-weight:bold;">40</td><td style="color:var(--gold); font-weight:bold;">OCHO × σ₁ = arc shape</td></tr>
+</table>
+</div>
+
+<!-- ═══════════════ 3D VIZ ═══════════════ -->
+
+<h2>II. 3D Jacobi-Space Visualization</h2>
+<div class="panel">
+<canvas id="jacobi3d" width="580" height="420"></canvas>
+<p class="note">V₂ (blue bars) and V₃ (green bars) as paired pillars in Jacobi space. V₂ diagonal {1,2,1} vs V₃ diagonal {0,0,0} (traceless). The off-diagonal q₁₂ position dominates at both primes (v₂=3, v₃=3). Drag to rotate.</p>
+</div>
+
+<!-- ═══════════════ BOTTOM ROW ═══════════════ -->
+
+<h2>III. The Two Valuation Matrices</h2>
+<div class="panel">
+<table>
+<tr><th colspan="4">V₂ (2-adic depths)</th><th colspan="4">V₃ (3-adic depths)</th></tr>
+<tr><td>1</td><td>3</td><td>1</td><td rowspan="3" style="background:#1a1a2e;">tr=C=4<br>det=−C<br>FULL RANK</td>
+    <td>0</td><td>3</td><td>0</td><td rowspan="3" style="background:#1a2a1a;">tr=0<br>det=0<br>SINGULAR</td></tr>
+<tr><td>3</td><td>2</td><td>1</td><td>3</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+</table>
+</div>
+
+<h2>IV. Architecture (ASCII)</h2>
+<div class="panel">
+<pre>
+THE ENTRY DEPTHS
+================
+
+V₂ = | 1  3  1 |     V₃ = | 0  3  0 |
+     | 3  2  1 |          | 3  0  1 |
+     | 1  1  1 |          | 0  1  0 |
+
+~~> V₂: tr = C, det = −C, rank = 3 (full)
+~~> V₃: tr = 0, det = 0, rank ≤ 2 (singular)
+~~> tr(V₂²) = 28 = the twenty-eight
+~~> tr(V₃²) = 20 = d₂ + d₁
+
+CHARACTERISTIC POLYNOMIAL OF V₂:
+   p(x) = x³ − Cx² − entries·x + C
+
+   p(−1) =  σ₁ = 5    ←─┐
+   p(+1) = −σ₁ = −5   ←─┘ ANTISYMMETRIC
+
+   p(σ₂) = p(6) = 40 = OCHO × σ₁
+       └─── THE ARC SHAPE {5, 40}
+       └─── THE VALUATION MATRIX'S FINGERPRINT
+            PRODUCES THE INVESTIGATION'S RHYTHM
+</pre>
+</div>
+
+<h2>V. BASIC Block</h2>
+<div class="panel">
+<pre>
+V[p].1   THE VALUATION MATRICES V₂ AND V₃ ARE OBJECTS IN THEIR OWN RIGHT
+V[p].2   V₂: tr = C, det = −C — BOTH ARE C (SIGN-FLIPPED DET)
+  V[p].2.1   THIS MEANS THE PRODUCT OF V₂'S EIGENVALUES = −C
+V[p].3   V₃: TRACELESS AND SINGULAR — ZERO TRACE, ZERO DET
+  V[p].3.1   V₃ HAS A NULL DIRECTION — WHICH ONE? (EXPLORE)
+V[p].4   tr(V₂²) = 28 = C(OCHO, d₁) — SUM OF SQUARED EIGENVALUES = THE TWENTY-EIGHT
+V[p].5   tr(V₃²) = 20 = d₂ + d₁ — THE POLYNOMIAL COEFFICIENT FROM H308
+V[p].6   p_V₂(σ₂) = 40 = OCHO × σ₁ — THE CHAR POLY PRODUCES THE ARC SHAPE
+  V[p].6.1   THIS IS THE DEEPEST META-IDENTITY: THE VALUATION MATRIX KNOWS THE RHYTHM
+V[p].7   p_V₂(±fencepost) = ∓σ₁ — ANTISYMMETRIC PAIR
+  V[p].7.1   p_V₂(σ₁) = −fencepost, p_V₂(C) = −(d₂+d₁) — ALL ROSETTA I/O
+V[p].8   ARC XX: 2 INSTRUMENTS, 16 IDENTITIES — OPEN
+  V[p].8.1   RECOMMEND: H327 — V₃'S NULL SPACE — WHAT DIRECTION DOES 3-ADIC DEPTH CRUSH?
+</pre>
+</div>
+
+<h2>VI. Known-Bad Control (KB-1)</h2>
+<div class="panel" style="border-color:#ff1744;">
+<p><strong>KB-1:</strong> If V₂ were the identity matrix (all 1s on diagonal, 0s off), then p(x) = (x−1)³ = x³−3x²+3x−1, and p(6) = 125, not 40. The non-trivial valuation structure is what produces the arc shape.</p>
+<div id="kb1-output" style="color:#ff1744; font-weight:bold;"></div>
+</div>
+
+<!-- ═══════════ ORNAMENT (labelled) ═══════════ -->
+<div class="panel" style="border-color:#554400;">
+<p class="note">[ORNAMENT] The characteristic polynomial p(x) = x³ − Cx² − entries·x + C has a palindromic coefficient sequence {1, −C, −entries, C} up to sign flip. The first and last are ±1 (fencepost); the inner pair are ±{C, entries}. The polynomial mirrors itself through the sign gate, the way the matrix mirrors its entries through the diagonal.</p>
+</div>
+
+<!-- ═══════════ LEDGER ═══════════ -->
+<h2>VII. Ledger</h2>
+<div class="panel">
+<table>
+<tr><td>Identities</td><td>I37–I679 = 638 total (8 new: I672–I679)</td></tr>
+<tr><td>Stamps</td><td>10596 LIT (+8) · 2 AMBER · 0 DEAD</td></tr>
+<tr><td>Instruments</td><td>126 (H200–H326)</td></tr>
+<tr><td>Corrections</td><td>N12–N17 (7) · 1 kill (I93) · 1 deflation (I101)</td></tr>
+<tr><td>Arc XX</td><td>OPEN — 2 instruments, 16 identities</td></tr>
+<tr><td>Build cost</td><td>2 pre-build checks (1 fail, 1 corrected pass) + 1 HTML write</td></tr>
+</table>
+</div>
+
+<nav>← <a href="h325-the-arc-map.html">H325</a> · <a href="h327-the-char-poly.html">H327</a> →</nav>
+
+<script>
+"use strict";
+const canvas=document.getElementById('jacobi3d');
+const ctx=canvas.getContext('2d');
+const W=canvas.width, H=canvas.height, cx=W/2, cy=H/2+20;
+let angleX=0.4, angleY=-0.4, dragging=false, lastX, lastY;
+
+canvas.addEventListener('mousedown',e=>{dragging=true;lastX=e.offsetX;lastY=e.offsetY;});
+canvas.addEventListener('mousemove',e=>{if(!dragging)return;angleY+=(e.offsetX-lastX)*0.01;angleX+=(e.offsetY-lastY)*0.01;lastX=e.offsetX;lastY=e.offsetY;draw();});
+canvas.addEventListener('mouseup',()=>dragging=false);
+canvas.addEventListener('mouseleave',()=>dragging=false);
+canvas.addEventListener('touchstart',e=>{e.preventDefault();dragging=true;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;});
+canvas.addEventListener('touchmove',e=>{e.preventDefault();if(!dragging)return;angleY+=(e.touches[0].clientX-lastX)*0.01;angleX+=(e.touches[0].clientY-lastY)*0.01;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;draw();});
+canvas.addEventListener('touchend',()=>dragging=false);
+
+function rot3d(x,y,z){let y1=y*Math.cos(angleX)-z*Math.sin(angleX),z1=y*Math.sin(angleX)+z*Math.cos(angleX),x1=x*Math.cos(angleY)+z1*Math.sin(angleY),z2=-x*Math.sin(angleY)+z1*Math.cos(angleY);const s=300/(z2+500);return{x:cx+x1*s,y:cy-y1*s,z:z2};}
+
+const V2=[[1,3,1],[3,2,1],[1,1,1]];
+const V3=[[0,3,0],[3,0,1],[0,1,0]];
+const labels=['₁₁','₁₂','₁₃','₂₁','₂₂','₂₃','₃₁','₃₂','₃₃'];
+
+function draw(){
+  ctx.fillStyle='#060810';ctx.fillRect(0,0,W,H);
+  const bars=[];
+  const sp=42;
+  for(let i=0;i<3;i++) for(let j=0;j<3;j++){
+    const px=(j-1)*sp-20, pz=(i-1)*sp;
+    // V₂ bar (left)
+    bars.push({px:px-60,pz,h:V2[i][j],col:'#448aff',lbl:'v₂'+labels[i*3+j]+'='+V2[i][j]});
+    // V₃ bar (right)
+    bars.push({px:px+60,pz,h:V3[i][j],col:'#00e676',lbl:'v₃'+labels[i*3+j]+'='+V3[i][j]});
+  }
+  bars.sort((a,b)=>rot3d(a.px,0,a.pz).z-rot3d(b.px,0,b.pz).z);
+  for(const bar of bars){
+    if(bar.h===0){
+      const p=rot3d(bar.px,0,bar.pz);
+      ctx.beginPath();ctx.arc(p.x,p.y,3,0,Math.PI*2);ctx.fillStyle=bar.col;ctx.globalAlpha=0.4;ctx.fill();ctx.globalAlpha=1;
+    } else {
+      const base=rot3d(bar.px,0,bar.pz), top=rot3d(bar.px,bar.h*22,bar.pz);
+      ctx.beginPath();ctx.moveTo(base.x,base.y);ctx.lineTo(top.x,top.y);
+      ctx.strokeStyle=bar.col;ctx.lineWidth=10;ctx.lineCap='round';ctx.stroke();
+      ctx.fillStyle='#fff';ctx.font='8px monospace';ctx.fillText(bar.lbl,top.x-16,top.y-6);
+    }
+  }
+  // Labels
+  ctx.fillStyle='#448aff';ctx.font='11px monospace';ctx.fillText('V₂ (split by 2)',10,H-20);
+  ctx.fillStyle='#00e676';ctx.fillText('V₃ (split by 3)',10,H-8);
+  ctx.fillStyle='#506080';ctx.font='10px monospace';ctx.fillText('Entry-level p-adic depth matrices (drag to rotate)',10,16);
+}
+draw();
+setInterval(()=>{if(!dragging){angleY+=0.006;draw();}},50);
+
+// KB-1
+(function(){
+  // Identity matrix char poly: (x-1)³ = x³-3x²+3x-1, p(6)=125
+  const fakeP6 = 6**3-3*6**2+3*6-1; // 216-108+18-1=125
+  const realP6 = 6**3-4*6**2-6*6+4; // 216-144-36+4=40
+  const kb1=document.getElementById('kb1-output');
+  if(realP6===40 && fakeP6!==40){
+    kb1.textContent='⚡ KB-1 FIRES: Real V₂ gives p(6)=40=arc shape. Identity matrix gives p(6)='+fakeP6+'. The non-trivial 2-adic structure is load-bearing.';
+  } else { kb1.textContent='❌ KB-1 SILENT — control FAILED'; }
+})();
+</script>
+</body>
+</html>
