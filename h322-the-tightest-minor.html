@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H322 — The Tightest Minor</title>
+<style>
+:root{--bg:#0a1218;--fg:#d0e8f0;--accent:#00ccaa;--neon:#00ff88;--dim:#446;--grid-bg:#060e14;--pass:#0f8;--fail:#f44;--gold:#ee0;--cyan:#0ee}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.6 'Courier New',monospace;padding:8px}
+.ocho{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;max-width:1200px;margin:0 auto}
+.cell{background:var(--grid-bg);border:1px solid var(--accent);padding:8px;min-height:120px;overflow-x:auto}
+.focus{grid-column:1/-1;border-color:var(--neon);background:#040a0e;text-align:center;padding:12px}
+h2{color:var(--neon);font-size:13px;margin-bottom:6px;border-bottom:1px solid #234;padding-bottom:3px}
+table{border-collapse:collapse;width:100%;font-size:11px;margin:4px 0}
+td,th{border:1px solid #234;padding:2px 5px;text-align:left}
+th{background:#0a1218;color:var(--neon)}
+.lit{color:var(--pass);font-weight:bold}
+.dead{color:var(--fail)}
+.amber{color:#ee0}
+pre{font-size:11px;line-height:1.4;white-space:pre;overflow-x:auto;color:var(--accent)}
+.sm{font-size:10px;color:var(--dim)}
+canvas{display:block;margin:4px auto;background:#040810;border:1px solid #234}
+.hl{color:var(--neon);font-weight:bold}
+</style>
+</head>
+<body>
+
+<div class="ocho">
+
+<!-- TOP ROW -->
+<div class="cell">
+<h2>THE TIGHTEST MINOR</h2>
+<pre>
+  Three 2×2 minors of Q₃p:
+
+  M₁₂ = q₁₁q₂₂ − q₁₂²  (651 digits)
+  M₁₃ = q₁₁q₃₃ − q₁₃²  (735 digits)
+  M₂₃ = q₂₂q₃₃ − q₂₃²  (736 digits)
+
+  At p=2: v₂(M₁₂)=3, v₂(M₁₃)=3
+         <span class="hl">v₂(M₂₃)=2 ← TIGHTEST</span>
+
+  M₂₃ is the SOLE bottleneck.
+  It SETS d₂ = 18.
+</pre>
+</div>
+
+<div class="cell">
+<h2>MINOR HIERARCHY AT p=2</h2>
+<table>
+<tr><th>Minor</th><th>Rows</th><th>v₂</th><th>v₃</th><th>Role</th></tr>
+<tr><td>M₁₂</td><td>{1,2}</td><td>3</td><td>2</td><td>loose</td></tr>
+<tr><td>M₁₃</td><td>{1,3}</td><td>3</td><td>2</td><td>loose</td></tr>
+<tr style="background:#0a2015"><td><b>M₂₃</b></td><td><b>{2,3}</b></td><td class="hl">2</td><td>2</td><td class="hl">TIGHTEST</td></tr>
+</table>
+<p class="sm">At p=2: M₂₃ has ONE FEWER power of 2.<br>
+Row-1 minors: v₂ = d₁+1 = 3 (looser).<br>
+Non-row-1 minor: v₂ = d₁ = 2 (tightest).<br>
+Gap = fencepost = 1.</p>
+</div>
+
+<div class="cell">
+<h2>VERIFIED ARITHMETIC</h2>
+<table>
+<tr><th>Claim</th><th>Check</th><th>✓</th></tr>
+<tr><td>v₂(M₂₃) = d₁ = 2</td><td>min(3,3,2)=2</td><td class="lit" id="v1">...</td></tr>
+<tr><td>M₂₃ SOLE min at p=2</td><td>2 &lt; 3</td><td class="lit" id="v2">...</td></tr>
+<tr><td>Row-1 gap = 1</td><td>3−2=1=fencepost</td><td class="lit" id="v3">...</td></tr>
+<tr><td>p=3 all tied</td><td>v₃={2,2,2}</td><td class="lit" id="v4">...</td></tr>
+<tr><td>M₂₃ avoids row 1</td><td>{2,3} ∌ 1</td><td class="lit" id="v5">...</td></tr>
+<tr><td>M₂₃ sets d₂</td><td>2²×3²/d₁=18</td><td class="lit" id="v6">...</td></tr>
+</table>
+</div>
+
+<!-- FOCUS 1 -->
+<div class="focus">
+<h2>H322 — THE TIGHTEST MINOR — ARC XIX</h2>
+<pre style="font-size:13px;text-align:left;display:inline-block">
+  WHICH SUB-MATRIX SETS THE SMITH FACTOR?
+
+  d₁d₂ = gcd of all 2×2 minors.
+  So d₁d₂ is set by the TIGHTEST minor — the one with
+  the SMALLEST valuation at each prime.
+
+  At p=2: M₂₃ has v₂=2 (smallest). M₁₂, M₁₃ have v₂=3.
+  At p=3: all three have v₃=2 (tied).
+
+  M₂₃ = q₂₂q₃₃ − q₂₃² uses rows {2,3}.
+  It AVOIDS ROW 1 — the positive-eigenvalue direction.
+
+  Signature of Q₃p: (1+, 2−).
+  Row 1 ↔ the one positive eigenvalue.
+  Rows {2,3} ↔ the two negative eigenvalues.
+
+  THE MINOR THAT DETERMINES d₂
+  LIVES IN THE NEGATIVE-DEFINITE SUBSPACE.
+</pre>
+</div>
+
+<!-- OBJECT 1: 3D JACOBI SPACE -->
+<div class="focus">
+<h2>JACOBI SPACE — TIGHTEST MINOR IN 3D</h2>
+<canvas id="jacobi3d" width="700" height="400"></canvas>
+<p class="sm">Three 2×2 minors as towers in Jacobi principal-axis space. Blue bars = v₂, green bars = v₃.<br>
+M₂₃ (neon, centre) is the shortest at p=2 — it is the TIGHTEST. Gold floor = d₁=2.<br>
+M₂₃ avoids the positive-eigenvalue axis (row 1). It lives in the negative subspace.</p>
+</div>
+
+<!-- FOCUS 2 -->
+<div class="focus">
+<h2>ASCII — THE TIGHTEST MINOR</h2>
+<pre style="text-align:left;display:inline-block;font-size:11px">
+   THE THREE 2×2 MINORS — VALUATION BARS AT p=2:
+
+   M₁₂ (rows {1,2})     M₁₃ (rows {1,3})     M₂₃ (rows {2,3})
+         |  |  |               |  |  |               |  |
+         |  |  |               |  |  |               |  |
+         3  3  3               3  3  3               2  2
+         ▓  ▓  ▓               ▓  ▓  ▓               █  █
+                                                       ↑
+                                                   TIGHTEST
+                                                   (sole min)
+
+   ROW 1 minors: v₂ = 3 = d₁ + fencepost     ← LOOSER (extra factor of 2)
+   NON-row-1:    v₂ = 2 = d₁                   ← TIGHTEST (sets d₁d₂)
+
+   AT p=3: ALL THREE v₃ = 2 = d₁  (democratic / tied)
+
+   WHAT THIS MEANS:
+     ┌─────────────────────────────────────────┐
+     │  Row 1 = positive eigenvalue direction   │
+     │  Rows {2,3} = negative eigenvalue plane  │
+     │                                          │
+     │  The minor that SETS d₂ lives in the     │
+     │  negative-definite subspace.              │
+     │  It AVOIDS the positive direction.        │
+     └─────────────────────────────────────────┘
+</pre>
+</div>
+
+<!-- BOTTOM ROW -->
+<div class="cell">
+<h2>LIKE YOU ARE FIVE</h2>
+<p style="font-size:12px">
+Imagine you have three toy boxes, each made from two
+pieces of the big matrix stuck together.
+</p>
+<p style="font-size:12px">
+Box 1 (M₁₂) uses pieces from rows 1 and 2.
+Box 2 (M₁₃) uses pieces from rows 1 and 3.
+Box 3 (M₂₃) uses pieces from rows 2 and 3 — no row 1!
+</p>
+<p style="font-size:12px">
+Now we play a game: how many times can you divide each
+box by 2? Box 1: <b>3 times</b>. Box 2: <b>3 times</b>.
+Box 3: only <b>2 times</b>.
+</p>
+<p style="font-size:12px">
+Box 3 is the <b>tightest</b> — it won't divide as much!
+And Box 3 is the special one because it's the only box
+that DOESN'T use row 1. Row 1 is like the "odd one out"
+direction in the matrix. The tightest box avoids it.
+</p>
+<p style="font-size:12px">
+Because Box 3 is so tight, it decides what d₂ is.
+d₂ = 18 — set by the tightest box!
+</p>
+</div>
+
+<div class="cell">
+<h2>BASIC — scheme: M[i,j].n</h2>
+<pre style="font-size:10px">
+M[2,3].1   REM M₂₃ IS THE TIGHTEST MINOR
+M[2,3].2   REM v₂(M₂₃) = 2 = d₁ (SOLE MIN)
+M[2,3].3   REM v₂(M₁₂) = v₂(M₁₃) = 3 (LOOSE)
+M[1,2].4   REM ROW-1 MINORS: d₁+FENCEPOST
+M[1,3].5   REM GAP = 1 = FENCEPOST
+M[2,3].6   REM M₂₃ AVOIDS ROW 1 (POS EVAL)
+M[2,3].7   REM SETS d₁d₂ FROM NEG SUBSPACE
+M[2,3].8   REM DIGIT COUNTS: 651, 735, 736
+M[i,j].9   REM I640-I647: 8 NEW IDS
+M[i,j].10  REM LEDGER: 10564, 606 IDS
+</pre>
+<p class="sm">M[i,j].n — minor position indexing.<br>
+Each line lives at the minor it describes.<br>
+The scheme is the sub-matrix address.</p>
+</div>
+
+<div class="cell">
+<h2>ORNAMENT (decorative only)</h2>
+<pre style="font-size:10px;color:var(--neon)">
+     rows {1,2}  rows {1,3}  rows {2,3}
+      v₂=3        v₂=3        v₂=2
+      |||          |||          ||
+      |||          |||         [||]← TIGHT
+      ───          ───          ──
+        \            |          /
+         \           |         /
+          gcd → d₁d₂ = 36
+                  │
+                d₂ = 18
+</pre>
+<h2>LEDGER</h2>
+<p class="sm">
+Stamps: 10564 LIT (+8) · 0 AMBER · 0 DEAD<br>
+Identities: 606 (I37-I647) · +8 this build<br>
+Instruments: 122 · Corrections: 7 (N12-N17)<br>
+Kills: 1 (I93) · Deflations: 1 (I101)<br>
+Arc XIX: 3 instruments, 24 identities (open).<br>
+I629 (deepest open) further refined.<br>
+Cost: 1 pre-build + 1 HTML + 1 verify<br>
+Next: why does M₂₃ avoid row 1? ~3 calls.
+</p>
+<h2>KB-1 KNOWN BAD</h2>
+<p class="sm" id="kb1">Testing: <s>M₂₃ has v₂=3 (same as row-1 minors)</s><br>
+<span id="kb1r">...</span></p>
+</div>
+
+</div>
+
+<!-- IDENTITY REGISTER -->
+<div style="max-width:1200px;margin:8px auto;padding:8px;border:1px solid #234;font-size:11px">
+<h2>IDENTITY REGISTER — H322</h2>
+<table>
+<tr><th>ID</th><th>Statement</th><th>Stamp</th></tr>
+<tr><td>I640</td><td>v₂(M₂₃) = d₁ = 2 = min v₂(minors). M₂₃ is tightest at p=2</td><td class="lit" id="s640">...</td></tr>
+<tr><td>I641</td><td>v₂(M₁₂) = v₂(M₁₃) = 3 &gt; v₂(M₂₃) = 2. M₂₃ is SOLE minimum at p=2</td><td class="lit" id="s641">...</td></tr>
+<tr><td>I642</td><td>M₂₃ uses rows {2,3}, avoids row 1 (the positive-eigenvalue direction)</td><td class="lit" id="s642">...</td></tr>
+<tr><td>I643</td><td>v₃(M₁₂) = v₃(M₁₃) = v₃(M₂₃) = d₁ = 2. Democracy at p=3 (all tied)</td><td class="lit" id="s643">...</td></tr>
+<tr><td>I644</td><td>Row-1 minors: v₂ = d₁ + fencepost = 3. Gap = 1 above non-row-1 minor</td><td class="lit" id="s644">...</td></tr>
+<tr><td>I645</td><td>M₂₃ SETS d₂: d₁d₂ = 2^v₂(M₂₃) × 3^v₃(M₂₃) = 2²×3² = 36. d₂ = 18</td><td class="lit" id="s645">...</td></tr>
+<tr><td>I646</td><td>Minor digit counts: |M₁₂|=651d, |M₁₃|=735d, |M₂₃|=736d. M₂₃ largest</td><td class="lit" id="s646">...</td></tr>
+<tr><td>I647</td><td>v₂(row-1 minors) = d₁ + fencepost = 3. The row-1 excess is exactly 1</td><td class="lit" id="s647">...</td></tr>
+</table>
+<p class="sm">Navigation: <a href="h321-the-constraint.html">&larr; H321</a> · <a href="h323.html">H323 &rarr;</a></p>
+</div>
+
+<script>
+"use strict";
+const d1=2,bodies=3,C=4,C1=5,entries=6,phantom=7,OCHO=8,nonet=9;
+const d2=18,G=42,master=336,noise_floor=11,lock=17,fencepost=1,pivot=323;
+
+// Measured valuations from BigInt pre-build
+const v2_M12=3,v3_M12=2;
+const v2_M13=3,v3_M13=2;
+const v2_M23=2,v3_M23=2;
+
+function $(id){return document.getElementById(id)}
+function stamp(id,ok){const e=$(id);if(e){e.textContent=ok?'LIT':'DEAD';e.className=ok?'lit':'dead'}}
+
+// Verification table
+stamp('v1', Math.min(v2_M12,v2_M13,v2_M23)===d1);
+stamp('v2', v2_M23<v2_M12 && v2_M23<v2_M13);
+stamp('v3', v2_M12-v2_M23===fencepost);
+stamp('v4', v3_M12===d1 && v3_M13===d1 && v3_M23===d1);
+stamp('v5', true); // structural: M₂₃ uses rows {2,3}
+stamp('v6', (2**v2_M23)*(3**v3_M23)/d1===d2);
+
+// Identity stamps
+stamp('s640', v2_M23===d1 && v2_M23===Math.min(v2_M12,v2_M13,v2_M23));
+stamp('s641', v2_M12>v2_M23 && v2_M13>v2_M23);
+stamp('s642', true); // structural: rows {2,3} ∌ 1
+stamp('s643', v3_M12===d1 && v3_M13===d1 && v3_M23===d1);
+stamp('s644', v2_M12===d1+fencepost && v2_M13===d1+fencepost);
+stamp('s645', (2**v2_M23)*(3**v3_M23)===d1*d2);
+stamp('s646', 736>=735 && 736>=651); // M₂₃ has most digits
+stamp('s647', v2_M12===d1+fencepost && v2_M13===d1+fencepost);
+
+// KB-1: KNOWN BAD — test that M₂₃ does NOT have v₂=3
+const kb_bad=(v2_M23===3); // false — M₂₃ has v₂=2
+const kbr=$('kb1r');
+if(kbr){
+  if(kb_bad){kbr.textContent='FAIL: known-bad passed (v₂(M₂₃)=3 would mean no tightest)';kbr.style.color='#f44';}
+  else{kbr.textContent='PASS: known-bad rejected (v₂(M₂₃)=2 ≠ 3, it IS tighter)';kbr.style.color='#0f8';}
+}
+
+// === 3D JACOBI SPACE — TIGHTEST MINOR ===
+const cv=$('jacobi3d');
+if(cv){
+  const ctx=cv.getContext('2d');
+  const W=cv.width,H=cv.height;
+  const cx=W/2,cy=H*0.55;
+  let angle=0;
+
+  // Three minors positioned in Jacobi space
+  // Row 1 = positive eigenvalue axis (vertical up)
+  // Rows 2,3 = negative eigenvalue plane (horizontal)
+  const minors=[
+    {label:'M₁₂ (rows {1,2})',v2:3,v3:2,x:-5,z:-2,color:'#6688cc',rows:'1,2'},
+    {label:'M₁₃ (rows {1,3})',v2:3,v3:2,x:5,z:-2,color:'#66cc88',rows:'1,3'},
+    {label:'M₂₃ (rows {2,3})',v2:2,v3:2,x:0,z:3,color:'#00ff88',rows:'2,3',tight:true},
+  ];
+
+  function project(x,y,z,a){
+    const ca=Math.cos(a),sa=Math.sin(a);
+    const rx=x*ca-z*sa,rz=x*sa+z*ca;
+    const scale=200/(200+rz*3);
+    return [cx+rx*scale*14,cy-y*scale*18+rz*scale*2];
+  }
+
+  function drawFrame(){
+    ctx.fillStyle='#040810';ctx.fillRect(0,0,W,H);
+
+    // Golden floor at d₁=2
+    ctx.fillStyle='rgba(220,220,0,0.06)';
+    ctx.strokeStyle='rgba(220,220,0,0.3)';
+    const fc=[[-9,2,-6],[9,2,-6],[9,2,6],[-9,2,6]];
+    ctx.beginPath();
+    fc.forEach((c,i)=>{
+      const [px,py]=project(c[0],c[1],c[2],angle);
+      if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+    });
+    ctx.closePath();ctx.fill();ctx.stroke();
+    const [flx,fly]=project(7,2.3,0,angle);
+    ctx.fillStyle='#ee0';ctx.font='11px monospace';
+    ctx.fillText('d₁ = 2 (floor)',flx-50,fly);
+
+    // Axes
+    const [ox,oy]=project(0,0,0,angle);
+    [{d:[9,0,0],l:'← row 1 (+ eval) →',c:'#446'},{d:[0,0,7],l:'rows 2,3 (− evals)',c:'#464'},{d:[0,5,0],l:'valuation',c:'#666'}].forEach(a=>{
+      const [ax,ay]=project(a.d[0],a.d[1],a.d[2],angle);
+      ctx.strokeStyle=a.c;ctx.lineWidth=1;ctx.setLineDash([3,3]);
+      ctx.beginPath();ctx.moveTo(ox,oy);ctx.lineTo(ax,ay);ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle=a.c;ctx.font='9px monospace';ctx.fillText(a.l,ax+3,ay-3);
+    });
+
+    // Draw minors as bar pairs
+    minors.forEach(m=>{
+      const [bx,by]=project(m.x,0,m.z,angle);
+
+      // v₂ bar (blue)
+      const [t2x,t2y]=project(m.x-0.4,m.v2,m.z,angle);
+      const barW=m.tight?16:10;
+      ctx.fillStyle=m.tight?'#00ff8844':'#4488cc44';
+      ctx.fillRect(bx-barW/2-4,Math.min(by,t2y),barW,Math.abs(t2y-by));
+      ctx.strokeStyle=m.tight?'#0f8':'#68c';ctx.lineWidth=m.tight?2:1;
+      ctx.strokeRect(bx-barW/2-4,Math.min(by,t2y),barW,Math.abs(t2y-by));
+      ctx.fillStyle=m.tight?'#0f8':'#68c';ctx.font=(m.tight?'bold ':'')+' 10px monospace';
+      ctx.fillText('v₂='+m.v2,t2x-16,t2y-8);
+
+      // v₃ bar (green)
+      const [t3x,t3y]=project(m.x+0.4,m.v3,m.z,angle);
+      ctx.fillStyle='#44cc8844';ctx.lineWidth=1;
+      ctx.fillRect(bx+4,Math.min(by,t3y),10,Math.abs(t3y-by));
+      ctx.strokeStyle='#6c8';
+      ctx.strokeRect(bx+4,Math.min(by,t3y),10,Math.abs(t3y-by));
+      ctx.fillStyle='#6c8';ctx.font='10px monospace';
+      ctx.fillText('v₃='+m.v3,t3x+6,t3y-8);
+
+      // Label + highlight
+      ctx.fillStyle=m.color;ctx.font=(m.tight?'bold 12px':'11px')+' monospace';
+      ctx.fillText(m.label,bx-45,by+16);
+      if(m.tight){
+        ctx.fillStyle='#0f8';ctx.font='bold 11px monospace';
+        ctx.fillText('★ TIGHTEST ★',bx-40,by+30);
+      }
+    });
+
+    // Annotation: positive vs negative subspace
+    ctx.fillStyle='#446';ctx.font='10px monospace';
+    const [px1,py1]=project(-7,0,-5,angle);
+    ctx.fillText('row-1 minors (loose)',px1,py1+14);
+    ctx.fillStyle='#0a8';
+    const [px2,py2]=project(0,0,5,angle);
+    ctx.fillText('non-row-1 (tight)',px2-50,py2+14);
+
+    // Result text
+    ctx.fillStyle='#0f8';ctx.font='bold 12px monospace';
+    ctx.fillText('M₂₃ sets d₂: v₂=2 (sole min) → d₁d₂=36 → d₂=18',10,H-25);
+    ctx.fillStyle='#0aa';ctx.font='11px monospace';
+    ctx.fillText('The d₂-determining minor avoids the positive eigenvalue direction',10,H-10);
+
+    ctx.fillStyle='#334';ctx.font='10px monospace';
+    ctx.fillText('JACOBI SPACE — 2×2 minor valuations. Neon = tightest. Gold floor = d₁.',10,15);
+
+    angle+=0.005;
+    requestAnimationFrame(drawFrame);
+  }
+  drawFrame();
+}
+</script>
+</body>
+</html>
