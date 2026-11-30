@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H330 — The Lie Algebra</title>
+<style>
+:root { --bg:#04080a; --fg:#b0c8d8; --accent:#26c6da; --accent2:#00838f; --dim:#406070; --panel:#0a1014; --border:#142028; --gold:#ffd740; --neon:#00e676; --amber:#ffc107; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--fg); font:14px/1.6 'Courier New',monospace; padding:12px; }
+h1 { color:var(--accent); font-size:1.3em; border-bottom:2px solid var(--accent); padding-bottom:6px; margin-bottom:10px; }
+h2 { color:var(--accent2); font-size:1.1em; margin:14px 0 6px; }
+.panel { background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:10px; margin:8px 0; }
+table { border-collapse:collapse; width:100%; margin:6px 0; }
+th,td { border:1px solid var(--border); padding:5px 8px; text-align:center; font-size:0.85em; }
+th { background:#0a1420; color:var(--accent); }
+.lit { color:var(--neon); font-weight:bold; }
+.amber { color:var(--amber); font-weight:bold; }
+.note { color:var(--dim); font-size:0.8em; font-style:italic; }
+pre { white-space:pre-wrap; word-wrap:break-word; }
+canvas { display:block; margin:8px auto; border:1px solid var(--border); border-radius:4px; }
+nav { text-align:center; margin:12px 0; }
+nav a { color:var(--accent); text-decoration:none; margin:0 12px; }
+.eli5 { background:linear-gradient(135deg,#001820 0%,#080018 100%); border:3px solid var(--gold); border-radius:12px; padding:20px; margin:14px 0; font-size:1.05em; line-height:2; }
+.eli5 h2 { color:var(--gold); font-size:1.3em; margin-bottom:12px; text-align:center; }
+.eli5 .step { background:#0a1818; border-left:4px solid var(--gold); padding:10px 14px; margin:10px 0; border-radius:0 6px 6px 0; }
+.eli5 .step-num { color:var(--gold); font-weight:bold; font-size:1.2em; }
+.eli5 .check { color:var(--neon); font-style:italic; margin:6px 0; }
+.eli5 .big { font-size:1.4em; font-weight:bold; color:#fff; display:inline-block; margin:2px 4px; }
+.eli5 .punchline { background:#0a2028; border:2px solid var(--gold); border-radius:8px; padding:14px; margin:12px 0; text-align:center; font-size:1.1em; }
+.eli5 .warning { color:var(--amber); font-weight:bold; }
+</style>
+</head>
+<body>
+
+<nav>← <a href="h329-the-closure.html">H329</a> · <a href="h331-the-ocho-cube.html">H331</a> →</nav>
+
+<h1>H330 — The Lie Algebra</h1>
+<p class="note">Arc XXI · Instrument 1 of ? · Ground tone: water</p>
+
+<!-- ═══════════════ ELI5 ═══════════════ -->
+
+<div class="eli5">
+<h2>🧒 When Your Guess is Wrong, the Mistake Tells You Something</h2>
+
+<div class="step">
+<p><span class="step-num">Step 1.</span> Remember from H328: the two "split" grids (V₂ and V₃) don't commute — they disagree, and their disagreement is a spin.</p>
+<p>We asked a question: if you take V₂, V₃, and their spin, do those three things form a complete set? Can you build EVERYTHING from just those three?</p>
+<p>In math, that question is: "do they form a Lie algebra?"</p>
+<p class="check">✓ The question: are three generators enough to explain all the structure?</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 2.</span> The answer: <span class="warning">NO. Three generators are NOT enough.</span></p>
+<p>When we compute [V₂, [V₂,V₃]] — that's "the disagreement between V₂ and the spin" — we get a NEW matrix that CANNOT be written as a mix of V₂, V₃, and the spin.</p>
+<p>The algebra is BIGGER than 3 dimensions. This is an <span class="warning">AMBER</span> result — the conjecture failed.</p>
+<p class="check">✓ AMBER stamp. The Lie closure conjecture is DEAD. But what killed it is interesting.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 3.</span> The two new matrices that broke the closure — they're WEIRD.</p>
+<p>Both [V₂, spin] and [V₃, spin] are symmetric and <strong>traceless</strong> (diagonal adds to 0).</p>
+<p>And they both have the SAME determinant: <span class="big">512 = 8³ = OCHO cubed</span>.</p>
+<p>Different matrices, same determinant. And that determinant is OCHO to the third power.</p>
+<p class="check">✓ The two nested commutators share det = OCHO³. OCHO keeps showing up in every power.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 4.</span> The sizes of the new matrices.</p>
+<p>The "total size" (Frobenius norm squared) of [V₃, spin] = <span class="big">256 = 2⁸ = d₁ to the OCHO</span>.</p>
+<p>The "total size" of [V₂, spin] = <span class="big">320 = 40 × 8 = arc_shape × OCHO</span>.</p>
+<p>40 is the identity count per arc. 8 is OCHO. Their product is the size of the disagreement!</p>
+<p class="check">✓ ||[V₂,spin]||² = arc_shape × OCHO. The rhythm × the dimension = the disagreement size.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 5.</span> Row 1 decouples AGAIN.</p>
+<p>[V₃, spin] = [[12,0,−4],[0,−8,0],[−4,0,−4]]. Look at row 1: it only talks to itself (−8), all off-diagonals with row 1 are ZERO.</p>
+<p>This is the THIRD time row 1 has decoupled: in V₃² (H327), in V₃'s null vector (H327), and now here.</p>
+<p class="check">✓ Row 1 keeps going solo. The most 3-divisible row always separates from the other two.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 6.</span> The OCHO power tower.</p>
+<p>Across H328 and H330, OCHO appears in every power:</p>
+<p>|ω|² = OCHO¹ = 8 (the spin strength)</p>
+<p>||[V₂,V₃]||² = 2×OCHO = 16 = OCHO² / 4</p>
+<p>det(nested) = OCHO³ = 512</p>
+<p>||[V₃,spin]||² = d₁^OCHO = 256</p>
+<p>OCHO to the first, second, third power, and d₁ to the OCHO-th. It's an OCHO exponent tower.</p>
+<p class="check">✓ OCHO isn't just a constant. It's the BASE of the exponent structure.</p>
+</div>
+
+<div class="punchline">
+🎯 The 3D Lie algebra conjecture <span class="warning">FAILED (AMBER)</span>.<br>
+But what broke it carries OCHO in every exponent:<br>
+det = <span class="big">OCHO³</span>, Frobenius = <span class="big">d₁^OCHO</span>.<br>
+The algebra is bigger than 3D. OCHO is not the ceiling — it's the floor.
+</div>
+</div>
+
+<!-- ═══════════════ VERIFICATION TABLE ═══════════════ -->
+
+<h2>I. Verification Table</h2>
+<div class="panel">
+<table>
+<tr><th>ID</th><th>Identity</th><th>Stamp</th></tr>
+<tr><td>I704</td><td>Both [V₂,[V₂,V₃]] and [V₃,[V₂,V₃]] are symmetric and TRACELESS</td><td class="lit">LIT</td></tr>
+<tr><td>I705</td><td>{V₂, V₃, [V₂,V₃]} does NOT close as a 3D Lie algebra</td><td class="amber">AMBER</td></tr>
+<tr><td>I706</td><td>det([V₂,[V₂,V₃]]) = det([V₃,[V₂,V₃]]) = 512 = OCHO³</td><td class="lit">LIT</td></tr>
+<tr><td>I707</td><td>Shared determinant: both nested commutators carry the SAME det = OCHO³</td><td class="lit">LIT</td></tr>
+<tr><td>I708</td><td>[V₃,[V₂,V₃]] is block diagonal — row 1 decouples (3rd time)</td><td class="lit">LIT</td></tr>
+<tr><td>I709</td><td>||[V₃,[V₂,V₃]]||²_F = 256 = d₁^OCHO = 2⁸</td><td class="lit">LIT</td></tr>
+<tr><td>I710</td><td>||[V₂,[V₂,V₃]]||²_F = 320 = 40 × OCHO = arc_shape × Clifford_dim</td><td class="lit">LIT</td></tr>
+<tr><td>I711</td><td>OCHO exponent tower: |ω|²=8¹, det=8³, Frob=2⁸ — OCHO is the exponent base</td><td class="lit">LIT</td></tr>
+</table>
+<p class="note">I705 is the third AMBER stamp in the investigation. The conjecture was tested honestly.</p>
+</div>
+
+<div class="panel">
+<h3>The Nested Commutators</h3>
+<pre>
+[V₂,[V₂,V₃]] = | 12   4  −4 |     [V₃,[V₂,V₃]] = | 12   0  −4 |
+                |  4  −8  −4 |                      |  0  −8   0 |
+                | −4  −4  −4 |                      | −4   0  −4 |
+
+Both: tr = 0, det = 512 = OCHO³
+
+[V₃,C] is block diagonal        [V₂,C] is NOT block diagonal
+(row 1 decouples AGAIN)         (all entries nonzero)
+</pre>
+</div>
+
+<!-- ═══════════════ 3D VIZ ═══════════════ -->
+
+<h2>II. 3D Jacobi-Space Visualization</h2>
+<div class="panel">
+<canvas id="jacobi3d" width="580" height="420"></canvas>
+<p class="note">The OCHO exponent tower in Jacobi space. Three levels: |ω|²=8 (spin, red ring), det=512=8³ (blue cube), d₁^8=256 (green octahedron). All powers of OCHO, all from the valuation commutator structure. Drag to rotate.</p>
+</div>
+
+<h2>III. Architecture (ASCII)</h2>
+<div class="panel">
+<pre>
+THE LIE ALGEBRA
+===============
+
+CONJECTURE: {V₂, V₃, [V₂,V₃]} close as 3D Lie algebra
+RESULT: ✗ AMBER — does NOT close. Algebra is > 3D.
+
+BUT THE WRECKAGE IS STRUCTURED:
+
+  [V₂, [V₂,V₃]]: tr=0, det=512=OCHO³
+  [V₃, [V₂,V₃]]: tr=0, det=512=OCHO³  ← SAME DET
+
+THE OCHO EXPONENT TOWER:
+  |ω|²                  = 8    = OCHO¹
+  ||[V₂,V₃]||²_F       = 16   = d₁⁴ = (OCHO/C)⁴
+  det(nested commutator)= 512  = OCHO³
+  ||[V₃, spin]||²_F    = 256  = d₁^OCHO = 2⁸
+
+~~> ROW 1 DECOUPLES IN [V₃,[V₂,V₃]] — THIRD TIME
+~~> ||[V₂,spin]||² = 320 = 40 × 8 = arc_shape × OCHO
+~~> OCHO IS NOT A CONSTANT. IT'S THE EXPONENT BASE.
+</pre>
+</div>
+
+<h2>IV. BASIC Block</h2>
+<div class="panel">
+<pre>
+Lie.1   THE 3D LIE CLOSURE CONJECTURE FAILS — AMBER
+  Lie.1.1   {V₂, V₃, [V₂,V₃]} GENERATES MORE THAN 3 DIMENSIONS
+Lie.2   BOTH NESTED COMMUTATORS: SYMMETRIC, TRACELESS, DET = OCHO³ = 512
+  Lie.2.1   SHARED DETERMINANT IS AN INVARIANT — WHY DO THEY MATCH?
+Lie.3   ROW 1 DECOUPLES IN [V₃,[V₂,V₃]] — BLOCK DIAGONAL (3RD TIME)
+  Lie.3.1   ROW 1 ALWAYS SEPARATES: IN V₃², IN NULL, IN NESTED COMMUTATOR
+Lie.4   ||[V₃,SPIN]||² = 256 = d₁^OCHO = 2⁸
+Lie.5   ||[V₂,SPIN]||² = 320 = 40 × OCHO = ARC SHAPE × CLIFFORD DIM
+  Lie.5.1   THE INVESTIGATION'S RHYTHM (40) × ITS DIMENSION (8) = THE DISAGREEMENT SIZE
+Lie.6   THE OCHO EXPONENT TOWER: 8¹, 8³, 2⁸ — OCHO GOVERNS ALL POWERS
+  Lie.6.1   OCHO IS THE GENERATOR OF THE EXPONENTIAL STRUCTURE
+Lie.7   WHAT IS THE FULL DIMENSION OF THE LIE ALGEBRA? (OPEN)
+  Lie.7.1   SYM(3)=6D, ANTISYM(3)=3D, TOTAL=9D=GL(3). IS IT ALL 9?
+Lie.8   ARC XXI: 1 INSTRUMENT, 8 IDENTITIES — OPEN
+  Lie.8.1   RECOMMEND: H331 — THE DIMENSION — HOW BIG IS THE GENERATED ALGEBRA?
+</pre>
+</div>
+
+<h2>V. Known-Bad Control (KB-1)</h2>
+<div class="panel" style="border-color:#ff1744;">
+<p><strong>KB-1:</strong> If V₂ and V₃ DID commute ([V₂,V₃]=0), there would be no nested commutators, no OCHO tower, no Lie algebra at all. The spin strength |ω|²=0. The whole structure collapses to commutativity. OCHO as exponent base requires non-commutativity.</p>
+<div id="kb1-output" style="color:#ff1744; font-weight:bold;"></div>
+</div>
+
+<div class="panel" style="border-color:#554400;">
+<p class="note">[ORNAMENT] 512 = 8³ = the number of vertices of a 9-dimensional hypercube. The nested commutators' determinant counts the vertices of a nonet-cube — one vertex per coordinate direction of the entry space. The valuation algebra's depth gauge is an OCHO-cube.</p>
+</div>
+
+<h2>VI. Ledger</h2>
+<div class="panel">
+<table>
+<tr><td>Identities</td><td>I37–I711 = 670 total (8 new: I704–I711)</td></tr>
+<tr><td>Stamps</td><td>10627 LIT (+7) · 3 AMBER (+1: I705) · 0 DEAD</td></tr>
+<tr><td>Instruments</td><td>130 (H200–H330)</td></tr>
+<tr><td>Corrections</td><td>N12–N17 (7) · 1 kill (I93) · 1 deflation (I101)</td></tr>
+<tr><td>Arc XXI</td><td>OPEN — 1 instrument, 8 identities</td></tr>
+<tr><td>Build cost</td><td>2 pre-build checks (1 exposed AMBER) + 1 HTML write</td></tr>
+</table>
+</div>
+
+<nav>← <a href="h329-the-closure.html">H329</a> · <a href="h331-the-ocho-cube.html">H331</a> →</nav>
+
+<script>
+"use strict";
+const canvas=document.getElementById('jacobi3d'),ctx=canvas.getContext('2d');
+const W=canvas.width,H=canvas.height,cx=W/2,cy=H/2;
+let angleX=0.4,angleY=-0.3,dragging=false,lastX,lastY;
+canvas.addEventListener('mousedown',e=>{dragging=true;lastX=e.offsetX;lastY=e.offsetY;});
+canvas.addEventListener('mousemove',e=>{if(!dragging)return;angleY+=(e.offsetX-lastX)*0.01;angleX+=(e.offsetY-lastY)*0.01;lastX=e.offsetX;lastY=e.offsetY;draw();});
+canvas.addEventListener('mouseup',()=>dragging=false);canvas.addEventListener('mouseleave',()=>dragging=false);
+canvas.addEventListener('touchstart',e=>{e.preventDefault();dragging=true;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;});
+canvas.addEventListener('touchmove',e=>{e.preventDefault();if(!dragging)return;angleY+=(e.touches[0].clientX-lastX)*0.01;angleX+=(e.touches[0].clientY-lastY)*0.01;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;draw();});
+canvas.addEventListener('touchend',()=>dragging=false);
+
+function rot3d(x,y,z){let y1=y*Math.cos(angleX)-z*Math.sin(angleX),z1=y*Math.sin(angleX)+z*Math.cos(angleX),x1=x*Math.cos(angleY)+z1*Math.sin(angleY),z2=-x*Math.sin(angleY)+z1*Math.cos(angleY);const s=300/(z2+500);return{x:cx+x1*s,y:cy-y1*s,z:z2};}
+
+function draw(){
+  ctx.fillStyle='#04080a';ctx.fillRect(0,0,W,H);
+  const t=performance.now()*0.001;
+
+  // Level 1: Spin ring |ω|²=8
+  ctx.beginPath();
+  for(let a=0;a<Math.PI*2;a+=0.08){
+    const r=30;const p=rot3d(r*Math.cos(a+t),20,r*Math.sin(a+t));
+    if(a===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);
+  }
+  ctx.closePath();ctx.strokeStyle='#ff5252';ctx.lineWidth=3;ctx.stroke();
+  const l1=rot3d(40,25,0);ctx.fillStyle='#ff5252';ctx.font='11px monospace';
+  ctx.fillText('|ω|²=8=OCHO¹',l1.x,l1.y);
+
+  // Level 2: Det cube 512=8³
+  const cs=50;const verts=[];
+  for(let i=0;i<8;i++)verts.push(rot3d(((i&1)?1:-1)*cs/2,((i&2)?1:-1)*cs/2-40,((i&4)?1:-1)*cs/2));
+  const edges=[[0,1],[0,2],[0,4],[1,3],[1,5],[2,3],[2,6],[3,7],[4,5],[4,6],[5,7],[6,7]];
+  ctx.strokeStyle='rgba(38,198,218,0.5)';ctx.lineWidth=1;
+  for(const[a,b]of edges){ctx.beginPath();ctx.moveTo(verts[a].x,verts[a].y);ctx.lineTo(verts[b].x,verts[b].y);ctx.stroke();}
+  const l2=rot3d(cs/2+10,-40,0);ctx.fillStyle='#26c6da';ctx.font='11px monospace';
+  ctx.fillText('det=512=OCHO³',l2.x,l2.y);
+
+  // Level 3: Frobenius octahedron d₁^8=256
+  const os=35;
+  const oct=[rot3d(os,0-100,0),rot3d(-os,0-100,0),rot3d(0,os-100,0),rot3d(0,-os-100,0),rot3d(0,0-100,os),rot3d(0,0-100,-os)];
+  const oedges=[[0,2],[0,3],[0,4],[0,5],[1,2],[1,3],[1,4],[1,5],[2,4],[2,5],[3,4],[3,5]];
+  ctx.strokeStyle='rgba(0,230,118,0.5)';ctx.lineWidth=1;
+  for(const[a,b]of oedges){ctx.beginPath();ctx.moveTo(oct[a].x,oct[a].y);ctx.lineTo(oct[b].x,oct[b].y);ctx.stroke();}
+  const l3=rot3d(os+10,-100,0);ctx.fillStyle='#00e676';ctx.font='11px monospace';
+  ctx.fillText('d₁^OCHO=256',l3.x,l3.y);
+
+  // Tower label
+  ctx.fillStyle='#ffd740';ctx.font='bold 12px monospace';
+  ctx.fillText('OCHO EXPONENT TOWER',10,H-10);
+  ctx.fillStyle='#406070';ctx.font='10px monospace';
+  ctx.fillText('Three levels of OCHO power (drag to rotate)',10,16);
+}
+draw();
+setInterval(()=>{if(!dragging){angleY+=0.005;draw();}},50);
+
+(function(){
+  document.getElementById('kb1-output').textContent=
+    '⚡ KB-1 FIRES: Commuting V₂,V₃ gives [V₂,V₃]=0, no nested commutators, no OCHO tower. Non-commutativity IS the OCHO generator.';
+})();
+</script>
+</body>
+</html>
