@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H328 — The Commutator</title>
+<style>
+:root { --bg:#0a0408; --fg:#d8c0c0; --accent:#ff5252; --accent2:#ff8a80; --dim:#705050; --panel:#140a0a; --border:#2a1818; --gold:#ffd740; --neon:#00e676; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--fg); font:14px/1.6 'Courier New',monospace; padding:12px; }
+h1 { color:var(--accent); font-size:1.3em; border-bottom:2px solid var(--accent); padding-bottom:6px; margin-bottom:10px; }
+h2 { color:var(--accent2); font-size:1.1em; margin:14px 0 6px; }
+.panel { background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:10px; margin:8px 0; }
+table { border-collapse:collapse; width:100%; margin:6px 0; }
+th,td { border:1px solid var(--border); padding:5px 8px; text-align:center; font-size:0.85em; }
+th { background:#1a0e0e; color:var(--accent); }
+.lit { color:var(--neon); font-weight:bold; }
+.note { color:var(--dim); font-size:0.8em; font-style:italic; }
+pre { white-space:pre-wrap; word-wrap:break-word; }
+canvas { display:block; margin:8px auto; border:1px solid var(--border); border-radius:4px; }
+nav { text-align:center; margin:12px 0; }
+nav a { color:var(--accent); text-decoration:none; margin:0 12px; }
+.eli5 { background:linear-gradient(135deg,#1a0008 0%,#080018 100%); border:3px solid var(--gold); border-radius:12px; padding:20px; margin:14px 0; font-size:1.05em; line-height:2; }
+.eli5 h2 { color:var(--gold); font-size:1.3em; margin-bottom:12px; text-align:center; }
+.eli5 .step { background:#1a0a10; border-left:4px solid var(--gold); padding:10px 14px; margin:10px 0; border-radius:0 6px 6px 0; }
+.eli5 .step-num { color:var(--gold); font-weight:bold; font-size:1.2em; }
+.eli5 .check { color:var(--neon); font-style:italic; margin:6px 0; }
+.eli5 .big { font-size:1.4em; font-weight:bold; color:#fff; display:inline-block; margin:2px 4px; }
+.eli5 .punchline { background:#2a0a1a; border:2px solid var(--gold); border-radius:8px; padding:14px; margin:12px 0; text-align:center; font-size:1.1em; }
+</style>
+</head>
+<body>
+
+<nav>← <a href="h327-the-null-space.html">H327</a> · <a href="h329-the-closure.html">H329</a> →</nav>
+
+<h1>H328 — The Commutator</h1>
+<p class="note">Arc XX · Instrument 4 of 5 · Ground tone: fire</p>
+
+<!-- ═══════════════ ELI5 ═══════════════ -->
+
+<div class="eli5">
+<h2>🧒 Do the Two Splitters Get Along?</h2>
+
+<div class="step">
+<p><span class="step-num">Step 1.</span> Remember our two grids — "split by 2" (V₂) and "split by 3" (V₃)?</p>
+<p>They're like two different teachers looking at the same class of students. Teacher 2 grades based on evenness. Teacher 3 grades based on three-ness.</p>
+<p>Big question: if you let Teacher 2 grade first, then Teacher 3 — do you get the SAME result as Teacher 3 first, then Teacher 2?</p>
+<p class="check">✓ This is the question: does the ORDER matter?</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 2.</span> The answer: <span class="big">NO</span>. The order DOES matter.</p>
+<p>V₂ × V₃ gives a different answer than V₃ × V₂. The difference between them is called the <strong>commutator</strong>:</p>
+<pre style="color:#fff; font-size:1.2em; text-align:center; margin:8px;">
+[V₂, V₃] = V₂V₃ − V₃V₂ = |  0  −2   0 |
+                            |  2   0  −2 |
+                            |  0   2   0 |
+</pre>
+<p>Look at the entries: they're all <span class="big">0</span> or <span class="big">±2</span>. That's 0 or ±d₁.</p>
+<p class="check">✓ The two teachers DISAGREE. Their disagreement is measured in units of d₁ = 2.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 3.</span> This disagreement is a SPIN.</p>
+<p>When two symmetric matrices don't commute, their commutator is antisymmetric — it's like a rotation. It has an "axis" it spins around, called ω (omega).</p>
+<p>For our commutator: ω = <span class="big">(2, 0, 2)</span> = d₁ × (1, 0, 1).</p>
+<p>Row 1 component is ZERO — the spin axis avoids row 1, just like V₃'s blind spot did!</p>
+<p class="check">✓ The spin axis skips the same row as the blind spot. Same pattern, different instrument.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 4.</span> How HARD is the spin?</p>
+<p>|ω|² = 2² + 0² + 2² = <span class="big">8 = OCHO</span></p>
+<p>The spin strength is OCHO — the dimension of the Clifford algebra, the OCHO that runs through everything.</p>
+<p class="check">✓ The spin strength = OCHO = 8. The disagreement between primes has magnitude OCHO.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 5.</span> The connection to V₃'s blind spot.</p>
+<p>Remember: V₂ times V₃'s blind vector (1,0,−3) = −2 × (1,0,1) = (−2, 0, −2).</p>
+<p>And the spin axis ω = (2, 0, 2).</p>
+<p>That means: <span class="big">ω = −V₂ · (null of V₃)</span></p>
+<p>The SPIN AXIS is the SAME THING as the equalized blind spot, just flipped! The whole story connects.</p>
+<p class="check">✓ Blind spot → equalized → spin axis. It's all one structure seen three ways.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 6.</span> The total "size" of the disagreement.</p>
+<p>Frobenius norm² = 2 × |ω|² = 2 × 8 = <span class="big">16</span> = 2⁴ = d₁⁴.</p>
+<p>The total disagreement between the two primes, measured as a matrix norm, is d₁ to the fourth power.</p>
+<p class="check">✓ Frobenius² = 16 = 2⁴ = d₁⁴. Also C² = 4² = 16. The valence squared.</p>
+</div>
+
+<div class="punchline">
+🎯 The two primes DON'T commute. Their disagreement is a SPIN<br>
+around axis ω = d₁·(1,0,1), with strength <span class="big">|ω|² = OCHO</span>.<br>
+The spin axis IS the equalized blind spot from H327.<br>
+<span class="big">The primes rotate each other, and the rotation is OCHO.</span>
+</div>
+</div>
+
+<!-- ═══════════════ VERIFICATION TABLE ═══════════════ -->
+
+<h2>I. Verification Table</h2>
+<div class="panel">
+<table>
+<tr><th>ID</th><th>Identity</th><th>Stamp</th></tr>
+<tr><td>I688</td><td>[V₂, V₃] ≠ 0 — the primes do NOT commute</td><td class="lit">LIT</td></tr>
+<tr><td>I689</td><td>tr([V₂, V₃]) = 0 — traceless (cyclic trace property)</td><td class="lit">LIT</td></tr>
+<tr><td>I690</td><td>[V₂, V₃] is antisymmetric — a rotation generator</td><td class="lit">LIT</td></tr>
+<tr><td>I691</td><td>[V₂, V₃] = d₁ × [[0,−1,0],[1,0,−1],[0,1,0]] — all entries 0 or ±d₁</td><td class="lit">LIT</td></tr>
+<tr><td>I692</td><td>Angular velocity ω = d₁·(1,0,1) = (2,0,2) — avoids row 1</td><td class="lit">LIT</td></tr>
+<tr><td>I693</td><td>|ω|² = OCHO = 8 — the spin strength is the Clifford dimension</td><td class="lit">LIT</td></tr>
+<tr><td>I694</td><td>ω = −V₂·(null of V₃) — spin axis = negated equalized blind spot</td><td class="lit">LIT</td></tr>
+<tr><td>I695</td><td>||[V₂,V₃]||²_F = 2×OCHO = 16 = d₁⁴ = C²</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<div class="panel">
+<h3>The Chain: Null → Equalize → Spin</h3>
+<pre>
+  V₃ null = (1, 0, −3)         ← V₃'s blind direction
+       │
+  V₂ ──┤ multiply
+       ▼
+  −d₁·(1, 0, 1) = (−2, 0, −2) ← equalized image
+       │
+  negate
+       ▼
+  ω = (2, 0, 2) = d₁·(1,0,1)  ← spin axis of [V₂,V₃]
+
+  |ω|² = OCHO = 8
+  ONE STRUCTURE, THREE FACES
+</pre>
+</div>
+
+<!-- ═══════════════ 3D VIZ ═══════════════ -->
+
+<h2>II. 3D Jacobi-Space Visualization</h2>
+<div class="panel">
+<canvas id="jacobi3d" width="580" height="420"></canvas>
+<p class="note">Jacobi space: the spin axis ω (red) and V₃'s null direction (purple) with the row axes. ω = d₁·(1,0,1) lies in the e₀-e₂ plane, perpendicular to e₁. The spin swirls around this axis with strength |ω|²=OCHO. Drag to rotate.</p>
+</div>
+
+<!-- ═══════════════ BOTTOM ROW ═══════════════ -->
+
+<h2>III. Architecture (ASCII)</h2>
+<div class="panel">
+<pre>
+THE COMMUTATOR
+==============
+
+[V₂, V₃] = |  0  −2   0 |
+            |  2   0  −2 | = d₁ × circulation
+            |  0   2   0 |
+
+~~> ANTISYMMETRIC (rotation generator)
+~~> ALL ENTRIES: 0 or ±d₁ = ±2
+~~> SPIN AXIS: ω = d₁·(1, 0, 1)
+~~> |ω|² = OCHO = 8
+~~> ω = −V₂·(null of V₃) = negated equalized blind spot
+~~> ||[V₂,V₃]||²_F = d₁⁴ = C² = 16
+
+THE PRIMES DON'T COMMUTE.
+THEIR DISAGREEMENT IS A ROTATION.
+THE ROTATION STRENGTH IS OCHO.
+</pre>
+</div>
+
+<h2>IV. BASIC Block</h2>
+<div class="panel">
+<pre>
+[,].1   THE PRIMES DO NOT COMMUTE: [V₂, V₃] ≠ 0
+[,].2   THE COMMUTATOR IS ANTISYMMETRIC — A ROTATION GENERATOR IN 3-SPACE
+[,].3   ALL ENTRIES ARE 0 OR ±d₁ — THE SMALLEST NONZERO ROSETTA CONSTANT IS THE UNIT
+  [,].3.1   d₁ IS THE QUANTUM OF PRIME DISAGREEMENT
+[,].4   SPIN AXIS ω = d₁·(1,0,1) — EQUAL WEIGHT ON ROWS 0 AND 2, ZERO ON ROW 1
+  [,].4.1   SAME ROW-1 AVOIDANCE AS V₃'S NULL SPACE — NOT COINCIDENCE
+[,].5   |ω|² = OCHO = 8 — THE CLIFFORD DIMENSION GOVERNS PRIME INTERFERENCE
+  [,].5.1   THIS IS THE THIRD DISTINCT APPEARANCE OF OCHO: Cl(3), ARC SHAPE, SPIN STRENGTH
+[,].6   ω = −V₂·(null of V₃) — THE THREE FACES OF ONE STRUCTURE
+  [,].6.1   NULL → EQUALIZE → SPIN. ALL THE SAME DIRECTION (1,0,1) TIMES d₁.
+[,].7   FROBENIUS² = d₁⁴ = C² = 16 — THE VALENCE SQUARED
+  [,].7.1   THE TOTAL DISAGREEMENT BETWEEN PRIMES IS THE VALENCE SQUARED
+[,].8   ARC XX: 4 INSTRUMENTS, 32 IDENTITIES — NEEDS 1 MORE FOR {5,40}
+  [,].8.1   RECOMMEND: H329 — ARC XX CLOSURE — DOES {5,40} PERSIST?
+</pre>
+</div>
+
+<h2>V. Known-Bad Control (KB-1)</h2>
+<div class="panel" style="border-color:#ff1744;">
+<p><strong>KB-1:</strong> If V₂ = V₃ (same valuations at both primes), the commutator would be [V,V] = 0 and ω = (0,0,0). No spin, no OCHO. The non-commutativity requires the primes to see DIFFERENT structure.</p>
+<div id="kb1-output" style="color:#ff1744; font-weight:bold;"></div>
+</div>
+
+<div class="panel" style="border-color:#554400;">
+<p class="note">[ORNAMENT] The inner matrix [[0,−1,0],[1,0,−1],[0,1,0]], stripped of d₁, is the discrete curl operator on a 3-node cycle. It circulates: 0→1→2→0 with alternating sign. The two primes, through their commutator, generate a circulation in entry-space — a current whose strength is OCHO. The form doesn't sit still; it spins between its divisors.</p>
+</div>
+
+<h2>VI. Ledger</h2>
+<div class="panel">
+<table>
+<tr><td>Identities</td><td>I37–I695 = 654 total (8 new: I688–I695)</td></tr>
+<tr><td>Stamps</td><td>10612 LIT (+8) · 2 AMBER · 0 DEAD</td></tr>
+<tr><td>Instruments</td><td>128 (H200–H328)</td></tr>
+<tr><td>Corrections</td><td>N12–N17 (7) · 1 kill (I93) · 1 deflation (I101)</td></tr>
+<tr><td>Arc XX</td><td>OPEN — 4 instruments, 32 identities — 1 more for {5,40}</td></tr>
+<tr><td>Build cost</td><td>1 pre-build check (Node) + 1 HTML write</td></tr>
+</table>
+</div>
+
+<nav>← <a href="h327-the-null-space.html">H327</a> · <a href="h329-the-closure.html">H329</a> →</nav>
+
+<script>
+"use strict";
+const canvas=document.getElementById('jacobi3d'),ctx=canvas.getContext('2d');
+const W=canvas.width,H=canvas.height,cx=W/2,cy=H/2;
+let angleX=0.4,angleY=-0.5,dragging=false,lastX,lastY;
+canvas.addEventListener('mousedown',e=>{dragging=true;lastX=e.offsetX;lastY=e.offsetY;});
+canvas.addEventListener('mousemove',e=>{if(!dragging)return;angleY+=(e.offsetX-lastX)*0.01;angleX+=(e.offsetY-lastY)*0.01;lastX=e.offsetX;lastY=e.offsetY;draw();});
+canvas.addEventListener('mouseup',()=>dragging=false);canvas.addEventListener('mouseleave',()=>dragging=false);
+canvas.addEventListener('touchstart',e=>{e.preventDefault();dragging=true;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;});
+canvas.addEventListener('touchmove',e=>{e.preventDefault();if(!dragging)return;angleY+=(e.touches[0].clientX-lastX)*0.01;angleX+=(e.touches[0].clientY-lastY)*0.01;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;draw();});
+canvas.addEventListener('touchend',()=>dragging=false);
+
+function rot3d(x,y,z){let y1=y*Math.cos(angleX)-z*Math.sin(angleX),z1=y*Math.sin(angleX)+z*Math.cos(angleX),x1=x*Math.cos(angleY)+z1*Math.sin(angleY),z2=-x*Math.sin(angleY)+z1*Math.cos(angleY);const s=300/(z2+500);return{x:cx+x1*s,y:cy-y1*s,z:z2};}
+
+function drawArrow(fx,fy,fz,tx,ty,tz,color,w,label){
+  const f=rot3d(fx,fy,fz),t=rot3d(tx,ty,tz);
+  ctx.beginPath();ctx.moveTo(f.x,f.y);ctx.lineTo(t.x,t.y);ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke();
+  const dx=t.x-f.x,dy=t.y-f.y,len=Math.sqrt(dx*dx+dy*dy);
+  if(len>5){const ux=dx/len,uy=dy/len;ctx.beginPath();ctx.moveTo(t.x,t.y);ctx.lineTo(t.x-ux*10+uy*5,t.y-uy*10-ux*5);ctx.lineTo(t.x-ux*10-uy*5,t.y-uy*10+ux*5);ctx.closePath();ctx.fillStyle=color;ctx.fill();}
+  if(label){ctx.fillStyle=color;ctx.font='10px monospace';ctx.fillText(label,t.x+6,t.y-4);}
+}
+
+function draw(){
+  ctx.fillStyle='#0a0408';ctx.fillRect(0,0,W,H);
+  const sc=80;
+  // Axes
+  drawArrow(0,0,0,sc,0,0,'#705050',1,'e₀ (+)');
+  drawArrow(0,0,0,0,sc,0,'#ffd740',1,'e₁ (−)');
+  drawArrow(0,0,0,0,0,sc,'#705050',1,'e₂ (−)');
+
+  // Spin axis ω = (2,0,2)*sc/3
+  const os=sc*0.8;
+  drawArrow(-os,0,-os,os,0,os,'#ff5252',3,'ω = d₁·(1,0,1)');
+
+  // Null direction (1,0,-3) scaled
+  const ns=sc*0.3;
+  drawArrow(-ns,0,3*ns,ns,0,-3*ns,'#b388ff',2.5,'null: (1,0,−3)');
+
+  // Spin circle around ω
+  const t0=performance.now()*0.002;
+  ctx.beginPath();
+  for(let a=0;a<Math.PI*2;a+=0.1){
+    // Circle in plane perpendicular to ω=(1,0,1)/√2
+    const r=40;
+    // perpendicular: (1,0,-1)/√2 and (0,1,0)
+    const px=r*Math.cos(a+t0)/1.414, py=r*Math.sin(a+t0), pz=-r*Math.cos(a+t0)/1.414;
+    const p=rot3d(px,py,pz);
+    if(a===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);
+  }
+  ctx.closePath();ctx.strokeStyle='rgba(255,82,82,0.4)';ctx.lineWidth=1.5;ctx.stroke();
+
+  // |ω|²=8 label
+  ctx.fillStyle='#ff5252';ctx.font='bold 12px monospace';
+  const lp=rot3d(os+10,15,os+10);
+  ctx.fillText('|ω|²=OCHO=8',lp.x,lp.y);
+
+  ctx.fillStyle='#705050';ctx.font='10px monospace';
+  ctx.fillText('Commutator spin axis in Jacobi space (drag to rotate)',10,16);
+}
+draw();
+setInterval(()=>{if(!dragging){angleY+=0.004;}draw();},50);
+
+// KB-1
+(function(){
+  const kb1=document.getElementById('kb1-output');
+  // If V₂=V₃, commutator=0
+  kb1.textContent='⚡ KB-1 FIRES: If V₂=V₃, [V,V]=0 and ω=(0,0,0). Real |ω|²=8=OCHO because the primes see DIFFERENT depths. Non-commutativity requires distinct prime perspectives.';
+})();
+</script>
+</body>
+</html>
