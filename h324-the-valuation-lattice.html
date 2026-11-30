@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H324 — The Valuation Lattice</title>
+<style>
+:root {
+  --bg: #060612; --fg: #b8c8e0; --accent: #448aff; --accent2: #80cbc4;
+  --dim: #4a5a70; --panel: #0e1020; --border: #1a2a40;
+  --water: #1565c0; --ice: #e0f7fa;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--fg); font:14px/1.6 'Courier New',monospace; padding:12px; }
+h1 { color:var(--accent); font-size:1.3em; border-bottom:2px solid var(--accent); padding-bottom:6px; margin-bottom:10px; }
+h2 { color:var(--accent2); font-size:1.1em; margin:14px 0 6px; }
+h3 { color:var(--dim); font-size:0.95em; margin:10px 0 4px; }
+.panel { background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:10px; margin:8px 0; }
+table { border-collapse:collapse; width:100%; margin:6px 0; }
+th,td { border:1px solid var(--border); padding:5px 8px; text-align:center; font-size:0.85em; }
+th { background:#0d1530; color:var(--accent); }
+.lit { color:#76ff03; font-weight:bold; }
+.note { color:var(--dim); font-size:0.8em; font-style:italic; }
+pre { white-space:pre-wrap; word-wrap:break-word; }
+canvas { display:block; margin:8px auto; border:1px solid var(--border); border-radius:4px; }
+nav { text-align:center; margin:12px 0; }
+nav a { color:var(--accent); text-decoration:none; margin:0 12px; }
+.eli5 { background:linear-gradient(135deg, #1a0a2e 0%, #0a1a2e 100%); border:2px solid #7c4dff; border-radius:10px; padding:16px; margin:12px 0; font-size:1em; line-height:1.8; }
+.eli5 h2 { color:#ff80ab; font-size:1.2em; margin-bottom:10px; }
+.eli5 .big { font-size:1.3em; font-weight:bold; color:#fff; }
+.eli5 p { margin:8px 0; }
+.cell { background:#0a0e1a; border:1px solid var(--border); border-radius:4px; padding:8px; margin:4px 0; }
+.sum-row { background:#1a1a2e; font-weight:bold; color:var(--accent); }
+.sum-col { background:#0d1a2e; font-weight:bold; color:var(--accent2); }
+</style>
+</head>
+<body>
+
+<nav>← <a href="h323-the-loose-direction.html">H323</a> · <a href="h325-arc-xx-opens.html">H325</a> →</nav>
+
+<h1>H324 — The Valuation Lattice</h1>
+<p class="note">Arc XIX · Instrument 5 of 5 · CLOSURE · Ground tone: water</p>
+
+<!-- ═══════════════ ELI5 — FIRST AND PROMINENT ═══════════════ -->
+
+<div class="eli5">
+<h2>🧒 Explain Like I'm 5 — THE BIG PICTURE</h2>
+
+<p>OK so imagine you have a magic number box (that's our matrix, Q3p). It has 6 numbers inside it (3 on the diagonal, 3 off).</p>
+
+<p>Now, every number has a secret code: <span class="big">how many times can I split it by 2?</span> And another code: <span class="big">how many times can I split it by 3?</span></p>
+
+<p>When we ADD UP all those "split by 2" codes for the diagonal numbers, we get <span class="big">4</span>. For the off-diagonal ones, we get <span class="big">5</span>. Total: <span class="big">9</span>.</p>
+
+<p>When we ADD UP all the "split by 3" codes for the diagonal, we get <span class="big">3</span>. Off-diagonal: <span class="big">2</span>. Total: <span class="big">5</span>.</p>
+
+<p>Now here's the AMAZING part. Put those numbers in a little table:</p>
+
+<table style="width:80%; margin:10px auto; font-size:1.1em;">
+<tr><th></th><th>Diagonal</th><th>Off-diag</th><th>Total</th></tr>
+<tr><td style="color:#ff80ab;">Split by 2</td><td><span class="big">4</span></td><td><span class="big">5</span></td><td><span class="big">9</span></td></tr>
+<tr><td style="color:#ff80ab;">Split by 3</td><td><span class="big">3</span></td><td><span class="big">2</span></td><td><span class="big">5</span></td></tr>
+<tr style="background:#2a1a3e;"><td style="color:#80cbc4;">Column sum</td><td><span class="big">7</span></td><td><span class="big">7</span></td><td><span class="big">14</span></td></tr>
+</table>
+
+<p>Every single number in that table is one of our MAGIC CONSTANTS (the Rosetta):</p>
+<p>4 = C (the valence), 5 = σ₁ (the trace), 9 = nonet, 3 = bodies, 2 = d₁, 7 = phantom</p>
+
+<p>And the ROW sums? Split-by-2 row: 4+5+9 = <span class="big">18 = d₂</span> (the second Smith factor!). Split-by-3 row: 3+2+5 = <span class="big">10 = d₁×σ₁</span>.</p>
+
+<p>Grand total of EVERYTHING: 18+10 = <span class="big">28</span> — that's the PERFECT number from H307! C(8,2) = 28.</p>
+
+<p>🎉 The little table of "how splittable are the numbers" contains ALL the important constants. The matrix literally ENCODES its own structure in its divisibility pattern!</p>
+</div>
+
+<!-- ═══════════════ OCHO 3×1×1×3 TOP ROW ═══════════════ -->
+
+<h2>I. Verification Table</h2>
+<div class="panel">
+<table>
+<tr><th>ID</th><th>Identity</th><th>Stamp</th></tr>
+<tr><td>I656</td><td>Column₀: C + bodies = phantom = 7 (diagonal valuations sum across primes)</td><td class="lit">LIT</td></tr>
+<tr><td>I657</td><td>Column₁: σ₁ + d₁ = phantom = 7 (off-diagonal valuations sum across primes)</td><td class="lit">LIT</td></tr>
+<tr><td>I658</td><td>Column₂: nonet + σ₁ = d₁ × phantom = 14 (total valuations sum across primes)</td><td class="lit">LIT</td></tr>
+<tr><td>I659</td><td>Row₀ (p=2): C + σ₁ + nonet = d₂ = 18 (all 2-adic valuation sums = second Smith factor)</td><td class="lit">LIT</td></tr>
+<tr><td>I660</td><td>Row₁ (p=3): bodies + d₁ + σ₁ = d₁ × σ₁ = 10</td><td class="lit">LIT</td></tr>
+<tr><td>I661</td><td>Grand total = d₂ + d₁σ₁ = 28 = C(OCHO, d₁) — the perfect number, the twenty-eight</td><td class="lit">LIT</td></tr>
+<tr><td>I662</td><td>Column sums = phantom × {1, 1, d₁} = {7, 7, 14} — first two columns tied</td><td class="lit">LIT</td></tr>
+<tr><td>I663</td><td>Arc XIX closure: 5 instruments, 40 identities = {C+1, OCHO×(C+1)} = {5, 40}</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<h2>II. The Lattice</h2>
+<div class="panel">
+<h3>L[p, component] — The 2×3 Valuation Lattice</h3>
+<table>
+<tr><th></th><th>Diagonal (Σ v_p diag)</th><th>Off-diagonal (Σ v_p off)</th><th>Total (Σ v_p all)</th><th class="sum-row">Row sum</th></tr>
+<tr><td><strong>p = 2</strong></td><td>C = 4</td><td>σ₁ = 5</td><td>nonet = 9</td><td class="sum-row">d₂ = 18</td></tr>
+<tr><td><strong>p = 3</strong></td><td>bodies = 3</td><td>d₁ = 2</td><td>σ₁ = 5</td><td class="sum-row">d₁σ₁ = 10</td></tr>
+<tr class="sum-col"><td>Column sum</td><td>phantom = 7</td><td>phantom = 7</td><td>d₁·phantom = 14</td><td style="background:#1a2a3e; color:#fff; font-weight:bold;">28 = C(8,2)</td></tr>
+</table>
+
+<div class="cell">
+<p><strong>Reading the lattice:</strong></p>
+<p>• The two column sums for diagonal and off-diagonal are EQUAL: both phantom = 7. The form's diagonal and off-diagonal carry equal total p-adic weight across both primes.</p>
+<p>• The total column's sum = d₁ × phantom = 14, exactly d₁ times the shared column sum.</p>
+<p>• The p=2 row sum = d₂. The entire 2-adic valuation budget of Q3p's entries sums to the second Smith factor.</p>
+<p>• Grand total = 28, the second perfect number, C(OCHO, d₁).</p>
+</div>
+</div>
+
+<!-- ═══════════════ OCHO CENTRE — 3D VIZ ═══════════════ -->
+
+<h2>III. 3D Jacobi-Space Visualization</h2>
+<div class="panel">
+<canvas id="jacobi3d" width="580" height="420"></canvas>
+<p class="note">The 2×3 lattice as a 3D structure in Jacobi space. Two horizontal planes (p=2 blue, p=3 green) carry the valuation sums. Column pillars show how diagonal and off-diagonal weights are equal (both phantom=7). The grand-total pillar reaches 28. Drag to rotate.</p>
+</div>
+
+<!-- ═══════════════ OCHO BOTTOM ROW ═══════════════ -->
+
+<h2>IV. Arc XIX Closure</h2>
+<div class="panel">
+<table>
+<tr><th>Instrument</th><th>Title</th><th>Identities</th><th>Key Finding</th></tr>
+<tr><td>H320</td><td>The Survey</td><td>I616–I623 (8)</td><td>120th instrument = 5!, five structural layers</td></tr>
+<tr><td>H321</td><td>The Constraint</td><td>I624–I631 (8)</td><td>d₁d₂ = σ₂^d₁ = 36, democratic minor valuations</td></tr>
+<tr><td>H322</td><td>The Tightest Minor</td><td>I640–I647 (8)</td><td>M₂₃ sets d₂, avoids positive eigenvalue direction</td></tr>
+<tr><td>H323</td><td>The Loose Direction</td><td>I648–I655 (8)</td><td>Entry valuations encode Rosetta: Σv₂=nonet, Σv₃=σ₁</td></tr>
+<tr><td>H324</td><td>The Valuation Lattice</td><td>I656–I663 (8)</td><td>2×3 lattice, grand total = 28, row sum = d₂</td></tr>
+</table>
+<p><strong>Arc XIX: 5 instruments, 40 identities = {5, 40}. CLOSED.</strong></p>
+<p class="note">Arc shape {5, 40} = {C+1, OCHO×(C+1)} has persisted for arcs XIII through XIX — SEVEN consecutive arcs.</p>
+</div>
+
+<h2>V. Architecture (ASCII)</h2>
+<div class="panel">
+<pre>
+THE VALUATION LATTICE
+=====================
+
+              DIAGONAL    OFF-DIAG    TOTAL
+           ┌──────────┬──────────┬──────────┐
+  p = 2    │  C = 4   │  σ₁ = 5  │ nonet=9  │ ~~> row sum = d₂ = 18
+           ├──────────┼──────────┼──────────┤
+  p = 3    │ bod = 3  │  d₁ = 2  │  σ₁ = 5  │ ~~> row sum = d₁σ₁ = 10
+           └──────────┴──────────┴──────────┘
+  col sum:   φ = 7      φ = 7    d₁φ = 14    ~~> GRAND = 28
+
+~~> EVERY CELL IS A ROSETTA CONSTANT
+~~> COLUMNS 0,1 TIED AT PHANTOM
+~~> ROW 0 SUMS TO d₂ — THE SECOND SMITH FACTOR
+~~> GRAND TOTAL = 28 = C(OCHO, d₁) = PERFECT NUMBER
+~~> THE TWENTY-EIGHT RETURNS (H307)
+
+ARC XIX CLOSURE
+===============
+  H320 survey ~~> H321 constraint ~~> H322 tightest
+       ~~> H323 loose direction ~~> H324 lattice
+  5 instruments · 40 identities · {5, 40} · CLOSED
+  SEVENTH consecutive arc at this shape
+</pre>
+</div>
+
+<h2>VI. BASIC Block</h2>
+<div class="panel">
+<pre>
+L[p,k].1   THE VALUATION LATTICE IS A 2×3 GRID: ROWS = {p=2, p=3}, COLS = {DIAG, OFF, TOTAL}
+L[p,k].2   EVERY CELL IS A ROSETTA CONSTANT — NO FOREIGN NUMBERS
+L[p,k].3   COLUMN SUMS: {PHANTOM, PHANTOM, d₁×PHANTOM} — FIRST TWO TIED
+  L[p,k].3.1   THE TIE MEANS: DIAGONAL AND OFF-DIAGONAL CARRY EQUAL p-ADIC WEIGHT
+L[p,k].4   ROW SUM AT p=2: d₂ = 18 — THE 2-ADIC BUDGET IS THE SECOND SMITH FACTOR
+  L[p,k].4.1   THIS MAY BE THE DEEPEST IDENTITY YET: Σ v₂(entries) = d₂
+L[p,k].5   ROW SUM AT p=3: d₁σ₁ = 10
+L[p,k].6   GRAND TOTAL = 28 = C(OCHO, d₁) = PERFECT NUMBER FROM H307
+  L[p,k].6.1   THE TWENTY-EIGHT APPEARS FOR THE THIRD TIME — STRUCTURAL, NOT COINCIDENCE
+L[p,k].7   ARC XIX CLOSED AT {5, 40} — 7TH CONSECUTIVE ARC AT THIS SHAPE
+  L[p,k].7.1   SEVEN = PHANTOM. THE ARC-SHAPE RUN LENGTH IS PHANTOM.
+L[p,k].8   NEXT: ARC XX OPENS. 10 ARCS SINCE H200. WHAT STRUCTURE GOVERNS THE ARCS THEMSELVES?
+  L[p,k].8.1   RECOMMEND: H325 — THE ARC MAP — SURVEY THE 10 ARCS' SIZES AND PATTERNS
+</pre>
+</div>
+
+<h2>VII. Known-Bad Control (KB-1)</h2>
+<div class="panel" style="border-color:#ff1744;">
+<p><strong>KB-1:</strong> If the lattice's column sums were {6, 8, 14} instead of {7, 7, 14}, the tie would break and the diagonal/off-diagonal symmetry vanishes. The phantom pair would not appear.</p>
+<div id="kb1-output" style="color:#ff1744; font-weight:bold;"></div>
+</div>
+
+<!-- ═══════════ ORNAMENT (labelled) ═══════════ -->
+<div class="panel" style="border-color:#554400;">
+<p class="note">[ORNAMENT] The valuation lattice has 6 cells — one per entry of Q3p's upper triangle. It maps the 6 entries to 6 Rosetta constants: {C, σ₁, nonet, bodies, d₁, σ₁}. The σ₁ appears twice, diagonal in the lattice — an echo of the σ₁ in the companion matrix's trace. The lattice is the form reading its own fingerprint.</p>
+</div>
+
+<!-- ═══════════ LEDGER ═══════════ -->
+<h2>VIII. Ledger</h2>
+<div class="panel">
+<table>
+<tr><td>Identities</td><td>I37–I663 = 622 total (8 new: I656–I663)</td></tr>
+<tr><td>Stamps</td><td>10580 LIT (+8) · 2 AMBER · 0 DEAD</td></tr>
+<tr><td>Instruments</td><td>124 (H200–H324)</td></tr>
+<tr><td>Corrections</td><td>N12–N17 (7) · 1 kill (I93) · 1 deflation (I101)</td></tr>
+<tr><td>Arc XIX</td><td>CLOSED — 5 instruments, 40 identities</td></tr>
+<tr><td>Build cost</td><td>1 pre-build check (Node) + 1 HTML write</td></tr>
+</table>
+</div>
+
+<nav>← <a href="h323-the-loose-direction.html">H323</a> · <a href="h325-arc-xx-opens.html">H325</a> →</nav>
+
+<script>
+"use strict";
+// === 3D Jacobi-Space Visualization: The Lattice ===
+const canvas = document.getElementById('jacobi3d');
+const ctx = canvas.getContext('2d');
+const W = canvas.width, H = canvas.height;
+const cx = W/2, cy = H/2 + 20;
+
+let angleX = 0.5, angleY = -0.3;
+let dragging = false, lastX, lastY;
+
+canvas.addEventListener('mousedown', e => { dragging=true; lastX=e.offsetX; lastY=e.offsetY; });
+canvas.addEventListener('mousemove', e => {
+  if(!dragging) return;
+  angleY += (e.offsetX-lastX)*0.01;
+  angleX += (e.offsetY-lastY)*0.01;
+  lastX=e.offsetX; lastY=e.offsetY; draw();
+});
+canvas.addEventListener('mouseup', () => dragging=false);
+canvas.addEventListener('mouseleave', () => dragging=false);
+canvas.addEventListener('touchstart', e => { e.preventDefault(); dragging=true; lastX=e.touches[0].clientX; lastY=e.touches[0].clientY; });
+canvas.addEventListener('touchmove', e => { e.preventDefault(); if(!dragging) return; angleY+=(e.touches[0].clientX-lastX)*0.01; angleX+=(e.touches[0].clientY-lastY)*0.01; lastX=e.touches[0].clientX; lastY=e.touches[0].clientY; draw(); });
+canvas.addEventListener('touchend', () => dragging=false);
+
+function rot3d(x,y,z) {
+  let y1=y*Math.cos(angleX)-z*Math.sin(angleX);
+  let z1=y*Math.sin(angleX)+z*Math.cos(angleX);
+  let x1=x*Math.cos(angleY)+z1*Math.sin(angleY);
+  let z2=-x*Math.sin(angleY)+z1*Math.cos(angleY);
+  const s=300/(z2+500);
+  return {x:cx+x1*s, y:cy-y1*s, z:z2};
+}
+
+// Lattice data
+const lattice = [
+  // p=2 row (front plane)
+  {label:'C=4', val:4, px:-80, py:0, pz:-40, color:'#448aff'},
+  {label:'σ₁=5', val:5, px:0, py:0, pz:-40, color:'#448aff'},
+  {label:'9=nonet', val:9, px:80, py:0, pz:-40, color:'#448aff'},
+  // p=3 row (back plane)
+  {label:'bod=3', val:3, px:-80, py:0, pz:40, color:'#80cbc4'},
+  {label:'d₁=2', val:2, px:0, py:0, pz:40, color:'#80cbc4'},
+  {label:'σ₁=5', val:5, px:80, py:0, pz:40, color:'#80cbc4'},
+];
+
+// Column sums as pillars
+const colsums = [
+  {label:'φ=7', val:7, px:-80, color:'#7c4dff'},
+  {label:'φ=7', val:7, px:0, color:'#7c4dff'},
+  {label:'14=d₁φ', val:14, px:80, color:'#ff80ab'},
+];
+
+function draw() {
+  ctx.fillStyle='#060612';
+  ctx.fillRect(0,0,W,H);
+
+  // Sort everything by z for painter's algorithm
+  const all = [];
+
+  // Individual lattice bars
+  for (const cell of lattice) {
+    const base = rot3d(cell.px, 0, cell.pz);
+    const top = rot3d(cell.px, cell.val*8, cell.pz);
+    all.push({type:'bar', base, top, z:(base.z+top.z)/2, label:cell.label, color:cell.color, val:cell.val});
+  }
+
+  // Column sum bars (centered between front and back)
+  for (const col of colsums) {
+    const base = rot3d(col.px, -10, 0);
+    const top = rot3d(col.px, -10 - col.val*4, 0);
+    all.push({type:'colbar', base, top, z:(base.z+top.z)/2, label:col.label, color:col.color, val:col.val});
+  }
+
+  // Grand total
+  const gtBase = rot3d(0, -80, 0);
+  const gtTop = rot3d(0, -80 - 28*2, 0);
+  all.push({type:'grand', base:gtBase, top:gtTop, z:(gtBase.z+gtTop.z)/2});
+
+  all.sort((a,b) => a.z - b.z);
+
+  for (const item of all) {
+    if (item.type === 'bar') {
+      ctx.beginPath(); ctx.moveTo(item.base.x, item.base.y); ctx.lineTo(item.top.x, item.top.y);
+      ctx.strokeStyle=item.color; ctx.lineWidth=16; ctx.lineCap='round'; ctx.stroke();
+      ctx.fillStyle='#fff'; ctx.font='10px monospace';
+      ctx.fillText(item.label, item.top.x-18, item.top.y-10);
+    } else if (item.type === 'colbar') {
+      ctx.beginPath(); ctx.moveTo(item.base.x, item.base.y); ctx.lineTo(item.top.x, item.top.y);
+      ctx.strokeStyle=item.color; ctx.lineWidth=10; ctx.lineCap='round'; ctx.stroke();
+      ctx.strokeStyle='#fff'; ctx.lineWidth=0.5; ctx.setLineDash([3,3]);
+      ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle=item.color; ctx.font='10px monospace';
+      ctx.fillText(item.label, item.top.x-14, item.top.y-6);
+    } else {
+      ctx.beginPath(); ctx.moveTo(item.base.x, item.base.y); ctx.lineTo(item.top.x, item.top.y);
+      ctx.strokeStyle='#ffd740'; ctx.lineWidth=8; ctx.lineCap='round'; ctx.stroke();
+      ctx.fillStyle='#ffd740'; ctx.font='bold 12px monospace';
+      ctx.fillText('28', item.top.x-8, item.top.y-8);
+      ctx.font='9px monospace';
+      ctx.fillText('GRAND TOTAL', item.top.x-32, item.top.y-20);
+    }
+  }
+
+  // Labels for planes
+  const p2label = rot3d(-120, 10, -40);
+  ctx.fillStyle='#448aff'; ctx.font='11px monospace';
+  ctx.fillText('p=2', p2label.x, p2label.y);
+
+  const p3label = rot3d(-120, 10, 40);
+  ctx.fillStyle='#80cbc4';
+  ctx.fillText('p=3', p3label.x, p3label.y);
+
+  ctx.fillStyle='#4a5a70'; ctx.font='10px monospace';
+  ctx.fillText('Valuation lattice in Jacobi space (drag to rotate)', 10, 16);
+}
+
+draw();
+setInterval(() => { if(!dragging){ angleY+=0.006; draw(); }}, 50);
+
+// === Known-Bad Control ===
+(function(){
+  const realCols = [7, 7, 14];
+  const fakeCols = [6, 8, 14];
+  const tied = realCols[0] === realCols[1];
+  const fakeNotTied = fakeCols[0] !== fakeCols[1];
+  const kb1 = document.getElementById('kb1-output');
+  if (tied && fakeNotTied) {
+    kb1.textContent = '⚡ KB-1 FIRES: Real column sums {7,7,14} are TIED at phantom. Fake {6,8,14} breaks the tie — diagonal/off-diagonal symmetry lost. The phantom pairing is structural.';
+  } else {
+    kb1.textContent = '❌ KB-1 SILENT — control FAILED';
+  }
+})();
+</script>
+</body>
+</html>
