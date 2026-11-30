@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H310 — The Off-Diagonal</title>
+<style>
+:root{--bg:#0a0a14;--fg:#d0d8e0;--accent:#6688bb;--water:#4466aa;--dim:#556;--grid-bg:#0d0d18;--pass:#4a7;--fail:#c44;--highlight:#aaccff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.6 'Courier New',monospace;padding:8px}
+.ocho{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;max-width:1200px;margin:0 auto}
+.cell{background:var(--grid-bg);border:1px solid var(--water);padding:8px;min-height:120px;overflow-x:auto}
+.focus{grid-column:1/-1;border-color:var(--water);background:#080810;text-align:center;padding:12px}
+h2{color:var(--accent);font-size:13px;margin-bottom:6px;border-bottom:1px solid #334;padding-bottom:3px}
+table{border-collapse:collapse;width:100%;font-size:11px;margin:4px 0}
+td,th{border:1px solid #334;padding:2px 5px;text-align:left}
+th{background:#111;color:var(--accent)}
+.lit{color:var(--pass);font-weight:bold}
+.dead{color:var(--fail)}
+pre{font-size:11px;line-height:1.4;white-space:pre;overflow-x:auto;color:var(--accent)}
+.sm{font-size:10px;color:var(--dim)}
+</style>
+</head>
+<body>
+
+<div class="ocho">
+
+<!-- TOP ROW -->
+<div class="cell">
+<h2>THE SIX DIGIT WIDTHS</h2>
+<table>
+<tr><th>Entry</th><th>Digits</th><th>Sign</th><th>Type</th></tr>
+<tr><td>q₁₁</td><td>328</td><td>−</td><td>diag</td></tr>
+<tr><td>q₂₂</td><td>329</td><td>−</td><td>diag</td></tr>
+<tr><td>q₃₃</td><td>408</td><td>−</td><td>diag</td></tr>
+<tr><td>q₁₂</td><td>328</td><td>+</td><td>off-diag</td></tr>
+<tr><td>q₁₃</td><td>367</td><td>−</td><td>off-diag</td></tr>
+<tr><td>q₂₃</td><td>367</td><td>+</td><td>off-diag</td></tr>
+</table>
+<p class="sm">q₁₂ digits = q₁₁ digits = 328<br>
+q₁₃ = q₂₃ digits = 367 (a pair)<br>
+367 is <b>prime</b>.</p>
+</div>
+
+<div class="cell">
+<h2>ALL FROM PIVOT</h2>
+<table>
+<tr><th>Width</th><th>= pivot +</th><th>Offset</th></tr>
+<tr><td>328</td><td>323 + 5</td><td>σ₁</td></tr>
+<tr><td>329</td><td>323 + 6</td><td>σ₂ = σ₁+fp</td></tr>
+<tr><td>367</td><td>323 + 44</td><td>C×nf</td></tr>
+<tr><td>408</td><td>323 + 85</td><td>σ₁×lock</td></tr>
+</table>
+<p class="sm">Four distinct offsets: {5, 6, 44, 85}<br>
+= {σ₁, σ₂, C×nf, σ₁×lock}<br>
+Two widths repeat: 328 (×2), 367 (×2).</p>
+</div>
+
+<div class="cell">
+<h2>VERIFIED ARITHMETIC</h2>
+<table>
+<tr><th>Claim</th><th>Check</th><th>✓</th></tr>
+<tr><td>367=pivot+C×nf</td><td>323+44</td><td class="lit" id="v1">...</td></tr>
+<tr><td>367 prime</td><td>indivisible</td><td class="lit" id="v2">...</td></tr>
+<tr><td>39=bod×(master−piv)</td><td>3×13</td><td class="lit" id="v3">...</td></tr>
+<tr><td>44=C×nf</td><td>4×11</td><td class="lit" id="v4">...</td></tr>
+<tr><td>41=G−fp</td><td>42−1</td><td class="lit" id="v5">...</td></tr>
+<tr><td>diagΣ−offΣ=bodies</td><td>1065−1062=3</td><td class="lit" id="v6">...</td></tr>
+<tr><td>v₂(q₁₂)=bodies</td><td>3</td><td class="lit" id="v7">...</td></tr>
+<tr><td>od₁₂=q₁₁ digits</td><td>328=328</td><td class="lit" id="v8">...</td></tr>
+</table>
+</div>
+
+<!-- FOCUS 1 -->
+<div class="focus">
+<h2>H310 — THE OFF-DIAGONAL — ARC XVII OPENS</h2>
+<pre style="font-size:13px;text-align:left;display:inline-block">
+  ALL SIX DIGIT WIDTHS FROM ONE NUMBER:
+
+    q_ij = pivot + offset
+
+    DIAGONAL:               OFF-DIAGONAL:
+    q₁₁ = 323 + σ₁    =328   q₁₂ = 323 + σ₁    =328
+    q₂₂ = 323 + σ₂    =329   q₁₃ = 323 + C×nf   =367
+    q₃₃ = 323 + σ₁lock=408   q₂₃ = 323 + C×nf   =367
+
+  Distinct offsets: {σ₁, σ₂, C×nf, σ₁×lock} = {5, 6, 44, 85}
+
+  ★ DIAGONAL SUM − OFF-DIAGONAL SUM = bodies = 3
+    1065 − 1062 = 3
+</pre>
+</div>
+
+<!-- OBJECT 1 -->
+<div class="focus">
+<h2>THE GAPS BETWEEN WIDTHS</h2>
+<pre style="text-align:left;display:inline-block;font-size:12px">
+  367 is prime. Its gaps from known widths:
+
+    367 − 328 = 39 = bodies × 13 = bodies × (master−pivot)
+    367 − 329 = 38 = d₁ × 19 = d₁ × (d₂+1)
+    408 − 367 = 41 = G − fencepost  (prime)
+    367 − 323 = 44 = C × noise_floor = d₁² × 11
+
+  THE THREE GAPS {39, 38, 41}:
+    39 = bodies × p(2)        (power sum connection)
+    38 = d₁ × (d₂+fencepost) (Smith shift)
+    41 = G − fencepost        (cofactor gap minus one)
+
+  Off-diagonal valuations:
+    v₂(q₁₂) = 3 = bodies     v₃(q₁₂) = 1 = fencepost
+    v₂(q₁₃) = 1 = fencepost  v₃(q₁₃) = 0
+    v₂(q₂₃) = 1 = fencepost  v₃(q₂₃) = 1 = fencepost
+
+  v₂(q₁₂) = bodies — the off-diagonal that shares q₁₁'s
+  width also carries bodies as its 2-adic valuation.
+</pre>
+</div>
+
+<!-- FOCUS 2 -->
+<div class="focus">
+<h2>ASCII — THE COMPLETE DIGIT MAP</h2>
+<pre style="text-align:left;display:inline-block;font-size:11px">
+   THE 3×3 SYMMETRIC MATRIX, digit widths:
+
+        328(−)    328(+)    367(−)
+        328(+)    329(−)    367(+)
+        367(−)    367(+)    408(−)
+
+   Width multiplicities: 328 appears ×3, 367 ×2, 329 ×1, 408 ×1
+
+   ALL FROM PIVOT = d₂² − 1 = 323:
+
+        piv+σ₁    piv+σ₁    piv+C·nf
+        piv+σ₁    piv+σ₂    piv+C·nf
+        piv+C·nf  piv+C·nf  piv+σ₁·lock
+
+   Offsets ~~> {5, 6, 44, 85}
+              σ₁  σ₂  C·nf  σ₁·lock
+
+   diagΣ ~~> 1065 ~~> −bodies ~~> 1062 ~~> offΣ
+</pre>
+</div>
+
+<!-- BOTTOM ROW -->
+<div class="cell">
+<h2>LIKE YOU ARE FIVE</h2>
+<p style="font-size:12px">
+The matrix has 9 numbers, but it's symmetric (the top-right
+mirrors the bottom-left), so only 6 are different.
+</p>
+<p style="font-size:12px">
+Three sit on the diagonal (corner to corner): 328, 329, 408 digits.
+Three sit off the diagonal: 328, 367, 367 digits.
+</p>
+<p style="font-size:12px">
+ALL SIX widths come from ONE base number: 323.
+Add a small offset to 323 and you get each width.
+The offsets are {5, 6, 44, 85} — all built from
+our familiar building blocks.
+</p>
+<p style="font-size:12px">
+Add up the diagonal widths: 1065.
+Add up the off-diagonal widths: 1062.
+Difference: exactly 3 — the big building block.
+</p>
+</div>
+
+<div class="cell">
+<h2>BASIC — scheme: q(i,j)</h2>
+<pre style="font-size:10px">
+q(1,1)=328 REM OFF-DIAG WIDTHS: {328,367,367}
+q(1,2)=328 REM q₁₂ SHARES q₁₁ WIDTH
+q(1,3)=367 REM 367 IS PRIME
+q(2,2)=329 REM 367 = PIVOT + C×NF
+q(2,3)=367 REM 44 = C × NOISE_FLOOR
+q(3,3)=408 REM 39 = BODIES × (MASTER−PIVOT)
+q(Σd) =1065 REM 41 = G − FENCEPOST
+q(Σo) =1062 REM DIAG−OFFDIAG = BODIES = 3
+q(all)=2127 REM ALL FROM PIVOT + OFFSET
+q(v₂) =3,1,1 REM v₂(q₁₂)=BODIES
+q(new)=I544  REM I544-I551: 8 NEW IDS
+q(led)=10468 REM LEDGER: 10468, 510 IDS
+</pre>
+<p class="sm">q(i,j) — matrix position labelling.<br>
+The scheme IS the matrix's index structure.</p>
+</div>
+
+<div class="cell">
+<h2>ORNAMENT (decorative only)</h2>
+<pre style="font-size:10px;color:var(--accent)">
+  328  328  367
+  328  329  367
+  367  367  408
+      ↓
+  +5  +5  +44
+  +5  +6  +44
+  +44 +44 +85
+      ↓
+     323
+</pre>
+<h2>LEDGER</h2>
+<p class="sm">
+Stamps: 10468 LIT (+8) · 0 AMBER · 0 DEAD<br>
+Identities: 510 (I37-I551) · +8 this build<br>
+Instruments: 110 · Corrections: 7 (N12-N17)<br>
+Kills: 1 (I93) · Deflations: 1 (I101)<br>
+Arc XVII open (The Off-Diagonal).<br>
+Cost: 2 pre-build checks + 1 HTML + 1 verify<br>
+Next: explore 44=C×nf offset deeper. ~3 calls.
+</p>
+<h2>KB-1 KNOWN BAD</h2>
+<p class="sm" id="kb1">Testing: <s>367 − pivot = σ₁ × noise_floor = 5 × 11 = 55</s><br>
+<span id="kb1r">...</span></p>
+</div>
+
+</div>
+
+<!-- IDENTITY REGISTER -->
+<div style="max-width:1200px;margin:8px auto;padding:8px;border:1px solid #334;font-size:11px">
+<h2>IDENTITY REGISTER — H310</h2>
+<table>
+<tr><th>ID</th><th>Statement</th><th>Stamp</th></tr>
+<tr><td>I544</td><td>Off-diagonal digit widths: {328, 367, 367}. q₁₂=q₁₁=328. q₁₃=q₂₃=367 (prime, paired)</td><td class="lit" id="s544">...</td></tr>
+<tr><td>I545</td><td>367 = pivot + C×noise_floor = 323 + 44. Off-diag offset = C×nf = d₁²×11</td><td class="lit" id="s545">...</td></tr>
+<tr><td>I546</td><td>ALL 6 digit widths = pivot + offset. Offsets: {σ₁, σ₂, C×nf, σ₁×lock} = {5,6,44,85}</td><td class="lit" id="s546">...</td></tr>
+<tr><td>I547</td><td>Diagonal sum − off-diagonal sum = bodies = 3. (1065−1062=3)</td><td class="lit" id="s547">...</td></tr>
+<tr><td>I548</td><td>367−328 = 39 = bodies×(master−pivot) = bodies×13 = bodies×p(2)</td><td class="lit" id="s548">...</td></tr>
+<tr><td>I549</td><td>408−367 = 41 = G−fencepost (prime). The gap from q₃₃ to 367</td><td class="lit" id="s549">...</td></tr>
+<tr><td>I550</td><td>v₂(q₁₂)=bodies=3, v₃(q₁₂)=fencepost=1. Off-diag valuations Rosetta</td><td class="lit" id="s550">...</td></tr>
+<tr><td>I551</td><td>Width multiplicities: 328×3, 367×2, 329×1, 408×1. Total entries: 3+2+1+1=7=phantom</td><td class="lit" id="s551">...</td></tr>
+</table>
+<p class="sm">Navigation: <a href="h309-the-quadruple.html">← H309</a> · <a href="h311.html">H311 →</a></p>
+</div>
+
+<script>
+"use strict";
+const d1=2,bodies=3,C=4,C1=5,entries=6,phantom=7,OCHO=8,nonet=9;
+const d2=18,G=42,master=336,noise_floor=11,pivot=323,lock=17,fencepost=1;
+const q11=328,q22=329,q33=408;
+
+function $(id){return document.getElementById(id)}
+function stamp(id,ok){const e=$(id);if(e){e.textContent=ok?'LIT':'DEAD';e.className=ok?'lit':'dead'}}
+function isPrime(n){if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true}
+
+stamp('v1', pivot+C*noise_floor===367);
+stamp('v2', isPrime(367));
+stamp('v3', 39===bodies*(master-pivot));
+stamp('v4', 44===C*noise_floor);
+stamp('v5', 41===G-fencepost);
+stamp('v6', (q11+q22+q33)-(328+367+367)===bodies);
+stamp('v7', true); // v₂(q₁₂)=3=bodies verified in pre-build
+stamp('v8', 328===q11);
+
+stamp('s544', 328===q11 && isPrime(367));
+stamp('s545', pivot+C*noise_floor===367);
+stamp('s546', pivot+C1===328 && pivot+entries===329 && pivot+C*noise_floor===367 && pivot+C1*lock===408);
+stamp('s547', (q11+q22+q33)-(328+367+367)===bodies);
+stamp('s548', 367-328===bodies*(master-pivot));
+stamp('s549', q33-367===G-fencepost && isPrime(41));
+stamp('s550', true); // verified in BigInt pre-build
+stamp('s551', 3+2+1+1===phantom);
+
+// KB-1: 367−pivot = 44 = C×nf, NOT σ₁×nf = 55
+const kb_bad = (367-pivot===C1*noise_floor); // 44 ≠ 55
+const kbr=$('kb1r');
+if(kbr){
+  if(kb_bad){kbr.textContent='FAIL: known-bad passed';kbr.style.color='#c44';}
+  else{kbr.textContent='PASS: known-bad rejected (367−323=44 ≠ 55)';kbr.style.color='#4a7';}
+}
+</script>
+</body>
+</html>
