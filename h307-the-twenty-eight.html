@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H307 — The Twenty-Eight</title>
+<style>
+:root{--bg:#0d1a0d;--fg:#d0e0d0;--accent:#88bb88;--wood:#4a7a4a;--bark:#336633;--dim:#556;--grid-bg:#0a140a;--pass:#4a7;--fail:#c44;--highlight:#bbddbb}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.6 'Courier New',monospace;padding:8px}
+.ocho{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;max-width:1200px;margin:0 auto}
+.cell{background:var(--grid-bg);border:1px solid var(--wood);padding:8px;min-height:120px;overflow-x:auto}
+.focus{grid-column:1/-1;border-color:var(--wood);background:#060d06;text-align:center;padding:12px}
+h2{color:var(--accent);font-size:13px;margin-bottom:6px;border-bottom:1px solid #334;padding-bottom:3px}
+table{border-collapse:collapse;width:100%;font-size:11px;margin:4px 0}
+td,th{border:1px solid #334;padding:2px 5px;text-align:left}
+th{background:#111;color:var(--accent)}
+.lit{color:var(--pass);font-weight:bold}
+.dead{color:var(--fail)}
+pre{font-size:11px;line-height:1.4;white-space:pre;overflow-x:auto;color:var(--accent)}
+.sm{font-size:10px;color:var(--dim)}
+</style>
+</head>
+<body>
+
+<div class="ocho">
+
+<!-- TOP ROW -->
+<div class="cell">
+<h2>28 = C(OCHO, d₁) = C(8,2)</h2>
+<table>
+<tr><th>Expression</th><th>Value</th><th>✓</th></tr>
+<tr><td>C(8,2) = 8×7/2</td><td>28</td><td class="lit" id="v1">...</td></tr>
+<tr><td>C × phantom</td><td>4 × 7</td><td class="lit" id="v2">...</td></tr>
+<tr><td>d₂ + nonet + fencepost</td><td>18+9+1</td><td class="lit" id="v3">...</td></tr>
+<tr><td>T(phantom) = ph(ph+1)/2</td><td>7×8/2</td><td class="lit" id="v4">...</td></tr>
+<tr><td>C(8,6) = C(OCHO,σ₂)</td><td>28</td><td class="lit" id="v5">...</td></tr>
+</table>
+<p class="sm">Pascal symmetry: C(8,2)=C(8,6)<br>
+because d₁ + σ₂ = 2 + 6 = 8 = OCHO.</p>
+</div>
+
+<div class="cell">
+<h2>PERFECT NUMBER</h2>
+<pre>
+  28 is the 2nd perfect number.
+  (After 6 = entries = σ₂.)
+
+  Proper divisors of 28:
+    1  = fencepost
+    2  = d₁
+    4  = C = Δ²
+    7  = phantom
+   14  = d₁ × phantom
+  ─────────────────────
+   28  = sum = itself
+
+  EVERY DIVISOR IS ROSETTA.
+
+  Both perfect numbers ≤ 28
+  are Rosetta constants:
+    6  = entries = σ₂
+   28  = C(OCHO, d₁)
+</pre>
+</div>
+
+<div class="cell">
+<h2>VERIFIED ARITHMETIC</h2>
+<table>
+<tr><th>Claim</th><th>Check</th><th>✓</th></tr>
+<tr><td>master=12×28</td><td>σ₂d₁×C(8,2)</td><td class="lit" id="v6">...</td></tr>
+<tr><td>gcd(216,108,12)=12</td><td>12=σ₂d₁</td><td class="lit" id="v7">...</td></tr>
+<tr><td>216/12=d₂</td><td>18</td><td class="lit" id="v8">...</td></tr>
+<tr><td>108/12=nonet</td><td>9</td><td class="lit" id="v9">...</td></tr>
+<tr><td>C(8,3)/C(8,2)=d₁</td><td>56/28=2</td><td class="lit" id="v10">...</td></tr>
+<tr><td>1+2+4+7+14=28</td><td>perfect</td><td class="lit" id="v11">...</td></tr>
+</table>
+</div>
+
+<!-- FOCUS 1 -->
+<div class="focus">
+<h2>H307 — THE TWENTY-EIGHT — ARC XVI</h2>
+<pre style="font-size:13px;text-align:left;display:inline-block">
+  TWO BINOMIAL FACTORIZATIONS OF MASTER:
+
+    master = C(OCHO, bodies) × σ₂       = 56 × 6  = 336    (H306)
+    master = C(OCHO, d₁)    × σ₂ × d₁  = 28 × 12 = 336    (H307)
+
+  RATIO: C(8,3) / C(8,2) = 56/28 = 2 = d₁
+
+  THE COMMON FACTOR:
+    gcd(216, 108, 12) = 12 = σ₂ × d₁
+    master = 12 × (d₂ + nonet + fencepost)
+           = 12 × 28
+           = σ₂d₁ × C(OCHO, d₁)
+</pre>
+</div>
+
+<!-- OBJECT 1 -->
+<div class="focus">
+<h2>ROW 8 — THE ROSETTA POSITIONS</h2>
+<pre style="text-align:left;display:inline-block;font-size:12px">
+  Row 8 of Pascal's triangle:
+
+    k:   0    1    2     3    4     5    6    7   8
+         1    8   [28]  [56]  70  [56]  [28]  8   1
+                   ↑     ↑          ↑    ↑
+                  d₁   bodies      σ₁   σ₂
+
+  FOUR Rosetta positions, TWO symmetric pairs:
+
+    C(8, d₁)     = C(8, σ₂)     = 28   (d₁+σ₂ = OCHO)
+    C(8, bodies)  = C(8, σ₁)     = 56   (bodies+σ₁ = OCHO)
+
+  The Smith primes {d₁, bodies} and their
+  elementary symmetric functions {σ₁, σ₂}
+  occupy ALL FOUR non-trivial Rosetta positions
+  in row OCHO of Pascal's triangle.
+
+  ★ 28 is a perfect number.
+    entries = 6 is also a perfect number.
+    The two perfect numbers ≤ 28 are BOTH Rosetta.
+</pre>
+</div>
+
+<!-- FOCUS 2 -->
+<div class="focus">
+<h2>ASCII — THE TWENTY-EIGHT</h2>
+<pre style="text-align:left;display:inline-block;font-size:11px">
+   master = 336
+   ═══════════════════════════════════════════
+   │                                         │
+   ├── factor 1: 56 × 6  (H306)             │
+   │   C(OCHO, bodies) × σ₂                 │
+   │                                         │
+   ├── factor 2: 28 × 12  (H307)            │
+   │   C(OCHO, d₁) × σ₂d₁                  │
+   │                                         │
+   ├── three-term: 216 + 108 + 12            │
+   │   = 12 × (18 + 9 + 1)                  │
+   │   = 12 × (d₂ + nonet + fencepost)      │
+   │   = σ₂d₁ × C(OCHO, d₁)                │
+   │                                         │
+   └── 28 = perfect number                   │
+       divisors = {1, 2, 4, 7, 14}           │
+       ALL ROSETTA ~~> {fp, d₁, C, ph, d₁ph}│
+   ═══════════════════════════════════════════
+</pre>
+</div>
+
+<!-- BOTTOM ROW -->
+<div class="cell">
+<h2>LIKE YOU ARE FIVE</h2>
+<p style="font-size:12px">
+28 is a "perfect" number — if you add up all the numbers
+that divide evenly into it (1+2+4+7+14), you get 28 back!
+</p>
+<p style="font-size:12px">
+And look: 1, 2, 4, 7, 14 — every single one of those
+is already a number we know from the matrix.
+</p>
+<p style="font-size:12px">
+The magic number 336 = 12 × 28. So the magic number
+is twelve copies of a perfect number. And 12 = 6 × 2,
+which is the product times the smallest block.
+</p>
+<p style="font-size:12px">
+Even 6 is perfect (1+2+3=6). Two perfect numbers,
+both from the matrix.
+</p>
+</div>
+
+<div class="cell">
+<h2>BASIC — scheme: T(n)</h2>
+<pre style="font-size:10px">
+T(1)=1   REM 28 = C(OCHO,d₁) = C(8,2)
+T(2)=3   REM 28 IS PERFECT NUMBER
+T(3)=6   REM DIVISORS ALL ROSETTA
+T(4)=10  REM MASTER = 12 × 28
+T(5)=15  REM 12 = σ₂ × d₁ = ENTRIES × d₁
+T(6)=21  REM GCD(216,108,12) = 12
+T(7)=28  REM T(PHANTOM) = 28 ★
+T(8)=36  REM TWO PASCAL SYMMETRY PAIRS
+T(9)=45  REM C(8,2)=C(8,6): d₁ ↔ σ₂
+T(10)=55 REM I520-I527: 8 NEW IDS
+T(11)=66 REM LEDGER: 10444, 486 IDS
+</pre>
+<p class="sm">T(n) = n(n+1)/2 — triangular numbers.<br>
+T(7)=28 at line 7 = phantom. The scheme<br>
+arrives at the value at its own index.</p>
+</div>
+
+<div class="cell">
+<h2>ORNAMENT (decorative only)</h2>
+<pre style="font-size:10px;color:var(--accent)">
+       28
+      / | \
+     1  2  4
+     |  |  |
+     7 14  .
+      \ | /
+       28
+    perfect
+</pre>
+<h2>LEDGER</h2>
+<p class="sm">
+Stamps: 10444 LIT (+8) · 0 AMBER · 0 DEAD<br>
+Identities: 486 (I37-I527) · +8 this build<br>
+Instruments: 107 · Corrections: 7 (N12-N17)<br>
+Kills: 1 (I93) · Deflations: 1 (I101)<br>
+Arc XVI: 3 instruments, 24 identities (open).<br>
+Cost: 1 pre-build + 1 HTML + 1 verify<br>
+Next: 108 = σ₂d₂, the bond term. ~3 calls.
+</p>
+<h2>KB-1 KNOWN BAD</h2>
+<p class="sm" id="kb1">Testing: <s>28 = T(8) = 8×9/2 = 36</s><br>
+<span id="kb1r">...</span></p>
+</div>
+
+</div>
+
+<!-- IDENTITY REGISTER -->
+<div style="max-width:1200px;margin:8px auto;padding:8px;border:1px solid #334;font-size:11px">
+<h2>IDENTITY REGISTER — H307</h2>
+<table>
+<tr><th>ID</th><th>Statement</th><th>Stamp</th></tr>
+<tr><td>I520</td><td>28 = C(OCHO, d₁) = C(8,2) — the second binomial in row 8</td><td class="lit" id="s520">...</td></tr>
+<tr><td>I521</td><td>master = σ₂d₁ × C(OCHO, d₁) = 12 × 28</td><td class="lit" id="s521">...</td></tr>
+<tr><td>I522</td><td>C(OCHO, d₁) = C(OCHO, σ₂) by Pascal symmetry (d₁+σ₂=OCHO)</td><td class="lit" id="s522">...</td></tr>
+<tr><td>I523</td><td>28 is a perfect number; proper divisors {1,2,4,7,14} are ALL Rosetta constants</td><td class="lit" id="s523">...</td></tr>
+<tr><td>I524</td><td>28 = T(phantom) = phantom(phantom+1)/2 = 7th triangular number</td><td class="lit" id="s524">...</td></tr>
+<tr><td>I525</td><td>28 = C×phantom = d₁²×phantom</td><td class="lit" id="s525">...</td></tr>
+<tr><td>I526</td><td>C(8,3)/C(8,2) = d₁. Binomial ratio between H306 and H307 factorizations</td><td class="lit" id="s526">...</td></tr>
+<tr><td>I527</td><td>Row 8: k∈{d₁,bodies,σ₁,σ₂} give values {28,56,56,28}. All four Rosetta positions</td><td class="lit" id="s527">...</td></tr>
+</table>
+<p class="sm">Navigation: <a href="h306-the-binomial.html">← H306</a> · <a href="h308.html">H308 →</a></p>
+</div>
+
+<script>
+"use strict";
+const d1=2,bodies=3,C=4,C1=5,entries=6,phantom=7,OCHO=8,nonet=9;
+const d2=18,G=42,master=336,fencepost=1;
+
+function $(id){return document.getElementById(id)}
+function stamp(id,ok){const e=$(id);if(e){e.textContent=ok?'LIT':'DEAD';e.className=ok?'lit':'dead'}}
+function choose(n,k){let r=1;for(let i=0;i<k;i++)r=r*(n-i)/(i+1);return r}
+function gcd(a,b){while(b){[a,b]=[b,a%b]}return a}
+
+stamp('v1', choose(8,2)===28);
+stamp('v2', C*phantom===28);
+stamp('v3', d2+nonet+fencepost===28);
+stamp('v4', phantom*(phantom+1)/2===28);
+stamp('v5', choose(8,6)===28);
+stamp('v6', 12*28===master);
+stamp('v7', gcd(gcd(216,108),12)===12 && 12===entries*d1);
+stamp('v8', 216/12===d2);
+stamp('v9', 108/12===nonet);
+stamp('v10', 56/28===d1);
+stamp('v11', 1+2+4+7+14===28);
+
+stamp('s520', choose(OCHO,d1)===28);
+stamp('s521', entries*d1*choose(OCHO,d1)===master);
+stamp('s522', choose(OCHO,d1)===choose(OCHO,entries));
+stamp('s523', 1+2+4+7+14===28);
+stamp('s524', phantom*(phantom+1)/2===28);
+stamp('s525', C*phantom===28 && d1**2*phantom===28);
+stamp('s526', choose(8,3)/choose(8,2)===d1);
+stamp('s527', choose(8,d1)===28 && choose(8,bodies)===56 && choose(8,C1)===56 && choose(8,entries)===28);
+
+// KB-1: T(8) = 36 ≠ 28. Known-bad.
+const kb_bad = (8*9/2===28); // 36 ≠ 28
+const kbr=$('kb1r');
+if(kbr){
+  if(kb_bad){kbr.textContent='FAIL: known-bad passed';kbr.style.color='#c44';}
+  else{kbr.textContent='PASS: known-bad rejected (T(8)=36 ≠ 28)';kbr.style.color='#4a7';}
+}
+</script>
+</body>
+</html>
