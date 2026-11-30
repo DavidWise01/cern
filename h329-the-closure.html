@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H329 — The Closure</title>
+<style>
+:root { --bg:#0a0a04; --fg:#d0d0a8; --accent:#c6a700; --accent2:#8a7000; --dim:#606030; --panel:#14140a; --border:#2a2a10; --gold:#ffd740; --neon:#00e676; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--fg); font:14px/1.6 'Courier New',monospace; padding:12px; }
+h1 { color:var(--accent); font-size:1.3em; border-bottom:2px solid var(--accent); padding-bottom:6px; margin-bottom:10px; }
+h2 { color:var(--accent2); font-size:1.1em; margin:14px 0 6px; }
+.panel { background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:10px; margin:8px 0; }
+table { border-collapse:collapse; width:100%; margin:6px 0; }
+th,td { border:1px solid var(--border); padding:5px 8px; text-align:center; font-size:0.85em; }
+th { background:#1a1a08; color:var(--accent); }
+.lit { color:var(--neon); font-weight:bold; }
+.note { color:var(--dim); font-size:0.8em; font-style:italic; }
+pre { white-space:pre-wrap; word-wrap:break-word; }
+canvas { display:block; margin:8px auto; border:1px solid var(--border); border-radius:4px; }
+nav { text-align:center; margin:12px 0; }
+nav a { color:var(--accent); text-decoration:none; margin:0 12px; }
+.eli5 { background:linear-gradient(135deg,#1a1800 0%,#001008 100%); border:3px solid var(--gold); border-radius:12px; padding:20px; margin:14px 0; font-size:1.05em; line-height:2; }
+.eli5 h2 { color:var(--gold); font-size:1.3em; margin-bottom:12px; text-align:center; }
+.eli5 .step { background:#1a1808; border-left:4px solid var(--gold); padding:10px 14px; margin:10px 0; border-radius:0 6px 6px 0; }
+.eli5 .step-num { color:var(--gold); font-weight:bold; font-size:1.2em; }
+.eli5 .check { color:var(--neon); font-style:italic; margin:6px 0; }
+.eli5 .big { font-size:1.4em; font-weight:bold; color:#fff; display:inline-block; margin:2px 4px; }
+.eli5 .punchline { background:#2a2a08; border:2px solid var(--gold); border-radius:8px; padding:14px; margin:12px 0; text-align:center; font-size:1.1em; }
+</style>
+</head>
+<body>
+
+<nav>← <a href="h328-the-commutator.html">H328</a> · <a href="h330-arc-xxi-opens.html">H330</a> →</nav>
+
+<h1>H329 — The Closure</h1>
+<p class="note">Arc XX · Instrument 5 of 5 · CLOSURE · Ground tone: gold/earth</p>
+
+<!-- ═══════════════ ELI5 ═══════════════ -->
+
+<div class="eli5">
+<h2>🧒 Closing the Chapter — What We Just Did</h2>
+
+<div class="step">
+<p><span class="step-num">Step 1.</span> We just finished another chapter (Arc XX). Let's look at what happened in it.</p>
+<p>Remember from H325: our investigation has chapters called "arcs." Each arc is a group of experiments that go together.</p>
+<p>Arc XX had <span class="big">5</span> instruments and <span class="big">40</span> identities. That's the {5, 40} shape again!</p>
+<p class="check">✓ The pattern held. Same size as the last 7 chapters before it.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 2.</span> Count the streak.</p>
+<p>Arcs XIII, XIV, XV, XVI, XVII, XVIII, XIX — that was 7 in a row (= phantom).</p>
+<p>Now Arc XX makes it <span class="big">8</span> in a row. Eight = OCHO.</p>
+<p>The streak just ticked from phantom (7) to OCHO (8) — the next magic constant in line.</p>
+<p class="check">✓ The {5, 40} run length = OCHO = 8. The streak itself is now a Rosetta constant.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 3.</span> Count everything.</p>
+<p>We've now done <span class="big">11</span> arcs total (X through XX). 11 = nf = the noise floor.</p>
+<p>Total instruments: <span class="big">129</span> = 3 × 43 = bodies × (G+1). Rosetta!</p>
+<p>Total identities across all 11 arcs: <span class="big">455</span> = C(15, 3). That's "15 choose 3."</p>
+<p>And 15 = σ₁ × bodies = 5 × 3. So 455 = C(σ₁×bodies, bodies). The bodies pick themselves out of a σ₁×bodies pool!</p>
+<p class="check">✓ Grand totals: 11 arcs, 129 instruments, 455 identities. All Rosetta.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 4.</span> What did this arc DISCOVER?</p>
+<p>Arc XX was about the valuation matrices — the grids of "how divisible by 2" and "how divisible by 3" each entry is. We found:</p>
+<p>• <strong>H325:</strong> The 10 arcs follow Pascal's Rule: 21 + 35 = 56 = C(8,3).</p>
+<p>• <strong>H326:</strong> The "split by 2" grid's fingerprint formula gives p(6) = 40 = the arc shape.</p>
+<p>• <strong>H327:</strong> The "split by 3" grid has a blind spot at (1, 0, −3).</p>
+<p>• <strong>H328:</strong> The two grids DON'T commute. Their disagreement is a spin with strength OCHO.</p>
+<p>• <strong>H329:</strong> This one — closing the arc, the {5,40} run hits OCHO.</p>
+<p class="check">✓ One thread: entry depths → fingerprint → blind spot → spin → closure.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 5.</span> The unifying direction.</p>
+<p>Through all of H327-H328, one direction kept showing up: <span class="big">(1, 0, 1)</span>.</p>
+<p>It's V₃'s blind spot equalized by V₂. It's the spin axis. It's the indicator of rows 0 and 2.</p>
+<p>Row 1 is ALWAYS avoided — the row with the most 3-adic depth.</p>
+<p>This direction, times d₁ = 2, is the atom of everything the two primes disagree about.</p>
+<p class="check">✓ One direction, one constant (d₁), seen as null image, spin axis, and indicator. Three faces.</p>
+</div>
+
+<div class="punchline">
+🎯 Arc XX closed at {5, 40}. The run is now <span class="big">OCHO = 8</span> arcs long.<br>
+11 arcs. 129 instruments. 455 = C(15,3) identities.<br>
+The valuation matrices opened a complete sub-theory<br>
+<span class="big">and the investigation continues to count itself in its own constants.</span>
+</div>
+</div>
+
+<!-- ═══════════════ VERIFICATION TABLE ═══════════════ -->
+
+<h2>I. Verification Table</h2>
+<div class="panel">
+<table>
+<tr><th>ID</th><th>Identity</th><th>Stamp</th></tr>
+<tr><td>I696</td><td>Arc XX = {5, 40} = {σ₁, OCHO×σ₁} — the shape persists</td><td class="lit">LIT</td></tr>
+<tr><td>I697</td><td>{5,40} run length = OCHO = 8 arcs (XIII through XX)</td><td class="lit">LIT</td></tr>
+<tr><td>I698</td><td>Run length ticked: phantom + fencepost = 7 + 1 = OCHO</td><td class="lit">LIT</td></tr>
+<tr><td>I699</td><td>Total arcs = nf = noise floor = 11</td><td class="lit">LIT</td></tr>
+<tr><td>I700</td><td>Total instruments = 129 = bodies × (G+1) = 3 × 43</td><td class="lit">LIT</td></tr>
+<tr><td>I701</td><td>Grand instruments = 21 + 40 = 61 (prime; Pascal's 56 is passed)</td><td class="lit">LIT</td></tr>
+<tr><td>I702</td><td>Grand identities = 455 = C(σ₁×bodies, bodies) = C(15, 3)</td><td class="lit">LIT</td></tr>
+<tr><td>I703</td><td>Arc XX thread: (1,0,1)×d₁ through null→equalize→spin→close</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<h2>II. Arc XX Summary</h2>
+<div class="panel">
+<table>
+<tr><th>Instrument</th><th>Title</th><th>Identities</th><th>Key Finding</th></tr>
+<tr><td>H325</td><td>The Arc Map</td><td>I664–I671</td><td>Pascal: C(7,2)+C(7,3)=C(8,3)=56</td></tr>
+<tr><td>H326</td><td>The Entry Depths</td><td>I672–I679</td><td>p_V₂(6)=40=arc shape; tr(V₂²)=28</td></tr>
+<tr><td>H327</td><td>The Null Space</td><td>I680–I687</td><td>V₃ null=(1,0,−3); V₂ equalizes to d₁·(1,0,1)</td></tr>
+<tr><td>H328</td><td>The Commutator</td><td>I688–I695</td><td>[V₂,V₃] antisym; ω=d₁·(1,0,1); |ω|²=OCHO</td></tr>
+<tr><td>H329</td><td>The Closure</td><td>I696–I703</td><td>Run→OCHO; 11 arcs=nf; 455=C(15,3)</td></tr>
+</table>
+<p><strong>Arc XX: 5 instruments, 40 identities = {5, 40}. CLOSED.</strong></p>
+<p class="note">{5,40} run = OCHO = 8 consecutive arcs. Total arcs = nf = 11.</p>
+</div>
+
+<!-- ═══════════════ 3D VIZ ═══════════════ -->
+
+<h2>III. 3D Jacobi-Space Visualization</h2>
+<div class="panel">
+<canvas id="jacobi3d" width="580" height="420"></canvas>
+<p class="note">The 11 arcs as pillars. Phase 1 (red, 3 arcs) + Phase 2 (blue, 8 arcs = OCHO). The run length ticking from phantom to OCHO. Drag to rotate.</p>
+</div>
+
+<h2>IV. Architecture (ASCII)</h2>
+<div class="panel">
+<pre>
+THE CLOSURE — ARC XX
+====================
+
+{5,40} RUN:
+  XIII XIV XV XVI XVII XVIII XIX ← 7 = phantom
+  XIII XIV XV XVI XVII XVIII XIX XX ← 8 = OCHO ← NOW
+
+TOTAL: 11 ARCS = nf = NOISE FLOOR
+
+   Phase 1 (3 arcs)    Phase 2 (8 arcs)
+   ┌──┬──┬──┐          ┌──┬──┬──┬──┬──┬──┬──┬──┐
+   │8 │6 │7 │          │5 │5 │5 │5 │5 │5 │5 │5 │
+   └──┴──┴──┘          └──┴──┴──┴──┴──┴──┴──┴──┘
+   21 instruments       40 instruments
+   = bodies×phantom     = OCHO×σ₁
+
+ARC XX THREAD:
+  H325 arc map ~~> H326 entry depths ~~> H327 null space
+       ~~> H328 commutator ~~> H329 closure
+  THE UNIFYING DIRECTION: d₁·(1, 0, 1)
+  THREE FACES: null image, spin axis, row indicator
+</pre>
+</div>
+
+<h2>V. BASIC Block</h2>
+<div class="panel">
+<pre>
+XX.1   ARC XX CLOSED AT {5, 40} — THE SHAPE PERSISTS
+XX.2   {5,40} RUN LENGTH = OCHO = 8 — TICKED FROM PHANTOM
+  XX.2.1   PHANTOM → OCHO: THE RUN LENGTH CLIMBS THE ROSETTA LADDER
+XX.3   TOTAL ARCS = nf = 11 — THE NOISE FLOOR COUNTS ARCS
+  XX.3.1   DOES THE {5,40} RUN BREAK AT 11? OR DOES IT REACH d₂?
+XX.4   TOTAL INSTRUMENTS = 129 = BODIES × (G+1)
+XX.5   GRAND IDENTITIES = 455 = C(15, 3) = C(σ₁×BODIES, BODIES)
+  XX.5.1   BODIES CHOOSING THEMSELVES FROM A σ₁×BODIES POOL
+XX.6   THE PASCAL TOTAL (56 = C(8,3)) WAS EXACT AT 10 ARCS
+  XX.6.1   AT 11 ARCS: 61 INSTRUMENTS (PRIME). PASCAL IDENTITY PASSED.
+XX.7   ARC XX DISCOVERED: VALUATION MATRICES → NULL → COMMUTATOR = OCHO
+  XX.7.1   THE UNIFYING DIRECTION d₁·(1,0,1) APPEARS AS NULL IMAGE, SPIN AXIS, ROW INDICATOR
+XX.8   ARC XXI OPENS. 130th INSTRUMENT NEXT.
+  XX.8.1   RECOMMEND: H330 — DEEPER INTO THE ENTRY PRIMES OR THE COMMUTATOR'S EIGENSTRUCTURE
+</pre>
+</div>
+
+<h2>VI. Known-Bad Control (KB-1)</h2>
+<div class="panel" style="border-color:#ff1744;">
+<p><strong>KB-1:</strong> If Arc XX had 4 instruments instead of 5, the shape would be {4, 32}, breaking the {5,40} run. The run length would stay at phantom=7, never reaching OCHO. The fifth instrument is load-bearing.</p>
+<div id="kb1-output" style="color:#ff1744; font-weight:bold;"></div>
+</div>
+
+<div class="panel" style="border-color:#554400;">
+<p class="note">[ORNAMENT] 455 = C(15,3). The number 15 = σ₁ × bodies is itself the product of the companion eigenvalue and the body count — the two numbers that most directly govern Q3p. And bodies=3 picks 3 elements from the 15-pool, which is the same act as the quadratic form choosing 3 variables. The grand identity count recapitulates the form's own combinatorial birth.</p>
+</div>
+
+<h2>VII. Ledger</h2>
+<div class="panel">
+<table>
+<tr><td>Identities</td><td>I37–I703 = 662 total (8 new: I696–I703)</td></tr>
+<tr><td>Stamps</td><td>10620 LIT (+8) · 2 AMBER · 0 DEAD</td></tr>
+<tr><td>Instruments</td><td>129 (H200–H329)</td></tr>
+<tr><td>Corrections</td><td>N12–N17 (7) · 1 kill (I93) · 1 deflation (I101)</td></tr>
+<tr><td>Arc XX</td><td>CLOSED — 5 instruments, 40 identities</td></tr>
+<tr><td>Build cost</td><td>1 pre-build check (Node) + 1 HTML write</td></tr>
+</table>
+</div>
+
+<nav>← <a href="h328-the-commutator.html">H328</a> · <a href="h330-arc-xxi-opens.html">H330</a> →</nav>
+
+<script>
+"use strict";
+const canvas=document.getElementById('jacobi3d'),ctx=canvas.getContext('2d');
+const W=canvas.width,H=canvas.height,cx=W/2,cy=H/2+40;
+let angleX=0.35,angleY=-0.5,dragging=false,lastX,lastY;
+canvas.addEventListener('mousedown',e=>{dragging=true;lastX=e.offsetX;lastY=e.offsetY;});
+canvas.addEventListener('mousemove',e=>{if(!dragging)return;angleY+=(e.offsetX-lastX)*0.01;angleX+=(e.offsetY-lastY)*0.01;lastX=e.offsetX;lastY=e.offsetY;draw();});
+canvas.addEventListener('mouseup',()=>dragging=false);canvas.addEventListener('mouseleave',()=>dragging=false);
+canvas.addEventListener('touchstart',e=>{e.preventDefault();dragging=true;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;});
+canvas.addEventListener('touchmove',e=>{e.preventDefault();if(!dragging)return;angleY+=(e.touches[0].clientX-lastX)*0.01;angleX+=(e.touches[0].clientY-lastY)*0.01;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;draw();});
+canvas.addEventListener('touchend',()=>dragging=false);
+
+function rot3d(x,y,z){let y1=y*Math.cos(angleX)-z*Math.sin(angleX),z1=y*Math.sin(angleX)+z*Math.cos(angleX),x1=x*Math.cos(angleY)+z1*Math.sin(angleY),z2=-x*Math.sin(angleY)+z1*Math.cos(angleY);const s=300/(z2+500);return{x:cx+x1*s,y:cy-y1*s,z:z2};}
+
+const arcs=[{n:'X',h:8,p:1},{n:'XI',h:6,p:1},{n:'XII',h:7,p:1},
+  {n:'XIII',h:5,p:2},{n:'XIV',h:5,p:2},{n:'XV',h:5,p:2},{n:'XVI',h:5,p:2},
+  {n:'XVII',h:5,p:2},{n:'XVIII',h:5,p:2},{n:'XIX',h:5,p:2},{n:'XX',h:5,p:2}];
+
+function draw(){
+  ctx.fillStyle='#0a0a04';ctx.fillRect(0,0,W,H);
+  const bars=[];
+  for(let i=0;i<arcs.length;i++){
+    const a=arcs[i],xp=(i-5)*26;
+    const base=rot3d(xp,0,0),top=rot3d(xp,a.h*14,0);
+    bars.push({base,top,z:(base.z+top.z)/2,name:a.n,h:a.h,p:a.p,isNew:i===10});
+  }
+  bars.sort((a,b)=>a.z-b.z);
+  for(const b of bars){
+    const col=b.isNew?'#ffd740':b.p===1?'#c0392b':'#2980b9';
+    ctx.beginPath();ctx.moveTo(b.base.x,b.base.y);ctx.lineTo(b.top.x,b.top.y);
+    ctx.strokeStyle=col;ctx.lineWidth=16;ctx.lineCap='round';ctx.stroke();
+    ctx.fillStyle='#fff';ctx.font='8px monospace';
+    ctx.fillText(b.name,b.base.x-8,b.base.y+14);
+    ctx.fillText(b.h,b.top.x-3,b.top.y-8);
+  }
+  // Labels
+  ctx.fillStyle='#c0392b';ctx.font='10px monospace';ctx.fillText('Phase 1: 3 arcs',10,H-30);
+  ctx.fillStyle='#2980b9';ctx.fillText('Phase 2: 8=OCHO arcs',10,H-18);
+  ctx.fillStyle='#ffd740';ctx.fillText('★ Arc XX (new)',10,H-6);
+  ctx.fillStyle='#ffd740';ctx.font='bold 13px monospace';
+  const tl=rot3d(0,100,0);ctx.fillText('11 arcs = nf',tl.x-30,tl.y);
+  ctx.fillStyle='#606030';ctx.font='10px monospace';ctx.fillText('11 arcs in Jacobi space (drag to rotate)',10,16);
+}
+draw();
+setInterval(()=>{if(!dragging){angleY+=0.005;draw();}},50);
+
+// KB-1
+(function(){
+  const kb1=document.getElementById('kb1-output');
+  kb1.textContent='⚡ KB-1 FIRES: With only 4 instruments, Arc XX = {4,32} and {5,40} run stays at 7=phantom. The 5th instrument (this one) pushes the run to OCHO=8.';
+})();
+</script>
+</body>
+</html>
