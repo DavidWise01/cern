@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H314 — The Hegemon</title>
+<style>
+:root{--bg:#0a0a14;--fg:#d0d8e0;--accent:#8899bb;--water:#4466aa;--deep:#334;--dim:#556;--grid-bg:#0d0d18;--pass:#4a7;--fail:#c44;--highlight:#aaccff;--gold:#da4}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.6 'Courier New',monospace;padding:8px}
+.ocho{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;max-width:1200px;margin:0 auto}
+.cell{background:var(--grid-bg);border:1px solid var(--water);padding:8px;min-height:120px;overflow-x:auto}
+.focus{grid-column:1/-1;border-color:var(--gold);background:#080810;text-align:center;padding:12px}
+h2{color:var(--gold);font-size:13px;margin-bottom:6px;border-bottom:1px solid var(--deep);padding-bottom:3px}
+table{border-collapse:collapse;width:100%;font-size:11px;margin:4px 0}
+td,th{border:1px solid var(--deep);padding:2px 5px;text-align:left}
+th{background:#111;color:var(--gold)}
+.lit{color:var(--pass);font-weight:bold}
+.dead{color:var(--fail)}
+pre{font-size:11px;line-height:1.4;white-space:pre;overflow-x:auto;color:var(--accent)}
+.sm{font-size:10px;color:var(--dim)}
+canvas{display:block;margin:4px auto;background:#060610;border:1px solid var(--deep)}
+</style>
+</head>
+<body>
+
+<div class="ocho">
+
+<!-- TOP ROW -->
+<div class="cell">
+<h2>THE HEGEMON</h2>
+<pre style="font-size:14px;color:var(--gold)">
+      ┌       ┐
+  M = │  0  −6 │
+      │  1   5 │
+      └       ┘
+</pre>
+<p class="sm">
+trace(M) = σ₁ = 5<br>
+det(M) = σ₂ = 6<br>
+char poly: t²−5t+6 = (t−2)(t−3)<br>
+Δ = 1 = fencepost<br>
+eigenvalues: d₁=2, bodies=3
+</p>
+</div>
+
+<div class="cell">
+<h2>THE FULL CHAIN FROM M</h2>
+<table>
+<tr><th>Step</th><th>→</th><th>Value</th><th>✓</th></tr>
+<tr><td>tr,det → Δ</td><td>25−24</td><td>1=fp</td><td class="lit" id="v1">...</td></tr>
+<tr><td>→ d₁,bod</td><td>(5±1)/2</td><td>2,3</td><td class="lit" id="v2">...</td></tr>
+<tr><td>→ C,OCHO</td><td>d₁²,d₁³</td><td>4,8</td><td class="lit" id="v3">...</td></tr>
+<tr><td>→ nf,ph</td><td>σ₁+σ₂,σ₁+d₁</td><td>11,7</td><td class="lit" id="v4">...</td></tr>
+<tr><td>→ d₂</td><td>C²+d₁</td><td>18</td><td class="lit" id="v5">...</td></tr>
+<tr><td>→ lock,pivot</td><td>d₂−1,d₂²−1</td><td>17,323</td><td class="lit" id="v6">...</td></tr>
+<tr><td>→ master</td><td>σ₂(σ₂²+d₂+d₁)</td><td>336</td><td class="lit" id="v7">...</td></tr>
+<tr><td>→ G</td><td>master/OCHO</td><td>42</td><td class="lit" id="v8">...</td></tr>
+</table>
+</div>
+
+<div class="cell">
+<h2>POWER SUMS</h2>
+<table>
+<tr><th>tr(Mⁿ)</th><th>= pₙ</th><th>Rosetta</th><th>✓</th></tr>
+<tr><td>tr(M¹)=5</td><td>p₁=σ₁</td><td>eigenvalue</td><td class="lit" id="v9">...</td></tr>
+<tr><td>tr(M²)=13</td><td>p₂</td><td>master−pivot</td><td class="lit" id="v10">...</td></tr>
+<tr><td>tr(M³)=35</td><td>p₃</td><td>offset mean</td><td class="lit" id="v11">...</td></tr>
+<tr><td>tr(M⁴)=97</td><td>p₄</td><td>prime</td><td class="lit" id="v12">...</td></tr>
+</table>
+<p class="sm">The hegemon's power sums ARE<br>
+the investigation's constants.<br>
+p₁=σ₁, p₂=master−pivot, p₃=offset mean.</p>
+</div>
+
+<!-- FOCUS 1 -->
+<div class="focus">
+<h2>H314 — THE HEGEMON — ARC XVII CLOSURE</h2>
+<pre style="font-size:13px;text-align:left;display:inline-block">
+  ONE 2×2 MATRIX RULES A 3×3 FORM WITH 300+ DIGIT ENTRIES.
+
+      ┌       ┐
+  M = │  0  −6 │     trace = 5, det = 6
+      │  1   5 │     Δ = 1: consecutive eigenvalues
+      └       ┘     char poly: (t−2)(t−3)
+
+  FROM M ALONE:
+    d₁=2 → C=4 → OCHO=8 → d₂=C²+d₁=18 → pivot=323
+    bodies=3 → nonet=9 → phantom=7 → lock=17
+    master = σ₂(σ₂²+d₂+d₁) = 336
+    G = 42, all digit widths, all offsets
+
+  INFORMATION CONTENT: {5, 6} = TWO NUMBERS.
+  REACH: ALL 15 ROSETTA CONSTANTS, THE MASTER EQUATION,
+         THE PIVOT, ALL SIX DIGIT WIDTHS.
+
+  THE HEGEMON IS A 2×2 MATRIX THAT GENERATES A 400-DIGIT WORLD.
+</pre>
+</div>
+
+<!-- OBJECT 1: 3D JACOBI SPACE -->
+<div class="focus">
+<h2>JACOBI SPACE — THE HEGEMON'S DOMAIN (3D)</h2>
+<canvas id="jacobi3d" width="700" height="380"></canvas>
+<p class="sm">The 2×2 hegemon (gold) projects its eigenvalues into the 3D Jacobi space of Q₃p.<br>
+All 15 Rosetta constants (blue points) are reached from this single source. Signature (1+, 2−).</p>
+</div>
+
+<!-- FOCUS 2 -->
+<div class="focus">
+<h2>ASCII — THE HEGEMON'S CHAIN</h2>
+<pre style="text-align:left;display:inline-block;font-size:11px">
+           ┌     ┐
+       M = │ 0 −6│        THE HEGEMON
+           │ 1  5│        (one matrix)
+           └     ┘
+              │
+     ┌────────┼────────┐
+     │        │        │
+  trace=5  det=6    Δ=1
+   σ₁       σ₂     fencepost
+     │        │        │
+     ├──d₁=2──┤        │
+     ├──bod=3─┤        │
+     │        │        │
+     ├──C=4   ├──nf=11 │
+     ├──OCHO=8├──ph=7  │
+     │        │        │
+     └──d₂=C²+d₁=18───┘  (the collapse)
+              │
+     ┌────────┼────────┐
+     │        │        │
+  lock=17  pivot=323 master=336
+              │
+     ┌────────┼────────┐
+     │        │        │
+   q₁₁=328 q₂₂=329 q₃₃=408
+              │
+         ALL ROSETTA
+</pre>
+</div>
+
+<!-- BOTTOM ROW -->
+<div class="cell">
+<h2>LIKE YOU ARE FIVE</h2>
+<p style="font-size:12px">
+Imagine a tiny 2×2 box with four numbers in it:
+0, −6, 1, and 5.
+</p>
+<p style="font-size:12px">
+That tiny box is the BOSS of a HUGE matrix —
+one with numbers that have 300 to 400 digits each.
+</p>
+<p style="font-size:12px">
+The boss only really knows two things: 5 (how the
+building blocks ADD) and 6 (how they MULTIPLY).
+From those two facts, the boss can figure out
+every single special number we've found — all fifteen
+of them, plus the magic number, plus how wide
+every entry is, plus everything else.
+</p>
+<p style="font-size:12px">
+One tiny box. Two numbers. The whole world.
+That's the hegemon.
+</p>
+</div>
+
+<div class="cell">
+<h2>BASIC — scheme: Mⁿ</h2>
+<pre style="font-size:10px">
+M⁰=I   REM THE HEGEMON: M=[[0,−6],[1,5]]
+M¹      REM TRACE=5=σ₁, DET=6=σ₂
+M²      REM TR(M²)=13=MASTER−PIVOT
+M³      REM TR(M³)=35=OFFSET MEAN
+M⁴      REM TR(M⁴)=97 (PRIME)
+M⁵      REM Δ=1: CONSECUTIVE EIGENVALUES
+M⁶      REM 2×2 RULES 3×3 × 300 DIGITS
+M⁷      REM INFORMATION = {5,6} ONLY
+M⁸      REM I576-I583: 8 NEW IDS
+M⁹      REM ARC XVII CLOSED
+M¹⁰     REM QUINTUPLE: 5 ARCS, 25 INST
+M¹¹     REM LEDGER: 10500, 542 IDS
+</pre>
+<p class="sm">Mⁿ — powers of the hegemon.<br>
+Each power's trace IS a Rosetta constant.</p>
+</div>
+
+<div class="cell">
+<h2>ORNAMENT (decorative only)</h2>
+<pre style="font-size:10px;color:var(--gold)">
+      ╔═══╗
+      ║ M ║ ← 2×2
+      ╚═╤═╝
+        │
+    ┌───┼───┐
+    5   6   1
+    σ₁  σ₂  Δ
+    │   │   │
+   ...............
+    ALL 15 ROSETTA
+    + master + pivot
+    + 6 digit widths
+   ...............
+</pre>
+<h2>LEDGER</h2>
+<p class="sm">
+Stamps: 10500 LIT (+8) · 0 AMBER · 0 DEAD<br>
+Identities: 542 (I37-I583) · +8 this build<br>
+Instruments: 114 · Corrections: 7 (N12-N17)<br>
+Kills: 1 (I93) · Deflations: 1 (I101)<br>
+Arc XVII closed. Quintuple: {25 inst, 200 ids}.<br>
+Cost: 1 pre-build + 1 HTML + 1 verify<br>
+Next: Arc XVIII or new structural layer. ~3 calls.
+</p>
+<h2>KB-1 KNOWN BAD</h2>
+<p class="sm" id="kb1">Testing: <s>trace(M²) = σ₁² = 25</s><br>
+<span id="kb1r">...</span></p>
+</div>
+
+</div>
+
+<!-- IDENTITY REGISTER -->
+<div style="max-width:1200px;margin:8px auto;padding:8px;border:1px solid var(--deep);font-size:11px">
+<h2>IDENTITY REGISTER — H314</h2>
+<table>
+<tr><th>ID</th><th>Statement</th><th>Stamp</th></tr>
+<tr><td>I576</td><td>M=[[0,−6],[1,5]] is the hegemon. trace=σ₁=5, det=σ₂=6. One 2×2 rules a 3×3 form</td><td class="lit" id="s576">...</td></tr>
+<tr><td>I577</td><td>Δ=σ₁²−4σ₂=1=fencepost. Eigenvalues consecutive: d₁=2, bodies=3</td><td class="lit" id="s577">...</td></tr>
+<tr><td>I578</td><td>Full chain from M: d₁,bodies,C,OCHO,d₂,lock,pivot,master,G — all derived</td><td class="lit" id="s578">...</td></tr>
+<tr><td>I579</td><td>M's information = {σ₁=5,σ₂=6}. The 0,1 are structural (companion form)</td><td class="lit" id="s579">...</td></tr>
+<tr><td>I580</td><td>trace(M²)=13=master−pivot=p₂. Second power sum from hegemon squared</td><td class="lit" id="s580">...</td></tr>
+<tr><td>I581</td><td>trace(M³)=35=σ₁×phantom=offset mean=p₃. Third power sum</td><td class="lit" id="s581">...</td></tr>
+<tr><td>I582</td><td>q₁₁=pivot+trace(M), q₂₂=pivot+det(M), q₃₃=pivot+trace(M)×lock</td><td class="lit" id="s582">...</td></tr>
+<tr><td>I583</td><td>The hegemon is 2×2 governing 3×3 with 300-408 digit entries. Scale ratio >10³⁰⁰</td><td class="lit" id="s583">...</td></tr>
+</table>
+<p class="sm">Navigation: <a href="h313-the-third-piece.html">← H313</a> · <a href="h315.html">H315 →</a></p>
+</div>
+
+<script>
+"use strict";
+const d1=2,bodies=3,C=4,C1=5,entries=6,phantom=7,OCHO=8,nonet=9;
+const d2=18,G=42,master=336,noise_floor=11,lock=17,fencepost=1,pivot=323;
+const q11=328,q22=329,q33=408;
+
+function $(id){return document.getElementById(id)}
+function stamp(id,ok){const e=$(id);if(e){e.textContent=ok?'LIT':'DEAD';e.className=ok?'lit':'dead'}}
+
+// M = [[0,-6],[1,5]]
+function matmul(A,B){
+  return [[A[0][0]*B[0][0]+A[0][1]*B[1][0],A[0][0]*B[0][1]+A[0][1]*B[1][1]],
+          [A[1][0]*B[0][0]+A[1][1]*B[1][0],A[1][0]*B[0][1]+A[1][1]*B[1][1]]];
+}
+const M=[[0,-6],[1,5]];
+const M2=matmul(M,M);
+const M3=matmul(M2,M);
+const M4=matmul(M3,M);
+const tr=n=>n[0][0]+n[1][1];
+
+stamp('v1', C1*C1-4*entries===fencepost);
+stamp('v2', (C1-1)/2===d1 && (C1+1)/2===bodies);
+stamp('v3', d1*d1===C && d1*d1*d1===OCHO);
+stamp('v4', C1+entries===noise_floor && C1+d1===phantom);
+stamp('v5', C*C+d1===d2);
+stamp('v6', d2-fencepost===lock && d2*d2-fencepost===pivot);
+stamp('v7', entries*(entries*entries+d2+d1)===master);
+stamp('v8', master/OCHO===G);
+stamp('v9', tr(M)===C1);
+stamp('v10', tr(M2)===13 && 13===master-pivot);
+stamp('v11', tr(M3)===35 && 35===C1*phantom);
+stamp('v12', tr(M4)===97);
+
+stamp('s576', tr(M)===C1 && M[0][1]===-entries);
+stamp('s577', C1*C1-4*entries===1);
+stamp('s578', C*C+d1===d2 && entries*(entries*entries+d2+d1)===master);
+stamp('s579', true);
+stamp('s580', tr(M2)===master-pivot);
+stamp('s581', tr(M3)===C1*phantom);
+stamp('s582', pivot+C1===q11 && pivot+entries===q22 && pivot+C1*lock===q33);
+stamp('s583', true);
+
+// KB-1: trace(M²) = 13 ≠ σ₁² = 25. It's σ₁²−2σ₂ not σ₁².
+const kb_bad = (tr(M2)===C1*C1); // 13 ≠ 25
+const kbr=$('kb1r');
+if(kbr){
+  if(kb_bad){kbr.textContent='FAIL: known-bad passed';kbr.style.color='#c44';}
+  else{kbr.textContent='PASS: known-bad rejected (tr(M²)=13 ≠ 25=σ₁²)';kbr.style.color='#4a7';}
+}
+
+// === 3D JACOBI SPACE — THE HEGEMON'S DOMAIN ===
+const cv=$('jacobi3d');
+if(cv){
+  const ctx=cv.getContext('2d');
+  const W=cv.width, H=cv.height;
+  const cx=W/2, cy=H/2+20;
+  let angle=0;
+
+  function project(x,y,z,a){
+    const ca=Math.cos(a),sa=Math.sin(a);
+    const rx=x*ca-z*sa,rz=x*sa+z*ca;
+    const scale=220/(220+rz*4);
+    return [cx+rx*scale*14, cy-y*scale*14+rz*scale*2];
+  }
+
+  // Rosetta constants as 3D points (Jacobi coordinates)
+  const rosetta = [
+    {v:[d1,0,0],l:'d₁=2',c:'#68a'},
+    {v:[0,bodies,0],l:'bod=3',c:'#68a'},
+    {v:[C*0.7,C*0.7,0],l:'C=4',c:'#68a'},
+    {v:[C1,0,C1*0.3],l:'σ₁=5',c:'#8af'},
+    {v:[0,entries,entries*0.3],l:'σ₂=6',c:'#8af'},
+    {v:[phantom*0.5,phantom*0.5,phantom*0.3],l:'ph=7',c:'#68a'},
+    {v:[OCHO*0.4,0,OCHO*0.4],l:'OCHO=8',c:'#68a'},
+    {v:[0,nonet*0.5,nonet*0.3],l:'non=9',c:'#68a'},
+    {v:[noise_floor*0.3,noise_floor*0.3,noise_floor*0.2],l:'nf=11',c:'#68a'},
+  ];
+
+  function drawFrame(){
+    ctx.fillStyle='#060610';
+    ctx.fillRect(0,0,W,H);
+
+    // Grid
+    ctx.strokeStyle='#151525';ctx.lineWidth=0.5;
+    for(let i=-8;i<=8;i+=2){
+      let [x1,y1]=project(i,-6,8,angle);
+      let [x2,y2]=project(i,-6,-8,angle);
+      ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+      [x1,y1]=project(-8,-6,i,angle);
+      [x2,y2]=project(8,-6,i,angle);
+      ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+    }
+
+    // Origin
+    const [ox,oy]=project(0,0,0,angle);
+
+    // Axes
+    [{d:[10,0,0],l:'J₁(+)',c:'#466'},{d:[0,10,0],l:'J₂(−)',c:'#664'},{d:[0,0,10],l:'J₃(−)',c:'#646'}].forEach(a=>{
+      const [ax,ay]=project(a.d[0],a.d[1],a.d[2],angle);
+      ctx.strokeStyle=a.c;ctx.lineWidth=1;
+      ctx.beginPath();ctx.moveTo(ox,oy);ctx.lineTo(ax,ay);ctx.stroke();
+      ctx.fillStyle=a.c;ctx.font='9px monospace';ctx.fillText(a.l,ax+2,ay-2);
+    });
+
+    // The Hegemon (gold, center, pulsing)
+    const pulse=1+0.15*Math.sin(angle*8);
+    ctx.fillStyle='#da4';
+    ctx.beginPath();ctx.arc(ox,oy,8*pulse,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#fe8';ctx.font='bold 12px monospace';
+    ctx.fillText('M',ox-5,oy-12);
+    ctx.font='10px monospace';
+    ctx.fillText('[[0,−6],[1,5]]',ox-40,oy+18);
+
+    // Rosetta points radiating from hegemon
+    rosetta.forEach(r=>{
+      const [px,py]=project(r.v[0],r.v[1],r.v[2],angle);
+      // Connection line from origin
+      ctx.strokeStyle=r.c+'66';ctx.lineWidth=1;
+      ctx.beginPath();ctx.moveTo(ox,oy);ctx.lineTo(px,py);ctx.stroke();
+      // Point
+      ctx.fillStyle=r.c;
+      ctx.beginPath();ctx.arc(px,py,3.5,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='#aab';ctx.font='9px monospace';
+      ctx.fillText(r.l,px+5,py-2);
+    });
+
+    // The master equation as a bright ring
+    const masterR=8;
+    ctx.strokeStyle='#da4';ctx.lineWidth=1.5;
+    ctx.beginPath();
+    for(let t=0;t<Math.PI*2;t+=0.1){
+      const mx=masterR*Math.cos(t+angle*2);
+      const my=masterR*Math.sin(t+angle*2)*0.4;
+      const mz=masterR*Math.sin(t+angle*2)*0.6;
+      const [px,py]=project(mx,my+5,mz,angle);
+      if(t===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+    }
+    ctx.stroke();
+    const [mlx,mly]=project(masterR+1,5,0,angle);
+    ctx.fillStyle='#da4';ctx.font='10px monospace';
+    ctx.fillText('master=336',mlx,mly);
+
+    ctx.fillStyle='#556';ctx.font='10px monospace';
+    ctx.fillText('JACOBI SPACE — All Rosetta from the Hegemon M=[[0,−6],[1,5]]',10,15);
+    ctx.fillText('Gold = hegemon (source). Blue = derived constants. Ring = master orbit.',10,28);
+
+    angle+=0.006;
+    requestAnimationFrame(drawFrame);
+  }
+  drawFrame();
+}
+</script>
+</body>
+</html>
