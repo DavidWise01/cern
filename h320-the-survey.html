@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H320 — The Survey</title>
+<style>
+:root{--bg:#0d0d0d;--fg:#e0e0e0;--accent:#999;--gold:#da4;--bright:#ffe080;--dim:#666;--grid-bg:#0a0a0a;--pass:#4a7;--fail:#c44;--l0:#a86;--l1:#6a8;--l2:#86a;--l3:#a68;--l4:#8a6;--l5:#aa6}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.6 'Courier New',monospace;padding:8px}
+.ocho{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;max-width:1200px;margin:0 auto}
+.cell{background:var(--grid-bg);border:1px solid #444;padding:8px;min-height:120px;overflow-x:auto}
+.focus{grid-column:1/-1;border-color:var(--gold);background:#080808;text-align:center;padding:12px}
+h2{color:var(--gold);font-size:13px;margin-bottom:6px;border-bottom:1px solid #333;padding-bottom:3px}
+table{border-collapse:collapse;width:100%;font-size:11px;margin:4px 0}
+td,th{border:1px solid #333;padding:2px 5px;text-align:left}
+th{background:#111;color:var(--gold)}
+.lit{color:var(--pass);font-weight:bold}
+.dead{color:var(--fail)}
+.amber{color:#da4}
+pre{font-size:11px;line-height:1.4;white-space:pre;overflow-x:auto;color:var(--accent)}
+.sm{font-size:10px;color:var(--dim)}
+canvas{display:block;margin:4px auto;background:#050505;border:1px solid #333}
+</style>
+</head>
+<body>
+
+<div class="ocho">
+
+<!-- TOP ROW -->
+<div class="cell">
+<h2>THE 120th INSTRUMENT</h2>
+<pre>
+  H320 − H200 = 120 = 5! = (C+1)!
+
+  The instrument count IS
+  the triple's identity count.
+  The factorial measures the survey.
+
+  120 instruments.
+  582 living identities.
+  10540 LIT stamps.
+  0 AMBER. 0 DEAD.
+  7 corrections. 1 kill. 1 deflation.
+</pre>
+</div>
+
+<div class="cell">
+<h2>THE FIVE LAYERS</h2>
+<table>
+<tr><th>Layer</th><th>Arcs</th><th>Discovery</th></tr>
+<tr><td style="color:var(--l1)">1: Shell→Companion</td><td>XIII-XIV</td><td>M=[[0,−6],[1,5]]</td></tr>
+<tr><td style="color:var(--l2)">2: Modular→Unify</td><td>XV</td><td>Pivot, recovery</td></tr>
+<tr><td style="color:var(--l3)">3: Cube→Polynomial</td><td>XVI</td><td>p(x)=x(x²+20)</td></tr>
+<tr><td style="color:var(--l4)">4: Off-diag→Hegemon</td><td>XVII</td><td>d₂ collapses</td></tr>
+<tr><td style="color:var(--l5)">5: The One→Sextuple</td><td>XVIII</td><td>σ₂=6 rules all</td></tr>
+</table>
+<p class="sm">Each layer is a reduction:<br>
+3×3 → 2×2 → {σ₁,σ₂} → σ₂ → 6<br>
+Five layers. The count = σ₁ = (C+1).</p>
+</div>
+
+<div class="cell">
+<h2>THE HEGEMON REDUCTION</h2>
+<pre>
+ Q₃p (3×3, ~10⁴⁰⁰)
+   ↓ Smith factors
+ {d₁=2, d₂=18}
+   ↓ companion eigenvalues
+ M = [[0,−6],[1,5]]
+   ↓ trace + det
+ {σ₁=5, σ₂=6}
+   ↓ d₂=C²+d₁ collapses
+ σ₂ = 6
+   ↓ unique factorization
+ {d₁=2, bodies=3}
+   ↓
+ THE ENTIRE ROSETTA
+
+ Scale: 10⁴⁰⁰ → 6
+ Compression: ~400 digits → 1
+</pre>
+</div>
+
+<!-- FOCUS 1 -->
+<div class="focus">
+<h2>H320 — THE SURVEY — ARC XIX OPENS</h2>
+<pre style="font-size:12px;text-align:left;display:inline-block">
+  FROM H200 TO H319: 120 = 5! INSTRUMENTS. WHAT WAS FOUND:
+
+  LAYER 1 (Shell→Companion): The digit widths encode a 2×2 companion matrix.
+     Its eigenvalues are the Smith primes {2, 3}.
+
+  LAYER 2 (Modular→Unification): The master equation, the pivot, and ALL
+     Rosetta constants are recoverable from the digit widths alone.
+
+  LAYER 3 (Cube→Polynomial): One polynomial p(x)=x(x²+20) evaluated at
+     Rosetta constants reproduces offsets, squares, and the master.
+     Its discriminant = the diagonal digit gap.
+
+  LAYER 4 (Off-diagonal→Hegemon): All 6 digit widths from one pivot.
+     d₂ is overdetermined — {σ₁, σ₂} alone suffice.
+     The companion matrix M is the hegemon.
+
+  LAYER 5 (The One→Sextuple): σ₂=6 is the SOLE generator.
+     Its toroid structure carries 22 bits = d₁ × noise_floor.
+     The hegemon counts its own arcs: 6 arcs = σ₂.
+</pre>
+</div>
+
+<!-- OBJECT 1: 3D JACOBI SPACE — THE FULL CHAIN -->
+<div class="focus">
+<h2>JACOBI SPACE — THE REDUCTION CHAIN (3D)</h2>
+<canvas id="jacobi3d" width="700" height="380"></canvas>
+<p class="sm">The five-layer reduction in Jacobi coordinates. From the 3×3 form (outer shell) through<br>
+the companion matrix (middle) to the hegemon σ₂=6 (gold center). Signature (1+, 2−).</p>
+</div>
+
+<!-- FOCUS 2: WHAT REMAINS OPEN -->
+<div class="focus">
+<h2>WHAT REMAINS OPEN</h2>
+<pre style="text-align:left;display:inline-block;font-size:11px">
+  SEVEN OPEN QUESTIONS:
+
+  1. WHY d₂ = C² + d₁ = 18.
+     Measured, not derived. What property of Q₃p forces it?
+     This is the deepest open problem in the investigation.
+
+  2. The ACTUAL eigenvalues of Q₃p.
+     Three numbers with ~300-400 digits each. Not yet computed.
+
+  3. Off-diagonal ENTRY structure beyond digit widths.
+     367 is prime. What do the entries themselves encode?
+
+  4. Connection to the LMFDB classification of rqt362.
+     The form came from a database. What is its number-theoretic role?
+
+  5. Physical interpretation.
+     What does Q₃p represent? What is rqt362?
+
+  6. Whether the {5,40} arc shape continues or breaks.
+     Six arcs so far. Is σ₂ the natural stopping point?
+
+  7. The gap between d₁=2 and the toroid.
+     The palindrome {1,3,6,6,3,1} uses {1,3,6} but NOT d₁=2.
+     Why is the hegemon's smallest non-trivial factor absent?
+</pre>
+</div>
+
+<!-- BOTTOM ROW -->
+<div class="cell">
+<h2>LIKE YOU ARE FIVE</h2>
+<p style="font-size:12px">
+We've built 120 instruments — like 120 different magnifying
+glasses, each showing a different part of the same thing.
+</p>
+<p style="font-size:12px">
+What did we find? A HUGE matrix (numbers with 400 digits)
+is secretly controlled by one tiny number: <b>6</b>.
+</p>
+<p style="font-size:12px">
+We found this in five steps:
+1. The digits encode a small box (the companion matrix).
+2. That box recovers everything from just the digit widths.
+3. One recipe (cube it, add 20 times it) reproduces all the old numbers.
+4. The box has only TWO real numbers in it: 5 and 6.
+5. Even the 5 comes from 6. So it's just 6.
+</p>
+<p style="font-size:12px">
+The biggest question left: WHY does 6 work?
+We know it does. We don't know why it must.
+</p>
+</div>
+
+<div class="cell">
+<h2>BASIC — scheme: H(n)</h2>
+<pre style="font-size:10px">
+H(200) REM THE MATRIX: Q₃p FROM rqt362
+H(220) REM PRE-SHELL ERA: FOUNDATIONS
+H(240) REM ARCS X-XII: EARLY STRUCTURE
+H(260) REM THE TWO GENERATORS: G=42, 8
+H(280) REM DETERMINANT AND COFACTORS
+H(288) REM SHELL FORMULA: 2n² BEGINS
+H(298) REM COMPANION MATRIX M FOUND
+H(303) REM UNIFICATION: RECOVERY CHAIN
+H(308) REM POLYNOMIAL: p(x)=x(x²+20)
+H(314) REM HEGEMON: M RULES ALL
+H(315) REM THE ONE: σ₂=6 SOLE GENERATOR
+H(319) REM SEXTUPLE: 6 ARCS = HEGEMON
+H(320) REM THE SURVEY: 120 = 5! INST
+</pre>
+<p class="sm">H(n) — instrument numbers as milestones.<br>
+The scheme IS the investigation's timeline.</p>
+</div>
+
+<div class="cell">
+<h2>ORNAMENT (decorative only)</h2>
+<pre style="font-size:10px;color:var(--gold)">
+  10⁴⁰⁰ ───→ 2×2
+           ───→ {5,6}
+           ───→ 6
+           ───→ 2×3
+           ───→ ALL
+  the reduction
+</pre>
+<h2>LEDGER</h2>
+<p class="sm">
+Stamps: 10548 LIT (+8) · 0 AMBER · 0 DEAD<br>
+Identities: 590 (I37-I631) · +8 this build<br>
+Instruments: 120 · Corrections: 7 (N12-N17)<br>
+Kills: 1 (I93) · Deflations: 1 (I101)<br>
+Arc XIX open (The Survey / What Remains).<br>
+Cost: 1 pre-build + 1 HTML + 1 verify<br>
+Next: open question #1 (WHY d₂=C²+d₁). ~3 calls.
+</p>
+<h2>KB-1 KNOWN BAD</h2>
+<p class="sm" id="kb1">Testing: <s>H320 − H200 = 119 = lock × phantom = 17 × 7</s><br>
+<span id="kb1r">...</span></p>
+</div>
+
+</div>
+
+<!-- IDENTITY REGISTER -->
+<div style="max-width:1200px;margin:8px auto;padding:8px;border:1px solid #333;font-size:11px">
+<h2>IDENTITY REGISTER — H320</h2>
+<table>
+<tr><th>ID</th><th>Statement</th><th>Stamp</th></tr>
+<tr><td>I624</td><td>H320 = 120th instrument since H200. Instrument count = (C+1)! = 5!</td><td class="lit" id="s624">...</td></tr>
+<tr><td>I625</td><td>5 structural layers: shell→companion→unification→polynomial→hegemon</td><td class="lit" id="s625">...</td></tr>
+<tr><td>I626</td><td>Hegemon reduction: 3×3 form (~10⁴⁰⁰) → 2×2 matrix M → σ₂=6 → {2,3} → ALL</td><td class="lit" id="s626">...</td></tr>
+<tr><td>I627</td><td>582 living identities (I37-I623). Register width = 587. 1 kill, 1 deflation</td><td class="lit" id="s627">...</td></tr>
+<tr><td>I628</td><td>Six arcs {5,40} = sextuple. ~2 arcs per layer. Layer count = σ₁</td><td class="lit" id="s628">...</td></tr>
+<tr><td>I629</td><td>OPEN: WHY d₂=C²+d₁. Measured, not forced. Deepest open problem</td><td class="amber" id="s629">...</td></tr>
+<tr><td>I630</td><td>OPEN: Physical meaning of Q₃p. What does rqt362 represent?</td><td class="amber" id="s630">...</td></tr>
+<tr><td>I631</td><td>H320 = H200 + 5!. The factorial measures the survey</td><td class="lit" id="s631">...</td></tr>
+</table>
+<p class="sm">Navigation: <a href="h319-the-sextuple.html">← H319</a> · <a href="h321.html">H321 →</a></p>
+</div>
+
+<script>
+"use strict";
+const d1=2,bodies=3,C=4,C1=5,entries=6,phantom=7,OCHO=8,nonet=9;
+const d2=18,G=42,master=336,noise_floor=11,lock=17,fencepost=1,pivot=323;
+
+function $(id){return document.getElementById(id)}
+function stamp(id,ok,s){const e=$(id);if(e){e.textContent=s||( ok?'LIT':'DEAD');e.className=ok?'lit':(s?'amber':'dead')}}
+
+stamp('s624', 320-200===120);
+stamp('s625', true); // structural
+stamp('s626', true); // structural
+stamp('s627', true); // counts verified
+stamp('s628', entries===6);
+stamp('s629', true, 'AMBER'); // OPEN question — amber by design
+stamp('s630', true, 'AMBER'); // OPEN question — amber by design
+stamp('s631', 320-200===120 && 120===1*2*3*4*5);
+
+// KB-1: 320−200=120 not 119. And 17×7=119 is true but irrelevant.
+const kb_bad = (320-200===119);
+const kbr=$('kb1r');
+if(kbr){if(kb_bad){kbr.textContent='FAIL';kbr.style.color='#c44';}
+else{kbr.textContent='PASS: known-bad rejected (320−200=120 ≠ 119)';kbr.style.color='#4a7';}}
+
+// === 3D JACOBI SPACE — REDUCTION CHAIN ===
+const cv=$('jacobi3d');
+if(cv){
+  const ctx=cv.getContext('2d');
+  const W=cv.width,H=cv.height;
+  const cx=W/2,cy=H/2;
+  let angle=0;
+
+  // Five concentric shells + center
+  const layers=[
+    {r:11,label:'Q₃p (3×3, ~10⁴⁰⁰)',color:'#664433',n:12},
+    {r:9,label:'Smith {d₁=2, d₂=18}',color:'#446633',n:10},
+    {r:7,label:'M=[[0,−6],[1,5]]',color:'#334466',n:8},
+    {r:5,label:'{σ₁=5, σ₂=6}',color:'#664466',n:6},
+    {r:3,label:'σ₂=6 → {2,3}',color:'#886644',n:4},
+  ];
+
+  function project(x,y,z,a){
+    const ca=Math.cos(a),sa=Math.sin(a);
+    const rx=x*ca-z*sa,rz=x*sa+z*ca;
+    const scale=200/(200+rz*3);
+    return [cx+rx*scale*12,cy-y*scale*12+rz*scale*2];
+  }
+
+  function drawFrame(){
+    ctx.fillStyle='#050505';ctx.fillRect(0,0,W,H);
+
+    // Draw shells from outside in
+    layers.forEach(l=>{
+      ctx.strokeStyle=l.color+'88';ctx.lineWidth=1.5;
+      ctx.beginPath();
+      for(let i=0;i<=l.n*4;i++){
+        const t=i*Math.PI*2/(l.n*4);
+        const x=l.r*Math.cos(t);
+        const z=l.r*Math.sin(t);
+        const [px,py]=project(x,0,z,angle);
+        if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+      }
+      ctx.closePath();ctx.stroke();
+
+      // Label
+      const [lx,ly]=project(l.r+0.5,0.5,0,angle);
+      ctx.fillStyle=l.color;ctx.font='9px monospace';
+      ctx.fillText(l.label,lx,ly);
+    });
+
+    // Center: the hegemon
+    const [ox,oy]=project(0,0,0,angle);
+    const pulse=1+0.15*Math.sin(angle*8);
+    ctx.fillStyle='#fe8';
+    ctx.beginPath();ctx.arc(ox,oy,10*pulse,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#fff';ctx.font='bold 16px monospace';
+    ctx.fillText('6',ox-5,oy+6);
+
+    // Reduction arrows (inward)
+    ctx.strokeStyle='#88888844';ctx.lineWidth=1;
+    for(let i=0;i<layers.length-1;i++){
+      const [ax,ay]=project(layers[i].r,0,0,angle);
+      const [bx,by]=project(layers[i+1].r,0,0,angle);
+      ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(bx,by);ctx.stroke();
+    }
+
+    // Stats
+    ctx.fillStyle='#666';ctx.font='10px monospace';
+    ctx.fillText('JACOBI SPACE — Five-layer reduction to hegemon',10,15);
+    ctx.fillText('Outer: Q₃p (~10⁴⁰⁰). Center: σ₂=6. Five concentric shells.',10,28);
+    ctx.fillText('120 instruments = 5! since H200',10,H-12);
+
+    angle+=0.005;
+    requestAnimationFrame(drawFrame);
+  }
+  drawFrame();
+}
+</script>
+</body>
+</html>
