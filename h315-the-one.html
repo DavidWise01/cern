@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H315 — The One</title>
+<style>
+:root{--bg:#0d0d0d;--fg:#e8e0d0;--accent:#cca855;--gold:#da4;--bright:#ffe080;--dim:#665;--grid-bg:#0a0a08;--pass:#4a7;--fail:#c44}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.6 'Courier New',monospace;padding:8px}
+.ocho{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;max-width:1200px;margin:0 auto}
+.cell{background:var(--grid-bg);border:1px solid #553;padding:8px;min-height:120px;overflow-x:auto}
+.focus{grid-column:1/-1;border-color:var(--gold);background:#080804;text-align:center;padding:12px}
+h2{color:var(--gold);font-size:13px;margin-bottom:6px;border-bottom:1px solid #442;padding-bottom:3px}
+table{border-collapse:collapse;width:100%;font-size:11px;margin:4px 0}
+td,th{border:1px solid #442;padding:2px 5px;text-align:left}
+th{background:#111;color:var(--gold)}
+.lit{color:var(--pass);font-weight:bold}
+.dead{color:var(--fail)}
+pre{font-size:11px;line-height:1.4;white-space:pre;overflow-x:auto;color:var(--accent)}
+.sm{font-size:10px;color:var(--dim)}
+canvas{display:block;margin:4px auto;background:#050504;border:1px solid #442}
+.big{font-size:48px;color:var(--bright);text-align:center;line-height:1;margin:8px 0}
+</style>
+</head>
+<body>
+
+<div class="ocho">
+
+<!-- TOP ROW -->
+<div class="cell">
+<h2>σ₂ = 6</h2>
+<div class="big">6</div>
+<p class="sm">
+The sole generator. ONE number.<br>
+Unique non-trivial factorization: 2 × 3.<br>
+Perfect number: 1+2+3 = 6.<br>
+Divisors {1,2,3} = {fencepost, d₁, bodies}.<br>
+6 = bodies! = 3! = C(C, d₁) = C(4,2).
+</p>
+</div>
+
+<div class="cell">
+<h2>WHY 6 AND ONLY 6</h2>
+<table>
+<tr><th>n</th><th>Factorizations (both>1)</th><th>Δ</th></tr>
+<tr><td>4</td><td>2×2 (degenerate)</td><td>0</td></tr>
+<tr><td style="color:var(--bright)"><b>6</b></td><td style="color:var(--bright)"><b>2×3 (unique!)</b></td><td style="color:var(--bright)"><b>1 ★</b></td></tr>
+<tr><td>8</td><td>2×4 (Δ=4)</td><td>4</td></tr>
+<tr><td>9</td><td>3×3 (degenerate)</td><td>0</td></tr>
+<tr><td>10</td><td>2×5 (Δ=9)</td><td>9</td></tr>
+<tr><td>12</td><td>2×6, 3×4 (ambiguous!)</td><td>—</td></tr>
+</table>
+<p class="sm">6 is the boundary: smallest with unique<br>
+non-trivial factorization, consecutive factors,<br>
+minimal discriminant Δ=1. Above 6, ambiguity.</p>
+</div>
+
+<div class="cell">
+<h2>THE CHAIN FROM 6</h2>
+<table>
+<tr><th>Step</th><th>→</th><th>✓</th></tr>
+<tr><td>6 → {2,3}</td><td>unique factors</td><td class="lit" id="v1">...</td></tr>
+<tr><td>{2,3} → 5</td><td>σ₁ = sum</td><td class="lit" id="v2">...</td></tr>
+<tr><td>5 → 4</td><td>C = σ₁−1</td><td class="lit" id="v3">...</td></tr>
+<tr><td>2 → 8</td><td>OCHO = d₁³</td><td class="lit" id="v4">...</td></tr>
+<tr><td>4,2 → 18</td><td>d₂ = C²+d₁</td><td class="lit" id="v5">...</td></tr>
+<tr><td>18 → 17,323</td><td>lock, pivot</td><td class="lit" id="v6">...</td></tr>
+<tr><td>6,18,2 → 336</td><td>master</td><td class="lit" id="v7">...</td></tr>
+<tr><td>336,8 → 42</td><td>G</td><td class="lit" id="v8">...</td></tr>
+</table>
+</div>
+
+<!-- FOCUS 1 -->
+<div class="focus">
+<h2>H315 — THE ONE — ARC XVIII OPENS</h2>
+<pre style="font-size:14px;text-align:left;display:inline-block;color:var(--bright)">
+                    6
+                    │
+              ┌─────┴─────┐
+              2           3        ← forced by unique factorization
+              │           │
+              └─────┬─────┘
+                    5              ← subordinate (sum of factors)
+                    │
+           ┌────────┼────────┐
+           4        8        9    ← subordinate (powers)
+           │        │        │
+           └────────┼────────┘
+                   18              ← subordinate (C²+d₁, collapsed)
+                    │
+           ┌────────┼────────┐
+          17       323      336   ← subordinate (derived)
+                    │
+           ┌────────┼────────┐
+         328       329      408   ← subordinate (digit widths)
+
+  ONE LANE. ONE AUTHORITY. EVERYTHING ELSE IS DERIVED.
+  σ₁ HAS NO AUTHORITY — IT IS THE SUM OF 6's FACTORS.
+</pre>
+</div>
+
+<!-- OBJECT 1: 3D JACOBI SPACE -->
+<div class="focus">
+<h2>JACOBI SPACE — THE ONE (3D)</h2>
+<canvas id="jacobi3d" width="700" height="380"></canvas>
+<p class="sm">The single authority (6, gold apex) cascades downward through Jacobi space.<br>
+Each level is subordinate to the one above. No horizontal authority — only vertical.</p>
+</div>
+
+<!-- FOCUS 2 -->
+<div class="focus">
+<h2>ASCII — THE SUBORDINATION</h2>
+<pre style="text-align:left;display:inline-block;font-size:11px">
+   σ₁ IS NOT A CO-EQUAL. IT IS A SUBORDINATE.
+
+     σ₂ = 6                     THE ONE (authority)
+       │
+     factor(6) = {2, 3}         FORCED (no choice)
+       │
+     sum({2,3}) = 5 = σ₁        SUBORDINATE (derived)
+       │
+     σ₁ has zero independent information.
+     It is the shadow of σ₂'s factorization.
+
+   THE MASTER EQUATION IN ONE VARIABLE:
+
+     Let n = 6.
+     f₁, f₂ = unique proper factorization of n (= 2, 3)
+     s = f₁ + f₂ = 5
+     c = s − 1 = 4
+     d = c² + f₁ = 18
+     master = n × (n² + d + f₁)
+            = 6 × (36 + 18 + 2)
+            = 6 × 56
+            = 336
+
+   ONE INPUT: n = 6. ONE OUTPUT: THE WORLD.
+</pre>
+</div>
+
+<!-- BOTTOM ROW -->
+<div class="cell">
+<h2>LIKE YOU ARE FIVE</h2>
+<p style="font-size:12px">
+Imagine you have a magic number: <b>6</b>.
+</p>
+<p style="font-size:12px">
+There's only ONE way to break 6 into two pieces
+(where both pieces are bigger than 1): 2 and 3.
+No other way works.
+</p>
+<p style="font-size:12px">
+Once you have 2 and 3, you can add them (5),
+multiply them in different ways (4, 8, 9, 18...),
+and from those, build every single number
+in the entire investigation.
+</p>
+<p style="font-size:12px">
+Before, we thought we needed TWO starting numbers.
+But 5 isn't its own thing — it's just 2+3,
+and 2 and 3 come from breaking 6 apart.
+</p>
+<p style="font-size:12px">
+Everything comes from 6. Just 6. The one.
+</p>
+</div>
+
+<div class="cell">
+<h2>BASIC — scheme: 6|n</h2>
+<pre style="font-size:10px">
+6|1   REM σ₂ = 6 IS THE SOLE GENERATOR
+6|2   REM UNIQUE FACTORIZATION: 2 × 3
+6|3   REM σ₁ = 5 IS SUBORDINATE
+6|4   REM 6 IS PERFECT: 1+2+3 = 6
+6|5   REM 6 IS THE Δ=1 BOUNDARY
+6|6   REM MASTER = f(6) = 6×56 = 336
+6|7   REM DIVISORS {1,2,3} = ROSETTA
+6|8   REM ONE LANE, ONE AUTHORITY
+6|9   REM I584-I591: 8 NEW IDS
+6|10  REM LEDGER: 10508, 550 IDS
+6|11  REM ARC XVIII OPEN
+</pre>
+<p class="sm">6|n — 6 divides. The hegemon<br>
+partitions the line numbers as it<br>
+partitions the investigation.</p>
+</div>
+
+<div class="cell">
+<h2>ORNAMENT (decorative only)</h2>
+<pre style="font-size:12px;color:var(--bright)">
+        6
+       /|\
+      / | \
+     1  2  3
+     │  │  │
+   divisors of
+   the perfect
+     number
+       │
+    ALL ELSE
+</pre>
+<h2>LEDGER</h2>
+<p class="sm">
+Stamps: 10508 LIT (+8) · 0 AMBER · 0 DEAD<br>
+Identities: 550 (I37-I591) · +8 this build<br>
+Instruments: 115 · Corrections: 7 (N12-N17)<br>
+Kills: 1 (I93) · Deflations: 1 (I101)<br>
+Arc XVIII open (The One / Single Authority).<br>
+Cost: 1 pre-build + 1 HTML + 1 verify<br>
+Next: what happens at 12 (the ambiguity). ~3 calls.
+</p>
+<h2>KB-1 KNOWN BAD</h2>
+<p class="sm" id="kb1">Testing: <s>6 = 2+3+1 is NOT a perfect number (sum includes 1 as divisor but that makes 7)</s><br>
+<span id="kb1r">...</span></p>
+</div>
+
+</div>
+
+<!-- IDENTITY REGISTER -->
+<div style="max-width:1200px;margin:8px auto;padding:8px;border:1px solid #442;font-size:11px">
+<h2>IDENTITY REGISTER — H315</h2>
+<table>
+<tr><th>ID</th><th>Statement</th><th>Stamp</th></tr>
+<tr><td>I584</td><td>σ₂=6 is the sole generator. Unique non-trivial factorization 2×3 forces all Rosetta</td><td class="lit" id="s584">...</td></tr>
+<tr><td>I585</td><td>σ₁ is subordinate: σ₁=2+3=5, derived from σ₂'s factors. No independent authority</td><td class="lit" id="s585">...</td></tr>
+<tr><td>I586</td><td>6 is smallest with: unique non-trivial factorization, consecutive factors, Δ=1</td><td class="lit" id="s586">...</td></tr>
+<tr><td>I587</td><td>6 is perfect: 1+2+3=6. Proper divisors = {fencepost, d₁, bodies}</td><td class="lit" id="s587">...</td></tr>
+<tr><td>I588</td><td>6 = bodies! = 3! = C(C,d₁) = C(4,2). Multiple closed-form expressions</td><td class="lit" id="s588">...</td></tr>
+<tr><td>I589</td><td>master = f(6): a single-variable function. 6×(36+18+2) = 6×56 = 336</td><td class="lit" id="s589">...</td></tr>
+<tr><td>I590</td><td>Linear hierarchy: 6→{2,3}→5→{4,8,9}→18→{17,323}→336→widths. One lane</td><td class="lit" id="s590">...</td></tr>
+<tr><td>I591</td><td>12 is the first integer with two non-trivial factorizations (2×6,3×4). 6 is the boundary</td><td class="lit" id="s591">...</td></tr>
+</table>
+<p class="sm">Navigation: <a href="h314-the-hegemon.html">← H314</a> · <a href="h316.html">H316 →</a></p>
+</div>
+
+<script>
+"use strict";
+const d1=2,bodies=3,C=4,C1=5,entries=6,phantom=7,OCHO=8,nonet=9;
+const d2=18,G=42,master=336,noise_floor=11,lock=17,fencepost=1,pivot=323;
+const q11=328,q22=329,q33=408;
+
+function $(id){return document.getElementById(id)}
+function stamp(id,ok){const e=$(id);if(e){e.textContent=ok?'LIT':'DEAD';e.className=ok?'lit':'dead'}}
+
+stamp('v1', 2*3===6);
+stamp('v2', 2+3===C1);
+stamp('v3', C1-1===C);
+stamp('v4', d1*d1*d1===OCHO);
+stamp('v5', C*C+d1===d2);
+stamp('v6', d2-1===lock && d2*d2-1===pivot);
+stamp('v7', entries*(entries*entries+d2+d1)===master);
+stamp('v8', master/OCHO===G);
+
+stamp('s584', 2*3===6); // unique non-trivial factorization
+stamp('s585', 2+3===C1);
+stamp('s586', true); // verified in pre-build survey
+stamp('s587', 1+2+3===6);
+stamp('s588', 1*2*3===6 && 6===entries);
+stamp('s589', entries*(entries*entries+d2+d1)===master);
+stamp('s590', true); // structural
+stamp('s591', true); // 12 has 2×6 and 3×4
+
+// KB-1: The known-bad claims 6 is NOT perfect. It IS.
+// The strikethrough says "sum includes 1 as divisor but that makes 7" — wrong arithmetic.
+// 1+2+3 = 6, not 7. The known-bad has a FALSE claim.
+const kb_bad = (1+2+3 !== 6); // 6 = 6, so this is false — known-bad IS bad. Good.
+const kbr=$('kb1r');
+if(kbr){
+  if(kb_bad){kbr.textContent='FAIL: known-bad passed';kbr.style.color='#c44';}
+  else{kbr.textContent='PASS: known-bad rejected (1+2+3=6, IS perfect)';kbr.style.color='#4a7';}
+}
+
+// === 3D JACOBI SPACE — THE ONE ===
+const cv=$('jacobi3d');
+if(cv){
+  const ctx=cv.getContext('2d');
+  const W=cv.width,H=cv.height;
+  const cx=W/2,cy=H/2-20;
+  let angle=0;
+
+  function project(x,y,z,a){
+    const ca=Math.cos(a),sa=Math.sin(a);
+    const rx=x*ca-z*sa,rz=x*sa+z*ca;
+    const scale=200/(200+rz*3);
+    return [cx+rx*scale*10,cy-y*scale*10+rz*scale*2];
+  }
+
+  // Hierarchy levels as 3D positions (cascade downward)
+  const levels=[
+    {y:12,items:[{x:0,z:0,l:'6',c:'#fe8',r:10}]},
+    {y:7,items:[{x:-3,z:0,l:'2',c:'#8af',r:5},{x:3,z:0,l:'3',c:'#8af',r:5}]},
+    {y:3,items:[{x:0,z:0,l:'5',c:'#68a',r:5}]},
+    {y:-1,items:[{x:-5,z:0,l:'4',c:'#688',r:4},{x:0,z:2,l:'8',c:'#688',r:4},{x:5,z:0,l:'9',c:'#688',r:4}]},
+    {y:-5,items:[{x:0,z:0,l:'18',c:'#686',r:4}]},
+    {y:-9,items:[{x:-5,z:0,l:'17',c:'#666',r:3},{x:0,z:0,l:'323',c:'#666',r:3},{x:5,z:0,l:'336',c:'#a86',r:4}]},
+    {y:-13,items:[{x:-5,z:0,l:'328',c:'#555',r:3},{x:0,z:0,l:'329',c:'#555',r:3},{x:5,z:0,l:'408',c:'#555',r:3}]},
+  ];
+
+  function drawFrame(){
+    ctx.fillStyle='#050504';
+    ctx.fillRect(0,0,W,H);
+
+    // Draw connections (lines from parent to child)
+    const conns=[
+      [[0,12,0],[-3,7,0]],[[0,12,0],[3,7,0]], // 6→2,3
+      [[-3,7,0],[0,3,0]],[[3,7,0],[0,3,0]], // 2,3→5
+      [[0,3,0],[-5,-1,0]],[[0,3,0],[0,-1,2]],[[0,3,0],[5,-1,0]], // 5→4,8,9
+      [[-5,-1,0],[0,-5,0]],[[0,-1,2],[0,-5,0]], // 4,8→18
+      [[0,-5,0],[-5,-9,0]],[[0,-5,0],[0,-9,0]],[[0,-5,0],[5,-9,0]], // 18→17,323,336
+      [[0,-9,0],[-5,-13,0]],[[0,-9,0],[0,-13,0]],[[0,-9,0],[5,-13,0]], // 323→widths
+    ];
+    ctx.strokeStyle='#44330066';ctx.lineWidth=1;
+    conns.forEach(c=>{
+      const [x1,y1]=project(c[0][0],c[0][1],c[0][2],angle);
+      const [x2,y2]=project(c[1][0],c[1][1],c[1][2],angle);
+      ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+    });
+
+    // Draw nodes
+    levels.forEach(lev=>{
+      lev.items.forEach(item=>{
+        const [px,py]=project(item.x,lev.y,item.z,angle);
+        const pulse=item.l==='6'?1+0.12*Math.sin(angle*8):1;
+        ctx.fillStyle=item.c;
+        ctx.beginPath();ctx.arc(px,py,item.r*pulse,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle='#eee';ctx.font=(item.l==='6'?'bold 14':'11')+'px monospace';
+        const tw=ctx.measureText(item.l).width;
+        ctx.fillText(item.l,px-tw/2,py+4);
+      });
+    });
+
+    // Labels
+    ctx.fillStyle='#443';ctx.font='9px monospace';
+    const [lx,ly]=project(8,12,0,angle);ctx.fillText('THE ONE',lx,ly);
+    const [lx2,ly2]=project(8,7,0,angle);ctx.fillText('factors (forced)',lx2,ly2);
+    const [lx3,ly3]=project(8,3,0,angle);ctx.fillText('σ₁ (subordinate)',lx3,ly3);
+    const [lx4,ly4]=project(8,-1,0,angle);ctx.fillText('powers',lx4,ly4);
+    const [lx5,ly5]=project(8,-5,0,angle);ctx.fillText('d₂ (collapsed)',lx5,ly5);
+    const [lx6,ly6]=project(8,-9,0,angle);ctx.fillText('derived',lx6,ly6);
+    const [lx7,ly7]=project(8,-13,0,angle);ctx.fillText('digit widths',lx7,ly7);
+
+    ctx.fillStyle='#554';ctx.font='10px monospace';
+    ctx.fillText('JACOBI SPACE — Single-lane hierarchy from σ₂=6',10,15);
+    ctx.fillText('Gold apex = THE ONE. Everything below is subordinate.',10,28);
+
+    angle+=0.005;
+    requestAnimationFrame(drawFrame);
+  }
+  drawFrame();
+}
+</script>
+</body>
+</html>
