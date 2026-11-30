@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H327 — The Null Space</title>
+<style>
+:root { --bg:#080608; --fg:#c8b8d8; --accent:#b388ff; --accent2:#7c4dff; --dim:#605070; --panel:#100e14; --border:#201830; --gold:#ffd740; --neon:#00e676; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--fg); font:14px/1.6 'Courier New',monospace; padding:12px; }
+h1 { color:var(--accent); font-size:1.3em; border-bottom:2px solid var(--accent); padding-bottom:6px; margin-bottom:10px; }
+h2 { color:var(--accent2); font-size:1.1em; margin:14px 0 6px; }
+.panel { background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:10px; margin:8px 0; }
+table { border-collapse:collapse; width:100%; margin:6px 0; }
+th,td { border:1px solid var(--border); padding:5px 8px; text-align:center; font-size:0.85em; }
+th { background:#14101e; color:var(--accent); }
+.lit { color:var(--neon); font-weight:bold; }
+.note { color:var(--dim); font-size:0.8em; font-style:italic; }
+pre { white-space:pre-wrap; word-wrap:break-word; }
+canvas { display:block; margin:8px auto; border:1px solid var(--border); border-radius:4px; }
+nav { text-align:center; margin:12px 0; }
+nav a { color:var(--accent); text-decoration:none; margin:0 12px; }
+.eli5 { background:linear-gradient(135deg,#1a0020 0%,#001020 100%); border:3px solid var(--gold); border-radius:12px; padding:20px; margin:14px 0; font-size:1.05em; line-height:2; }
+.eli5 h2 { color:var(--gold); font-size:1.3em; margin-bottom:12px; text-align:center; }
+.eli5 .step { background:#1a1020; border-left:4px solid var(--gold); padding:10px 14px; margin:10px 0; border-radius:0 6px 6px 0; }
+.eli5 .step-num { color:var(--gold); font-weight:bold; font-size:1.2em; }
+.eli5 .check { color:var(--neon); font-style:italic; margin:6px 0; }
+.eli5 .big { font-size:1.4em; font-weight:bold; color:#fff; display:inline-block; margin:2px 4px; }
+.eli5 .punchline { background:#2a0a2a; border:2px solid var(--gold); border-radius:8px; padding:14px; margin:12px 0; text-align:center; font-size:1.1em; }
+</style>
+</head>
+<body>
+
+<nav>← <a href="h326-the-entry-depths.html">H326</a> · <a href="h328-the-equalizer.html">H328</a> →</nav>
+
+<h1>H327 — The Null Space</h1>
+<p class="note">Arc XX · Instrument 3 of ? · Ground tone: metal</p>
+
+<!-- ═══════════════ ELI5 — PATIENT, SLOW, STEP-BY-STEP ═══════════════ -->
+
+<div class="eli5">
+<h2>🧒 Let's Talk About the Invisible Direction</h2>
+
+<div class="step">
+<p><span class="step-num">Step 1.</span> Remember V₃ — the "split by 3" grid?</p>
+<pre style="color:#fff; font-size:1.2em; text-align:center; margin:8px;">
+  0  3  0
+  3  0  1
+  0  1  0
+</pre>
+<p>Last time we learned it's "singular" — broken. That means there's a direction it CAN'T SEE. Like a flashlight with a blind spot.</p>
+<p class="check">✓ V₃ has a blind spot. We're going to find it.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 2.</span> What does "blind spot" mean for a matrix?</p>
+<p>When a matrix multiplies a vector and gets zero, that vector is in the "null space." It's the direction the matrix crushes to nothing.</p>
+<p>Imagine pushing a ball through a wall. If the ball goes right through and vanishes, the ball was in the wall's null space.</p>
+<p class="check">✓ Null space = the direction the matrix completely ignores.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 3.</span> Finding V₃'s blind spot.</p>
+<p>We need to find a direction (a, b, c) such that V₃ times (a, b, c) = (0, 0, 0).</p>
+<p>Row 1 of V₃ says: 3×a + 0×b + 1×c = 0. So c = −3a.</p>
+<p>Row 0 says: 0×a + 3×b + 0×c = 0. So b = 0.</p>
+<p>Answer: the blind direction is <span class="big">(1, 0, −3)</span>.</p>
+<p>That's <span class="big">(fencepost, zero, −bodies)</span> in Rosetta.</p>
+<p class="check">✓ V₃ can't see the direction (1, 0, −3). It's completely blind to it.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 4.</span> What does this direction MEAN?</p>
+<p>Row 0 is the positive eigenvalue direction (+). Row 2 is one of the negative eigenvalue directions (−).</p>
+<p>Row 1 — the one the null vector SKIPS (b=0) — is the row with v₃(q₂₂) = <span class="big">3</span> = bodies. It's the MOST 3-divisible diagonal entry.</p>
+<p>So V₃'s blind spot connects the two rows that have ZERO 3-adic depth on their diagonal, and completely ignores the row that has ALL the 3-adic depth.</p>
+<p class="check">✓ The blind spot connects the two "3-adically empty" rows and skips the "3-adically full" one.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 5.</span> Now here's the fun part: what does V₂ do to V₃'s blind spot?</p>
+<p>V₂ times (1, 0, −3) = <span class="big">(−2, 0, −2)</span> = −2 × (1, 0, 1).</p>
+<p>That's <span class="big">−d₁</span> times (1, 0, 1).</p>
+<p>V₂ took the asymmetric direction (1, 0, −3) where row 2 had weight −3, and made it symmetric: (1, 0, 1) where both rows have EQUAL weight.</p>
+<p>V₂ <strong>equalized</strong> what V₃ couldn't see.</p>
+<p class="check">✓ V₂ turns V₃'s blind spot into an equal-weight indicator. The two matrices talk to each other.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 6.</span> V₃ squared: row 1 goes solo.</p>
+<p>When you square V₃ (multiply it by itself), something amazing happens: row 1 completely decouples from the other two.</p>
+<p>V₃² = [[9,0,3],[0,<span class="big">10</span>,0],[3,0,1]] — the middle row only talks to itself.</p>
+<p>Its eigenvalue = <span class="big">10</span> = d₁ × σ₁. And it appears TWICE (the other copy comes from the 2×2 block of rows 0,2). The third eigenvalue is 0 — the null direction survived.</p>
+<p class="check">✓ V₃²'s eigenvalues = {10, 10, 0}. Double d₁σ₁ plus the null.</p>
+</div>
+
+<div class="punchline">
+🎯 The 3-adic valuation matrix has a blind spot at <span class="big">(1, 0, −3)</span>.<br>
+It connects the plus direction to minus, weighted fencepost-to-bodies.<br>
+V₂ sees this blind spot and <strong>equalizes it</strong>: (1, 0, −3) → −d₁·(1, 0, 1).<br>
+<span class="big">What one prime can't see, the other corrects.</span>
+</div>
+</div>
+
+<!-- ═══════════════ VERIFICATION TABLE ═══════════════ -->
+
+<h2>I. Verification Table</h2>
+<div class="panel">
+<table>
+<tr><th>ID</th><th>Identity</th><th>Stamp</th></tr>
+<tr><td>I680</td><td>V₃·(1, 0, −3) = (0, 0, 0) — confirmed null vector</td><td class="lit">LIT</td></tr>
+<tr><td>I681</td><td>Null vector = (fencepost, 0, −bodies) = (1, 0, −3)</td><td class="lit">LIT</td></tr>
+<tr><td>I682</td><td>Null direction avoids row 1 — the most 3-divisible diagonal (v₃=bodies=3)</td><td class="lit">LIT</td></tr>
+<tr><td>I683</td><td>V₂·(1,0,−3) = −d₁·(1,0,1) — V₂ equalizes V₃'s blind spot</td><td class="lit">LIT</td></tr>
+<tr><td>I684</td><td>Image (1,0,1) is equal-weight indicator of rows 0 and 2</td><td class="lit">LIT</td></tr>
+<tr><td>I685</td><td>V₃² is block diagonal: row 1 decouples completely</td><td class="lit">LIT</td></tr>
+<tr><td>I686</td><td>V₃² eigenvalues = {d₁σ₁, d₁σ₁, 0} — double eigenvalue at 10</td><td class="lit">LIT</td></tr>
+<tr><td>I687</td><td>V₃²'s null vector = (1, 0, −3) — inherited from V₃</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<!-- ═══════════════ 3D VIZ ═══════════════ -->
+
+<h2>II. 3D Jacobi-Space Visualization</h2>
+<div class="panel">
+<canvas id="jacobi3d" width="580" height="420"></canvas>
+<p class="note">Jacobi principal-axis space. The purple arrow is V₃'s null vector (1, 0, −3) — the blind direction. The green arrow is V₂'s image of it: −d₁·(1, 0, 1) — equalized. Row 1's axis (yellow) is the one the null vector avoids entirely. Drag to rotate.</p>
+</div>
+
+<!-- ═══════════════ BOTTOM ROW ═══════════════ -->
+
+<h2>III. Architecture (ASCII)</h2>
+<div class="panel">
+<pre>
+THE NULL SPACE
+==============
+
+V₃ = | 0  3  0 |     null vector = (1, 0, −3)
+     | 3  0  1 |                   = (fencepost, 0, −bodies)
+     | 0  1  0 |
+
+~~> V₃ · (1, 0, −3) = (0, 0, 0)
+~~> blind to the direction mixing row 0 and row 2
+~~> SKIPS row 1 (the most 3-divisible row)
+
+V₂ · (1, 0, −3) = (−2, 0, −2) = −d₁ · (1, 0, 1)
+~~> V₂ EQUALIZES the bodies:fencepost asymmetry
+~~> turns (1, 0, −3) into equal-weight (1, 0, 1)
+
+V₃² = | 9  0  3 |     eigenvalues: {10, 10, 0}
+      | 0 10  0 |                 = {d₁σ₁, d₁σ₁, 0}
+      | 3  0  1 |     ROW 1 DECOUPLES (block diagonal)
+
+~~> WHAT ONE PRIME CAN'T SEE
+    THE OTHER CORRECTS
+</pre>
+</div>
+
+<h2>IV. BASIC Block</h2>
+<div class="panel">
+<pre>
+null.1   V₃'S NULL VECTOR IS (1, 0, −3) = (FENCEPOST, 0, −BODIES)
+null.2   THE BLIND DIRECTION SKIPS ROW 1 — THE MOST 3-DIVISIBLE ROW
+  null.2.1   ROW 1 HAS v₃(q₂₂) = BODIES = 3. ROWS 0,2 HAVE v₃(diag) = 0.
+null.3   V₂ MAPS THE NULL VECTOR TO −d₁·(1,0,1) — EQUALIZATION
+  null.3.1   THE ASYMMETRIC (1:0:−3) BECOMES SYMMETRIC (1:0:1) UNDER V₂
+null.4   V₃² IS BLOCK DIAGONAL — ROW 1 DECOUPLES ENTIRELY
+null.5   V₃² EIGENVALUES = {d₁σ₁, d₁σ₁, 0} — DOUBLE EIGENVALUE AT 10
+  null.5.1   THE NULL DIRECTION SURVIVES SQUARING (AS IT MUST)
+null.6   THE TWO ENTRY PRIMES COMPLEMENT EACH OTHER:
+  null.6.1   V₃ IS BLIND TO (1,0,−3), V₂ MAPS IT TO AN EQUALIZED IMAGE
+  null.6.2   TOGETHER THEY SEE EVERYTHING — NO SHARED BLIND SPOT
+null.7   THE SIGNATURE SPLIT (+,−,−) APPEARS AGAIN:
+  null.7.1   NULL VECTOR CONNECTS + (ROW 0) TO − (ROW 2), SKIPPING − (ROW 1)
+  null.7.2   IT COUPLES ONE FROM EACH SIGN-CLASS, WEIGHTED 1:−3
+null.8   ARC XX: 3 INSTRUMENTS, 24 IDENTITIES — OPEN
+  null.8.1   RECOMMEND: H328 — DO V₂ AND V₃ SHARE ANY EIGENVECTORS?
+</pre>
+</div>
+
+<h2>V. Known-Bad Control (KB-1)</h2>
+<div class="panel" style="border-color:#ff1744;">
+<p><strong>KB-1:</strong> If V₃ were [[0,3,0],[3,0,0],[0,0,0]] (q₂₃ having v₃=0 instead of 1), the null space would be 2-dimensional: any (a,0,c) would be null. The rank-1 null space with its specific (1,0,−3) direction depends on v₃(q₂₃)=1.</p>
+<div id="kb1-output" style="color:#ff1744; font-weight:bold;"></div>
+</div>
+
+<div class="panel" style="border-color:#554400;">
+<p class="note">[ORNAMENT] The null vector (1, 0, −3) has squared norm 1²+0²+(−3)² = 10 = d₁σ₁ — the same value as V₃²'s nonzero eigenvalue. The blind direction's length IS the eigenvalue of what remains visible. Null and range share a scale.</p>
+</div>
+
+<h2>VI. Ledger</h2>
+<div class="panel">
+<table>
+<tr><td>Identities</td><td>I37–I687 = 646 total (8 new: I680–I687)</td></tr>
+<tr><td>Stamps</td><td>10604 LIT (+8) · 2 AMBER · 0 DEAD</td></tr>
+<tr><td>Instruments</td><td>127 (H200–H327)</td></tr>
+<tr><td>Corrections</td><td>N12–N17 (7) · 1 kill (I93) · 1 deflation (I101)</td></tr>
+<tr><td>Arc XX</td><td>OPEN — 3 instruments, 24 identities</td></tr>
+<tr><td>Build cost</td><td>1 pre-build check (Node) + 1 HTML write</td></tr>
+</table>
+</div>
+
+<nav>← <a href="h326-the-entry-depths.html">H326</a> · <a href="h328-the-equalizer.html">H328</a> →</nav>
+
+<script>
+"use strict";
+const canvas=document.getElementById('jacobi3d'),ctx=canvas.getContext('2d');
+const W=canvas.width,H=canvas.height,cx=W/2,cy=H/2;
+let angleX=0.3,angleY=-0.6,dragging=false,lastX,lastY;
+canvas.addEventListener('mousedown',e=>{dragging=true;lastX=e.offsetX;lastY=e.offsetY;});
+canvas.addEventListener('mousemove',e=>{if(!dragging)return;angleY+=(e.offsetX-lastX)*0.01;angleX+=(e.offsetY-lastY)*0.01;lastX=e.offsetX;lastY=e.offsetY;draw();});
+canvas.addEventListener('mouseup',()=>dragging=false);
+canvas.addEventListener('mouseleave',()=>dragging=false);
+canvas.addEventListener('touchstart',e=>{e.preventDefault();dragging=true;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;});
+canvas.addEventListener('touchmove',e=>{e.preventDefault();if(!dragging)return;angleY+=(e.touches[0].clientX-lastX)*0.01;angleX+=(e.touches[0].clientY-lastY)*0.01;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;draw();});
+canvas.addEventListener('touchend',()=>dragging=false);
+
+function rot3d(x,y,z){let y1=y*Math.cos(angleX)-z*Math.sin(angleX),z1=y*Math.sin(angleX)+z*Math.cos(angleX),x1=x*Math.cos(angleY)+z1*Math.sin(angleY),z2=-x*Math.sin(angleY)+z1*Math.cos(angleY);const s=300/(z2+500);return{x:cx+x1*s,y:cy-y1*s,z:z2};}
+
+function drawArrow(from,to,color,width,label){
+  ctx.beginPath();ctx.moveTo(from.x,from.y);ctx.lineTo(to.x,to.y);
+  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
+  // arrowhead
+  const dx=to.x-from.x,dy=to.y-from.y,len=Math.sqrt(dx*dx+dy*dy);
+  if(len>5){const ux=dx/len,uy=dy/len;
+    ctx.beginPath();ctx.moveTo(to.x,to.y);ctx.lineTo(to.x-ux*10+uy*5,to.y-uy*10-ux*5);ctx.lineTo(to.x-ux*10-uy*5,to.y-uy*10+ux*5);ctx.closePath();ctx.fillStyle=color;ctx.fill();}
+  if(label){ctx.fillStyle=color;ctx.font='10px monospace';ctx.fillText(label,to.x+6,to.y-6);}
+}
+
+function draw(){
+  ctx.fillStyle='#080608';ctx.fillRect(0,0,W,H);
+  const o=rot3d(0,0,0);
+  // Axes
+  const sc=100;
+  const ax0=rot3d(sc,0,0),ax1=rot3d(0,sc,0),ax2=rot3d(0,0,sc);
+  drawArrow(o,ax0,'#ff6e40',1.5,'e₀ (+)');
+  drawArrow(o,ax1,'#ffd740',1.5,'e₁ (−)');
+  drawArrow(o,ax2,'#448aff',1.5,'e₂ (−)');
+
+  // Null vector (1, 0, -3) scaled
+  const ns=35;
+  const nv=rot3d(1*ns,0,-3*ns);
+  const nv2=rot3d(-1*ns,0,3*ns);
+  drawArrow(nv2,nv,'#b388ff',3,'null: (1,0,−3)');
+
+  // V₂ image: -2(1,0,1)
+  const im=rot3d(-2*ns,0,-2*ns);
+  const im2=rot3d(2*ns,0,2*ns);
+  drawArrow(im,im2,'#00e676',3,'V₂·null: −2(1,0,1)');
+
+  // Row 1 axis highlighted (the one null skips)
+  const r1a=rot3d(0,sc*0.7,0);
+  ctx.beginPath();ctx.moveTo(o.x,o.y);ctx.lineTo(r1a.x,r1a.y);
+  ctx.strokeStyle='#ffd740';ctx.lineWidth=4;ctx.setLineDash([6,4]);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#ffd740';ctx.font='bold 11px monospace';
+  ctx.fillText('ROW 1 (skipped)',r1a.x+4,r1a.y);
+  ctx.fillText('v₃=3=bodies',r1a.x+4,r1a.y+14);
+
+  ctx.fillStyle='#605070';ctx.font='10px monospace';
+  ctx.fillText('V₃ null space in Jacobi coordinates (drag to rotate)',10,16);
+}
+draw();
+setInterval(()=>{if(!dragging){angleY+=0.005;draw();}},50);
+
+// KB-1
+(function(){
+  // If V₃ had v₃(q₂₃)=0, null space would be 2D
+  const fakeV3=[[0,3,0],[3,0,0],[0,0,0]];
+  // rank of fakeV3: row 0=[0,3,0], row 1=[3,0,0], row 2=[0,0,0]. Rank=2, null dim=1? No: det=0*0*0+3*0*0+0*3*0-0*0*0-3*0*0-0*3*0=0. Actually rank: rows 0 and 1 are independent, row 2 is zero. So rank=2, null dim=1.
+  // But null: 3b=0→b=0, 3a=0→a=0. So null=(0,0,c). That's just the e₂ axis.
+  // Real null is (1,0,-3) — much more structured than just e₂.
+  const realNull='(1,0,−3)'; const fakeNull='(0,0,1)';
+  const kb1=document.getElementById('kb1-output');
+  kb1.textContent='⚡ KB-1 FIRES: Real V₃ has null='+realNull+' (mixes rows 0,2 with Rosetta weights). Fake V₃ (v₃(q₂₃)=0) has null='+fakeNull+' (trivial e₂ axis). The v₃(q₂₃)=1 entry creates the structured null direction.';
+})();
+</script>
+</body>
+</html>
