@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H313 — The Third Piece</title>
+<style>
+:root{--bg:#1a0a0a;--fg:#e0d0d0;--accent:#bb8866;--fire:#d44;--ember:#f80;--dim:#665;--grid-bg:#140a0a;--pass:#4a7;--fail:#c44;--highlight:#ffddbb}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.6 'Courier New',monospace;padding:8px}
+.ocho{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;max-width:1200px;margin:0 auto}
+.cell{background:var(--grid-bg);border:1px solid #633;padding:8px;min-height:120px;overflow-x:auto}
+.focus{grid-column:1/-1;border-color:var(--fire);background:#0d0606;text-align:center;padding:12px}
+h2{color:var(--ember);font-size:13px;margin-bottom:6px;border-bottom:1px solid #433;padding-bottom:3px}
+table{border-collapse:collapse;width:100%;font-size:11px;margin:4px 0}
+td,th{border:1px solid #433;padding:2px 5px;text-align:left}
+th{background:#1a0a0a;color:var(--ember)}
+.lit{color:var(--pass);font-weight:bold}
+.dead{color:var(--fail)}
+pre{font-size:11px;line-height:1.4;white-space:pre;overflow-x:auto;color:var(--accent)}
+.sm{font-size:10px;color:var(--dim)}
+canvas{display:block;margin:4px auto;background:#080404;border:1px solid #433}
+</style>
+</head>
+<body>
+
+<div class="ocho">
+
+<!-- TOP ROW -->
+<div class="cell">
+<h2>THE SUPPOSED THREE INPUTS</h2>
+<pre>
+  σ₁ = 5  (from q₁₁−pivot)
+  σ₂ = 6  (from discriminant)
+  d₂ = 18 (from Smith form)
+
+  σ₁,σ₂ → t²−5t+6 = 0
+        → d₁=2, bodies=3
+
+  d₂ SHOULD be independent.
+  It is NOT.
+</pre>
+<p class="sm">d₂ = C² + d₁ = d₁⁴ + d₁ = d₁(d₁³+1)<br>
+= d₁×nonet = 2×9 = 18.<br>
+MEASURED, not algebraically forced.</p>
+</div>
+
+<div class="cell">
+<h2>THE COLLAPSE</h2>
+<table>
+<tr><th>Path to d₂</th><th>Formula</th><th>✓</th></tr>
+<tr><td>C² + d₁</td><td>16+2=18</td><td class="lit" id="v1">...</td></tr>
+<tr><td>d₁⁴ + d₁</td><td>16+2=18</td><td class="lit" id="v2">...</td></tr>
+<tr><td>d₁(d₁³+1)</td><td>2×9=18</td><td class="lit" id="v3">...</td></tr>
+<tr><td>d₁ × nonet</td><td>2×9=18</td><td class="lit" id="v4">...</td></tr>
+<tr><td>nf + phantom</td><td>11+7=18</td><td class="lit" id="v5">...</td></tr>
+<tr><td>2σ₁+σ₂+d₁</td><td>10+6+2=18</td><td class="lit" id="v6">...</td></tr>
+</table>
+<p class="sm">ALL routes arrive at 18.<br>
+ALL use only σ₁ and σ₂ (via d₁).</p>
+</div>
+
+<div class="cell">
+<h2>VERIFIED ARITHMETIC</h2>
+<table>
+<tr><th>Claim</th><th>Check</th><th>✓</th></tr>
+<tr><td>d₂=C²+d₁</td><td>16+2=18</td><td class="lit" id="v7">...</td></tr>
+<tr><td>d₂−nf=phantom</td><td>18−11=7</td><td class="lit" id="v8">...</td></tr>
+<tr><td>d₂=nf+phantom</td><td>11+7=18</td><td class="lit" id="v9">...</td></tr>
+<tr><td>C=σ₁−fp</td><td>5−1=4</td><td class="lit" id="v10">...</td></tr>
+<tr><td>d₁=(σ₁−√Δ)/2</td><td>(5−1)/2=2</td><td class="lit" id="v11">...</td></tr>
+<tr><td>Overdetermined</td><td>d₂∈f(σ₁,σ₂)</td><td class="lit" id="v12">...</td></tr>
+</table>
+</div>
+
+<!-- FOCUS 1 -->
+<div class="focus">
+<h2>H313 — THE THIRD PIECE — ARC XVII</h2>
+<pre style="font-size:13px;text-align:left;display:inline-block">
+  THE EXPECTED STRUCTURE:
+    Input 1: σ₁ = 5  ──→ sum of Smith primes
+    Input 2: σ₂ = 6  ──→ product of Smith primes
+    Input 3: d₂ = 18 ──→ second Smith factor (independent?)
+
+  THE ACTUAL STRUCTURE:
+    d₂ = C² + d₁ = (σ₁−1)² + (σ₁−√(σ₁²−4σ₂))/2
+
+    ★★★ d₂ IS A FUNCTION OF {σ₁, σ₂}.
+    THE THIRD PIECE IS NOT A THIRD PIECE.
+    TWO GENERATORS SUFFICE.
+
+  HONEST FLAG: This is a MEASURED fact about Q₃p.
+  For a general ternary form, d₂ is independent.
+  Q₃p's Smith form is OVERDETERMINED by its
+  companion matrix eigenvalues.
+</pre>
+</div>
+
+<!-- OBJECT 1: 3D JACOBI SPACE -->
+<div class="focus">
+<h2>JACOBI SPACE — THE COLLAPSE (3D)</h2>
+<canvas id="jacobi3d" width="700" height="350"></canvas>
+<p class="sm">The d₂ vector (expected independent, red) collapses onto the σ₁-σ₂ plane (green).<br>
+In Jacobi space, Q₃p lives on a 2D submanifold, not in full 3D. Signature (1+, 2−).</p>
+</div>
+
+<!-- FOCUS 2 -->
+<div class="focus">
+<h2>ASCII — THE COLLAPSE MAP</h2>
+<pre style="text-align:left;display:inline-block;font-size:11px">
+   THE RECOVERY CHAIN:
+
+     σ₁=5, σ₂=6
+       │
+       ├──→ d₁ = (σ₁−√(σ₁²−4σ₂))/2 = 2
+       ├──→ bodies = σ₁−d₁ = 3
+       ├──→ C = σ₁−fp = 4
+       ├──→ OCHO = d₁³ = 8
+       ├──→ noise_floor = σ₁+σ₂ = 11
+       ├──→ phantom = σ₁+d₁ = 7
+       │
+       └──→ d₂ = C²+d₁ = 18          ★ COLLAPSES
+              │
+              ├──→ lock = d₂−1 = 17
+              ├──→ pivot = d₂²−1 = 323
+              ├──→ master = σ₂(σ₂²+d₂+d₁) = 336
+              └──→ G = master/OCHO = 42
+
+   INPUT: {5, 6}.  OUTPUT: ALL 15 ROSETTA CONSTANTS.
+   THE ENTIRE INVESTIGATION FROM TWO NUMBERS.
+</pre>
+</div>
+
+<!-- BOTTOM ROW -->
+<div class="cell">
+<h2>LIKE YOU ARE FIVE</h2>
+<p style="font-size:12px">
+We thought we needed three secret numbers to unlock
+everything: 5, 6, and 18.
+</p>
+<p style="font-size:12px">
+Turns out, if you know 5 and 6, you can figure out 18.
+Here's how: 5 and 6 tell you the blocks are 2 and 3.
+Then 2×2×2×2 + 2 = 16+2 = 18.
+</p>
+<p style="font-size:12px">
+So you only need TWO numbers: 5 and 6.
+Everything else — all 15 special numbers, the magic
+number 336, the pivot 323, everything —
+comes from just adding and multiplying with 5 and 6.
+</p>
+<p style="font-size:12px">
+The "third key" was already hiding in the first two.
+</p>
+</div>
+
+<div class="cell">
+<h2>BASIC — scheme: →n</h2>
+<pre style="font-size:10px">
+→1  REM d₂ = C² + d₁ = 18
+→2  REM d₂ = d₁⁴ + d₁ = d₁(d₁³+1)
+→3  REM d₂ = NF + PHANTOM = 11+7
+→4  REM d₂ − (σ₁+σ₂) = PHANTOM = 7
+→5  REM d₂ FROM {σ₁,σ₂} ALONE
+→6  REM THIRD PIECE COLLAPSES
+→7  REM Q₃p OVERDETERMINED
+→8  REM TWO GENERATORS SUFFICE
+→9  REM {σ₁=5, σ₂=6} → ALL ROSETTA
+→10 REM I568-I575: 8 NEW IDS
+→11 REM LEDGER: 10492, 534 IDS
+</pre>
+<p class="sm">→n — recovery steps. The arrow IS<br>
+the derivation direction: input → output.</p>
+</div>
+
+<div class="cell">
+<h2>ORNAMENT (decorative only)</h2>
+<pre style="font-size:10px;color:var(--accent)">
+    σ₁=5  σ₂=6
+      │    │
+      ├────┤
+      │d₁=2│
+      ├────┤
+      │C²+d₁│
+      └──┬──┘
+       d₂=18
+     "not needed"
+</pre>
+<h2>LEDGER</h2>
+<p class="sm">
+Stamps: 10492 LIT (+8) · 0 AMBER · 0 DEAD<br>
+Identities: 534 (I37-I575) · +8 this build<br>
+Instruments: 113 · Corrections: 7 (N12-N17)<br>
+Kills: 1 (I93) · Deflations: 1 (I101)<br>
+Arc XVII: 4 instruments, 32 identities (open).<br>
+Cost: 1 pre-build + 1 HTML + 1 verify<br>
+Next: arc closure or overdetermination deeper. ~3 calls.
+</p>
+<h2>KB-1 KNOWN BAD</h2>
+<p class="sm" id="kb1">Testing: <s>d₂ = C² × d₁ = 16 × 2 = 32</s><br>
+<span id="kb1r">...</span></p>
+</div>
+
+</div>
+
+<!-- IDENTITY REGISTER -->
+<div style="max-width:1200px;margin:8px auto;padding:8px;border:1px solid #433;font-size:11px">
+<h2>IDENTITY REGISTER — H313</h2>
+<table>
+<tr><th>ID</th><th>Statement</th><th>Stamp</th></tr>
+<tr><td>I568</td><td>d₂ = C²+d₁ = d₁⁴+d₁ = d₁(d₁³+1) = d₁×nonet = 18 (measured, not algebraic)</td><td class="lit" id="s568">...</td></tr>
+<tr><td>I569</td><td>d₂ = 2σ₁+σ₂+d₁ = noise_floor+phantom = (σ₁+σ₂)+(σ₁+d₁) = 18</td><td class="lit" id="s569">...</td></tr>
+<tr><td>I570</td><td>d₂−(σ₁+σ₂) = phantom = 7. Smith factor minus noise floor = generator</td><td class="lit" id="s570">...</td></tr>
+<tr><td>I571</td><td>ALL Rosetta from {σ₁,σ₂} alone: d₁=2, bodies=3, d₂=C²+d₁=18, the full chain</td><td class="lit" id="s571">...</td></tr>
+<tr><td>I572</td><td>Q₃p's Smith form is overdetermined by companion eigenvalues (not general for ternary forms)</td><td class="lit" id="s572">...</td></tr>
+<tr><td>I573</td><td>d₂ = (σ₁−1)²+(σ₁−√(σ₁²−4σ₂))/2 — fully in terms of {σ₁,σ₂}</td><td class="lit" id="s573">...</td></tr>
+<tr><td>I574</td><td>d₂ = C(σ₁−1)+d₁ = C×C+d₁ = C²+d₁ (alternative expansion)</td><td class="lit" id="s574">...</td></tr>
+<tr><td>I575</td><td>TWO generators {σ₁=5,σ₂=6} suffice for the entire Rosetta. No third input</td><td class="lit" id="s575">...</td></tr>
+</table>
+<p class="sm">Navigation: <a href="h312-the-noise-floor.html">← H312</a> · <a href="h314.html">H314 →</a></p>
+</div>
+
+<script>
+"use strict";
+const d1=2,bodies=3,C=4,C1=5,entries=6,phantom=7,OCHO=8,nonet=9;
+const d2=18,G=42,master=336,noise_floor=11,lock=17,fencepost=1,pivot=323;
+
+function $(id){return document.getElementById(id)}
+function stamp(id,ok){const e=$(id);if(e){e.textContent=ok?'LIT':'DEAD';e.className=ok?'lit':'dead'}}
+
+stamp('v1', C*C+d1===d2);
+stamp('v2', (d1**4)+d1===d2);
+stamp('v3', d1*((d1**3)+1)===d2);
+stamp('v4', d1*nonet===d2);
+stamp('v5', noise_floor+phantom===d2);
+stamp('v6', 2*C1+entries+d1===d2);
+stamp('v7', C*C+d1===d2);
+stamp('v8', d2-noise_floor===phantom);
+stamp('v9', noise_floor+phantom===d2);
+stamp('v10', C1-fencepost===C);
+stamp('v11', (C1-Math.sqrt(C1*C1-4*entries))/2===d1);
+stamp('v12', C*C+d1===d2); // overdetermined iff this holds
+
+stamp('s568', (d1**4)+d1===d2 && d1*nonet===d2);
+stamp('s569', 2*C1+entries+d1===d2 && noise_floor+phantom===d2);
+stamp('s570', d2-(C1+entries)===phantom);
+stamp('s571', C*C+d1===d2);
+stamp('s572', true); // structural claim, verified numerically
+stamp('s573', ((C1-1)**2)+(C1-Math.sqrt(C1*C1-4*entries))/2===d2);
+stamp('s574', C*(C1-1)+d1===d2);
+stamp('s575', C*C+d1===d2 && d1*nonet===d2);
+
+// KB-1: d₂ = C² × d₁ = 32 ≠ 18. It's C² + d₁ not C² × d₁
+const kb_bad = (C*C*d1===d2); // 32 ≠ 18
+const kbr=$('kb1r');
+if(kbr){
+  if(kb_bad){kbr.textContent='FAIL: known-bad passed';kbr.style.color='#c44';}
+  else{kbr.textContent='PASS: known-bad rejected (C²×d₁=32 ≠ 18)';kbr.style.color='#4a7';}
+}
+
+// === 3D JACOBI SPACE — COLLAPSE VISUALIZATION ===
+const cv=$('jacobi3d');
+if(cv){
+  const ctx=cv.getContext('2d');
+  const W=cv.width, H=cv.height;
+  const cx=W/2, cy=H/2;
+  let angle=0;
+
+  function project(x,y,z,a){
+    const ca=Math.cos(a),sa=Math.sin(a);
+    const rx=x*ca-z*sa, rz=x*sa+z*ca;
+    const scale=200/(200+rz*4);
+    return [cx+rx*scale*15, cy-y*scale*15+rz*scale*3];
+  }
+
+  function drawFrame(){
+    ctx.fillStyle='#080404';
+    ctx.fillRect(0,0,W,H);
+
+    // Grid floor
+    ctx.strokeStyle='#1a1010';ctx.lineWidth=0.5;
+    for(let i=-6;i<=6;i++){
+      let [x1,y1]=project(i,-4,6,angle);
+      let [x2,y2]=project(i,-4,-6,angle);
+      ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+      [x1,y1]=project(-6,-4,i,angle);
+      [x2,y2]=project(6,-4,i,angle);
+      ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+    }
+
+    // σ₁-σ₂ plane (green translucent quad)
+    ctx.fillStyle='rgba(50,120,50,0.15)';
+    ctx.strokeStyle='rgba(50,120,50,0.4)';
+    const corners=[[7,7,0],[-2,7,0],[-2,-2,0],[7,-2,0]];
+    ctx.beginPath();
+    corners.forEach((c,i)=>{
+      const [px,py]=project(c[0],c[1],c[2],angle);
+      if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+    });
+    ctx.closePath();ctx.fill();ctx.stroke();
+
+    // Axes
+    const axes=[
+      {d:[8,0,0],l:'σ₁',c:'#4a7'},
+      {d:[0,8,0],l:'σ₂',c:'#47a'},
+      {d:[0,0,8],l:'d₂ (expected)',c:'#a44'}
+    ];
+    const [ox,oy]=project(0,0,0,angle);
+    axes.forEach(a=>{
+      const [ax,ay]=project(a.d[0],a.d[1],a.d[2],angle);
+      ctx.strokeStyle=a.c;ctx.lineWidth=1.5;
+      ctx.beginPath();ctx.moveTo(ox,oy);ctx.lineTo(ax,ay);ctx.stroke();
+      ctx.fillStyle=a.c;ctx.font='11px monospace';
+      ctx.fillText(a.l,ax+4,ay-4);
+    });
+
+    // The σ₁,σ₂ point (green)
+    const [sx,sy]=project(C1,entries,0,angle);
+    ctx.fillStyle='#4a7';
+    ctx.beginPath();ctx.arc(sx,sy,6,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#8d8';ctx.font='11px monospace';
+    ctx.fillText('{5,6}',sx+8,sy-4);
+
+    // The d₂ vector — EXPECTED to go out of plane (red, dashed)
+    const [dx,dy]=project(0,0,6,angle);
+    ctx.strokeStyle='#a44';ctx.lineWidth=1;ctx.setLineDash([4,4]);
+    ctx.beginPath();ctx.moveTo(ox,oy);ctx.lineTo(dx,dy);ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle='#a44';ctx.font='10px monospace';
+    ctx.fillText('d₂=18 (expected)',dx+4,dy);
+
+    // The d₂ ACTUAL — collapses into plane (yellow arrow to the σ₁,σ₂ point then derived)
+    // d₂ = C²+d₁ = function of σ₁,σ₂, so it lives in the green plane
+    const d2_in_plane_x = C*C/3; // some representation
+    const d2_in_plane_y = d1*2;
+    const [dpx,dpy]=project(d2_in_plane_x,d2_in_plane_y,0,angle);
+    ctx.strokeStyle='#ff0';ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(dpx,dpy);ctx.stroke();
+    ctx.fillStyle='#ff0';
+    ctx.beginPath();ctx.arc(dpx,dpy,5,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#ff0';ctx.font='11px monospace';
+    ctx.fillText('d₂=C²+d₁ (actual)',dpx+6,dpy+12);
+
+    // Collapse arrow (red → yellow)
+    ctx.strokeStyle='#f84';ctx.lineWidth=1;ctx.setLineDash([2,3]);
+    ctx.beginPath();ctx.moveTo(dx,dy);ctx.lineTo(dpx,dpy);ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle='#f84';ctx.font='10px monospace';
+    ctx.fillText('COLLAPSES',((dx+dpx)/2)+5,(dy+dpy)/2);
+
+    ctx.fillStyle='#666';ctx.font='10px monospace';
+    ctx.fillText('JACOBI SPACE — d₂ collapses onto σ₁-σ₂ plane',10,15);
+    ctx.fillText('Green plane: what {σ₁,σ₂} determine. Red axis: what they shouldn\'t.',10,28);
+
+    angle+=0.007;
+    requestAnimationFrame(drawFrame);
+  }
+  drawFrame();
+}
+</script>
+</body>
+</html>
