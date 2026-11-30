@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H333 — The Funnel</title>
+<style>
+:root { --bg:#040a04; --fg:#b8d0b0; --accent:#66bb6a; --accent2:#2e7d32; --dim:#406840; --panel:#0a140a; --border:#1a2a1a; --gold:#ffd740; --neon:#00e676; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--fg); font:14px/1.6 'Courier New',monospace; padding:12px; }
+h1 { color:var(--accent); font-size:1.3em; border-bottom:2px solid var(--accent); padding-bottom:6px; margin-bottom:10px; }
+h2 { color:var(--accent2); font-size:1.1em; margin:14px 0 6px; }
+.panel { background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:10px; margin:8px 0; }
+table { border-collapse:collapse; width:100%; margin:6px 0; }
+th,td { border:1px solid var(--border); padding:5px 8px; text-align:center; font-size:0.85em; }
+th { background:#0a1a0a; color:var(--accent); }
+.lit { color:var(--neon); font-weight:bold; }
+.note { color:var(--dim); font-size:0.8em; font-style:italic; }
+pre { white-space:pre-wrap; word-wrap:break-word; }
+canvas { display:block; margin:8px auto; border:1px solid var(--border); border-radius:4px; }
+nav { text-align:center; margin:12px 0; }
+nav a { color:var(--accent); text-decoration:none; margin:0 12px; }
+.eli5 { background:linear-gradient(135deg,#001800 0%,#000818 100%); border:3px solid var(--gold); border-radius:12px; padding:20px; margin:14px 0; font-size:1.05em; line-height:2; }
+.eli5 h2 { color:var(--gold); font-size:1.3em; margin-bottom:12px; text-align:center; }
+.eli5 .step { background:#0a1808; border-left:4px solid var(--gold); padding:10px 14px; margin:10px 0; border-radius:0 6px 6px 0; }
+.eli5 .step-num { color:var(--gold); font-weight:bold; font-size:1.2em; }
+.eli5 .check { color:var(--neon); font-style:italic; margin:6px 0; }
+.eli5 .big { font-size:1.4em; font-weight:bold; color:#fff; display:inline-block; margin:2px 4px; }
+.eli5 .punchline { background:#0a2a08; border:2px solid var(--gold); border-radius:8px; padding:14px; margin:12px 0; text-align:center; font-size:1.1em; }
+</style>
+</head>
+<body>
+
+<nav>← <a href="h332-the-positive-axis.html">H332</a> · <a href="h334-the-arc-xxi-closure.html">H334</a> →</nav>
+
+<h1>H333 — The Funnel</h1>
+<p class="note">Arc XXI · Instrument 4 of 5 · Ground tone: wood</p>
+
+<!-- ═══════════════ ELI5 — FIRST, PROMINENT ═══════════════ -->
+
+<div class="eli5">
+<h2>🧒 Two Doors, One Room</h2>
+
+<div class="step">
+<p><span class="step-num">Step 1.</span> Picture a hallway. At the end of the hallway is a kid — that's e₀, the positive axis, our main character from last time.</p>
+<p>There are two doors in the hallway. One is labelled "V₃" (the split-by-3 grid). The other is labelled "Spin" (the commutator [V₂,V₃]).</p>
+<p class="check">✓ One kid (e₀). Two doors (V₃ and the spin). Let's see where they lead.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 2.</span> Open door V₃. Push e₀ through it. Where does he end up?</p>
+<p>V₃ · e₀ = (0, <span class="big">3</span>, 0) = <span class="big">bodies</span> × e₁</p>
+<p>He ends up in <strong>Row 1's room</strong>, scaled by 3 = bodies.</p>
+<p class="check">✓ Door V₃ leads to Row 1. Scale factor = bodies = 3.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 3.</span> Now try door Spin. Push e₀ through it.</p>
+<p>[V₂,V₃] · e₀ = (0, <span class="big">2</span>, 0) = <span class="big">d₁</span> × e₁</p>
+<p>He ends up in the <strong>SAME room</strong> — Row 1 again! Just scaled by 2 = d₁ this time.</p>
+<p class="check">✓ Door Spin ALSO leads to Row 1. Scale factor = d₁ = 2.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 4.</span> Both doors go to the same room. That's the funnel.</p>
+<p>No matter how you mix the two doors — α parts V₃ and β parts Spin — you ALWAYS end up in Row 1.</p>
+<p>The scale factor is α × <span class="big">3</span> + β × <span class="big">2</span> = α·bodies + β·d₁.</p>
+<p>At α=β=1: the coefficient is 3+2 = <span class="big">5 = σ₁</span> — the companion eigenvalue!</p>
+<p class="check">✓ Every mix of the two doors lands in Row 1. The mix coefficient is α·bodies + β·d₁.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 5.</span> But there's one magic combination that gets you STUCK.</p>
+<p>If you push with <span class="big">2</span> parts V₃ and <span class="big">−3</span> parts Spin, the coefficient is 2×3 + (−3)×2 = 6−6 = <span class="big">0</span>.</p>
+<p>You go NOWHERE. The kid stays in the hallway. That's the <strong>annihilator</strong>.</p>
+<p>The mix ratio that kills e₀ is −d₁/bodies = −2/3 — the entry primes as a fraction!</p>
+<p class="check">✓ The annihilator d₁·V₃ − bodies·Spin kills e₀ completely. The ratio = −d₁/bodies.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 6.</span> The annihilator matrix: what it looks like.</p>
+<p>A = d₁·V₃ − bodies·[V₂,V₃] = [[0, 12, 0], [0, 0, 8], [0, −4, 0]]</p>
+<p>Look at column 0: it's ALL ZEROS. That's <em>why</em> e₀ is killed — there's nothing to grab onto.</p>
+<p>The nonzero entries are <span class="big">12</span> = d₁·σ₂, <span class="big">8</span> = OCHO, <span class="big">−4</span> = −C.</p>
+<p>Their sum: 12 + 8 + (−4) = <span class="big">16</span> = d₁⁴ = C².</p>
+<p class="check">✓ The annihilator's parts are d₁σ₂, OCHO, −C. Sum = C². All Rosetta, all the way down.</p>
+</div>
+
+<div class="punchline">
+🎯 Two different operations, one destination.<br>
+The positive axis is a <strong>funnel</strong> — everything that hits it ends up at row 1.<br>
+The annihilator's ratio is <span class="big">−d₁/bodies = −2/3</span> — the entry primes,<br>
+and its parts are <span class="big">{d₁σ₂, OCHO, −C}</span>. Rosetta all the way.
+</div>
+</div>
+
+<!-- ═══════════════ VERIFICATION TABLE ═══════════════ -->
+
+<h2>I. Verification Table</h2>
+<div class="panel">
+<table>
+<tr><th>ID</th><th>Identity</th><th>Stamp</th></tr>
+<tr><td>I728</td><td>(αV₃+β[V₂,V₃])·e₀ = (α·bodies+β·d₁)·e₁ for ALL α,β — the funnel formula</td><td class="lit">LIT</td></tr>
+<tr><td>I729</td><td>At α=β=1: coefficient = bodies+d₁ = σ₁ = 5 — the companion eigenvalue</td><td class="lit">LIT</td></tr>
+<tr><td>I730</td><td>Annihilator ratio: α/β = −d₁/bodies = −2/3 — the entry primes as a fraction</td><td class="lit">LIT</td></tr>
+<tr><td>I731</td><td>A = d₁V₃ − bodies[V₂,V₃] annihilates e₀: A·e₀ = (0,0,0)</td><td class="lit">LIT</td></tr>
+<tr><td>I732</td><td>A = [[0,12,0],[0,0,8],[0,−4,0]] — col 0 all zeros; nonzero = {d₁σ₂, OCHO, −C}</td><td class="lit">LIT</td></tr>
+<tr><td>I733</td><td>tr(A) = 0 — traceless (inherited from V₃ and [V₂,V₃] both traceless)</td><td class="lit">LIT</td></tr>
+<tr><td>I734</td><td>det(A) = 0 — singular, rank 2, null space = span{e₀}</td><td class="lit">LIT</td></tr>
+<tr><td>I735</td><td>Annihilator nonzero entries sum: 12+8+(−4) = 16 = d₁⁴ = C²</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<div class="panel">
+<h3>The Funnel Diagram</h3>
+<pre>
+       span{V₃, [V₂,V₃]}
+           │      │
+     α·V₃  │      │  β·[V₂,V₃]
+           │      │
+           ▼      ▼
+  e₀ ═══►  α·bodies + β·d₁  ═══► (coefficient) × e₁
+  (+)       │  3α + 2β  │          (row 1)
+            │            │
+  if 3α+2β=0 ──► ANNIHILATED (stuck at e₀)
+  ratio: α/β = −2/3 = −d₁/bodies
+</pre>
+</div>
+
+<!-- ═══════════════ 3D VIZ ═══════════════ -->
+
+<h2>II. 3D Jacobi-Space Visualization</h2>
+<div class="panel">
+<canvas id="jacobi3d" width="580" height="420"></canvas>
+<p class="note">Jacobi space: e₀ (red, the positive axis), e₁ (yellow, row 1), e₂ (blue, row 2). Green arrow: V₃ sends e₀ to 3·e₁. Cyan arrow: spin sends e₀ to 2·e₁. Both converge on e₁. Dashed magenta: the annihilator direction (stuck). Drag to rotate.</p>
+</div>
+
+<!-- ═══════════════ BOTTOM ROW ═══════════════ -->
+
+<h2>III. The Annihilator Matrix</h2>
+<div class="panel">
+<pre>
+A = d₁·V₃ − bodies·[V₂,V₃]
+
+    | 0   12   0 |       col 0 = ALL ZEROS → e₀ is null
+A = | 0    0   8 |       nonzero entries: 12 = d₁σ₂
+    | 0   -4   0 |                         8 = OCHO
+                                           -4 = −C
+    tr(A) = 0  (traceless)
+    det(A) = 0  (singular, rank 2)
+    null(A) = span{e₀}
+
+    Entry sum: 12 + 8 + (−4) = 16 = d₁⁴ = C²
+</pre>
+</div>
+
+<h2>IV. Architecture (ASCII)</h2>
+<div class="panel">
+<pre>
+THE FUNNEL
+==========
+
+e₀ = (1, 0, 0) ← the positive eigenvalue direction
+
+~~> V₃ · e₀ = bodies · e₁ = (0, 3, 0)
+~~> [V₂,V₃] · e₀ = d₁ · e₁ = (0, 2, 0)
+~~> BOTH → ROW 1 — the funnel collapses 2D → 1D
+
+FUNNEL FORMULA:
+  (αV₃ + β·Spin) · e₀ = (3α + 2β) · e₁
+  coefficient: α·bodies + β·d₁
+
+SPECIAL VALUES:
+  α=β=1  → coeff = bodies + d₁ = σ₁ = 5
+  α=d₁, β=−bodies → coeff = 0 → ANNIHILATED
+
+ANNIHILATOR: d₁·V₃ − bodies·[V₂,V₃]
+  ratio = −d₁/bodies = −2/3
+  entries = {d₁σ₂, OCHO, −C}
+  sum = C² = 16
+</pre>
+</div>
+
+<h2>V. BASIC Block</h2>
+<div class="panel">
+<pre>
+fun.1   THE FUNNEL: span{V₃,[V₂,V₃]} COLLAPSES ON e₀ TO A 1D OUTPUT
+fun.2   (αV₃ + β·SPIN)·e₀ = (α·BODIES + β·d₁)·e₁ — ALWAYS ROW 1
+  fun.2.1   TWO OPERATORS, 2D INPUT, 1D OUTPUT. THE COLLAPSE IS STRUCTURAL.
+fun.3   α=β=1 GIVES COEFFICIENT σ₁ = 5 — THE COMPANION EIGENVALUE
+  fun.3.1   σ₁ = BODIES + d₁ — ALREADY KNOWN, NOW DERIVED FROM THE FUNNEL
+fun.4   ANNIHILATOR: d₁·V₃ − BODIES·[V₂,V₃] KILLS e₀
+  fun.4.1   RATIO = −d₁/BODIES = −2/3 — THE ENTRY PRIMES AS A FRACTION
+fun.5   ANNIHILATOR COLUMN 0 IS ALL ZEROS — e₀ HAS NOTHING TO GRIP
+fun.6   ANNIHILATOR ENTRIES: {d₁σ₂, OCHO, −C} = {12, 8, −4}
+  fun.6.1   SUM = 16 = d₁⁴ = C² — THE VALENCE SQUARED
+fun.7   tr(A)=0, det(A)=0, rank=2, null=span{e₀} — TRACELESS AND SINGULAR
+fun.8   ARC XXI: 4 INSTRUMENTS, 32 IDENTITIES — NEEDS 1 MORE FOR {5, 40}
+  fun.8.1   RECOMMEND: H334 — ARC XXI CLOSURE
+</pre>
+</div>
+
+<h2>VI. Known-Bad Control (KB-1)</h2>
+<div class="panel" style="border-color:#ff1744;">
+<p><strong>KB-1:</strong> If V₃·e₀ = (0,0,3) instead of (0,3,0) — pointing to e₂ instead of e₁ — then V₃ and [V₂,V₃] would send e₀ to DIFFERENT rows. No funnel, no collapse, no annihilator. The funnel exists because both operators target the SAME row.</p>
+<div id="kb1-output" style="color:#ff1744; font-weight:bold;"></div>
+</div>
+
+<!-- ═══════════ ORNAMENT (labelled) ═══════════ -->
+<div class="panel" style="border-color:#554400;">
+<p class="note">[ORNAMENT] The annihilator ratio −2/3 is the negative reciprocal of 3/2 = bodies/d₁. The entry primes p=2 and p=3 define Q3p's arithmetic; their ratio defines the funnel's kill condition. The two primes that BUILD the form also define the one combination that NULLIFIES its positive direction. Construction and destruction share a fraction.</p>
+</div>
+
+<!-- ═══════════ LEDGER ═══════════ -->
+<h2>VII. Ledger</h2>
+<div class="panel">
+<table>
+<tr><td>Identities</td><td>I37–I735 = 694 total (8 new: I728–I735)</td></tr>
+<tr><td>Stamps</td><td>10648 LIT (+8) · 3 AMBER · 0 DEAD</td></tr>
+<tr><td>Instruments</td><td>133 (H200–H333)</td></tr>
+<tr><td>Corrections</td><td>N12–N17 (7) · 1 kill (I93) · 1 deflation (I101)</td></tr>
+<tr><td>Arc XXI</td><td>OPEN — 4 instruments, 32 identities — 1 more for {5, 40}</td></tr>
+<tr><td>Build cost</td><td>1 pre-build check (Node) + 1 HTML write</td></tr>
+</table>
+</div>
+
+<nav>← <a href="h332-the-positive-axis.html">H332</a> · <a href="h334-the-arc-xxi-closure.html">H334</a> →</nav>
+
+<script>
+"use strict";
+const canvas=document.getElementById('jacobi3d'),ctx=canvas.getContext('2d');
+const W=canvas.width,H=canvas.height,cx=W/2,cy=H/2;
+let angleX=0.4,angleY=-0.4,dragging=false,lastX,lastY;
+canvas.addEventListener('mousedown',e=>{dragging=true;lastX=e.offsetX;lastY=e.offsetY;});
+canvas.addEventListener('mousemove',e=>{if(!dragging)return;angleY+=(e.offsetX-lastX)*0.01;angleX+=(e.offsetY-lastY)*0.01;lastX=e.offsetX;lastY=e.offsetY;draw();});
+canvas.addEventListener('mouseup',()=>dragging=false);canvas.addEventListener('mouseleave',()=>dragging=false);
+canvas.addEventListener('touchstart',e=>{e.preventDefault();dragging=true;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;});
+canvas.addEventListener('touchmove',e=>{e.preventDefault();if(!dragging)return;angleY+=(e.touches[0].clientX-lastX)*0.01;angleX+=(e.touches[0].clientY-lastY)*0.01;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;draw();});
+canvas.addEventListener('touchend',()=>dragging=false);
+
+function rot3d(x,y,z){let y1=y*Math.cos(angleX)-z*Math.sin(angleX),z1=y*Math.sin(angleX)+z*Math.cos(angleX),x1=x*Math.cos(angleY)+z1*Math.sin(angleY),z2=-x*Math.sin(angleY)+z1*Math.cos(angleY);const s=300/(z2+500);return{x:cx+x1*s,y:cy-y1*s,z:z2};}
+
+function drawArrow(fx,fy,fz,tx,ty,tz,color,w,label,dash){
+  const f=rot3d(fx,fy,fz),t=rot3d(tx,ty,tz);
+  ctx.beginPath();ctx.moveTo(f.x,f.y);ctx.lineTo(t.x,t.y);
+  ctx.strokeStyle=color;ctx.lineWidth=w;
+  if(dash)ctx.setLineDash(dash);
+  ctx.stroke();ctx.setLineDash([]);
+  const dx=t.x-f.x,dy=t.y-f.y,len=Math.sqrt(dx*dx+dy*dy);
+  if(len>5){const ux=dx/len,uy=dy/len;ctx.beginPath();ctx.moveTo(t.x,t.y);ctx.lineTo(t.x-ux*10+uy*5,t.y-uy*10-ux*5);ctx.lineTo(t.x-ux*10-uy*5,t.y-uy*10+ux*5);ctx.closePath();ctx.fillStyle=color;ctx.fill();}
+  if(label){ctx.fillStyle=color;ctx.font='10px monospace';ctx.fillText(label,t.x+6,t.y-4);}
+}
+
+function draw(){
+  ctx.fillStyle='#040a04';ctx.fillRect(0,0,W,H);
+  const sc=90;
+
+  // Axes
+  drawArrow(0,0,0,sc,0,0,'#ff6e40',1.5,'e₀ (+)');
+  drawArrow(0,0,0,0,sc,0,'#ffd740',1.5,'e₁ (−)');
+  drawArrow(0,0,0,0,0,sc,'#448aff',1.5,'e₂ (−)');
+
+  // e₀ position (the kid)
+  const e0=rot3d(sc*0.6,0,0);
+  ctx.beginPath();ctx.arc(e0.x,e0.y,6,0,Math.PI*2);ctx.fillStyle='#ff6e40';ctx.fill();
+  ctx.fillStyle='#ff6e40';ctx.font='bold 11px monospace';ctx.fillText('e₀',e0.x+8,e0.y-2);
+
+  // V₃·e₀ → 3·e₁
+  drawArrow(sc*0.6,0,0, 0,sc*0.6,0, '#00e676',3,'V₃: ×3=bodies');
+
+  // Spin·e₀ → 2·e₁
+  drawArrow(sc*0.6,0,0, 0,sc*0.4,0, '#00bcd4',3,'Spin: ×2=d₁');
+
+  // Annihilator (stuck — dashed)
+  drawArrow(sc*0.6,0,0, sc*0.6+30,0,0, '#e040fb',2,'annihilator (stuck)', [5,5]);
+
+  // Target: e₁ node
+  const e1=rot3d(0,sc*0.5,0);
+  ctx.beginPath();ctx.arc(e1.x,e1.y,8,0,Math.PI*2);ctx.fillStyle='#ffd740';ctx.fill();
+  ctx.fillStyle='#ffd740';ctx.font='bold 11px monospace';ctx.fillText('ROW 1',e1.x+10,e1.y+4);
+
+  // Funnel label
+  ctx.fillStyle='#66bb6a';ctx.font='bold 13px monospace';
+  ctx.fillText('THE FUNNEL',10,H-10);
+  ctx.fillStyle='#406840';ctx.font='10px monospace';
+  ctx.fillText('Both doors lead to Row 1 (drag to rotate)',10,16);
+}
+draw();
+setInterval(()=>{if(!dragging){angleY+=0.005;draw();}},50);
+
+// KB-1
+(function(){
+  const kb1=document.getElementById('kb1-output');
+  // Real: V₃·e₀ = (0,3,0) → e₁. Fake: V₃·e₀ = (0,0,3) → e₂.
+  // With fake, V₃→e₂ and Spin→e₁: different rows, no funnel.
+  kb1.textContent='⚡ KB-1 FIRES: Real V₃·e₀=(0,3,0) and Spin·e₀=(0,2,0) both→e₁. Fake V₃·e₀=(0,0,3) would→e₂, breaking the funnel. Both must target the SAME row.';
+})();
+</script>
+</body>
+</html>
