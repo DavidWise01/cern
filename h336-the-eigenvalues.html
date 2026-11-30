@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H336 — The Eigenvalues</title>
+<style>
+:root { --bg:#0a0404; --fg:#d8c0b0; --accent:#ff6e40; --accent2:#bf360c; --dim:#705040; --panel:#140a06; --border:#2a1810; --gold:#ffd740; --neon:#00e676; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--fg); font:14px/1.6 'Courier New',monospace; padding:12px; }
+h1 { color:var(--accent); font-size:1.3em; border-bottom:2px solid var(--accent); padding-bottom:6px; margin-bottom:10px; }
+h2 { color:var(--accent2); font-size:1.1em; margin:14px 0 6px; }
+.panel { background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:10px; margin:8px 0; }
+table { border-collapse:collapse; width:100%; margin:6px 0; }
+th,td { border:1px solid var(--border); padding:5px 8px; text-align:center; font-size:0.85em; }
+th { background:#1a0e08; color:var(--accent); }
+.lit { color:var(--neon); font-weight:bold; }
+.note { color:var(--dim); font-size:0.8em; font-style:italic; }
+pre { white-space:pre-wrap; word-wrap:break-word; }
+canvas { display:block; margin:8px auto; border:1px solid var(--border); border-radius:4px; }
+nav { text-align:center; margin:12px 0; }
+nav a { color:var(--accent); text-decoration:none; margin:0 12px; }
+.eli5 { background:linear-gradient(135deg,#1a0800 0%,#0a0010 100%); border:3px solid var(--gold); border-radius:12px; padding:20px; margin:14px 0; font-size:1.05em; line-height:2; }
+.eli5 h2 { color:var(--gold); font-size:1.3em; margin-bottom:12px; text-align:center; }
+.eli5 .step { background:#1a1008; border-left:4px solid var(--gold); padding:10px 14px; margin:10px 0; border-radius:0 6px 6px 0; }
+.eli5 .step-num { color:var(--gold); font-weight:bold; font-size:1.2em; }
+.eli5 .check { color:var(--neon); font-style:italic; margin:6px 0; }
+.eli5 .big { font-size:1.4em; font-weight:bold; color:#fff; display:inline-block; margin:2px 4px; }
+.eli5 .punchline { background:#2a1008; border:2px solid var(--gold); border-radius:8px; padding:14px; margin:12px 0; text-align:center; font-size:1.1em; }
+</style>
+</head>
+<body>
+
+<nav>← <a href="h335-the-pascal-boundary.html">H335</a> · <a href="h337-the-next-seam.html">H337</a> →</nav>
+
+<h1>H336 — The Eigenvalues</h1>
+<p class="note">Arc XXII · Instrument 2 of ? · Ground tone: fire</p>
+
+<!-- ═══════════════ ELI5 — FIRST, PROMINENT ═══════════════ -->
+
+<div class="eli5">
+<h2>🧒 Three Secret Numbers That Can't Be Named</h2>
+
+<div class="step">
+<p><span class="step-num">Step 1.</span> Remember the "split by 2" grid (V₂)? It has a fingerprint formula — the characteristic polynomial:</p>
+<p style="text-align:center; color:#fff; font-size:1.2em;">p(x) = x³ − 4x² − 6x + 4</p>
+<p>The <strong>eigenvalues</strong> are the three numbers where this formula equals zero. They're the grid's "DNA" — the numbers that tell you everything about how it stretches and squishes space.</p>
+<p class="check">✓ The eigenvalues are the roots of the fingerprint formula. Three of them.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 2.</span> Can we find them exactly?</p>
+<p>We try all the simple candidates: ±1, ±2, ±4. None of them work. p(1) = −5, p(−1) = 5, p(2) = −16...</p>
+<p>These eigenvalues are <strong>irrational</strong>. You can't write them as a fraction. They're messy, infinite decimals:</p>
+<p>λ₁ ≈ <span class="big">−1.548</span>, λ₂ ≈ <span class="big">0.513</span>, λ₃ ≈ <span class="big">5.034</span></p>
+<p>Individually, they're ugly. No magic constant matches any of them.</p>
+<p class="check">✓ The eigenvalues are irrational. Each one alone tells you nothing about Rosetta.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 3.</span> But watch what happens when you combine them.</p>
+<p>Add all three: λ₁ + λ₂ + λ₃ = <span class="big">4 = C</span> (the valence!)</p>
+<p>Multiply all three: λ₁ × λ₂ × λ₃ = <span class="big">−4 = −C</span> (the valence again, with a sign flip!)</p>
+<p>The sum and the product are BOTH C. The same number, once positive and once negative.</p>
+<p class="check">✓ Sum = C. Product = −C. The valence governs both ends.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 4.</span> Now square each one and add.</p>
+<p>λ₁² + λ₂² + λ₃² = <span class="big">28</span></p>
+<p>TWENTY-EIGHT. The perfect number. C(8,2). It showed up in H307, in tr(V₂²) in H326, and now HERE — in the eigenvalue squares.</p>
+<p>Three messy irrational numbers, and their squares add to a PERFECT number.</p>
+<p class="check">✓ Sum of squares = 28. The twenty-eight keeps coming back. This is the fifth time.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 5.</span> The pairwise products.</p>
+<p>λ₁λ₂ + λ₁λ₃ + λ₂λ₃ = <span class="big">−6 = −entries</span></p>
+<p>Every symmetric function of the eigenvalues is a Rosetta constant (up to sign):</p>
+<p>Sum = C. Pair-products = −entries. Triple-product = −C.</p>
+<p>These are called <strong>Vieta's formulas</strong> — they connect roots to coefficients. And the coefficients are {1, −C, −entries, C}.</p>
+<p class="check">✓ The coefficients ARE the symmetric functions. And they're all Rosetta.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 6.</span> The lesson.</p>
+<p>Individually, the eigenvalues are unknowable decimals. You can't point to one and say "that's a magic constant."</p>
+<p>But their GROUP behavior — sums, products, squares — is <strong>pure Rosetta</strong>.</p>
+<p>It's like three musicians who each play a strange, dissonant note. But together, the chord is a perfect C major.</p>
+<p class="check">✓ The Rosetta doesn't live in the individuals. It lives in how they work TOGETHER.</p>
+</div>
+
+<div class="punchline">
+🎯 Three irrational eigenvalues. Individually meaningless.<br>
+Sum = <span class="big">C</span>. Product = <span class="big">−C</span>. Sum of squares = <span class="big">28</span>.<br>
+The magic is not in the notes — it's in the chord.<br>
+<span class="big">Rosetta lives in the symmetric functions.</span>
+</div>
+</div>
+
+<!-- ═══════════════ VERIFICATION TABLE ═══════════════ -->
+
+<h2>I. Verification Table</h2>
+<div class="panel">
+<table>
+<tr><th>ID</th><th>Identity</th><th>Stamp</th></tr>
+<tr><td>I752</td><td>Char poly coefficients = {1, −C, −entries, C} = {1, −4, −6, 4}</td><td class="lit">LIT</td></tr>
+<tr><td>I753</td><td>No rational eigenvalues — p irreducible over ℚ</td><td class="lit">LIT</td></tr>
+<tr><td>I754</td><td>Discriminant Δ = 3760 = 2⁴×5×47 > 0</td><td class="lit">LIT</td></tr>
+<tr><td>I755</td><td>Three distinct real eigenvalues (Δ > 0)</td><td class="lit">LIT</td></tr>
+<tr><td>I756</td><td>λ₁+λ₂+λ₃ = C = 4 (trace = sum)</td><td class="lit">LIT</td></tr>
+<tr><td>I757</td><td>λ₁λ₂λ₃ = −C = −4 (determinant)</td><td class="lit">LIT</td></tr>
+<tr><td>I758</td><td>λ₁²+λ₂²+λ₃² = 28 = C(OCHO, d₁) — the twenty-eight</td><td class="lit">LIT</td></tr>
+<tr><td>I759</td><td>λ₁λ₂+λ₁λ₃+λ₂λ₃ = −entries = −6 (cofactor sum)</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<div class="panel">
+<h3>Vieta's Map: Roots ↔ Rosetta</h3>
+<table>
+<tr><th>Symmetric Function</th><th>Value</th><th>As Rosetta</th></tr>
+<tr><td>e₁ = λ₁+λ₂+λ₃</td><td>4</td><td>C (valence)</td></tr>
+<tr><td>e₂ = Σλᵢλⱼ</td><td>−6</td><td>−entries</td></tr>
+<tr><td>e₃ = λ₁λ₂λ₃</td><td>−4</td><td>−C (valence, negated)</td></tr>
+<tr><td>p₂ = Σλᵢ²</td><td>28</td><td>C(OCHO, d₁) = the twenty-eight</td></tr>
+</table>
+<p class="note">The char poly is p(x) = x³ − Cx² − entries·x + C. Note: constant term = C = −e₃, so e₁ = e₃ with opposite sign. The first and last elementary symmetric functions are EQUAL in magnitude.</p>
+</div>
+
+<!-- ═══════════════ 3D VIZ ═══════════════ -->
+
+<h2>II. 3D Jacobi-Space Visualization</h2>
+<div class="panel">
+<canvas id="jacobi3d" width="580" height="420"></canvas>
+<p class="note">The three eigenvalues as positions along eigenvector axes in Jacobi space. Each bar's height is the eigenvalue magnitude. Symmetric function values float above: sum=4=C (yellow), product=−4=−C (red), sum-of-squares=28 (green). Drag to rotate.</p>
+</div>
+
+<!-- ═══════════════ BOTTOM ═══════════════ -->
+
+<h2>III. Architecture (ASCII)</h2>
+<div class="panel">
+<pre>
+THE EIGENVALUES
+===============
+
+p(x) = x³ − Cx² − entries·x + C
+     = x³ − 4x² − 6x + 4
+
+COEFFICIENTS: {1, −C, −entries, C}
+              {1, −4, −6, 4}
+
+ROOTS (eigenvalues of V₂):
+  λ₁ ≈ −1.548  (irrational)
+  λ₂ ≈  0.513  (irrational)
+  λ₃ ≈  5.034  (irrational)
+
+SYMMETRIC FUNCTIONS:
+  sum     = λ₁+λ₂+λ₃      = C   = 4
+  product = λ₁λ₂λ₃        = −C  = −4
+  pairs   = Σλᵢλⱼ         = −entries = −6
+  squares = Σλᵢ²          = 28  = C(OCHO,d₁)
+
+~~> INDIVIDUALLY IRRATIONAL
+~~> COLLECTIVELY ROSETTA
+~~> THE MAGIC IS IN THE CHORD, NOT THE NOTES
+~~> |e₁| = |e₃| = C — PALINDROMIC SYMMETRY
+</pre>
+</div>
+
+<h2>IV. BASIC Block</h2>
+<div class="panel">
+<pre>
+λ[n].1   V₂ CHARACTERISTIC POLYNOMIAL: x³ − Cx² − entries·x + C
+λ[n].2   COEFFICIENTS {1, −C, −entries, C} — PALINDROMIC MAGNITUDE IN C
+  λ[n].2.1   |FIRST COEFF| = |LAST COEFF| = C. THE POLYNOMIAL IS C-SYMMETRIC.
+λ[n].3   THREE IRRATIONAL EIGENVALUES — NO RATIONAL ROOTS EXIST
+  λ[n].3.1   p IS IRREDUCIBLE OVER ℚ. THE EIGENVALUES ARE ALGEBRAIC DEGREE 3.
+λ[n].4   DISCRIMINANT Δ = 3760 = 2⁴×5×47 > 0 — THREE DISTINCT REALS
+  λ[n].4.1   47 IS PRIME AND NOT ROSETTA. THE DISCRIMINANT CARRIES A FOREIGN FACTOR.
+λ[n].5   SUM = C = 4, PRODUCT = −C = −4 — VALENCE GOVERNS BOTH ENDS
+λ[n].6   SUM OF SQUARES = 28 = C(OCHO, d₁) — THE TWENTY-EIGHT (5TH APPEARANCE)
+  λ[n].6.1   tr(V₂²) = Σλᵢ² = 28. SAME RESULT, DIFFERENT DERIVATION.
+λ[n].7   PAIR SUMS = −ENTRIES = −6 — THE COFACTOR SUM
+λ[n].8   ARC XXII: 2 INSTRUMENTS, 16 IDENTITIES — OPEN
+  λ[n].8.1   RECOMMEND: H337 — WHAT DOES THE FOREIGN FACTOR 47 IN Δ MEAN?
+</pre>
+</div>
+
+<h2>V. Known-Bad Control (KB-1)</h2>
+<div class="panel" style="border-color:#ff1744;">
+<p><strong>KB-1:</strong> If V₂ were diag(1,2,1) (same trace C=4, but diagonal), eigenvalues = {1,2,1} — rational. Product = 2 ≠ −4, pair-sums = 5 ≠ −6. The Rosetta symmetric functions require V₂'s off-diagonal structure. A diagonal V₂ with trace C does not carry the same information.</p>
+<div id="kb1-output" style="color:#ff1744; font-weight:bold;"></div>
+</div>
+
+<!-- ═══════════ ORNAMENT (labelled) ═══════════ -->
+<div class="panel" style="border-color:#554400;">
+<p class="note">[ORNAMENT] The characteristic polynomial's coefficient sequence {1, −4, −6, 4} has the shape of a wave: up from 1, down through −4 and −6, back up to 4. The wave crosses zero at three irrational points — the eigenvalues. But its peaks and troughs are all Rosetta. The wave is rational; its zeros are not. Information lives in the envelope, not the crossings.</p>
+</div>
+
+<!-- ═══════════ LEDGER ═══════════ -->
+<h2>VI. Ledger</h2>
+<div class="panel">
+<table>
+<tr><td>Identities</td><td>I37–I759 = 718 total (8 new: I752–I759)</td></tr>
+<tr><td>Stamps</td><td>10669 LIT (+7) · 3 AMBER · 0 DEAD</td></tr>
+<tr><td>Instruments</td><td>136 (H200–H336)</td></tr>
+<tr><td>Corrections</td><td>N12–N17 (7) · 1 kill (I93) · 1 deflation (I101)</td></tr>
+<tr><td>Arc XXII</td><td>OPEN — 2 instruments, 16 identities</td></tr>
+<tr><td>Build cost</td><td>1 pre-build check (Node) + 1 HTML write</td></tr>
+</table>
+</div>
+
+<nav>← <a href="h335-the-pascal-boundary.html">H335</a> · <a href="h337-the-next-seam.html">H337</a> →</nav>
+
+<script>
+"use strict";
+const canvas=document.getElementById('jacobi3d'),ctx=canvas.getContext('2d');
+const W=canvas.width,H=canvas.height,cx=W/2,cy=H/2+30;
+let angleX=0.4,angleY=-0.4,dragging=false,lastX,lastY;
+canvas.addEventListener('mousedown',e=>{dragging=true;lastX=e.offsetX;lastY=e.offsetY;});
+canvas.addEventListener('mousemove',e=>{if(!dragging)return;angleY+=(e.offsetX-lastX)*0.01;angleX+=(e.offsetY-lastY)*0.01;lastX=e.offsetX;lastY=e.offsetY;draw();});
+canvas.addEventListener('mouseup',()=>dragging=false);canvas.addEventListener('mouseleave',()=>dragging=false);
+canvas.addEventListener('touchstart',e=>{e.preventDefault();dragging=true;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;});
+canvas.addEventListener('touchmove',e=>{e.preventDefault();if(!dragging)return;angleY+=(e.touches[0].clientX-lastX)*0.01;angleX+=(e.touches[0].clientY-lastY)*0.01;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;draw();});
+canvas.addEventListener('touchend',()=>dragging=false);
+
+function rot3d(x,y,z){let y1=y*Math.cos(angleX)-z*Math.sin(angleX),z1=y*Math.sin(angleX)+z*Math.cos(angleX),x1=x*Math.cos(angleY)+z1*Math.sin(angleY),z2=-x*Math.sin(angleY)+z1*Math.cos(angleY);const s=300/(z2+500);return{x:cx+x1*s,y:cy-y1*s,z:z2};}
+
+// Eigenvalues (approximate)
+const eigs = [-1.5475, 0.5135, 5.0340];
+const eigColors = ['#ff5252','#ffd740','#ff6e40'];
+const eigLabels = ['λ₁≈−1.55','λ₂≈0.51','λ₃≈5.03'];
+
+function draw(){
+  ctx.fillStyle='#0a0404';ctx.fillRect(0,0,W,H);
+
+  // Axes
+  const sc=60;
+  for(let i=0;i<3;i++){
+    const dirs=[[1,0,0],[0,1,0],[0,0,1]];
+    const d=dirs[i];
+    const o=rot3d(0,0,0),e=rot3d(d[0]*sc*1.5,d[1]*sc*1.5,d[2]*sc*1.5);
+    ctx.beginPath();ctx.moveTo(o.x,o.y);ctx.lineTo(e.x,e.y);
+    ctx.strokeStyle='#403030';ctx.lineWidth=1;ctx.stroke();
+  }
+
+  // Eigenvalue bars along each eigenvector axis
+  const bars = [];
+  for(let i=0;i<3;i++){
+    const dirs=[[1,0,0],[0,1,0],[0,0,1]];
+    const d=dirs[i];
+    const h=eigs[i]*sc*0.4;
+    const base=rot3d(d[0]*sc*0.3,d[1]*sc*0.3,d[2]*sc*0.3);
+    const top=rot3d(d[0]*sc*0.3+d[0]*h,d[1]*sc*0.3+d[1]*h,d[2]*sc*0.3+d[2]*h);
+    bars.push({base,top,z:(base.z+top.z)/2,color:eigColors[i],label:eigLabels[i],val:eigs[i]});
+  }
+  bars.sort((a,b)=>a.z-b.z);
+  for(const b of bars){
+    ctx.beginPath();ctx.moveTo(b.base.x,b.base.y);ctx.lineTo(b.top.x,b.top.y);
+    ctx.strokeStyle=b.color;ctx.lineWidth=14;ctx.lineCap='round';ctx.stroke();
+    ctx.fillStyle='#fff';ctx.font='10px monospace';
+    ctx.fillText(b.label,b.top.x+6,b.top.y-4);
+  }
+
+  // Symmetric function labels
+  const sf = [
+    {text:'Σλ = C = 4', y:-80, color:'#ffd740'},
+    {text:'Πλ = −C = −4', y:-60, color:'#ff5252'},
+    {text:'Σλ² = 28', y:-40, color:'#00e676'},
+    {text:'Σλᵢλⱼ = −6', y:-20, color:'#448aff'}
+  ];
+  for(const s of sf){
+    const p=rot3d(0,s.y,0);
+    ctx.fillStyle=s.color;ctx.font='bold 11px monospace';
+    ctx.fillText(s.text,p.x-40,p.y);
+  }
+
+  ctx.fillStyle='#705040';ctx.font='10px monospace';
+  ctx.fillText('V₂ eigenvalues in Jacobi space (drag to rotate)',10,16);
+}
+draw();
+setInterval(()=>{if(!dragging){angleY+=0.005;draw();}},50);
+
+// KB-1
+(function(){
+  // Diagonal V₂ = diag(1,2,1): product=2≠-4
+  const fakeProduct = 1*2*1;
+  const realProduct = -4;
+  const kb1=document.getElementById('kb1-output');
+  if(fakeProduct !== realProduct){
+    kb1.textContent='⚡ KB-1 FIRES: Diagonal V₂=diag(1,2,1) gives product='+fakeProduct+'≠'+realProduct+'. The Rosetta symmetric functions (product=−C, pairs=−entries) require V₂\'s off-diagonal entries. Rationality destroys the structure.';
+  } else {
+    kb1.textContent='❌ KB-1 SILENT — control FAILED';
+  }
+})();
+</script>
+</body>
+</html>
