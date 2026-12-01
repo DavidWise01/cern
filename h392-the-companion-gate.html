@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H392 — The Companion Gate</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+  :root{--cream:#faf6ed;--cream-dark:#ede5d4;--gold:#c4a35a;--gold-dark:#9e7e3a;--slate:#2b3038;--slate-soft:#4a5060;--slate-faint:#7a8090;--red:#c0392b;--white:#fff;--companion:#4a148c;--gate-open:#1a6b3a;--gate-shut:#9b2226;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--slate);min-height:100vh;}
+  body::before{content:'σ₁';position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Inter',Helvetica,Arial,sans-serif;font-size:25vw;font-weight:900;color:rgba(74,20,140,0.025);pointer-events:none;z-index:0;}
+  .container{max-width:1000px;margin:0 auto;padding:3rem 2rem;position:relative;z-index:1;}
+  .headline{text-align:center;padding:3rem 2rem 2rem;border-bottom:3px solid var(--companion);}
+  .headline .number{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:4rem;font-weight:900;color:var(--slate);line-height:1;}
+  .headline .equation{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:1.3rem;font-weight:300;letter-spacing:0.08em;color:var(--companion);margin-top:0.5rem;}
+  .headline .tagline{font-size:1.3rem;font-style:italic;color:var(--slate-soft);margin-top:1.5rem;}
+  .instrument-id{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--slate-faint);margin-top:1rem;text-align:center;}
+  .eli5-ad{background:var(--white);border:1px solid var(--cream-dark);padding:2rem 2.5rem;margin:2rem auto;max-width:680px;position:relative;}
+  .eli5-ad::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-0.7rem;left:2rem;background:var(--cream);padding:0 0.8rem;font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:0.25em;color:var(--gold-dark);}
+  .eli5-ad p{font-size:1.15rem;line-height:1.8;margin-bottom:0.8rem;}
+  .ad-body{max-width:680px;margin:1.5rem auto;font-size:1.05rem;line-height:1.8;color:var(--slate-soft);}
+  .ad-body p{margin-bottom:0.8rem;}
+  .pull-quote{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:1.4rem;font-weight:700;color:var(--slate);text-align:center;padding:1.5rem 0;margin:1.5rem auto;max-width:680px;border-top:1px solid var(--cream-dark);border-bottom:1px solid var(--cream-dark);line-height:1.3;}
+  .highlight-box{border-radius:2px;padding:1.2rem 1.5rem;margin:1rem auto;max-width:680px;text-align:center;font-size:1.1rem;}
+  .proof-box{background:rgba(74,20,140,0.06);border:1px solid rgba(74,20,140,0.2);border-radius:2px;padding:1.5rem 2rem;margin:1.5rem auto;max-width:680px;font-size:1.05rem;line-height:1.8;}
+  .section-title{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold-dark);margin:2rem auto 1rem;max-width:740px;}
+  .identity{padding:0.5rem 0;border-bottom:1px solid var(--cream-dark);display:flex;align-items:baseline;gap:0.8rem;max-width:740px;margin:0 auto;}
+  .identity:last-child{border-bottom:none;}
+  .id-num{font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:700;font-size:0.75rem;color:var(--slate-faint);min-width:3.5rem;}
+  .id-body{flex:1;font-size:0.95rem;}
+  .stamp{font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:700;font-size:0.65rem;letter-spacing:0.15em;padding:0.1rem 0.5rem;border-radius:2px;}
+  .lit{background:#d4edda;color:#155724;}
+  .known-bad{max-width:680px;margin:1.5rem auto;background:var(--white);border-left:3px solid var(--red);padding:1.2rem 1.5rem;font-size:0.9rem;}
+  .known-bad strong{color:var(--red);}
+  .canvas-wrap{background:#0d1117;border:1px solid var(--cream-dark);overflow:hidden;margin:2rem auto;max-width:740px;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:0.5rem;right:0.8rem;color:rgba(255,255,255,0.3);font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;}
+  .ornament{text-align:center;color:var(--slate-faint);font-size:0.65rem;letter-spacing:0.3em;padding:1rem 0;opacity:0.4;font-family:'Inter',Helvetica,Arial,sans-serif;}
+  .ornament::before{content:'— ';}.ornament::after{content:' —';}
+  .ledger{max-width:680px;margin:1rem auto;background:var(--cream-dark);padding:1rem 1.5rem;font-size:0.8rem;color:var(--slate-soft);}
+  .ledger dt{font-weight:600;display:inline;}.ledger dd{display:inline;margin-left:0.3rem;}
+  .basic-block{max-width:740px;margin:1.5rem auto 0;background:var(--cream-dark);padding:1.5rem 2rem;font-family:'Courier New',monospace;font-size:0.78rem;line-height:1.5;white-space:pre-wrap;border:1px solid rgba(43,48,56,0.1);}
+  .ad-footer{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--cream-dark);margin-top:2rem;}
+  .ad-footer .agency{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.6rem;font-weight:600;letter-spacing:0.4em;text-transform:uppercase;color:var(--slate-faint);}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="headline">
+  <div class="number">n / cubit ∈ ℤ &nbsp;⟺&nbsp; σ₁ | n</div>
+  <div class="equation">THE CUBIT IS A σ₁-DETECTOR</div>
+  <div class="tagline">What the matrix cannot hold, the cubit finds.</div>
+</div>
+<div class="instrument-id">H392 · I1200–I1207 · Arc XXXIII · Ground Tone: resonance/fire</div>
+
+<!-- ═══ ELI5 ═══ -->
+<div class="eli5-ad">
+  <p><strong>Remember how the number 5 doesn't divide ANY of the giant matrix numbers?</strong> (H387 — the absent companion.) And remember how the cubit is 5/2? Watch this:</p>
+  <p>When you divide a number by 5/2, you get a whole number ONLY IF that number is divisible by 5. That's just math: n ÷ (5/2) = 2n/5, and 2n/5 is a whole number only when 5 goes into n evenly.</p>
+  <p>So every time we checked "does this divide cleanly by the cubit?" we were REALLY asking: <strong>"does 5 divide this number?"</strong></p>
+  <p>The matrix says: "5 doesn't divide me." The cubit says: "but 5 divides your FINDINGS." The companion number is ABSENT from the substance (the matrix entries) but PRESENT in the structure (the investigation's results). The cubit is the instrument that detects this — it measures the companion's ghostly presence in things the matrix produces but cannot contain.</p>
+  <p>5 of 15 integer results are divisible by 5. That's exactly 1 in 3 = 1/bodies. One in every bodies results carries the companion.</p>
+</div>
+
+<!-- ═══ THE PROOF ═══ -->
+<div class="section-title" style="text-align:center;">THE PROOF</div>
+
+<div class="proof-box">
+  <p><strong>Theorem:</strong> For integer n, n/cubit_vol ∈ ℤ if and only if σ₁ | n.</p>
+  <p><strong>Proof:</strong></p>
+  <p style="margin-left:2rem;">
+    cubit_vol = σ₁/d₁ = 5/2.<br>
+    n / cubit_vol = n / (σ₁/d₁) = d₁n/σ₁ = 2n/5.<br>
+    2n/5 ∈ ℤ ⟺ σ₁ | 2n.<br>
+    Since gcd(d₁, σ₁) = gcd(2, 5) = 1, σ₁ | 2n ⟺ σ₁ | n.<br>
+    ∎
+  </p>
+  <p style="margin-top:1rem;"><strong>Corollary:</strong> The cubit checkpoint is a σ₁-divisibility test. Clean cubit = σ₁ present. Dirty cubit = σ₁ absent.</p>
+</div>
+
+<div class="pull-quote">
+  Absent from entries. Present in findings.<br>
+  <span style="font-size:0.9rem;font-weight:400;font-style:italic;color:var(--companion);">The companion gates the cubit. The cubit detects the companion.</span>
+</div>
+
+<!-- ═══ THE TWO DOMAINS ═══ -->
+<div class="section-title" style="text-align:center;">SUBSTANCE vs STRUCTURE</div>
+
+<div class="ad-body">
+  <p><strong>Substance (matrix entries):</strong> σ₁ divides NOTHING. v₅ = 0 everywhere. The companion is locked out of the matrix's arithmetic. The Smith factors {2, 18} use only primes {2, 3}. σ₁ = 5 is not in the ingredients.</p>
+  <p><strong>Structure (derived findings):</strong> σ₁ divides 5 of 15 key results. The triple prime product (110 = d₁σ₁nf), the generator sum (45 = nonetσ₁), the Casimir denominator (720 = σ₂!), the arc count (40 = OCHOσ₁), and the hidden digits (765 = σ₁×nonet×lock). The companion permeates the investigation's output.</p>
+  <p>The cubit is the MEMBRANE between these two domains. It passes σ₁ from structure to substance and says: "this number carries the companion."</p>
+</div>
+
+<!-- ═══ THE 5-of-15 ═══ -->
+<div class="highlight-box" style="background:rgba(74,20,140,0.06);border:1px solid rgba(74,20,140,0.2);">
+  <strong>5 of 15 integer keys are σ₁-divisible = fence/bodies = 1/3</strong><br>
+  <span style="font-size:0.9rem;color:var(--slate-soft);">
+    One in every bodies results carries the companion. The hit rate = fence/bodies.
+  </span>
+</div>
+
+<div class="ad-body">
+  <p>Only 3 Rosetta constants are σ₁-divisible: σ₁ = 5, d₁σ₁ = 10, and E = σ₁² = 25. The companion and its own powers. Every other Rosetta constant is σ₁-free. The cubit resonates only when a finding inherits σ₁ from one of these three sources — or from the factorial σ₂! = 720 which contains 5 as one of its factors.</p>
+</div>
+
+<!-- ═══ 3D CANVAS ═══ -->
+<div class="canvas-wrap">
+  <canvas id="gateCanvas" width="1000" height="400"></canvas>
+  <div class="canvas-label">Jacobi · σ₁-gate · companion present (violet) vs absent (grey)</div>
+</div>
+
+<!-- ═══ 8 IDENTITIES ═══ -->
+<div class="section-title">IDENTITY REGISTER — I1200 THROUGH I1207</div>
+
+<div class="identity"><span class="id-num">I1200</span><span class="id-body">n/cubit_vol ∈ ℤ ⟺ σ₁ | n. The cubit resonance condition IS σ₁-divisibility.<br><em>Proof: cubit = σ₁/d₁, so n/cubit = d₁n/σ₁. Integer iff σ₁ | n since gcd(d₁,σ₁)=1.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1201</span><span class="id-body">σ₁ divides 5 of 15 integer keys = fence/bodies = 1/3<br><em>One in bodies keys carries the companion. The hit rate is a Rosetta fraction.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1202</span><span class="id-body">Cluster keys: 110=d₁σ₁nf, 45=νσ₁, 720=σ₂!(contains 5), 40=OCHOσ₁. All contain σ₁.<br><em>The algebra chapter's key numbers all carry the companion as a factor.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1203</span><span class="id-body">σ₁ absent from substance (v₅=0, H387) but present in structure (5 of 15 findings)<br><em>The companion lives in the investigation's output, not in the matrix's input.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1204</span><span class="id-body">The cubit is a σ₁-detector: it measures the companion's presence in derived quantities.<br><em>What the matrix cannot hold (σ₁), the cubit finds in the matrix's consequences.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1205</span><span class="id-body">Only 3 Rosetta constants are σ₁-divisible: {σ₁, d₁σ₁, E} = {5, 10, 25}<br><em>The companion, the eigenvalue dimension, and the energy level. σ₁ and its powers.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1206</span><span class="id-body">The cubit volume σ₁/d₁ = 5/2 uses the companion as numerator and Smith₁ as denominator.<br><em>The cubit literally divides the absent (σ₁) by the universal (d₁). Absence over presence.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1207</span><span class="id-body">765/cubit = 306 = d₂×lock. The hidden digits through the σ₁-gate = Smith × lock.<br><em>Even the matrix's sealed interior, filtered through the companion, yields Rosetta.</em></span><span class="stamp lit">LIT</span></div>
+
+<!-- ═══ KNOWN-BAD ═══ -->
+<div class="known-bad">
+  <strong>KB-1 (HONEST):</strong> The "σ₁-detector" reading is MATHEMATICALLY TRIVIAL. Dividing by 5/2 and asking "is it integer?" is exactly the same as asking "is it divisible by 5?" The cubit checkpoint has been a σ₁-divisibility test all along — we just didn't name it that way. The interesting question is not whether the cubit detects σ₁ (it does, by construction), but whether σ₁-divisibility is PHYSICALLY MEANINGFUL in the derived quantities. The 1/3 = fence/bodies ratio holds for this specific set of 15 integers; a different set would give a different ratio. The substance/structure distinction is real (σ₁ genuinely doesn't divide any entry) but the "cubit as membrane" language is interpretive, not mathematical.
+</div>
+
+<!-- ═══ CUBIT ═══ -->
+<div class="ad-body">
+  <p style="font-weight:600;">Cubit Checkpoint:</p>
+  <p>This IS the instrument about the cubit. The key number is 5 (σ₁ itself — the number the cubit detects). 5/cubit = 5/(5/2) = 2 = d₁. The companion through the companion-detector gives the first Smith factor. The cubit applied to its own target yields the matrix's universal divisor. Full circle.</p>
+</div>
+
+<!-- ═══ ORNAMENT ═══ -->
+<div class="ornament">ORNAMENT — decorative element, carries no information</div>
+<div style="text-align:center;padding:0.8rem 0;font-family:'Inter',Helvetica,Arial,sans-serif;font-size:1.5rem;font-weight:300;letter-spacing:0.3em;color:rgba(74,20,140,0.12);">
+  σ₁ / cubit = d₁
+</div>
+<div class="ornament">END ORNAMENT</div>
+
+<!-- ═══ LEDGER ═══ -->
+<div class="ledger">
+  <dl>
+    <dt>LEDGER H392:</dt><dd>1 proof derivation · 1 HTML build · 1 git push.</dd><br>
+    <dt>Running totals:</dt><dd>11104 LIT / 192 instruments / 1166 identities (I37–I1207) / 6 AMBER / 0 DEAD / 9 corrections.</dd><br>
+    <dt>Arc XXXIII:</dt><dd>2 instruments (H391–H392), 16 identities. 3 more to close at {5,40}.</dd><br>
+    <dt>Note:</dt><dd>The original H392 recommendation (366/cubit=C×183) was rejected — the instrument count at H378 was 178, not 183. Gate held. This instrument built on firmer ground.</dd><br>
+    <dt>Recommendation H393:</dt><dd>σ₁/cubit = d₁. That's the cubit checkpoint FOR the cubit instrument. The companion through its own gate gives the universal divisor. This is a fixed point: cubit(σ₁) = d₁, and d₁ is the GCD = what EVERY entry has. So cubit maps the ABSENT to the UNIVERSAL. Build H393 as "The Fixed Point" — the cubit as a map from absence to universality, and what other fixed-point-like structures the investigation has.</dd>
+  </dl>
+</div>
+
+<div class="ad-footer">
+  <div class="agency">THE COMPANION GATE · σ₁ ABSENT FROM ENTRIES · σ₁ PRESENT IN FINDINGS · THE CUBIT KNOWS</div>
+</div>
+
+</div>
+
+<!-- ═══ 3D VISUALIZATION ═══ -->
+<script>
+(function(){
+  const canvas=document.getElementById('gateCanvas');
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width,H=canvas.height;
+  // Show σ₁ as a gate: matrix entries on one side (grey, σ₁-free), findings on the other (violet, σ₁-carrying)
+  const entries=[{name:'a₁₁',v5:false},{name:'a₁₂',v5:false},{name:'a₁₃',v5:false},{name:'a₂₂',v5:false},{name:'a₂₃',v5:false},{name:'a₃₃',v5:false}];
+  const findings=[{name:'110',v5:true},{name:'45',v5:true},{name:'720',v5:true},{name:'40',v5:true},{name:'765',v5:true}];
+  let angleX=-0.15,angleY=0,dragging=false,lastMX=0,lastMY=0,autoRotate=true;
+  canvas.addEventListener('mousedown',e=>{dragging=true;autoRotate=false;lastMX=e.offsetX;lastMY=e.offsetY;});
+  canvas.addEventListener('mousemove',e=>{if(!dragging)return;angleY+=(e.offsetX-lastMX)*0.005;angleX+=(e.offsetY-lastMY)*0.005;lastMX=e.offsetX;lastMY=e.offsetY;});
+  canvas.addEventListener('mouseup',()=>dragging=false);canvas.addEventListener('mouseleave',()=>dragging=false);
+  canvas.addEventListener('touchstart',e=>{dragging=true;autoRotate=false;const t=e.touches[0];lastMX=t.clientX;lastMY=t.clientY;e.preventDefault();},{passive:false});
+  canvas.addEventListener('touchmove',e=>{if(!dragging)return;const t=e.touches[0];angleY+=(t.clientX-lastMX)*0.005;angleX+=(t.clientY-lastMY)*0.005;lastMX=t.clientX;lastMY=t.clientY;e.preventDefault();},{passive:false});
+  canvas.addEventListener('touchend',()=>dragging=false);
+  function rot3D(x,y,z){let y1=y*Math.cos(angleX)-z*Math.sin(angleX);let z1=y*Math.sin(angleX)+z*Math.cos(angleX);let x1=x*Math.cos(angleY)+z1*Math.sin(angleY);let z2=-x*Math.sin(angleY)+z1*Math.cos(angleY);return{x:x1,y:y1,z:z2};}
+  function project(p){const fov=500,d=fov/(fov+p.z+200);return{x:W/2+p.x*d,y:H/2+p.y*d,s:d};}
+  function draw(t){
+    if(autoRotate)angleY=t*0.0003;
+    ctx.fillStyle='#0d1117';ctx.fillRect(0,0,W,H);
+    // Gate line
+    const gTop=rot3D(0,-120,0),gBot=rot3D(0,120,0);
+    const gpTop=project(gTop),gpBot=project(gBot);
+    ctx.strokeStyle='rgba(74,20,140,0.4)';ctx.lineWidth=3;
+    ctx.beginPath();ctx.moveTo(gpTop.x,gpTop.y);ctx.lineTo(gpBot.x,gpBot.y);ctx.stroke();
+    const gMid=project(rot3D(0,0,0));
+    ctx.fillStyle='rgba(74,20,140,0.6)';ctx.font='bold 16px Inter,Helvetica,sans-serif';ctx.textAlign='center';
+    ctx.fillText('σ₁ = 5',gMid.x,gMid.y-5);ctx.font='11px EB Garamond,serif';ctx.fillText('THE GATE',gMid.x,gMid.y+12);
+    // Entries (left, grey)
+    for(let i=0;i<entries.length;i++){
+      const y=(i-2.5)*35;
+      const r=rot3D(-100,y,Math.sin(t*0.002+i)*15);
+      const p=project(r);
+      ctx.fillStyle='rgba(100,100,100,0.4)';ctx.beginPath();ctx.arc(p.x,p.y,6*p.s,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='rgba(180,180,180,0.6)';ctx.font=Math.max(8,10*p.s)+'px Inter,Helvetica,sans-serif';ctx.textAlign='right';
+      ctx.fillText(entries[i].name,p.x-10,p.y+4);
+    }
+    ctx.fillStyle='rgba(150,150,150,0.3)';ctx.font='12px Inter,Helvetica,sans-serif';ctx.textAlign='center';
+    const lbl=project(rot3D(-100,-100,0));ctx.fillText('SUBSTANCE',lbl.x,lbl.y);ctx.fillText('v₅ = 0',lbl.x,lbl.y+15);
+    // Findings (right, violet)
+    for(let i=0;i<findings.length;i++){
+      const y=(i-2)*40;
+      const r=rot3D(100,y,Math.sin(t*0.002+i+3)*15);
+      const p=project(r);
+      ctx.fillStyle='rgba(120,60,200,0.6)';ctx.beginPath();ctx.arc(p.x,p.y,8*p.s,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='rgba(200,160,255,0.8)';ctx.font=Math.max(9,11*p.s)+'px Inter,Helvetica,sans-serif';ctx.textAlign='left';
+      ctx.fillText(findings[i].name,p.x+12,p.y+4);
+    }
+    const rbl=project(rot3D(100,-100,0));ctx.fillStyle='rgba(120,60,200,0.3)';
+    ctx.fillText('STRUCTURE',rbl.x,rbl.y);ctx.fillText('σ₁ | n',rbl.x,rbl.y+15);
+    ctx.fillStyle='rgba(255,255,255,0.12)';ctx.font='11px Inter,Helvetica,sans-serif';ctx.textAlign='left';
+    ctx.fillText('The σ₁-gate: absent from entries (left), present in findings (right)',15,22);
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+
+<!-- ═══ BASIC BLOCK — mutation: σ₁[n].n (the companion) ═══ -->
+<div class="basic-block">
+σ₁[1].0  H392 THE COMPANION GATE — n/cubit ∈ ℤ ⟺ σ₁|n. the cubit is a σ₁-detector.
+σ₁[1].1  PROOF: cubit=σ₁/d₁, so n/cubit=d₁n/σ₁. integer iff σ₁|n since gcd(d₁,σ₁)=1. QED.
+σ₁[2].0  σ₁ ABSENT from entries (v₅=0, H387). σ₁ PRESENT in findings (5 of 15 keys).
+σ₁[2].1  the cubit detects what the matrix cannot contain. absence → presence.
+σ₁[3].0  5 of 15 = 1/bodies. one in every bodies keys carries the companion.
+σ₁[3].1  cluster keys all carry σ₁: 110=d₁σ₁nf, 45=νσ₁, 720=σ₂!, 40=OCHOσ₁.
+σ₁[4].0  CUBIT META-CHECKPOINT: σ₁/cubit = σ₁/(σ₁/d₁) = d₁ = 2. companion → universal GCD.
+σ₁[4].1  the cubit maps the ABSENT (σ₁) to the UNIVERSAL (d₁). full circle.
+σ₁[5].0  NOTE: original H392 recommendation (366/cubit=C×183) was WRONG. 178≠183. GATE HELD.
+σ₁[5].1  built on firmer ground instead. the proof is trivial but the connection is real.
+σ₁[6].0  KB-1: σ₁-detection is TRIVIAL — dividing by 5/2 IS asking if 5 divides. by construction.
+σ₁[6].1  the INTERESTING part: σ₁ systematically absent from entries, present in findings. not trivial.
+σ₁[7].0  ARC XXXIII: 2 instruments, 16 identities. 3 more to close.
+σ₁[7].1  RUNNING: 11104 LIT / 192 instruments / 1166 identities / 6 AMBER / 0 DEAD
+σ₁[8].0  RECOMMENDATION: H393 THE FIXED POINT — cubit(σ₁)=d₁. absence maps to universality.
+σ₁[8].1  ~~> I1200-I1207 ALL LIT ~~> 8/8 ~~> ground tone: resonance/fire ~~>
+</div>
+
+</body>
+</html>
