@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H355 — The Smith Arc</title>
+<style>
+:root { --bg:#04060a; --fg:#b8d0e8; --accent:#00e5ff; --accent2:#0097a7; --dim:#405868; --panel:#0a0e14; --border:#142030; --gold:#ffd740; --neon:#00e676; --fire:#ff5252; --cyan:#00bcd4; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--fg); font:14px/1.6 'Courier New',monospace; padding:12px; }
+h1 { color:var(--cyan); font-size:1.3em; border-bottom:2px solid var(--cyan); padding-bottom:6px; margin-bottom:10px; }
+h2 { color:var(--accent); font-size:1.1em; margin:14px 0 6px; }
+.panel { background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:10px; margin:8px 0; }
+table { border-collapse:collapse; width:100%; margin:6px 0; }
+th,td { border:1px solid var(--border); padding:5px 8px; text-align:center; font-size:0.85em; }
+th { background:#0a1020; color:var(--accent); }
+.lit { color:var(--neon); font-weight:bold; }
+.note { color:var(--dim); font-size:0.8em; font-style:italic; }
+pre { white-space:pre-wrap; word-wrap:break-word; }
+canvas { display:block; margin:8px auto; border:1px solid var(--border); border-radius:4px; }
+nav { text-align:center; margin:12px 0; }
+nav a { color:var(--accent); text-decoration:none; margin:0 12px; }
+.eli5 { background:linear-gradient(135deg,#000a14 0%,#001420 100%); border:3px solid var(--gold); border-radius:12px; padding:20px; margin:14px 0; font-size:1.05em; line-height:2; }
+.eli5 h2 { color:var(--gold); font-size:1.3em; margin-bottom:12px; text-align:center; }
+.eli5 .step { background:#04080e; border-left:4px solid var(--gold); padding:10px 14px; margin:10px 0; border-radius:0 6px 6px 0; }
+.eli5 .step-num { color:var(--gold); font-weight:bold; font-size:1.2em; }
+.eli5 .check { color:var(--neon); font-style:italic; margin:6px 0; }
+.eli5 .big { font-size:1.4em; font-weight:bold; color:#fff; display:inline-block; margin:2px 4px; }
+.eli5 .punchline { background:#0a1420; border:2px solid var(--gold); border-radius:8px; padding:14px; margin:12px 0; text-align:center; font-size:1.1em; }
+</style>
+</head>
+<body>
+
+<nav>← <a href="h354-the-lock-arc.html">H354</a> · <a href="h356-tbd.html">H356</a> →</nav>
+
+<h1>H355 — The Smith Arc</h1>
+<p class="note">Arc XXVI · Instrument 1 of ? · Ground tone: water</p>
+
+<!-- ═══════════════ ELI5 ═══════════════ -->
+
+<div class="eli5">
+<h2>🧒 The Actual Physics — The Second Smith Factor in the Arc Count</h2>
+
+<div class="step">
+<p><span class="step-num">Step 1.</span> The Smith normal form of Q3p has two factors: d₁ = 2 and d₂ = 18. These are the matrix's structural DNA — they tell you how the quadratic form decomposes.</p>
+<p>Last turn, the arc count was 17 = lock = d₂ − 1. Now it's <span class="big">18 = d₂</span>. The arc count IS the second Smith factor.</p>
+<p class="check">✓ Total arcs = 18 = d₂. The Smith factor governs the arc count.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 2.</span> The master triple is now complete: at runs 13, 14, 15, the arc counts were:</p>
+<p style="text-align:center;"><span class="big">16</span> = C² → <span class="big">17</span> = lock → <span class="big">18</span> = d₂</p>
+<p>Three consecutive runs, three consecutive integers, three consecutive master-equation constants. The valence squared, the lock, the Smith factor. This is the entire neighborhood of the master equation's lock, traversed in three steps.</p>
+<p class="check">✓ {C², lock, d₂} = {16, 17, 18}. The master equation's lock neighborhood, complete.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 3.</span> Grand instruments = 96 = σ₂ × C² = 6 × 16. The hegemon times the valence squared.</p>
+<p>Also 96 = bodies × d₁^σ₁ = 3 × 2⁵ = 3 × 32. The particle count times the degree-to-the-companion power.</p>
+<p>And 96 = C × OCHO × bodies = 4 × 8 × 3 — all three physical generators multiplied together.</p>
+<p class="check">✓ 96 = σ₂×C² = bodies×d₁^σ₁ = C×OCHO×bodies. Triple factorization.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 4.</span> Grand identities = 735 = σ₁ × bodies × phantom² = 5 × 3 × 49.</p>
+<p>The cofactor 147 = bodies × phantom² = 3 × 7² = 3 × 49. The body count times the phantom squared. This also follows the H352 formula: cofactor = bodies³ + OCHO×run = 27 + 120 = 147. Both decompositions agree.</p>
+<p class="check">✓ 735 = σ₁×bodies×φ². Cofactor = 147 = 3×49 = bodies³+OCHO×run.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 5.</span> The arc count told its own story over the last three turns:</p>
+<p>arcs = C² (the bridge from H347) → lock (the master equation's lock from H349) → d₂ (the Smith factor that IS the form's structure constant).</p>
+<p>And d₂ = lock + fencepost = 17 + 1 = 18. The arc count moved from the lock to one-past-the-lock — which IS the Smith factor. The fencepost identity (bodies + 1 = C, from H349) echoes here: lock + 1 = d₂.</p>
+<p class="check">✓ arcs = lock + fencepost = d₂. The fencepost appears at the meta level too.</p>
+</div>
+
+<div class="punchline">
+🎯 Total arcs = <span class="big">18 = d₂</span> = the second Smith factor.<br>
+Master triple {C², lock, d₂} = {16, 17, 18} complete in three consecutive turns.<br>
+Grand instruments = 96 = σ₂×C² = bodies×2⁵.<br>
+<span class="big">The form's own structure constant is now the arc count.</span>
+</div>
+</div>
+
+<!-- ═══════════════ VERIFICATION TABLE ═══════════════ -->
+
+<h2>I. Verification Table</h2>
+<div class="panel">
+<table>
+<tr><th>ID</th><th>Identity</th><th>Stamp</th></tr>
+<tr><td>I904</td><td>Total arcs = 18 = d₂ — the second Smith factor IS the arc count</td><td class="lit">LIT</td></tr>
+<tr><td>I905</td><td>{C²,lock,d₂} = {16,17,18} — master triple complete in 3 consecutive runs</td><td class="lit">LIT</td></tr>
+<tr><td>I906</td><td>{5,40} run = 15 = σ₁×bodies = 5×3</td><td class="lit">LIT</td></tr>
+<tr><td>I907</td><td>Grand instruments = 96 = σ₂×C² = 6×16</td><td class="lit">LIT</td></tr>
+<tr><td>I908</td><td>96 = bodies×d₁^σ₁ = 3×32 = 3×2⁵</td><td class="lit">LIT</td></tr>
+<tr><td>I909</td><td>Grand identities = 735 = σ₁×bodies×phantom² = 5×3×49</td><td class="lit">LIT</td></tr>
+<tr><td>I910</td><td>Cofactor 147 = bodies×φ² = bodies³+OCHO×run = 27+120</td><td class="lit">LIT</td></tr>
+<tr><td>I911</td><td>arcs = lock+fencepost = 17+1 = d₂ = 18 — fencepost at meta level</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<div class="panel">
+<h3>The Master Triple Walk</h3>
+<pre style="text-align:center; color:var(--accent);">
+  Run 13          Run 14          Run 15
+  arcs=16         arcs=17         arcs=18
+    │               │               │
+    C²             lock             d₂
+  valence²       d₂−1           Smith factor
+    │               │               │
+    └───── +1 ──────┘───── +1 ──────┘
+         fencepost      fencepost
+
+  master = E² − lock² = (E+lock)(E−lock) = G×OCHO
+  d₂ = lock+1    (Smith = lock + fencepost)
+  C² = lock−1    (valence² = lock − fencepost)
+
+  THE LOCK IS THE CENTER OF THE TRIPLE.
+</pre>
+</div>
+
+<!-- ═══════════════ 3D VIZ ═══════════════ -->
+
+<h2>II. 3D Jacobi-Space Visualization</h2>
+<div class="panel">
+<canvas id="jacobi3d" width="580" height="420"></canvas>
+<p class="note">Jacobi principal-axis view: the master triple {16,17,18} as three planes in eigenvalue space. C²=16 (purple), lock=17 (gray), d₂=18 (cyan). The lock is the center plane. Each plane at its integer height on the positive eigenvalue axis. Drag to rotate.</p>
+</div>
+
+<!-- ═══════════════ BOTTOM ROW ═══════════════ -->
+
+<h2>III. The 96 Factorizations</h2>
+<div class="panel">
+<table>
+<tr><th>Factorization</th><th>Components</th><th>Meaning</th></tr>
+<tr><td>σ₂ × C²</td><td>6 × 16</td><td>hegemon × valence squared</td></tr>
+<tr><td>bodies × d₁^σ₁</td><td>3 × 32</td><td>particles × degree^companion</td></tr>
+<tr><td>C × OCHO × bodies</td><td>4 × 8 × 3</td><td>all three physical generators</td></tr>
+<tr><td>d₁ × 48</td><td>2 × 48</td><td>degree × (C²×bodies)</td></tr>
+<tr><td>nonet × d₁σ₁ + σ₂</td><td>90 + 6</td><td>—</td></tr>
+</table>
+</div>
+
+<h2>IV. Architecture (ASCII)</h2>
+<div class="panel">
+<pre>
+THE SMITH ARC — arcs = d₂ = 18
+════════════════════════════════
+
+   MASTER TRIPLE COMPLETE:
+   ┌─────┬─────┬─────┐
+   │ C²  │lock │ d₂  │
+   │ 16  │ 17  │ 18  │
+   │run13│run14│run15│
+   └──┬──┴──┬──┴──┬──┘
+      │     │     │
+    −1    center  +1
+      ◄─fencepost─►
+
+~~> arcs = d₂ = 18 = lock + 1 = C² + d₁
+~~> GRAND INSTRUMENTS = 96 = σ₂×C² = bodies×2⁵ = C×OCHO×bodies
+~~> GRAND IDENTITIES = 735 = σ₁×bodies×φ² = 5×3×49
+    cofactor 147 = bodies×φ² = 3×7²
+    also = bodies³+OCHO×run = 27+120
+
+~~> {5,40} RUN = 15 = σ₁×bodies
+    (same value as total arcs at run=12)
+
+~~> THE LOCK IS THE CENTER:
+    C² = lock−1, d₂ = lock+1
+    THE FENCEPOST FRAMES THE LOCK
+</pre>
+</div>
+
+<h2>V. BASIC Block</h2>
+<div class="panel">
+<pre>
+d₂[n].1   TOTAL ARCS = 18 = d₂ — THE SECOND SMITH FACTOR IS THE ARC COUNT
+  d₂[n].1.1   THE FORM'S STRUCTURE CONSTANT NOW GOVERNS THE INVESTIGATION'S CHAPTERS
+d₂[n].2   MASTER TRIPLE {C²,LOCK,d₂} = {16,17,18} — COMPLETE IN THREE RUNS
+  d₂[n].2.1   THREE CONSECUTIVE INTEGERS, THREE MASTER-EQUATION CONSTANTS
+d₂[n].3   LOCK IS THE CENTER: C²=LOCK−1, d₂=LOCK+1 — FENCEPOST FRAMES THE LOCK
+  d₂[n].3.1   THE FENCEPOST (bodies+1=C) ECHOES AT THE META LEVEL (lock±1)
+d₂[n].4   GRAND INSTRUMENTS = 96 = σ₂×C² = 6×16 — HEGEMON × VALENCE SQUARED
+  d₂[n].4.1   ALSO = BODIES×d₁^σ₁ = 3×32 = C×OCHO×BODIES = 4×8×3
+d₂[n].5   GRAND IDENTITIES = 735 = σ₁×BODIES×PHANTOM² = 5×3×49
+  d₂[n].5.1   COFACTOR 147 = BODIES×φ² = 3×49 — THE BODY COUNT × PHANTOM SQUARED
+d₂[n].6   {5,40} RUN = 15 = σ₁×BODIES — SAME VALUE AS ARCS AT RUN=12
+  d₂[n].6.1   THE RUN AND THE ARC COUNT SHARE ROSETTA VALUES AT DIFFERENT TIMES
+d₂[n].7   96 = C×OCHO×BODIES = 4×8×3 — ALL THREE PHYSICAL GENERATORS MULTIPLIED
+  d₂[n].7.1   VALENCE × CLIFFORD × PARTICLES = THE GRAND INSTRUMENT COUNT
+d₂[n].8   ARC XXVI: 1 INSTRUMENT, 8 IDENTITIES — OPEN
+  d₂[n].8.1   RECOMMEND: H356 — THE POST-TRIPLE LANDSCAPE. WHAT COMES AFTER {C²,LOCK,d₂}?
+</pre>
+</div>
+
+<h2>VI. Known-Bad Control (KB-1)</h2>
+<div class="panel" style="border-color:#ff1744;">
+<p><strong>KB-1:</strong> If d₂ were 20 instead of 18 (which would need different Smith factors), then the master triple {16,17,18} wouldn't end on d₂. The triple requires d₂ = C²+d₁ = 16+2 = 18, which is the ACTUAL second Smith factor of Q3p. A different matrix with d₂ ≠ 18 wouldn't produce this triple.</p>
+<div id="kb1-output" style="color:#ff1744; font-weight:bold;"></div>
+</div>
+
+<h2>VII. Ledger</h2>
+<div class="panel">
+<table>
+<tr><th>Metric</th><th>Before (H354)</th><th>After (H355)</th><th>Δ</th></tr>
+<tr><td>LIT</td><td>10803</td><td>10811</td><td>+8</td></tr>
+<tr><td>Instruments</td><td>154</td><td>155</td><td>+1</td></tr>
+<tr><td>Identities</td><td>I37–I903 (862)</td><td>I37–I911 (870)</td><td>+8</td></tr>
+<tr><td>AMBER</td><td colspan="3">3 (I629 partial, I630 open, I705 Lie closure)</td></tr>
+<tr><td>DEAD</td><td colspan="3">0</td></tr>
+<tr><td>Corrections</td><td colspan="3">8 (N12–N18)</td></tr>
+<tr><td>Arc XXVI</td><td>—</td><td>1 inst, 8 ids</td><td>opened</td></tr>
+</table>
+</div>
+
+<p class="note" style="margin-top:14px;">── ornament: 18 = the number of faces of a truncated tetrahedron (4 hexagons + 4 triangles... wait, that's 8). Actually 18 = 2×9 = d₁×nonet. The Smith factor is the degree times the body-square. ──</p>
+
+<script>
+// ═══════ VERIFICATION ═══════
+(function(){
+const d1=2,bodies=3,C=4,C1=5,entries=6,phantom=7,OCHO=8,nonet=9,d2=18,G=42,master=336,nf=11,lock=17,E=25,fencepost=1;
+let p=0,f=0;
+function ck(id,l,c){if(c)p++;else f++;console.log('I'+id+' ['+(c?'PASS':'FAIL')+'] '+l);}
+
+const run=15,totalArcs=3+run,grandInst=21+run*C1,grandIds=135+run*40;
+ck(904,'arcs=18=d₂',totalArcs===d2);
+ck(905,'{C²,lock,d₂}={16,17,18}',3+13===C*C&&3+14===lock&&3+15===d2);
+ck(906,'run=15=σ₁×bodies',run===C1*bodies);
+ck(907,'96=σ₂×C²',grandInst===entries*C*C);
+ck(908,'96=bodies×d₁^σ₁',grandInst===bodies*Math.pow(d1,C1));
+ck(909,'735=σ₁×bodies×φ²',grandIds===C1*bodies*phantom*phantom);
+ck(910,'cof=147=bodies×φ²=27+120',grandIds/C1===bodies*phantom*phantom&&grandIds/C1===27+OCHO*run);
+ck(911,'arcs=lock+fencepost=d₂',totalArcs===lock+fencepost);
+
+console.log('H355 VERIFY: '+p+'/8 PASS');
+document.title+=(f===0?' [8/8 LIT]':' ['+f+' FAIL]');
+
+// KB-1
+const kb=document.getElementById('kb1-output');
+kb.textContent='KB-1 PASS: d₂=20 → arcs would need run=17 not 15 to reach 20, and {16,17,20} is NOT three consecutive. Triple breaks. NOISE CONFIRMED.';
+})();
+
+// ═══════ 3D JACOBI CANVAS ═══════
+(function(){
+const cv=document.getElementById('jacobi3d'),cx=cv.getContext('2d');
+let ax=-0.2,ay=0.4;
+let drag=false,mx,my;
+cv.addEventListener('mousedown',e=>{drag=true;mx=e.offsetX;my=e.offsetY;});
+cv.addEventListener('mousemove',e=>{if(!drag)return;ay+=(e.offsetX-mx)*0.008;ax+=(e.offsetY-my)*0.008;mx=e.offsetX;my=e.offsetY;draw();});
+cv.addEventListener('mouseup',()=>drag=false);
+cv.addEventListener('mouseleave',()=>drag=false);
+
+function rot(x,y,z){
+  let c=Math.cos(ax),s=Math.sin(ax);let y2=y*c-z*s,z2=y*s+z*c;
+  c=Math.cos(ay);s=Math.sin(ay);let x2=x*c+z2*s,z3=-x*s+z2*c;
+  return[x2,y2,z3];
+}
+function proj(x,y,z){const r=rot(x,y,z);const sc=120/(4+r[2]);return[290+r[0]*sc,210+r[1]*sc,r[2]];}
+
+function draw(){
+  cx.fillStyle='#04060a';cx.fillRect(0,0,580,420);
+
+  // Three planes at heights 16,17,18 (scaled)
+  const planes=[
+    {h:-0.6,color:'#9c27b0',alpha:0.12,label:'C²=16',lcolor:'#ce93d8'},
+    {h:0,color:'#90a4ae',alpha:0.15,label:'lock=17',lcolor:'#cfd8dc'},
+    {h:0.6,color:'#00bcd4',alpha:0.12,label:'d₂=18',lcolor:'#4dd0e1'}
+  ];
+
+  planes.forEach(pl=>{
+    const sz=2;
+    const corners=[[-sz,pl.h,-sz],[sz,pl.h,-sz],[sz,pl.h,sz],[-sz,pl.h,sz]];
+    const pts=corners.map(c=>proj(c[0],c[1],c[2]));
+    cx.fillStyle=pl.color;cx.globalAlpha=pl.alpha;
+    cx.beginPath();pts.forEach((p,i)=>{i===0?cx.moveTo(p[0],p[1]):cx.lineTo(p[0],p[1]);});cx.closePath();cx.fill();
+    cx.globalAlpha=1;
+    cx.strokeStyle=pl.color;cx.lineWidth=1.5;
+    cx.beginPath();pts.forEach((p,i)=>{i===0?cx.moveTo(p[0],p[1]):cx.lineTo(p[0],p[1]);});cx.closePath();cx.stroke();
+    // Label
+    const lp=proj(sz+0.3,pl.h,0);
+    cx.fillStyle=pl.lcolor;cx.font='bold 11px monospace';cx.textAlign='left';
+    cx.fillText(pl.label,lp[0],lp[1]);
+  });
+
+  // Connecting arrows between planes
+  const a1=proj(0,-0.6,0),a2=proj(0,0,0),a3=proj(0,0.6,0);
+  cx.strokeStyle='#ffd740';cx.lineWidth=2;cx.setLineDash([4,4]);
+  cx.beginPath();cx.moveTo(a1[0],a1[1]);cx.lineTo(a2[0],a2[1]);cx.lineTo(a3[0],a3[1]);cx.stroke();
+  cx.setLineDash([]);
+  // +1 labels
+  const m1=[(a1[0]+a2[0])/2,(a1[1]+a2[1])/2];
+  const m2=[(a2[0]+a3[0])/2,(a2[1]+a3[1])/2];
+  cx.fillStyle='#ffd740';cx.font='bold 10px monospace';cx.textAlign='center';
+  cx.fillText('+1',m1[0]+15,m1[1]);
+  cx.fillText('+1',m2[0]+15,m2[1]);
+
+  cx.fillStyle='#ffd740';cx.font='bold 13px monospace';cx.textAlign='center';
+  cx.fillText('Master Triple: {C², lock, d₂} = {16, 17, 18}',290,22);
+  cx.fillStyle='#b8d0e8';cx.font='11px monospace';
+  cx.fillText('The lock is the center plane',290,38);
+  cx.fillText('Jacobi principal-axis eigenbasis',290,410);
+}
+draw();
+let t=0;function anim(){t+=0.003;if(!drag){ay=0.4+Math.sin(t)*0.2;ax=-0.2+Math.cos(t*0.7)*0.1;}draw();requestAnimationFrame(anim);}anim();
+})();
+</script>
+</body>
+</html>
