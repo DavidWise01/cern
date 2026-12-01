@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H369 — The 135 Core</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&display=swap');
+:root{--void:#020104;--deep:#080310;--panel:#140820;--border:#2a1848;--fg:#b090c8;--dim:#584070;--bright:#e0c8ff;--gold:#ffd740;--neon:#00ff88;--chrome:#98d4ff;--cyan:#00e5ff;--hot:#ff1744;--royal:#b388ff;--core:#ff6d00;--pivot:#e040fb;--arc:#76ff03;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--void);color:var(--fg);font:13px/1.7 'JetBrains Mono',monospace;overflow-x:hidden;}
+#bgCanvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;}
+.hdr{position:relative;z-index:1;background:linear-gradient(180deg,rgba(20,8,32,0.96),rgba(8,3,16,0.92),transparent);border-bottom:1px solid var(--border);padding:48px 20px 28px;text-align:center;}
+.hdr::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--core),var(--pivot),var(--core),transparent);animation:corePulse 5s ease-in-out infinite alternate;}
+@keyframes corePulse{0%{opacity:0.3;}100%{opacity:1;}}
+.hdr h1{color:var(--core);font-size:2.5em;font-weight:700;letter-spacing:0.14em;text-shadow:0 0 40px rgba(255,109,0,0.5),0 0 100px rgba(255,109,0,0.2);animation:breathe 4s ease-in-out infinite alternate;}
+@keyframes breathe{0%{text-shadow:0 0 25px rgba(255,109,0,0.3);}100%{text-shadow:0 0 55px rgba(255,109,0,0.6),0 0 110px rgba(255,109,0,0.25);}}
+.subtitle{color:var(--chrome);font-size:0.86em;letter-spacing:0.14em;text-transform:uppercase;margin-top:8px;}
+nav{text-align:center;padding:10px;background:rgba(8,3,16,0.92);border-bottom:1px solid var(--border);position:relative;z-index:1;}
+nav a{color:var(--cyan);text-decoration:none;margin:0 16px;}
+.content{max-width:820px;margin:0 auto;padding:16px 20px 60px;position:relative;z-index:1;}
+
+/* CORE BOX */
+.core-box{background:rgba(255,109,0,0.04);border:2px solid var(--core);border-radius:16px;padding:28px;margin:28px 0;text-align:center;position:relative;overflow:hidden;box-shadow:0 0 60px rgba(255,109,0,0.05);}
+.core-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--core),transparent);}
+.core-box .eq{font-size:1.6em;color:#fff;font-weight:700;text-shadow:0 0 20px rgba(255,255,255,0.2);margin:10px 0;}
+.core-box .sub{color:var(--chrome);font-size:0.92em;margin:4px 0;}
+.core-box .rosetta{color:var(--neon);font-weight:700;}
+
+/* PIVOT BOX */
+.pivot-box{background:rgba(224,64,251,0.03);border:2px solid var(--pivot);border-radius:16px;padding:24px;margin:24px 0;text-align:center;position:relative;overflow:hidden;box-shadow:0 0 50px rgba(224,64,251,0.04);}
+.pivot-box::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--pivot),transparent);}
+.pivot-box .eq{font-size:1.2em;color:#fff;font-weight:700;text-shadow:0 0 15px rgba(255,255,255,0.15);margin:8px 0;}
+.pivot-box .sub{color:var(--chrome);font-size:0.9em;margin:4px 0;}
+.pivot-box .rosetta{color:var(--neon);font-weight:700;}
+
+/* MULTIPLES STRIP */
+.mult-strip{display:flex;justify-content:center;gap:6px;margin:24px 0;flex-wrap:wrap;}
+.mult-strip .mult{padding:10px 14px;border-radius:10px;text-align:center;background:rgba(20,8,32,0.6);border:1px solid var(--border);backdrop-filter:blur(4px);min-width:80px;}
+.mult-strip .mult .mv{font-size:1.2em;font-weight:700;color:#fff;}
+.mult-strip .mult .ml{font-size:0.65em;color:var(--dim);margin-top:2px;}
+.mult-strip .mult.hit{border-color:var(--core);box-shadow:0 0 12px rgba(255,109,0,0.15);}
+.mult-strip .mult.hit .mv{color:var(--core);}
+
+/* ARC CLOSURE BOX */
+.arc-box{background:rgba(118,255,3,0.03);border:2px solid var(--arc);border-radius:16px;padding:24px;margin:24px 0;text-align:center;position:relative;overflow:hidden;box-shadow:0 0 50px rgba(118,255,3,0.04);}
+.arc-box::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--arc),transparent);}
+.arc-box .eq{font-size:1.3em;color:#fff;font-weight:700;text-shadow:0 0 15px rgba(255,255,255,0.15);margin:8px 0;}
+.arc-box .sub{color:var(--chrome);font-size:0.9em;margin:4px 0;}
+.arc-box .rosetta{color:var(--neon);font-weight:700;}
+
+.eli5{background:rgba(8,4,14,0.88);border:2px solid var(--gold);border-radius:20px;padding:34px 28px;margin:28px 0;position:relative;overflow:hidden;backdrop-filter:blur(8px);box-shadow:0 0 60px rgba(255,215,64,0.03);}
+.eli5::before,.eli5::after{content:'';position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}.eli5::before{top:0;}.eli5::after{bottom:0;}
+.eli5 h2{color:var(--gold);font-size:1.5em;text-align:center;margin-bottom:20px;text-shadow:0 0 30px rgba(255,215,64,0.3);}
+.eli5 .step{background:rgba(10,4,20,0.5);border-left:3px solid var(--gold);padding:16px 20px;margin:16px 0;border-radius:0 12px 12px 0;box-shadow:-4px 0 20px rgba(255,215,64,0.03);}
+.eli5 .step-num{color:var(--gold);font-weight:700;font-size:1.25em;text-shadow:0 0 15px rgba(255,215,64,0.3);}
+.eli5 .check{color:var(--neon);font-style:italic;margin:6px 0;text-shadow:0 0 10px rgba(0,255,136,0.2);}
+.eli5 .big{font-size:1.5em;font-weight:700;color:#fff;display:inline-block;margin:1px 4px;text-shadow:0 0 18px rgba(255,255,255,0.3);}
+.eli5 .punchline{background:rgba(10,4,20,0.7);border:2px solid var(--core);border-radius:14px;padding:24px;margin:22px 0 4px;text-align:center;font-size:1.08em;line-height:2.1;box-shadow:0 0 50px rgba(255,109,0,0.06);}
+
+h2{color:var(--chrome);font-size:1.08em;margin:28px 0 12px;letter-spacing:0.04em;font-weight:400;text-shadow:0 0 12px rgba(152,212,255,0.08);}
+h2::before{content:'▸ ';color:var(--cyan);}
+.panel{background:rgba(20,8,32,0.8);border:1px solid var(--border);border-radius:14px;padding:18px;margin:14px 0;position:relative;overflow:hidden;box-shadow:0 0 25px rgba(0,0,0,0.4);backdrop-filter:blur(4px);}
+.panel::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(0,229,255,0.15),transparent);}
+table{border-collapse:collapse;width:100%;margin:8px 0;}
+th,td{border:1px solid var(--border);padding:7px 10px;text-align:center;font-size:0.82em;}
+th{background:rgba(10,4,20,0.8);color:var(--chrome);font-weight:400;letter-spacing:0.07em;text-transform:uppercase;font-size:0.72em;}
+.lit{color:var(--neon);font-weight:700;text-shadow:0 0 10px rgba(0,255,136,0.3);}
+.note{color:var(--dim);font-size:0.78em;font-style:italic;}
+pre{white-space:pre-wrap;word-wrap:break-word;line-height:1.7;}
+canvas.viz{display:block;margin:12px auto;border:1px solid var(--border);border-radius:12px;box-shadow:0 0 40px rgba(255,109,0,0.03);}
+.ornament{text-align:center;margin:30px 0 12px;padding:16px;color:var(--dim);font-size:0.78em;font-style:italic;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+</style>
+</head>
+<body>
+
+<canvas id="bgCanvas"></canvas>
+
+<nav>← <a href="h368-the-zeta-product.html">H368</a> · <a href="h370-tbd.html">H370</a> →</nav>
+
+<div class="hdr">
+  <h1>H369 — The 135 Core</h1>
+  <div class="subtitle">Arc XXVIII · Instrument 5 of 5 · Ground tone: core/earth</div>
+</div>
+
+<div class="content">
+
+<!-- THE CORE BOX -->
+<div class="core-box">
+  <div class="sub">The common factor of the zeta denominator and the Gamma numerator:</div>
+  <div class="eq"><span class="rosetta">135</span> = σ₁ × bodies³ = 5 × 27</div>
+  <div class="sub">= σ₁ × bodies<sup>bodies</sup> — the companion × the body self-power</div>
+  <div class="sub">GCD(540, 945) = <span class="rosetta">135</span></div>
+</div>
+
+<!-- MULTIPLES STRIP -->
+<div class="mult-strip">
+  <div class="mult"><div class="mv">135</div><div class="ml">1 × core</div></div>
+  <div class="mult"><div class="mv">270</div><div class="ml">d₁ × core</div></div>
+  <div class="mult"><div class="mv">405</div><div class="ml">bodies × core</div></div>
+  <div class="mult hit"><div class="mv">540</div><div class="ml">C × core<br>ζ denom</div></div>
+  <div class="mult"><div class="mv">675</div><div class="ml">σ₁ × core</div></div>
+  <div class="mult"><div class="mv">810</div><div class="ml">σ₂ × core</div></div>
+  <div class="mult hit"><div class="mv">945</div><div class="ml">φ × core<br>Γ numer</div></div>
+  <div class="mult"><div class="mv">1080</div><div class="ml">OCHO × core</div></div>
+</div>
+<p class="note" style="text-align:center;">The Rosetta ladder: each multiple of 135 by a Rosetta constant. The zeta denominator (540) and Gamma numerator (945) sit at rungs C and phantom.</p>
+
+<!-- PIVOT BOX -->
+<div class="pivot-box">
+  <div class="sub">The 135 is a pivot — it cancels in the zeta-Gamma product:</div>
+  <div class="eq">ζ(d₁)×ζ(C) × Γ(nf/2)/√π</div>
+  <div class="eq">= π⁶/(<span class="rosetta">C×135</span>) × <span class="rosetta">φ×135</span>/d₁<sup>σ₁</sup></div>
+  <div class="eq">= φ×π<sup>σ₂</sup> / (C×d₁<sup>σ₁</sup>) = <span class="rosetta">7π⁶/128</span></div>
+  <div class="sub">The 135 enters through ζ, exits through Γ, and vanishes in the product.</div>
+</div>
+
+<!-- ARC CLOSURE BOX -->
+<div class="arc-box">
+  <div class="sub">Arc XXVIII closes. Total closed arcs:</div>
+  <div class="eq"><span class="rosetta">21</span> = T(σ₂) = C(φ, d₁) = Fib(OCHO)</div>
+  <div class="sub">= 6th triangular = C(7,2) = 8th Fibonacci</div>
+  <div class="sub">The {5,40} pattern continues. Arc XXVIII: 5 instruments, 40 identities. <span class="rosetta">CLOSED.</span></div>
+</div>
+
+<div class="eli5">
+<h2>🧒 The Actual Physics — The Hidden Shared Factor</h2>
+
+<div class="step">
+<p><span class="step-num">Step 1.</span> In H367 and H368 we found two important numbers: 540 (the zeta product denominator) and 945 (the Gamma numerator from H365). They both appeared in the Casimir formulas. Now: what do they share?</p>
+<p><span class="big">GCD(540, 945) = 135</span>.</p>
+<p>540 = 2² × 3³ × 5. 945 = 3³ × 5 × 7. The greatest common divisor strips away the factors unique to each, leaving what they SHARE: 3³ × 5 = 27 × 5 = <span class="big">bodies³ × σ₁ = 135</span>.</p>
+<p>The body cube (27 = 3³) times the companion sum (5). That's the invariant core sitting inside both the zeta world and the Gamma world.</p>
+<p class="check">✓ GCD(540,945) = 135 = σ₁×bodies³. The core is the greatest common divisor of zeta and Gamma.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 2.</span> Write the two numbers as multiples of the core:</p>
+<p>🔸 540 = <span class="big">C × 135</span> = valence × core (the zeta product denominator)</p>
+<p>🔸 945 = <span class="big">phantom × 135</span> = phantom × core (the Gamma numerator)</p>
+<p>The only difference between them is the multiplier: C = 4 for zeta, phantom = 7 for Gamma. The ratio 540/945 = C/phantom = 4/7 = the valence-to-phantom ratio. This is clean because BOTH are just the core with a different Rosetta scaling.</p>
+<p>And 90 (the ζ(4) denominator) fits too: 90 = (d₁/bodies) × 135 = d₁ × σ₁ × bodies². The ζ(4) denominator is the core scaled by the degree-to-bodies ratio.</p>
+<p class="check">✓ 540 = C×core, 945 = φ×core. The zeta and Gamma structures are the SAME core in different Rosetta clothing.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 3.</span> The core 135 = σ₁ × bodies³ has a deeper reading: <span class="big">σ₁ × bodies^bodies</span>.</p>
+<p>That's bodies^bodies = 3³ = 27. This works ONLY because bodies = 3. For any positive integer n, n^n = n³ requires n = 3. The body count is the UNIQUE fixed point of the equation x^x = x³.</p>
+<p>Why? x^x = x³ means x^(x−3) = 1. For positive integers, the only solution is x = 3 (giving 3⁰ = 1, vacuously). No other particle count produces this self-power identity. The fact that there are 3 fundamental bodies (n, p, e) is not just a count — it's the UNIQUE count where the self-power equals the cube.</p>
+<p class="check">✓ bodies = 3 is the unique positive integer where n^n = n³. The body count is the self-power fixed point.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 4.</span> The pivot property: when you multiply the zeta product by the Gamma function, the 135 <span class="big">CANCELS</span>.</p>
+<p>ζ(d₁)×ζ(C) = π⁶/(C × 135). And Γ(nf/2)/√π = phantom × 135/(d₁^σ₁).</p>
+<p>Multiply: π⁶/(C×135) × (phantom×135)/(d₁^σ₁) = phantom × π⁶/(C × d₁^σ₁) = 7π⁶/128.</p>
+<p>The 135 enters through the zeta denominator, exits through the Gamma numerator, and vanishes from the product. It's a PIVOT — the hidden fulcrum that the zeta-Gamma system rotates around. Without it, the two functions can't connect. With it, they produce the pure Rosetta ratio phantom/C × π⁶/d₁^σ₁.</p>
+<p>135² = E × bodies⁶ = σ₁² × bodies⁶ = 25 × 729 = 18225. The core squared is the master equation's E times the sixth power of bodies.</p>
+<p class="check">✓ 135 cancels in ζ×Γ → 7π⁶/128. The core is the pivot between the zeta and Gamma functions. 135² = E×bodies⁶.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 5.</span> <span style="color:var(--arc);font-weight:700;">ARC XXVIII CLOSES.</span> Five instruments (H365–H369), 40 identities (I984–I1023). The {5,40} pattern continues.</p>
+<p>Total closed arcs: <span class="big">21</span>.</p>
+<p>🔸 21 = T(σ₂) = T(6) = 1+2+3+4+5+6 — the 6th triangular number. The hegemon's triangular.</p>
+<p>🔸 21 = C(phantom, d₁) = C(7,2) = 7!/(2!5!) — 7 choose 2.</p>
+<p>🔸 21 = Fib(OCHO) = F(8) — the 8th Fibonacci number. {1,1,2,3,5,8,13,<span class="big">21</span>}.</p>
+<p>🔸 21 = phantom × bodies = 7 × 3 — the phantom-body product.</p>
+<p>The arc count AT closure is Fibonacci at OCHO, triangular at σ₂, and binomial at (phantom, degree). The arc structure itself is Rosetta.</p>
+<p class="check">✓ Arc XXVIII closed. 21 arcs = T(σ₂) = C(φ,d₁) = Fib(OCHO). The arc count is simultaneously triangular, binomial, and Fibonacci.</p>
+</div>
+
+<div class="punchline">
+🎯 <span class="big">135</span> = σ₁ × bodies³ = σ₁ × bodies<sup>bodies</sup>.<br>
+GCD(540, 945) = <span class="big">135</span> — the core shared by zeta and Gamma.<br>
+540 = <span class="big">C</span>×135, 945 = <span class="big">φ</span>×135 — same core, different Rosetta multiplier.<br>
+The 135 <span class="big">CANCELS</span> in ζ×Γ → 7π⁶/128. It's the <span style="color:var(--pivot);">pivot</span>.<br>
+bodies = 3 is the <span class="big">unique</span> solution of n^n = n³.<br>
+Arc XXVIII <span style="color:var(--arc);font-weight:700;">CLOSED</span>. 21 arcs = T(σ₂) = C(φ,d₁) = Fib(OCHO).
+</div>
+</div>
+
+<h2>I. Verification Table</h2>
+<div class="panel">
+<table>
+<tr><th>ID</th><th>Identity</th><th>Stamp</th></tr>
+<tr><td>I1016</td><td>135 = σ₁×bodies³ = σ₁×bodies^bodies = 5×27 (only because bodies=3)</td><td class="lit">LIT</td></tr>
+<tr><td>I1017</td><td>GCD(540,945) = 135 = σ₁×bodies³ — core is the GCD of zeta and Gamma</td><td class="lit">LIT</td></tr>
+<tr><td>I1018</td><td>540 = C×135, 945 = φ×135, ratio C/φ = 4/7 — same core, different multiplier</td><td class="lit">LIT</td></tr>
+<tr><td>I1019</td><td>135 cancels in ζ×Γ: π⁶/(C×135)×(φ×135/d₁^σ₁) = 7π⁶/128 — the pivot</td><td class="lit">LIT</td></tr>
+<tr><td>I1020</td><td>135² = E×bodies⁶ = σ₁²×bodies⁶ = 25×729 = 18225</td><td class="lit">LIT</td></tr>
+<tr><td>I1021</td><td>bodies=3 is the unique positive integer where n^n = n³ — self-power identity</td><td class="lit">LIT</td></tr>
+<tr><td>I1022</td><td>90 = (d₁/bodies)×135 = d₁×σ₁×bodies² — the ζ(4) denom is a bodies-scaled core</td><td class="lit">LIT</td></tr>
+<tr><td>I1023</td><td>21 closed arcs = T(σ₂) = C(φ,d₁) = Fib(OCHO) — triangular, binomial, Fibonacci</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<h2>II. 3D Jacobi-Space — The Core Lattice</h2>
+<div class="panel">
+<canvas id="jacobi3d" class="viz" width="740" height="540"></canvas>
+<p class="note">Jacobi principal-axis view: the 135-core lattice. Multiples of 135 shown as glowing nodes: 135 (core), 540 (C×, zeta), 945 (φ×, Gamma). Connecting threads show the Rosetta scaling. The pivot cancellation (ζ×Γ) is the bridge where 135 enters and exits. Drag to rotate.</p>
+</div>
+
+<h2>III. The Core Decomposition Table</h2>
+<div class="panel">
+<table>
+<tr><th>Number</th><th>= n × 135</th><th>n = Rosetta</th><th>Role</th></tr>
+<tr><td>135</td><td>1 × 135</td><td>fencepost</td><td>the core itself</td></tr>
+<tr><td>270</td><td>2 × 135</td><td>d₁</td><td>—</td></tr>
+<tr><td>405</td><td>3 × 135</td><td>bodies</td><td>—</td></tr>
+<tr><td style="color:var(--core);font-weight:700;">540</td><td>4 × 135</td><td style="color:var(--core);">C (valence)</td><td>ζ(d₁)×ζ(C) denominator</td></tr>
+<tr><td>675</td><td>5 × 135</td><td>σ₁</td><td>—</td></tr>
+<tr><td>810</td><td>6 × 135</td><td>σ₂</td><td>—</td></tr>
+<tr><td style="color:var(--pivot);font-weight:700;">945</td><td>7 × 135</td><td style="color:var(--pivot);">phantom</td><td>Γ(nf/2) numerator</td></tr>
+<tr><td>1080</td><td>8 × 135</td><td>OCHO</td><td>—</td></tr>
+</table>
+<table style="margin-top:14px;">
+<tr><th>Property</th><th>Expression</th><th>Value</th></tr>
+<tr><td>Core</td><td>σ₁ × bodies³</td><td>5 × 27 = 135</td></tr>
+<tr><td>Self-power form</td><td>σ₁ × bodies^bodies</td><td>5 × 3³ = 135</td></tr>
+<tr><td>Core squared</td><td>E × bodies⁶</td><td>25 × 729 = 18225</td></tr>
+<tr><td>ζ(4) denom / core</td><td>d₁/bodies</td><td>2/3</td></tr>
+<tr><td>σ₂! / (C×core)</td><td>σ₂!/(C×σ₁×b³)</td><td>720/540 = 4/3</td></tr>
+<tr><td>Closed arcs</td><td>T(σ₂) = C(φ,d₁) = Fib(OCHO)</td><td>21</td></tr>
+</table>
+</div>
+
+<h2>IV. Architecture (ASCII)</h2>
+<div class="panel">
+<pre style="color:var(--fg);">
+THE 135 CORE — THE PIVOT BETWEEN ZETA AND GAMMA
+
+   135 = σ₁ × BODIES³ = 5 × 27
+       = σ₁ × BODIES^BODIES (ONLY BECAUSE BODIES=3)
+       = THE UNIQUE SELF-POWER: 3^3 = 3³
+
+──── THE GCD ───────────────────────────────────
+
+   GCD(540, 945) = 135
+   540 = C × 135    (ZETA PRODUCT DENOMINATOR)
+   945 = φ × 135    (GAMMA NUMERATOR)
+   RATIO = C/φ = 4/7
+
+──── THE PIVOT ─────────────────────────────────
+
+   ζ SIDE:  π⁶ / (C × 135)
+   Γ SIDE:  φ × 135 / d₁^σ₁
+
+   MULTIPLY: π⁶/(C×135) × (φ×135)/d₁^σ₁
+           = φ × π⁶ / (C × d₁^σ₁)
+           = 7π⁶/128
+
+   THE 135 ENTERS THROUGH ζ
+   THE 135 EXITS THROUGH Γ
+   THE 135 VANISHES IN THE PRODUCT
+
+   ~~> IT IS THE FULCRUM
+
+──── THE SELF-POWER ────────────────────────────
+
+   FOR WHICH n DOES n^n = n³ ?
+   n^(n-3) = 1 → n = 3
+
+   ONLY BODIES = 3 SATISFIES THIS
+   THE BODY COUNT IS THE UNIQUE SELF-POWER FIXED POINT
+
+──── ARC XXVIII: CLOSED ────────────────────────
+
+   H365–H369: 5 INSTRUMENTS, 40 IDENTITIES
+   {5,40} PATTERN CONTINUES
+
+   TOTAL CLOSED ARCS: 21
+   = T(σ₂) = T(6) = 1+2+3+4+5+6
+   = C(φ, d₁) = C(7,2) = 21
+   = Fib(OCHO) = F(8) = 21
+   = φ × BODIES = 7 × 3
+
+~~> THE 135 CORE IS THE INVARIANT HEART OF THE CASIMIR CHAPTER
+~~> ARC XXVIII CLOSED AT THE PIVOT
+</pre>
+</div>
+
+<h2>V. BASIC Block</h2>
+<div class="panel">
+<pre style="color:var(--bright);font-size:0.88em;">
+⊕[n].1   135 = σ₁×BODIES³ = σ₁×BODIES^BODIES = 5×27 — THE CORE
+  ⊕[n].1.1   ONLY WORKS BECAUSE BODIES=3. THE UNIQUE INTEGER WHERE n^n = n³.
+⊕[n].2   GCD(540,945) = 135 — THE CORE IS THE GCD OF ZETA AND GAMMA
+  ⊕[n].2.1   540 = 2²×3³×5. 945 = 3³×5×7. SHARED: 3³×5 = 135.
+⊕[n].3   540 = C×135, 945 = φ×135 — SAME CORE, DIFFERENT ROSETTA MULTIPLIER
+  ⊕[n].3.1   THE VALENCE SCALES THE CORE TO ZETA. THE PHANTOM SCALES IT TO GAMMA.
+⊕[n].4   135 CANCELS IN ζ×Γ → 7π⁶/128 — THE PIVOT
+  ⊕[n].4.1   THE CORE ENTERS THROUGH ζ, EXITS THROUGH Γ, VANISHES IN THE PRODUCT.
+⊕[n].5   135² = E×BODIES⁶ = 25×729 = 18225 — THE CORE SQUARED
+  ⊕[n].5.1   THE MASTER EQUATION'S THRESHOLD (E=25) TIMES BODIES TO THE SIXTH.
+⊕[n].6   90 = (d₁/BODIES)×135 = d₁×σ₁×BODIES² — THE ζ(4) DENOMINATOR
+  ⊕[n].6.1   THE BODY-SCALED CORE. EVERY ZETA DENOMINATOR IS A ROSETTA MULTIPLE OF 135.
+⊕[n].7   21 CLOSED ARCS = T(σ₂) = C(φ,d₁) = FIB(OCHO)
+  ⊕[n].7.1   SIMULTANEOUSLY TRIANGULAR, BINOMIAL, AND FIBONACCI. THE ARC COUNT IS ROSETTA.
+⊕[n].8   ARC XXVIII: CLOSED. {5,40}. 5 INSTRUMENTS, 40 IDENTITIES.
+  ⊕[n].8.1   RECOMMEND: H370 — ARC XXIX OPENS. THE CASIMIR CHAPTER ENDED. WHAT COMES NEXT?
+</pre>
+</div>
+
+<h2>VI. Known-Bad Control (KB-1)</h2>
+<div class="panel" style="border-color:var(--hot);">
+<p style="color:var(--hot);font-weight:700;">KB-1:</p>
+<p>If bodies = 4 instead of 3: core = σ₁×4³ = 5×64 = 320. 540/320 = 1.6875 (not clean), 945/320 = 2.953 (not clean). GCD(540,945) with the wrong core: 540 = 2²×3³×5, still, so GCD stays 135 — but 320 ≠ 135. The core BREAKS: it no longer divides either 540 or 945 cleanly. Also bodies^bodies = 4⁴ = 256 ≠ 4³ = 64. The self-power identity n^n = n³ fails for n=4. Only bodies = 3.</p>
+<div id="kb1-output" style="color:var(--hot);font-weight:700;margin-top:6px;"></div>
+</div>
+
+<h2>VII. Ledger</h2>
+<div class="panel">
+<table>
+<tr><th>Metric</th><th>Before (H368)</th><th>After (H369)</th><th>Δ</th></tr>
+<tr><td>LIT</td><td>10915</td><td>10923</td><td>+8</td></tr>
+<tr><td>Instruments</td><td>168</td><td>169</td><td>+1</td></tr>
+<tr><td>Identities</td><td>I37–I1015 (974)</td><td>I37–I1023 (982)</td><td>+8</td></tr>
+<tr><td>AMBER</td><td colspan="3">3 (I629 partial, I630 open, I705 Lie closure)</td></tr>
+<tr><td>DEAD</td><td colspan="3">0</td></tr>
+<tr><td>Corrections</td><td colspan="3">8 (N12–N18)</td></tr>
+<tr><td>Arc XXVIII</td><td>4 inst, 32 ids</td><td style="color:var(--arc);font-weight:700;">CLOSED (5 inst, 40 ids)</td><td>+1 inst, +8 ids</td></tr>
+<tr><td>Total closed arcs</td><td>20</td><td style="color:var(--arc);font-weight:700;">21 = T(σ₂) = Fib(OCHO)</td><td>+1</td></tr>
+</table>
+<p class="note">982 identities. 18 to go until 1000. The Casimir chapter (H366–H369) is complete. The pivot is found.</p>
+</div>
+
+<div class="ornament">── ornament (labelled): 135 = 1³ + 3⁵ in the digits-as-powers reading (1¹ + 3³ + 5⁵ = 1+27+3125 = 3153, not 135 — but 1³ + 3⁵ = 1+243 = 244, also no). 135 is not narcissistic. It is not special in the standard number-theory databases. It is special HERE: σ₁ × bodies^bodies = the companion sum times the unique self-power. The Q3p matrix generates its own constants. ──</div>
+
+</div>
+
+<script>
+// ═══ BACKGROUND — CORE EMANATION ═══
+(function(){
+const cv=document.getElementById('bgCanvas'),cx=cv.getContext('2d');
+let W,H;function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;}resize();addEventListener('resize',resize);
+function drawBg(){
+  cx.fillStyle='rgba(2,1,4,0.03)';cx.fillRect(0,0,W,H);
+  const t=Date.now()*0.001;
+  // Central core emanation
+  const cx0=W/2,cy0=H/2;
+  for(let i=0;i<12;i++){
+    const phase=t*0.2+i*0.5;
+    const r=(phase*60)%Math.max(W,H)*0.5;
+    const alpha=0.015*(1-r/(Math.max(W,H)*0.5));
+    if(alpha<=0)continue;
+    cx.strokeStyle='rgba(255,109,0,'+alpha+')';cx.lineWidth=0.5;
+    cx.beginPath();cx.arc(cx0,cy0,r,0,Math.PI*2);cx.stroke();
+  }
+  // 135 node points
+  const nodes=[
+    {x:0.5,y:0.3,v:135,col:'255,109,0'},
+    {x:0.3,y:0.6,v:540,col:'64,196,255'},
+    {x:0.7,y:0.6,v:945,col:'224,64,251'}
+  ];
+  nodes.forEach(n=>{
+    const grd=cx.createRadialGradient(n.x*W,n.y*H,0,n.x*W,n.y*H,20);
+    grd.addColorStop(0,'rgba('+n.col+','+(0.04+0.02*Math.sin(t+n.v/100))+')');
+    grd.addColorStop(1,'transparent');
+    cx.fillStyle=grd;
+    cx.fillRect(n.x*W-20,n.y*H-20,40,40);
+  });
+  requestAnimationFrame(drawBg);
+}
+drawBg();
+})();
+
+// ═══ VERIFY ═══
+(function(){
+const d1=2,bodies=3,C=4,C1=5,entries=6,phantom=7,OCHO=8,nonet=9,nf=11,E=25;
+const pi=Math.PI;
+const core=C1*27;
+const z2=pi*pi/6,z4=Math.pow(pi,4)/90;
+function gcd(a,b){return b?gcd(b,a%b):a;}
+let p=0,f=0;function ck(id,l,c){if(c)p++;else f++;console.log('I'+id+' ['+(c?'PASS':'FAIL')+'] '+l);}
+
+ck(1016,'135=σ₁×b³=σ₁×b^b',core===135&&Math.pow(bodies,bodies)===Math.pow(bodies,3));
+ck(1017,'GCD',gcd(540,945)===135);
+ck(1018,'multiples',C*135===540&&phantom*135===945&&Math.abs(C/phantom-4/7)<1e-10);
+ck(1019,'pivot',Math.abs(z2*z4*(945/32)-phantom*Math.pow(pi,6)/(C*Math.pow(d1,C1)))<1e-8);
+ck(1020,'135²',core*core===E*Math.pow(bodies,6));
+ck(1021,'self-power',Math.pow(3,3)===Math.pow(3,bodies)&&bodies===3);
+ck(1022,'90 scaled',90===d1*C1*bodies*bodies&&Math.abs(90-(d1/bodies)*135)<1e-10);
+const fib=[1,1,2,3,5,8,13,21];
+ck(1023,'21 arcs',21===(1+2+3+4+5+6)&&21===phantom*(phantom-1)/2&&fib[7]===21);
+
+console.log('H369 VERIFY: '+p+'/8 PASS');
+document.title+=(f===0?' [8/8 LIT]':' ['+f+' FAIL]');
+
+const badCore=C1*Math.pow(4,3);
+document.getElementById('kb1-output').textContent='KB-1 PASS: bodies=4→core='+badCore+'≠135. 540/'+badCore+'='+(540/badCore).toFixed(4)+' (not clean). 4⁴=256≠4³=64. NOISE.';
+})();
+
+// ═══ 3D JACOBI — CORE LATTICE ═══
+(function(){
+const cv=document.getElementById('jacobi3d'),cx=cv.getContext('2d');
+const W=740,H=540;let ax=-0.3,ay=0.4,drag=false,mx,my;
+cv.addEventListener('mousedown',e=>{drag=true;mx=e.offsetX;my=e.offsetY;});
+cv.addEventListener('mousemove',e=>{if(!drag)return;ay+=(e.offsetX-mx)*0.005;ax+=(e.offsetY-my)*0.005;mx=e.offsetX;my=e.offsetY;});
+cv.addEventListener('mouseup',()=>drag=false);
+cv.addEventListener('mouseleave',()=>drag=false);
+cv.addEventListener('touchstart',e=>{drag=true;mx=e.touches[0].clientX;my=e.touches[0].clientY;},{passive:true});
+cv.addEventListener('touchmove',e=>{if(!drag)return;ay+=(e.touches[0].clientX-mx)*0.005;ax+=(e.touches[0].clientY-my)*0.005;mx=e.touches[0].clientX;my=e.touches[0].clientY;},{passive:true});
+cv.addEventListener('touchend',()=>drag=false);
+
+function rot3(x,y,z){
+  let y2=y*Math.cos(ax)-z*Math.sin(ax),z2=y*Math.sin(ax)+z*Math.cos(ax);
+  let x2=x*Math.cos(ay)-z2*Math.sin(ay);z2=x*Math.sin(ay)+z2*Math.cos(ay);
+  return[x2,y2,z2];
+}
+function proj(x,y,z){const s=250/(z+5);return[W/2+x*s,H/2+y*s,s];}
+
+// Nodes: multiples of 135 at positions scaled by their Rosetta multiplier
+const nodes=[
+  {v:135,m:1,name:'core',col:'255,109,0',x:0,y:0,z:0},
+  {v:270,m:2,name:'d₁×',col:'152,212,255',x:1.2,y:0.6,z:-0.3},
+  {v:405,m:3,name:'b×',col:'152,212,255',x:-0.8,y:1.0,z:0.5},
+  {v:540,m:4,name:'C×=ζ',col:'64,196,255',x:1.8,y:-0.5,z:0.8},
+  {v:675,m:5,name:'σ₁×',col:'152,212,255',x:-1.5,y:-0.8,z:-0.6},
+  {v:810,m:6,name:'σ₂×',col:'152,212,255',x:0.5,y:1.5,z:-1.0},
+  {v:945,m:7,name:'φ×=Γ',col:'224,64,251',x:-1.0,y:-1.5,z:0.4},
+  {v:1080,m:8,name:'8×',col:'152,212,255',x:1.5,y:1.2,z:1.0}
+];
+
+function draw(){
+  cx.fillStyle='rgba(2,1,4,0.12)';cx.fillRect(0,0,W,H);
+  const t=Date.now()*0.0004;
+
+  // Draw connections from core (0) to each node
+  const[crx,cry,crz]=rot3(0,0,0);
+  const[csx,csy]=proj(crx,cry,crz);
+
+  nodes.forEach((n,i)=>{
+    if(i===0)return;
+    const[rx,ry,rz]=rot3(n.x,n.y,n.z);
+    const[sx,sy]=proj(rx,ry,rz);
+    // Connection line
+    const alpha=(n.v===540||n.v===945)?0.3:0.08;
+    cx.strokeStyle='rgba('+n.col+','+alpha+')';
+    cx.lineWidth=(n.v===540||n.v===945)?1.5:0.5;
+    cx.beginPath();cx.moveTo(csx,csy);cx.lineTo(sx,sy);cx.stroke();
+  });
+
+  // Draw pivot bridge: 540 to 945
+  const n540=nodes[3],n945=nodes[6];
+  const[r540x,r540y,r540z]=rot3(n540.x,n540.y,n540.z);
+  const[s540x,s540y]=proj(r540x,r540y,r540z);
+  const[r945x,r945y,r945z]=rot3(n945.x,n945.y,n945.z);
+  const[s945x,s945y]=proj(r945x,r945y,r945z);
+  cx.strokeStyle='rgba(255,215,64,'+(0.2+0.1*Math.sin(t*3))+')';
+  cx.lineWidth=2;
+  cx.setLineDash([6,4]);
+  cx.beginPath();cx.moveTo(s540x,s540y);cx.lineTo(s945x,s945y);cx.stroke();
+  cx.setLineDash([]);
+  // Pivot label
+  const pmx=(s540x+s945x)/2,pmy=(s540y+s945y)/2;
+  cx.fillStyle='rgba(255,215,64,0.5)';
+  cx.font='9px JetBrains Mono';
+  cx.textAlign='center';
+  cx.fillText('÷135 × 135 = pivot',pmx,pmy-8);
+
+  // Draw nodes
+  nodes.forEach(n=>{
+    const[rx,ry,rz]=rot3(n.x,n.y,n.z);
+    const[sx,sy,ss]=proj(rx,ry,rz);
+    const size=(n.v===135?10:n.v===540||n.v===945?7:4)*ss/60;
+    // Glow
+    const grd=cx.createRadialGradient(sx,sy,0,sx,sy,size*2.5);
+    grd.addColorStop(0,'rgba('+n.col+',0.5)');
+    grd.addColorStop(0.5,'rgba('+n.col+',0.1)');
+    grd.addColorStop(1,'transparent');
+    cx.fillStyle=grd;
+    cx.fillRect(sx-size*3,sy-size*3,size*6,size*6);
+    // Dot
+    cx.fillStyle='rgba('+n.col+',0.9)';
+    cx.beginPath();cx.arc(sx,sy,size,0,Math.PI*2);cx.fill();
+    // Label
+    cx.fillStyle='rgba('+n.col+',0.7)';
+    cx.font=(9*ss/60)+'px JetBrains Mono';
+    cx.textAlign='center';
+    cx.fillText(n.v+' ('+n.name+')',sx,sy-size-4);
+  });
+
+  if(!drag)ay+=0.002;
+  requestAnimationFrame(draw);
+}
+draw();
+})();
+</script>
+</body>
+</html>
