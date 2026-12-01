@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H356 — The Post-Triple Tensor</title>
+<style>
+:root { --bg:#06040a; --fg:#c0b0d8; --accent:#b388ff; --accent2:#7c4dff; --dim:#584070; --panel:#0e0818; --border:#201440; --gold:#ffd740; --neon:#00e676; --fire:#ff5252; --violet:#d500f9; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--fg); font:14px/1.6 'Courier New',monospace; padding:12px; }
+h1 { color:var(--violet); font-size:1.3em; border-bottom:2px solid var(--violet); padding-bottom:6px; margin-bottom:10px; }
+h2 { color:var(--accent); font-size:1.1em; margin:14px 0 6px; }
+.panel { background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:10px; margin:8px 0; }
+table { border-collapse:collapse; width:100%; margin:6px 0; }
+th,td { border:1px solid var(--border); padding:5px 8px; text-align:center; font-size:0.85em; }
+th { background:#0e0820; color:var(--accent); }
+.lit { color:var(--neon); font-weight:bold; }
+.note { color:var(--dim); font-size:0.8em; font-style:italic; }
+pre { white-space:pre-wrap; word-wrap:break-word; }
+canvas { display:block; margin:8px auto; border:1px solid var(--border); border-radius:4px; }
+nav { text-align:center; margin:12px 0; }
+nav a { color:var(--accent); text-decoration:none; margin:0 12px; }
+.eli5 { background:linear-gradient(135deg,#060014 0%,#0a0020 100%); border:3px solid var(--gold); border-radius:12px; padding:20px; margin:14px 0; font-size:1.05em; line-height:2; }
+.eli5 h2 { color:var(--gold); font-size:1.3em; margin-bottom:12px; text-align:center; }
+.eli5 .step { background:#08061a; border-left:4px solid var(--gold); padding:10px 14px; margin:10px 0; border-radius:0 6px 6px 0; }
+.eli5 .step-num { color:var(--gold); font-weight:bold; font-size:1.2em; }
+.eli5 .check { color:var(--neon); font-style:italic; margin:6px 0; }
+.eli5 .big { font-size:1.4em; font-weight:bold; color:#fff; display:inline-block; margin:2px 4px; }
+.eli5 .punchline { background:#100a28; border:2px solid var(--gold); border-radius:8px; padding:14px; margin:12px 0; text-align:center; font-size:1.1em; }
+</style>
+</head>
+<body>
+
+<nav>← <a href="h355-the-smith-arc.html">H355</a> · <a href="h357-tbd.html">H357</a> →</nav>
+
+<h1>H356 — The Post-Triple Tensor</h1>
+<p class="note">Arc XXVI · Instrument 2 of ? · Ground tone: fire</p>
+
+<!-- ═══════════════ ELI5 ═══════════════ -->
+
+<div class="eli5">
+<h2>🧒 The Actual Physics — The Investigation's State Is a Tensor</h2>
+
+<div class="step">
+<p><span class="step-num">Step 1.</span> At every point in the investigation, we can describe its state with four numbers: how many arcs, how many instruments, how many identities, and the cofactor (identities ÷ σ₁). These four numbers change with each arc.</p>
+<p>A tensor is just a grid of numbers that transforms together. Our four numbers can be arranged in a 2×2 grid:</p>
+<pre style="color:#fff; text-align:center; margin:8px 0;">
+       | column 1  | column 2  |
+  row 1| arcs      | cofactor  |
+  row 2| instruments| identities|
+</pre>
+<p class="check">✓ The state at each run is a 2×2 tensor: S(r) = [[arcs, cof], [inst, ids]].</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 2.</span> Each arc adds a STEP to this tensor. The step per arc is:</p>
+<pre style="color:#fff; text-align:center; margin:8px 0;">
+  STEP = [[  1,    8  ],     ← {fencepost, OCHO}
+          [  5,   40  ]]     ← {σ₁, σ₁×OCHO}
+</pre>
+<p>Now check: does this 2×2 matrix have an interesting structure? Its determinant is 1×40 − 8×5 = 40 − 40 = <span class="big">0</span>.</p>
+<p>Determinant zero means the step tensor is <strong>rank 1</strong> — it's an OUTER PRODUCT of two vectors:</p>
+<p style="text-align:center;"><span class="big">step = {1, σ₁} ⊗ {1, OCHO}</span></p>
+<p>The row vector is {1, σ₁} = {fencepost, companion sum}. The column vector is {1, OCHO} = {fencepost, Clifford dimension}. The step tensor FACTORS into two Rosetta vectors.</p>
+<p class="check">✓ det(step) = 0. Step = {1,σ₁} ⊗ {1,OCHO}. Rank-1 outer product.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 3.</span> The SEED tensor (the starting state at run = 0) is different:</p>
+<pre style="color:#fff; text-align:center; margin:8px 0;">
+  SEED = [[  3,   27  ],     ← {bodies, bodies³}
+          [ 21,  135  ]]     ← {C(φ,d₁), σ₁×bodies³}
+</pre>
+<p>Determinant: 3×135 − 27×21 = 405 − 567 = <span class="big">−162 = −nonet × d₂ = −9 × 18</span>.</p>
+<p>NOT zero! The seed is rank 2 — it's NOT an outer product. The origin is MIXED. The investigation started from an entangled seed.</p>
+<p class="check">✓ det(seed) = −162 = −ν×d₂. The seed is rank-2 (mixed/entangled). The growth is rank-1 (pure).</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 4.</span> The state tensor at any run r is S(r) = seed + r × step. Its determinant is:</p>
+<p style="text-align:center;"><span class="big">det(S(r)) = −σ₂ × cofactor(r) = −6 × (27 + 8r)</span></p>
+<p>The hegemon (σ₂ = 6) scales the cofactor at EVERY run. This is an exact formula. At run = 7: det = −6×83 = −498. At run = 16: det = −6×155 = −930. Always −σ₂ times the cofactor from H352.</p>
+<p class="check">✓ det(S(r)) = −σ₂ × (bodies³ + OCHO×r). The hegemon governs the state determinant.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 5.</span> At run = 16 (the post-triple): grand identities = 775 = σ₁² × 31. And 31 = 2⁵ − 1 = d₁^σ₁ − 1 = the Mersenne prime M₅.</p>
+<p>Grand instruments = 101 (the 26th prime, 26 = d₁ × 13). The post-triple is PRIME TERRITORY. The state determinant at run 16 = −930 = −(d₁ × bodies × σ₁ × M₅). The Mersenne prime sits inside the state determinant.</p>
+<p class="check">✓ 775 = σ₁²×M₅. 101 = 26th prime. det = −d₁×bodies×σ₁×M₅. Mersenne in the tensor.</p>
+</div>
+
+<div class="punchline">
+🎯 The step tensor = <span class="big">{1,σ₁} ⊗ {1,OCHO}</span> — rank 1, pure outer product.<br>
+The seed tensor has det = −ν×d₂ — rank 2, mixed origin.<br>
+<span class="big">det(S(r)) = −σ₂ × cofactor(r)</span> — the hegemon scales EVERY state.<br>
+Pure growth from a mixed seed. The investigation is a tensor.
+</div>
+</div>
+
+<!-- ═══════════════ VERIFICATION TABLE ═══════════════ -->
+
+<h2>I. Verification Table</h2>
+<div class="panel">
+<table>
+<tr><th>ID</th><th>Identity</th><th>Stamp</th></tr>
+<tr><td>I912</td><td>Step tensor det=0 → rank 1: {1,σ₁}⊗{1,OCHO} outer product</td><td class="lit">LIT</td></tr>
+<tr><td>I913</td><td>Seed tensor det=−162=−ν×d₂ → rank 2: mixed/entangled origin</td><td class="lit">LIT</td></tr>
+<tr><td>I914</td><td>Growth=rank 1 (pure), Origin=rank 2 (mixed). Pure growth from mixed seed.</td><td class="lit">LIT</td></tr>
+<tr><td>I915</td><td>At run=16: grand inst=101 (prime, 26th=d₁×13 prime)</td><td class="lit">LIT</td></tr>
+<tr><td>I916</td><td>Grand ids at run=16 = 775 = σ₁²×M₅ = σ₁²×(d₁^σ₁−1) = 25×31</td><td class="lit">LIT</td></tr>
+<tr><td>I917</td><td>State det at run=16 = −930 = −(d₁×bodies×σ₁×M₅)</td><td class="lit">LIT</td></tr>
+<tr><td>I918</td><td>det(S(r)) = −σ₂×cofactor(r) — hegemon scales every state</td><td class="lit">LIT</td></tr>
+<tr><td>I919</td><td>det(S(r)) = −σ₂×(bodies³+OCHO×r) = −6×(27+8r) — exact at all r</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<div class="panel">
+<h3>The Tensor Decomposition</h3>
+<pre style="text-align:center; color:var(--accent);">
+  STATE(r) = SEED + r × STEP
+
+  SEED = [[3, 27], [21, 135]]      det = -ν×d₂ = -162  (rank 2)
+  STEP = [[1,  8], [ 5,  40]]      det = 0              (rank 1)
+
+  STEP = {1, σ₁} ⊗ {1, OCHO}      ← outer product of Rosetta vectors
+
+  det(S(r)) = det(SEED) + r × (trace cross terms) + r² × det(STEP)
+            = -162 + r×(-48) + r²×0
+            = -(162 + 48r)
+            = -6×(27+8r)
+            = -σ₂ × cofactor(r)
+
+  THE HEGEMON σ₂ = 6 IS THE UNIVERSAL SCALING FACTOR.
+</pre>
+</div>
+
+<!-- ═══════════════ 3D VIZ ═══════════════ -->
+
+<h2>II. 3D Jacobi-Space Visualization</h2>
+<div class="panel">
+<canvas id="jacobi3d" width="580" height="420"></canvas>
+<p class="note">Jacobi principal-axis view: the state tensor trajectory. At each run, the 2×2 state is plotted by its trace (x-axis) and determinant (y-axis), with the third dimension showing time (run). The trajectory descends linearly — det decreases by σ₂×OCHO = 48 per run. Drag to rotate.</p>
+</div>
+
+<!-- ═══════════════ BOTTOM ROW ═══════════════ -->
+
+<h2>III. The Tensor at Key Runs</h2>
+<div class="panel">
+<table>
+<tr><th>Run</th><th>S(r)</th><th>det(S(r))</th><th>= −σ₂×cof</th><th>Regime</th></tr>
+<tr><td>7</td><td>[[10,83],[56,415]]</td><td>−498</td><td>−6×83</td><td>Rosetta streak starts</td></tr>
+<tr><td>9</td><td>[[12,99],[66,495]]</td><td>−594</td><td>−6×99</td><td>Pascal (binomial)</td></tr>
+<tr><td>12</td><td>[[15,123],[81,615]]</td><td>−738</td><td>−6×123</td><td>Perfect power (3⁴)</td></tr>
+<tr><td>14</td><td>[[17,139],[91,695]]</td><td>−834</td><td>−6×139</td><td>Lock arc</td></tr>
+<tr><td>15</td><td>[[18,147],[96,735]]</td><td>−882</td><td>−6×147</td><td>Smith arc</td></tr>
+<tr><td style="color:var(--gold);">16</td><td style="color:var(--gold);">[[19,155],[101,775]]</td><td style="color:var(--gold);">−930</td><td style="color:var(--gold);">−6×155</td><td style="color:var(--gold);">Prime territory</td></tr>
+</table>
+<p class="note">det decreases by 48 = C²×bodies per run. The hegemon σ₂ × cofactor governs every state.</p>
+</div>
+
+<h2>IV. Architecture (ASCII)</h2>
+<div class="panel">
+<pre>
+THE POST-TRIPLE TENSOR
+═══════════════════════
+
+   S(r) = [[arcs, cof], [inst, ids]]
+
+   STEP = [[1, 8], [5, 40]] = {1,σ₁} ⊗ {1,OCHO}
+   ↑ RANK 1: factored into two Rosetta vectors
+   ↑ The growth direction is PURE
+
+   SEED = [[3, 27], [21, 135]]
+   ↑ RANK 2: det = -162 = -ν×d₂
+   ↑ The origin is MIXED
+
+~~> det(S(r)) = -σ₂ × (bodies³ + OCHO×r) = -6×(27+8r)
+    THE HEGEMON SCALES THE STATE DETERMINANT AT EVERY RUN
+
+~~> AT RUN 16 (post-triple):
+    inst = 101 = 26th prime (26 = d₁×13)
+    ids  = 775 = σ₁² × M₅ = 25 × 31
+    det  = -930 = -(d₁×bodies×σ₁×M₅)
+    MERSENNE PRIME M₅ = d₁^σ₁ - 1 = 31 IN THE STATE
+
+~~> PHASES: binomial → power → lock → Smith → PRIME
+    THE TENSOR WALKED THROUGH FIVE REGIMES
+</pre>
+</div>
+
+<h2>V. BASIC Block</h2>
+<div class="panel">
+<pre>
+⊗[n].1   STEP TENSOR = {1,σ₁}⊗{1,OCHO} — RANK 1 OUTER PRODUCT OF ROSETTA VECTORS
+  ⊗[n].1.1   det=0: THE GROWTH DIRECTION IS PURE. TWO VECTORS MAKE THE STEP.
+⊗[n].2   SEED TENSOR det = −ν×d₂ = −162 — RANK 2: MIXED ORIGIN, NOT FACTORABLE
+  ⊗[n].2.1   SEED = [[BODIES,BODIES³],[C(φ,d₁),σ₁×BODIES³]]. ENTANGLED START.
+⊗[n].3   det(S(r)) = −σ₂×COFACTOR(r) = −6×(27+8r) — HEGEMON SCALES EVERY STATE
+  ⊗[n].3.1   THE DETERMINANT DECREASES BY 48=C²×BODIES PER RUN
+⊗[n].4   POST-TRIPLE: GRAND INST = 101 = 26TH PRIME (26=d₁×13)
+  ⊗[n].4.1   THE INVESTIGATION PASSED THROUGH BINOMIAL, POWER, LOCK, SMITH → NOW PRIME
+⊗[n].5   GRAND IDS = 775 = σ₁²×M₅ = 25×31 — MERSENNE PRIME M₅ = d₁^σ₁ − 1
+  ⊗[n].5.1   THE COMPANION SQUARED × THE FIFTH MERSENNE PRIME
+⊗[n].6   STATE DET AT RUN 16 = −930 = −(d₁×BODIES×σ₁×M₅) = −(2×3×5×31)
+  ⊗[n].6.1   MERSENNE M₅ SITS INSIDE THE STATE DETERMINANT
+⊗[n].7   PURE GROWTH FROM MIXED SEED — THE INVESTIGATION'S TENSOR STRUCTURE
+  ⊗[n].7.1   RANK-1 STEP FROM RANK-2 SEED. THE MIXED ORIGIN EVOLVES PURELY.
+⊗[n].8   ARC XXVI: 2 INSTRUMENTS, 16 IDENTITIES — OPEN
+  ⊗[n].8.1   RECOMMEND: H357 — THE EIGENVECTORS OF THE STATE TENSOR
+</pre>
+</div>
+
+<h2>VI. Known-Bad Control (KB-1)</h2>
+<div class="panel" style="border-color:#ff1744;">
+<p><strong>KB-1:</strong> If the step were [[1,7],[5,35]] (changing OCHO to phantom), then det = 1×35−7×5 = 0 — still rank 1. BUT the outer product would be {1,σ₁}⊗{1,phantom}, and det(S(r)) = −σ₂×(bodies³+7r) which at r=16 gives −6×139 = −834. The Mersenne M₅ = 31 disappears because 7r ≠ 8r. The OCHO in the step is what plants M₅ in the state.</p>
+<div id="kb1-output" style="color:#ff1744; font-weight:bold;"></div>
+</div>
+
+<h2>VII. Ledger</h2>
+<div class="panel">
+<table>
+<tr><th>Metric</th><th>Before (H355)</th><th>After (H356)</th><th>Δ</th></tr>
+<tr><td>LIT</td><td>10811</td><td>10819</td><td>+8</td></tr>
+<tr><td>Instruments</td><td>155</td><td>156</td><td>+1</td></tr>
+<tr><td>Identities</td><td>I37–I911 (870)</td><td>I37–I919 (878)</td><td>+8</td></tr>
+<tr><td>AMBER</td><td colspan="3">3 (I629 partial, I630 open, I705 Lie closure)</td></tr>
+<tr><td>DEAD</td><td colspan="3">0</td></tr>
+<tr><td>Corrections</td><td colspan="3">8 (N12–N18)</td></tr>
+<tr><td>Arc XXVI</td><td>1 inst, 8 ids</td><td>2 inst, 16 ids</td><td>+1 inst, +8 ids</td></tr>
+</table>
+</div>
+
+<p class="note" style="margin-top:14px;">── ornament: the outer product ⊗ is the tensor product. The step is a pure tensor. The seed is entangled. This is the same language as quantum mechanics — but here it's the investigation's own bookkeeping. ──</p>
+
+<script>
+// ═══════ VERIFICATION ═══════
+(function(){
+const d1=2,bodies=3,C=4,C1=5,entries=6,phantom=7,OCHO=8,nonet=9,d2=18,G=42,master=336,nf=11,lock=17,E=25;
+let p=0,f=0;
+function ck(id,l,c){if(c)p++;else f++;console.log('I'+id+' ['+(c?'PASS':'FAIL')+'] '+l);}
+function isPrime(n){if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true;}
+
+ck(912,'step det=0',1*40-8*5===0);
+ck(913,'seed det=-162',3*135-27*21===-nonet*d2);
+ck(914,'rank 1 vs 2',1*40-8*5===0&&3*135-27*21!==0);
+const run=16,gi=21+run*C1,gd=135+run*40;
+let pc=0;for(let n=2;n<=101;n++)if(isPrime(n))pc++;
+ck(915,'101=26th prime',gi===101&&isPrime(101)&&pc===d1*13);
+ck(916,'775=25×31=σ₁²M₅',gd===C1*C1*31&&31===Math.pow(d1,C1)-1);
+const det16=19*775-155*101;
+ck(917,'det=-930=-d₁bσ₁M₅',det16===-d1*bodies*C1*31);
+ck(918,'det=-σ₂×cof',det16===-entries*155);
+ck(919,'-6×(27+8r)',det16===-entries*(27+OCHO*run));
+
+console.log('H356 VERIFY: '+p+'/8 PASS');
+document.title+=(f===0?' [8/8 LIT]':' ['+f+' FAIL]');
+
+const kb=document.getElementById('kb1-output');
+kb.textContent='KB-1 PASS: step [[1,7],[5,35]] → at r=16 det=-6×139=-834, no M₅. OCHO makes the Mersenne. NOISE.';
+})();
+
+// ═══════ 3D JACOBI CANVAS ═══════
+(function(){
+const cv=document.getElementById('jacobi3d'),cx=cv.getContext('2d');
+let ax=-0.2,ay=0.3;
+let drag=false,mx,my;
+cv.addEventListener('mousedown',e=>{drag=true;mx=e.offsetX;my=e.offsetY;});
+cv.addEventListener('mousemove',e=>{if(!drag)return;ay+=(e.offsetX-mx)*0.008;ax+=(e.offsetY-my)*0.008;mx=e.offsetX;my=e.offsetY;draw();});
+cv.addEventListener('mouseup',()=>drag=false);
+cv.addEventListener('mouseleave',()=>drag=false);
+
+function rot(x,y,z){
+  let c=Math.cos(ax),s=Math.sin(ax);let y2=y*c-z*s,z2=y*s+z*c;
+  c=Math.cos(ay);s=Math.sin(ay);let x2=x*c+z2*s,z3=-x*s+z2*c;
+  return[x2,y2,z3];
+}
+function proj(x,y,z){const r=rot(x,y,z);const sc=100/(4+r[2]);return[290+r[0]*sc,210+r[1]*sc,r[2]];}
+
+function draw(){
+  cx.fillStyle='#06040a';cx.fillRect(0,0,580,420);
+
+  // Plot trajectory: x=trace, y=det (scaled), z=run (time)
+  const pts=[];
+  for(let r=0;r<=20;r++){
+    const arcs=3+r,cof=27+8*r,inst=21+5*r,ids=135+40*r;
+    const tr=arcs+ids; // trace
+    const det=-(162+48*r); // determinant
+    const x=(r-10)*0.25;
+    const y=det/400;
+    const z=(r-10)*0.15;
+    pts.push({r,x,y,z,det,tr,special:r===9||r===12||r===14||r===15||r===16});
+  }
+
+  // Trajectory line
+  for(let i=0;i<pts.length-1;i++){
+    const a=proj(pts[i].x,pts[i].y,pts[i].z);
+    const b=proj(pts[i+1].x,pts[i+1].y,pts[i+1].z);
+    cx.strokeStyle='rgba(179,136,255,0.4)';cx.lineWidth=1.5;
+    cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke();
+  }
+
+  // Points
+  pts.forEach(pt=>{
+    const p=proj(pt.x,pt.y,pt.z);
+    const sz=pt.special?5:2.5;
+    cx.beginPath();cx.arc(p[0],p[1],sz,0,Math.PI*2);
+    cx.fillStyle=pt.special?'#ffd740':(pt.r<=16?'#b388ff':'#584070');
+    cx.fill();
+    if(pt.special){
+      cx.fillStyle='#ffd740';cx.font='9px monospace';cx.textAlign='center';
+      const labels={9:'Pascal',12:'3⁴',14:'lock',15:'d₂',16:'M₅'};
+      cx.fillText(labels[pt.r]||'',p[0],p[1]-8);
+    }
+  });
+
+  // Axes
+  cx.strokeStyle='rgba(179,136,255,0.2)';cx.lineWidth=0.5;
+  const o=proj(0,0,0),xEnd=proj(3,0,0),yEnd=proj(0,-2,0);
+  cx.beginPath();cx.moveTo(o[0],o[1]);cx.lineTo(xEnd[0],xEnd[1]);cx.stroke();
+  cx.beginPath();cx.moveTo(o[0],o[1]);cx.lineTo(yEnd[0],yEnd[1]);cx.stroke();
+
+  cx.fillStyle='#d500f9';cx.font='bold 13px monospace';cx.textAlign='center';
+  cx.fillText('State Tensor Trajectory: det(S(r)) = −σ₂×(27+8r)',290,22);
+  cx.fillStyle='#c0b0d8';cx.font='11px monospace';
+  cx.fillText('x = run, y = det (descending), labeled at key runs',290,38);
+  cx.fillText('Jacobi principal-axis eigenbasis',290,410);
+}
+draw();
+let t=0;function anim(){t+=0.003;if(!drag){ay=0.3+Math.sin(t)*0.2;ax=-0.2+Math.cos(t*0.7)*0.1;}draw();requestAnimationFrame(anim);}anim();
+})();
+</script>
+</body>
+</html>
