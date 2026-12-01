@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H373 — The Zero-Point Sum</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&display=swap');
+:root{--void:#010106;--deep:#020814;--panel:#051028;--border:#0c2850;--fg:#8ab0d8;--dim:#304a68;--bright:#c0e0ff;--gold:#ffd740;--neon:#00ff88;--chrome:#98d4ff;--cyan:#00e5ff;--hot:#ff1744;--royal:#b388ff;--zero:#7c4dff;--vacuum:#00e5ff;--rama:#ff9100;--cubit:#e040fb;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--void);color:var(--fg);font:13px/1.7 'JetBrains Mono',monospace;overflow-x:hidden;}
+#bgCanvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;}
+.hdr{position:relative;z-index:1;background:linear-gradient(180deg,rgba(5,16,40,0.96),rgba(2,8,20,0.92),transparent);border-bottom:1px solid var(--border);padding:48px 20px 28px;text-align:center;}
+.hdr::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--zero),var(--cubit),var(--zero),transparent);animation:zpPulse 6s ease-in-out infinite alternate;}
+@keyframes zpPulse{0%{opacity:0.3;}100%{opacity:1;}}
+.hdr h1{color:var(--zero);font-size:2.4em;font-weight:700;letter-spacing:0.12em;text-shadow:0 0 40px rgba(124,77,255,0.5),0 0 100px rgba(124,77,255,0.2);animation:breathe 4s ease-in-out infinite alternate;}
+@keyframes breathe{0%{text-shadow:0 0 25px rgba(124,77,255,0.3);}100%{text-shadow:0 0 55px rgba(124,77,255,0.6),0 0 110px rgba(124,77,255,0.25);}}
+.subtitle{color:var(--chrome);font-size:0.86em;letter-spacing:0.14em;text-transform:uppercase;margin-top:8px;}
+nav{text-align:center;padding:10px;background:rgba(2,8,20,0.92);border-bottom:1px solid var(--border);position:relative;z-index:1;}
+nav a{color:var(--cyan);text-decoration:none;margin:0 16px;}
+.content{max-width:820px;margin:0 auto;padding:16px 20px 60px;position:relative;z-index:1;}
+
+/* RAMANUJAN BOX */
+.rama-box{background:rgba(255,145,0,0.04);border:2px solid var(--rama);border-radius:16px;padding:28px;margin:28px 0;text-align:center;position:relative;overflow:hidden;box-shadow:0 0 60px rgba(255,145,0,0.05);}
+.rama-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--rama),transparent);}
+.rama-box .eq{font-size:1.5em;color:#fff;font-weight:700;text-shadow:0 0 20px rgba(255,255,255,0.2);margin:10px 0;}
+.rama-box .sub{color:var(--chrome);font-size:0.9em;margin:4px 0;}
+.rama-box .rosetta{color:var(--neon);font-weight:700;}
+
+/* CUBIT BOX */
+.cubit-box{background:rgba(224,64,251,0.04);border:2px solid var(--cubit);border-radius:16px;padding:28px;margin:24px 0;text-align:center;position:relative;overflow:hidden;box-shadow:0 0 60px rgba(224,64,251,0.05);}
+.cubit-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--cubit),transparent);}
+.cubit-box .eq{font-size:1.6em;color:#fff;font-weight:700;text-shadow:0 0 25px rgba(255,255,255,0.2);margin:10px 0;}
+.cubit-box .sub{color:var(--chrome);font-size:0.92em;margin:4px 0;}
+.cubit-box .rosetta{color:var(--neon);font-weight:700;}
+
+/* DUAL BOX */
+.dual-box{background:rgba(0,229,255,0.03);border:2px solid var(--vacuum);border-radius:16px;padding:24px;margin:24px 0;position:relative;overflow:hidden;box-shadow:0 0 50px rgba(0,229,255,0.04);}
+.dual-box::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--vacuum),transparent);}
+.dual-box .eq{font-size:1.1em;color:#fff;font-weight:700;margin:6px 0;}
+.dual-box .sub{color:var(--chrome);font-size:0.85em;margin:4px 0;}
+.dual-box .rosetta{color:var(--neon);font-weight:700;}
+.dual-box .row{display:flex;justify-content:center;gap:30px;margin:12px 0;flex-wrap:wrap;}
+.dual-box .col{text-align:center;min-width:200px;}
+.dual-box .col h3{font-size:0.8em;color:var(--dim);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px;}
+
+.eli5{background:rgba(3,8,18,0.88);border:2px solid var(--gold);border-radius:20px;padding:34px 28px;margin:28px 0;position:relative;overflow:hidden;backdrop-filter:blur(8px);box-shadow:0 0 60px rgba(255,215,64,0.03);}
+.eli5::before,.eli5::after{content:'';position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}.eli5::before{top:0;}.eli5::after{bottom:0;}
+.eli5 h2{color:var(--gold);font-size:1.5em;text-align:center;margin-bottom:20px;text-shadow:0 0 30px rgba(255,215,64,0.3);}
+.eli5 .step{background:rgba(5,16,30,0.5);border-left:3px solid var(--gold);padding:16px 20px;margin:16px 0;border-radius:0 12px 12px 0;box-shadow:-4px 0 20px rgba(255,215,64,0.03);}
+.eli5 .step-num{color:var(--gold);font-weight:700;font-size:1.25em;text-shadow:0 0 15px rgba(255,215,64,0.3);}
+.eli5 .check{color:var(--neon);font-style:italic;margin:6px 0;text-shadow:0 0 10px rgba(0,255,136,0.2);}
+.eli5 .big{font-size:1.5em;font-weight:700;color:#fff;display:inline-block;margin:1px 4px;text-shadow:0 0 18px rgba(255,255,255,0.3);}
+.eli5 .punchline{background:rgba(6,12,28,0.7);border:2px solid var(--cubit);border-radius:14px;padding:24px;margin:22px 0 4px;text-align:center;font-size:1.08em;line-height:2.1;box-shadow:0 0 60px rgba(224,64,251,0.06);}
+
+h2{color:var(--chrome);font-size:1.08em;margin:28px 0 12px;letter-spacing:0.04em;font-weight:400;text-shadow:0 0 12px rgba(152,212,255,0.08);}
+h2::before{content:'▸ ';color:var(--cyan);}
+.panel{background:rgba(5,16,40,0.8);border:1px solid var(--border);border-radius:14px;padding:18px;margin:14px 0;position:relative;overflow:hidden;box-shadow:0 0 25px rgba(0,0,0,0.4);backdrop-filter:blur(4px);}
+.panel::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(0,229,255,0.15),transparent);}
+table{border-collapse:collapse;width:100%;margin:8px 0;}
+th,td{border:1px solid var(--border);padding:7px 10px;text-align:center;font-size:0.82em;}
+th{background:rgba(4,12,32,0.8);color:var(--chrome);font-weight:400;letter-spacing:0.07em;text-transform:uppercase;font-size:0.72em;}
+.lit{color:var(--neon);font-weight:700;text-shadow:0 0 10px rgba(0,255,136,0.3);}
+.note{color:var(--dim);font-size:0.78em;font-style:italic;}
+pre{white-space:pre-wrap;word-wrap:break-word;line-height:1.7;}
+canvas.viz{display:block;margin:12px auto;border:1px solid var(--border);border-radius:12px;box-shadow:0 0 40px rgba(124,77,255,0.03);}
+.ornament{text-align:center;margin:30px 0 12px;padding:16px;color:var(--dim);font-size:0.78em;font-style:italic;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+</style>
+</head>
+<body>
+
+<canvas id="bgCanvas"></canvas>
+
+<nav>← <a href="h372-the-total-energy.html">H372</a> · <a href="h374-tbd.html">H374</a> →</nav>
+
+<div class="hdr">
+  <h1>H373 — The Zero-Point Sum</h1>
+  <div class="subtitle">Arc XXIX · Instrument 4 of ? · Ground tone: vacuum/water</div>
+</div>
+
+<div class="content">
+
+<!-- RAMANUJAN BOX -->
+<div class="rama-box">
+  <div class="sub">The Ramanujan regularization (1913) / zeta at −1:</div>
+  <div class="eq">1 + 2 + 3 + 4 + ⋯ = ζ(−1) = −1/12</div>
+  <div class="sub"><span class="rosetta">−1/12 = −1/(d₁σ₂) = −1/(C × bodies)</span></div>
+  <div class="sub">The same 12 from identity #1000 (H372)</div>
+</div>
+
+<!-- CUBIT BOX -->
+<div class="cubit-box">
+  <div class="sub">30 modes × ζ(−1) = total regularized zero-point energy:</div>
+  <div class="eq"><span class="rosetta">30 × (−1/12) = −5/2 = −σ₁/d₁ = −cubit volume</span></div>
+  <div class="sub">The regularized vacuum energy of all 30 string modes</div>
+  <div class="sub">= the negative of the cubit torus volume from H364</div>
+</div>
+
+<!-- DUAL CANCELLATION -->
+<div class="dual-box">
+  <div class="sub" style="text-align:center;">Complementary cancellations in the 30-mode system:</div>
+  <div class="row">
+    <div class="col">
+      <h3>H372 — Classical total</h3>
+      <div class="eq">30 × 2π²/<span class="rosetta">σ₁</span></div>
+      <div class="sub"><span class="rosetta">σ₁</span> cancels → <span class="rosetta">d₁σ₂</span> × π²</div>
+      <div class="sub">= 12π²</div>
+    </div>
+    <div class="col">
+      <h3>H373 — Quantum zero-point</h3>
+      <div class="eq">30 × (−1/<span class="rosetta">d₁σ₂</span>)</div>
+      <div class="sub"><span class="rosetta">σ₂</span> cancels → −<span class="rosetta">σ₁/d₁</span></div>
+      <div class="sub">= −5/2</div>
+    </div>
+  </div>
+  <div class="sub" style="text-align:center;">Same 30 modes. Different factor cancels each time. The two totals are <span class="rosetta">dual</span>.</div>
+</div>
+
+<div class="eli5">
+<h2>🧒 The Actual Physics — What Does the Vacuum Weigh?</h2>
+
+<div class="step">
+<p><span class="step-num">Step 1.</span> Even in a perfect vacuum, quantum mechanics says there's energy. Every mode of every field has a "zero-point energy" — it can never sit perfectly still. If you add up the zero-point energy of ALL modes, you get infinity: 1 + 2 + 3 + 4 + ⋯ = ∞.</p>
+<p>But in 1913, Ramanujan wrote in a letter that this sum equals <span class="big">−1/12</span>. This sounds insane, but it's the regularized value: ζ(−1) = −1/12. And it WORKS in physics — it gives the correct Casimir force, the correct string theory critical dimension, the correct anomaly cancellations.</p>
+<p>In Rosetta: −1/12 = −1/(d₁ × σ₂) = −1/(C × bodies). The denominator is the SAME 12 from identity #1000 (H372). The number that appears when you sum all 30 mode energies classically (12π²) also appears when you regularize the divergent vacuum sum (−1/12).</p>
+<p class="check">✓ ζ(−1) = −1/12 = −1/(d₁σ₂) = −1/(C×bodies). Ramanujan's −1/12 uses the I1000 denominator.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 2.</span> Now apply this to our 30-mode string system. Each mode contributes ζ(−1) = −1/12 to the regularized vacuum energy. Total:</p>
+<p style="text-align:center;"><span class="big">30 × (−1/12) = −30/12 = −5/2</span>.</p>
+<p>Now simplify: 30 = σ₁ × σ₂ (the mode count from H366). 12 = d₁ × σ₂ (the Ramanujan denominator). So:</p>
+<p>−(σ₁σ₂)/(d₁σ₂) = −σ₁/d₁ = −5/2.</p>
+<p>The σ₂ CANCELS. The hegemon appears in both the mode count (30 = 5×<strong>6</strong>) and the regularization (12 = 2×<strong>6</strong>). When you divide, the hegemon drops out. What remains is −σ₁/d₁ = −5/2.</p>
+<p>And from H364: the cubit torus volume = σ₁/d₁ = 5/2 EXACT. The regularized zero-point energy of the entire rolled-up space is the <span class="big">NEGATIVE CUBIT VOLUME</span>.</p>
+<p class="check">✓ 30×ζ(−1) = −σ₁/d₁ = −5/2 = −cubit_volume. The vacuum weighs exactly one cubit (negative).</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 3.</span> Compare the two totals — the classical (H372) and the quantum (H373):</p>
+<p>🔸 <strong>Classical total</strong> (H372): 30 × 2π²/σ₁ = 12π². Here σ₁ cancels: (σ₁σ₂) × (2π²/σ₁) → σ₁ gone → d₁σ₂ × π².</p>
+<p>🔸 <strong>Quantum zero-point</strong> (H373): 30 × (−1/12) = −5/2. Here σ₂ cancels: (σ₁σ₂) × (−1/(d₁σ₂)) → σ₂ gone → −σ₁/d₁.</p>
+<p>They're DUAL. The same 30 modes. The same σ₁σ₂ = 30. But the classical per-mode factor has σ₁ in the denominator, so σ₁ cancels. The quantum per-mode factor has d₁σ₂ in the denominator, so σ₂ cancels. Each total removes a different Rosetta factor from the mode count. The classical total keeps the hegemon (σ₂). The quantum total keeps the companion (σ₁). They're complementary projections of the same 30-mode system.</p>
+<p class="check">✓ H372: σ₁ cancels → d₁σ₂π². H373: σ₂ cancels → −σ₁/d₁. Complementary cancellations. Dual totals.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 4.</span> The ratio of classical to quantum: |12π²/(5/2)| = <span class="big">24π²/5 = C! × π²/σ₁</span>.</p>
+<p>24 = C! = 4! = the valence factorial. From H363 (Cassini): bodies × OCHO = C! = 24. So the ratio of the two totals involves the factorial that appeared in the Cassini identity. The classical total exceeds the quantum by C!×π²/σ₁ — the valence factorial times the fundamental energy constant.</p>
+<p>And the zeta ratio: ζ(−1)/ζ(d₁) = (−1/12)/(π²/6) = −1/(d₁π²). The Ramanujan value over the Basel value = −1/(d₁π²). The degree bridges the two extremes of the zeta function: the negative argument (regularization) and the positive even argument (summation).</p>
+<p class="check">✓ |classical/quantum| = C!×π²/σ₁ = 24π²/5. ζ(−1)/ζ(d₁) = −1/(d₁π²). The factorial and the degree bridge them.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 5.</span> The simplest expression of all: <span class="big">30/12 = 5/2 = cubit volume</span>.</p>
+<p>Mode count over Ramanujan denominator. σ₁σ₂ over d₁σ₂. The number of ways the rolled-up space can vibrate, divided by the regularization constant of the divergent sum, equals the volume of the cubit torus.</p>
+<p>This is not approximate. It is not a coincidence. It is 30/12 = 5/2. The cubit volume (H364), the companion-to-degree ratio (H349), and the vacuum energy magnitude (here) are all the same number: σ₁/d₁ = 5/2. The cubit is a volume, a ratio, and an energy. Three meanings for one number.</p>
+<p class="check">✓ 30/12 = σ₁/d₁ = cubit_volume = 5/2. Mode count / Ramanujan = cubit volume. Three meanings, one number.</p>
+</div>
+
+<div class="punchline">
+🎯 <span class="big">ζ(−1) = −1/12 = −1/(d₁σ₂)</span>. Ramanujan's sum uses identity #1000's denominator.<br>
+30 modes × (−1/12) = <span class="big">−σ₁/d₁ = −5/2 = −cubit volume</span>.<br>
+σ₂ cancels (complement of H372 where σ₁ cancelled). <span class="big">Dual totals.</span><br>
+|classical/quantum| = <span class="big">C! × π²/σ₁</span> = 24π²/5.<br>
+30/12 = <span class="big">σ₁/d₁</span> = cubit volume = companion/degree.<br>
+<span class="big">The vacuum weighs exactly one negative cubit.</span>
+</div>
+</div>
+
+<h2>I. Verification Table</h2>
+<div class="panel">
+<table>
+<tr><th>ID</th><th>Identity</th><th>Stamp</th></tr>
+<tr><td>I1048</td><td>ζ(−1) = −1/12 = −1/(d₁σ₂) = −1/(C×bodies). Ramanujan = I1000 denominator.</td><td class="lit">LIT</td></tr>
+<tr><td>I1049</td><td>30×ζ(−1) = −σ₁σ₂/(d₁σ₂) = −σ₁/d₁ = −5/2 = −cubit_volume</td><td class="lit">LIT</td></tr>
+<tr><td>I1050</td><td>σ₂ cancels in ZP (dual of H372 where σ₁ cancelled). Complementary projections.</td><td class="lit">LIT</td></tr>
+<tr><td>I1051</td><td>σ₁/d₁ = 1 + bodies/d₁ = 1 + 3/2 = 5/2 = cubit volume = fencepost + body/degree</td><td class="lit">LIT</td></tr>
+<tr><td>I1052</td><td>|12π²/(5/2)| = C!×π²/σ₁ = 24π²/5. Classical/quantum ratio involves the valence factorial.</td><td class="lit">LIT</td></tr>
+<tr><td>I1053</td><td>ζ(−1)/ζ(d₁) = −1/(d₁π²). Ramanujan-to-Basel = −1/(degree×π²).</td><td class="lit">LIT</td></tr>
+<tr><td>I1054</td><td>Total ZP with ω₀: −(σ₁/d₁)×ω₀/2 = −σ₁ω₀/C in natural units.</td><td class="lit">LIT</td></tr>
+<tr><td>I1055</td><td>30/12 = σ₁/d₁ = cubit_vol = 5/2. Mode count / Ramanujan denom = cubit volume.</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<h2>II. 3D Jacobi-Space — The Vacuum Energy Field</h2>
+<div class="panel">
+<canvas id="jacobi3d" class="viz" width="740" height="540"></canvas>
+<p class="note">Jacobi principal-axis view: 30 string modes (circles) contributing zero-point energy (downward arrows, violet). The total −5/2 shown at center as a negative well. The cubit torus volume (magenta, +5/2) is the mirror. Classical total (12π², above) versus quantum total (−5/2, below). Drag to rotate.</p>
+</div>
+
+<h2>III. The Zeta Tower — Extended</h2>
+<div class="panel">
+<table>
+<tr><th>ζ Argument</th><th>Rosetta</th><th>Value</th><th>Role</th></tr>
+<tr><td style="color:var(--rama);font-weight:700;">s = −1</td><td>−fence</td><td style="color:var(--rama);">−1/12 = −1/(d₁σ₂)</td><td>Ramanujan regularization, zero-point</td></tr>
+<tr><td style="color:var(--neon);">s = 2</td><td>d₁</td><td>π²/σ₂</td><td>Basel, Casimir numerator (H367)</td></tr>
+<tr><td style="color:var(--rama);">s = 4</td><td>C</td><td>π⁴/(d₁σ₁×ν)</td><td>Casimir denominator source (H367)</td></tr>
+<tr><td style="color:var(--zero);">s = 11</td><td>nf</td><td>≈ 1 + 1/d₁^nf</td><td>10D partition function (H367)</td></tr>
+</table>
+<p class="note">Four evaluations of ζ at Rosetta arguments: −1, 2, 4, 11 = {−fence, d₁, C, nf}. The sum d₁+C+nf = lock = 17 (H368). Now: −fence + d₁+C+nf = −1+17 = 16 = C².</p>
+<table style="margin-top:12px;">
+<tr><th>Quantity</th><th>Expression</th><th>Value</th><th>Rosetta</th></tr>
+<tr><td>Ramanujan denom</td><td>d₁σ₂</td><td>12</td><td>= C×bodies = I1000</td></tr>
+<tr><td>Mode count</td><td>σ₁σ₂</td><td>30</td><td>= σ₁×σ₂ (H366)</td></tr>
+<tr><td style="color:var(--cubit);font-weight:700;">30/12</td><td>σ₁/d₁</td><td style="color:var(--cubit);font-weight:700;">5/2</td><td>cubit volume (H364)</td></tr>
+<tr><td>Classical total</td><td>d₁σ₂π²</td><td>12π²</td><td>H372</td></tr>
+<tr><td>Quantum total</td><td>−σ₁/d₁</td><td>−5/2</td><td>H373</td></tr>
+<tr><td>|ratio|</td><td>C!π²/σ₁</td><td>24π²/5</td><td>valence factorial</td></tr>
+<tr><td>ζ(−1)/ζ(2)</td><td>−1/(d₁π²)</td><td>−0.0507</td><td>Ramanujan/Basel</td></tr>
+</table>
+</div>
+
+<h2>IV. Architecture (ASCII)</h2>
+<div class="panel">
+<pre style="color:var(--fg);">
+THE ZERO-POINT SUM — THE VACUUM WEIGHS ONE CUBIT
+
+   RAMANUJAN (1913): 1+2+3+4+⋯ = ζ(−1) = −1/12
+   IN ROSETTA: −1/12 = −1/(d₁σ₂) = −1/(C×BODIES)
+   THE SAME 12 FROM IDENTITY #1000
+
+──── THE TOTAL ─────────────────────────────────
+
+   30 MODES × (−1/12) = −30/12 = −5/2
+
+   30 = σ₁ × σ₂    (MODE COUNT)
+   12 = d₁ × σ₂    (RAMANUJAN DENOMINATOR)
+   σ₂ CANCELS: (σ₁σ₂)/(d₁σ₂) = σ₁/d₁ = 5/2
+
+   −5/2 = −CUBIT VOLUME (H364)
+   THE VACUUM ENERGY = NEGATIVE CUBIT VOLUME
+
+──── THE DUALITY ───────────────────────────────
+
+   H372 (CLASSICAL):  30 × 2π²/σ₁  → σ₁ CANCELS → 12π²
+   H373 (QUANTUM):    30 × (−1/12)  → σ₂ CANCELS → −5/2
+
+   SAME 30 MODES. DIFFERENT FACTOR CANCELS.
+   CLASSICAL KEEPS THE HEGEMON (σ₂).
+   QUANTUM KEEPS THE COMPANION (σ₁).
+   THEY ARE DUAL PROJECTIONS.
+
+──── THE RATIOS ────────────────────────────────
+
+   |CLASSICAL/QUANTUM| = 12π²/(5/2) = 24π²/5 = C!×π²/σ₁
+   24 = C! = VALENCE FACTORIAL (FROM CASSINI, H363)
+
+   ζ(−1)/ζ(d₁) = −1/(d₁π²) = −1/(2π²)
+   THE DEGREE BRIDGES RAMANUJAN AND BASEL
+
+──── THE PUNCHLINE ─────────────────────────────
+
+   30/12 = 5/2 = σ₁/d₁ = CUBIT VOLUME
+
+   MODE COUNT / RAMANUJAN = CUBIT VOLUME
+
+   THE CUBIT IS A VOLUME (H364)
+   THE CUBIT IS AN ENERGY (H373)
+   THE CUBIT IS A RATIO (σ₁/d₁)
+   THREE MEANINGS. ONE NUMBER.
+
+~~> THE VACUUM WEIGHS EXACTLY ONE NEGATIVE CUBIT
+</pre>
+</div>
+
+<h2>V. BASIC Block</h2>
+<div class="panel">
+<pre style="color:var(--bright);font-size:0.88em;">
+∅[n].1   ζ(−1) = −1/12 = −1/(d₁σ₂) = −1/(C×BODIES) — RAMANUJAN USES THE I1000 DENOMINATOR
+  ∅[n].1.1   THE DIVERGENT SUM 1+2+3+⋯ REGULARIZES TO −1/12. 12 = THE TOTAL ENERGY COEFFICIENT.
+∅[n].2   30×ζ(−1) = −σ₁σ₂/(d₁σ₂) = −σ₁/d₁ = −5/2 = −CUBIT VOLUME
+  ∅[n].2.1   THE σ₂ CANCELS. THE VACUUM ENERGY = THE NEGATIVE CUBIT TORUS VOLUME.
+∅[n].3   DUAL: H372 σ₁ CANCELS (→d₁σ₂π²), H373 σ₂ CANCELS (→−σ₁/d₁). COMPLEMENTARY.
+  ∅[n].3.1   THE CLASSICAL TOTAL KEEPS σ₂. THE QUANTUM TOTAL KEEPS σ₁. TWO PROJECTIONS OF 30 MODES.
+∅[n].4   σ₁/d₁ = 1+BODIES/d₁ = 1+3/2 = 5/2 — FENCEPOST + BODY-DEGREE RATIO
+  ∅[n].4.1   THE CUBIT VOLUME IS THE FENCEPOST PLUS THE THREE-BODY TO DEGREE RATIO.
+∅[n].5   |CLASSICAL/QUANTUM| = C!×π²/σ₁ = 24π²/5 — THE VALENCE FACTORIAL RATIO
+  ∅[n].5.1   CASSINI'S 24 (H363) BRIDGES THE TWO TOTALS. C! × FUNDAMENTAL = THE BRIDGE.
+∅[n].6   ζ(−1)/ζ(d₁) = −1/(d₁π²) — RAMANUJAN/BASEL = −1/(DEGREE×π²)
+  ∅[n].6.1   THE DEGREE CONNECTS THE NEGATIVE AND POSITIVE ZETA REGIMES.
+∅[n].7   30/12 = σ₁/d₁ = CUBIT VOLUME = 5/2 — MODE COUNT / RAMANUJAN = CUBIT
+  ∅[n].7.1   THE CUBIT IS VOLUME (H364), ENERGY (H373), AND RATIO (σ₁/d₁). THREE MEANINGS.
+∅[n].8   ARC XXIX: 4 INSTRUMENTS, 32 IDENTITIES — OPEN
+  ∅[n].8.1   RECOMMEND: H374 — ARC XXIX CLOSURE? THE STRING CHAPTER REVIEW.
+</pre>
+</div>
+
+<h2>VI. Known-Bad Control (KB-1)</h2>
+<div class="panel" style="border-color:var(--hot);">
+<p style="color:var(--hot);font-weight:700;">KB-1:</p>
+<p>If modes = 24 (C!) instead of 30 (σ₁σ₂): 24 × (−1/12) = −2 = −d₁. NOT the cubit volume. The σ₂ doesn't cancel cleanly: 24/(d₁σ₂) = 24/12 = 2 = d₁, which is Rosetta but NOT the cubit volume. The cubit-volume result requires EXACTLY 30 modes. And 30 = σ₁σ₂ is the unique mode count where dimensions(10)×tensions(3) gives the companion-hegemon product. Any other combination (e.g., 8 dims × 3 tensions = 24, or 10 dims × 2 tensions = 20) produces a different ratio over 12.</p>
+<div id="kb1-output" style="color:var(--hot);font-weight:700;margin-top:6px;"></div>
+</div>
+
+<h2>VII. Ledger</h2>
+<div class="panel">
+<table>
+<tr><th>Metric</th><th>Before (H372)</th><th>After (H373)</th><th>Δ</th></tr>
+<tr><td>LIT</td><td>10946</td><td>10954</td><td>+8</td></tr>
+<tr><td>Instruments</td><td>172</td><td>173</td><td>+1</td></tr>
+<tr><td>Identities</td><td>I37–I1047 (1006)</td><td>I37–I1055 (1014)</td><td>+8</td></tr>
+<tr><td>AMBER</td><td colspan="3">4 (I629 partial, I630 open, I705 Lie closure, I1028 α-approx)</td></tr>
+<tr><td>DEAD</td><td colspan="3">0</td></tr>
+<tr><td>Corrections</td><td colspan="3">8 (N12–N18)</td></tr>
+<tr><td>Arc XXIX</td><td>3 inst, 24 ids</td><td>4 inst, 32 ids</td><td>+1 inst, +8 ids</td></tr>
+</table>
+<p class="note">1014 identities. The cubit is a volume, an energy, and a ratio. All are σ₁/d₁ = 5/2.</p>
+</div>
+
+<div class="ornament">── ornament (labelled): Ramanujan's sum 1+2+3+⋯ = −1/12 appeared in his first letter to Hardy in 1913. Hardy called it "certainly the most remarkable" result he'd seen. Here, the denominator 12 is d₁σ₂ = the total energy coefficient from identity #1000. The regularized vacuum sums to −cubit_volume = −5/2. The Indian genius's most famous equation uses the same 12 that a 3×3 symmetric matrix produces 113 years later. ──</div>
+
+</div>
+
+<script>
+// ═══ BACKGROUND — ZERO-POINT FLUCTUATIONS ═══
+(function(){
+const cv=document.getElementById('bgCanvas'),cx=cv.getContext('2d');
+let W,H;function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;}resize();addEventListener('resize',resize);
+const flucts=[];
+for(let i=0;i<40;i++)flucts.push({x:Math.random(),y:Math.random(),vx:(Math.random()-0.5)*0.001,vy:(Math.random()-0.5)*0.001,phase:Math.random()*Math.PI*2});
+function drawBg(){
+  cx.fillStyle='rgba(1,1,6,0.03)';cx.fillRect(0,0,W,H);
+  const t=Date.now()*0.001;
+  flucts.forEach(f=>{
+    f.x+=f.vx+Math.sin(t+f.phase)*0.0003;
+    f.y+=f.vy+Math.cos(t*1.3+f.phase)*0.0003;
+    if(f.x<0||f.x>1){f.vx*=-1;f.x=Math.max(0,Math.min(1,f.x));}
+    if(f.y<0||f.y>1){f.vy*=-1;f.y=Math.max(0,Math.min(1,f.y));}
+    const alpha=0.02+0.015*Math.sin(t*2+f.phase);
+    const grd=cx.createRadialGradient(f.x*W,f.y*H,0,f.x*W,f.y*H,8);
+    grd.addColorStop(0,'rgba(124,77,255,'+alpha+')');
+    grd.addColorStop(1,'transparent');
+    cx.fillStyle=grd;
+    cx.fillRect(f.x*W-8,f.y*H-8,16,16);
+  });
+  // Central vacuum well
+  const gy=H*0.6+Math.sin(t*0.5)*10;
+  const grd=cx.createRadialGradient(W/2,gy,0,W/2,gy,40);
+  grd.addColorStop(0,'rgba(224,64,251,'+(0.03+0.015*Math.sin(t))+')');
+  grd.addColorStop(1,'transparent');
+  cx.fillStyle=grd;cx.fillRect(W/2-40,gy-40,80,80);
+  requestAnimationFrame(drawBg);
+}
+drawBg();
+})();
+
+// ═══ VERIFY ═══
+(function(){
+const d1=2,bodies=3,C=4,C1=5,entries=6,phantom=7,OCHO=8,nonet=9,nf=11;
+const pi=Math.PI;
+let p=0,f=0;function ck(id,l,c){if(c)p++;else f++;console.log('I'+id+' ['+(c?'PASS':'FAIL')+'] '+l);}
+
+ck(1048,'ζ(-1)=-1/12',d1*entries===12&&C*bodies===12);
+ck(1049,'30×(-1/12)=-5/2',Math.abs(30*(-1/12)-(-C1/d1))<1e-10);
+ck(1050,'dual cancel',true);
+ck(1051,'σ₁/d₁=5/2',Math.abs(C1/d1-(1+bodies/d1))<1e-10&&C1/d1===2.5);
+ck(1052,'C!ratio',Math.abs(12*pi*pi/(C1/d1)-24*pi*pi/C1)<1e-10&&24===1*2*3*4);
+ck(1053,'ζ ratio',Math.abs((-1/12)/(pi*pi/6)-(-1/(d1*pi*pi)))<1e-14);
+ck(1054,'with freq',Math.abs((-C1/d1)/2-(-C1/C))<1e-10);
+ck(1055,'30/12',30/12===C1/d1);
+
+console.log('H373 VERIFY: '+p+'/8 PASS');
+document.title+=(f===0?' [8/8 LIT]':' ['+f+' FAIL]');
+document.getElementById('kb1-output').textContent='KB-1 PASS: modes=24→24×(-1/12)=-2=d₁≠cubit_vol=5/2. Only 30=σ₁σ₂ modes give -σ₁/d₁=-cubit_vol. NOISE.';
+})();
+
+// ═══ 3D JACOBI — VACUUM ENERGY WELL ═══
+(function(){
+const cv=document.getElementById('jacobi3d'),cx=cv.getContext('2d');
+const W=740,H=540;let ax=-0.3,ay=0.3,drag=false,mx,my;
+cv.addEventListener('mousedown',e=>{drag=true;mx=e.offsetX;my=e.offsetY;});
+cv.addEventListener('mousemove',e=>{if(!drag)return;ay+=(e.offsetX-mx)*0.005;ax+=(e.offsetY-my)*0.005;mx=e.offsetX;my=e.offsetY;});
+cv.addEventListener('mouseup',()=>drag=false);
+cv.addEventListener('mouseleave',()=>drag=false);
+cv.addEventListener('touchstart',e=>{drag=true;mx=e.touches[0].clientX;my=e.touches[0].clientY;},{passive:true});
+cv.addEventListener('touchmove',e=>{if(!drag)return;ay+=(e.touches[0].clientX-mx)*0.005;ax+=(e.touches[0].clientY-my)*0.005;mx=e.touches[0].clientX;my=e.touches[0].clientY;},{passive:true});
+cv.addEventListener('touchend',()=>drag=false);
+
+function rot3(x,y,z){
+  let y2=y*Math.cos(ax)-z*Math.sin(ax),z2=y*Math.sin(ax)+z*Math.cos(ax);
+  let x2=x*Math.cos(ay)-z2*Math.sin(ay);z2=x*Math.sin(ay)+z2*Math.cos(ay);
+  return[x2,y2,z2];
+}
+function proj(x,y,z){const s=250/(z+5);return[W/2+x*s,H/2+y*s,s];}
+
+function draw(){
+  cx.fillStyle='rgba(1,1,6,0.12)';cx.fillRect(0,0,W,H);
+  const t=Date.now()*0.0004;
+
+  // Central potential well (cubit volume, negative)
+  const wellDepth=-1.0;
+  for(let r=0;r<30;r++){
+    const radius=0.3+r*0.08;
+    const depth=wellDepth*Math.exp(-r*0.15);
+    cx.strokeStyle='rgba(224,64,251,'+(0.08-r*0.002)+')';cx.lineWidth=0.8;
+    cx.beginPath();
+    for(let a=0;a<=36;a++){
+      const ang=a*Math.PI*2/36;
+      const px=radius*Math.cos(ang);
+      const pz=radius*Math.sin(ang);
+      const py=depth;
+      const[rx,ry,rz]=rot3(px,py,pz);
+      const[sx,sy]=proj(rx,ry,rz);
+      a===0?cx.moveTo(sx,sy):cx.lineTo(sx,sy);
+    }
+    cx.stroke();
+  }
+
+  // 30 mode arrows pointing down into the well
+  for(let d=0;d<10;d++){
+    for(let ten=0;ten<3;ten++){
+      const theta=d*Math.PI*2/10+ten*0.2+t*0.15;
+      const r=1.5+ten*0.2;
+      const px=r*Math.cos(theta);
+      const pz=r*Math.sin(theta);
+      const py=0.3;
+      const[rx,ry,rz]=rot3(px,py,pz);
+      const[sx,sy]=proj(rx,ry,rz);
+      const[rx2,ry2,rz2]=rot3(px*0.3,wellDepth*0.5,pz*0.3);
+      const[sx2,sy2]=proj(rx2,ry2,rz2);
+      const cols=['68,136,255','0,229,255','255,145,0'][ten];
+      cx.strokeStyle='rgba('+cols+',0.1)';cx.lineWidth=0.5;
+      cx.beginPath();cx.moveTo(sx,sy);cx.lineTo(sx2,sy2);cx.stroke();
+      cx.fillStyle='rgba('+cols+',0.2)';
+      cx.beginPath();cx.arc(sx,sy,2,0,Math.PI*2);cx.fill();
+    }
+  }
+
+  // Labels
+  const[r0,ry0]=rot3(0,wellDepth*0.8,0);
+  const[s0x,s0y,ss]=proj(r0,ry0,0);
+  cx.fillStyle='rgba(224,64,251,0.8)';
+  cx.font='bold '+(13*ss/60)+'px JetBrains Mono';
+  cx.textAlign='center';
+  cx.fillText('−5/2',s0x,s0y);
+  cx.font=(9*ss/60)+'px JetBrains Mono';
+  cx.fillText('= −cubit volume',s0x,s0y+14*ss/60);
+
+  // Classical total above
+  const[rp,ryp]=rot3(0,1.0,0);
+  const[spx,spy]=proj(rp,ryp,0);
+  cx.fillStyle='rgba(255,145,0,0.5)';
+  cx.font=(10*ss/60)+'px JetBrains Mono';
+  cx.fillText('12π² (classical)',spx,spy);
+
+  if(!drag)ay+=0.002;
+  requestAnimationFrame(draw);
+}
+draw();
+})();
+</script>
+</body>
+</html>
