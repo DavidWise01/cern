@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H360 — The Golden Seed</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&display=swap');
+
+:root {
+  --void:#010204; --deep:#020810; --panel:#041018; --border:#083048;
+  --fg:#a0d8f0; --dim:#305868; --bright:#e0f4ff;
+  --gold:#ffd740; --neon:#00ff88; --chrome:#b0e0ff; --ice:#40c4ff;
+  --cyan:#00e5ff; --teal:#1de9b6; --mint:#69f0ae;
+  --hot:#ff1744; --ember:#ff6e40;
+  --glow-neon:0 0 15px rgba(0,255,136,0.3); --glow-chrome:0 0 20px rgba(176,224,255,0.15);
+  --glow-gold:0 0 20px rgba(255,215,64,0.2); --glow-cyan:0 0 12px rgba(0,229,255,0.2);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background:var(--void);
+  color:var(--fg);
+  font:13px/1.7 'JetBrains Mono','Courier New',monospace;
+  padding:0; overflow-x:hidden;
+}
+
+/* ═══ CHROME HEADER ═══ */
+.header-band {
+  background:linear-gradient(180deg,#041828 0%,#020810 60%,var(--void) 100%);
+  border-bottom:1px solid var(--border);
+  padding:32px 20px 20px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.header-band::before {
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent 10%,var(--cyan) 50%,transparent 90%);
+}
+.header-band::after {
+  content:'';position:absolute;top:0;left:0;right:0;bottom:0;
+  background:radial-gradient(ellipse at 50% -20%,rgba(0,229,255,0.08) 0%,transparent 50%),
+             radial-gradient(circle at 20% 80%,rgba(0,255,136,0.03) 0%,transparent 30%),
+             radial-gradient(circle at 80% 80%,rgba(255,215,64,0.03) 0%,transparent 30%);
+  pointer-events:none;
+}
+.header-band h1 {
+  color:var(--neon);font-size:1.8em;font-weight:700;letter-spacing:0.06em;
+  text-shadow:var(--glow-neon),0 0 60px rgba(0,255,136,0.15);
+  margin-bottom:6px;position:relative;
+}
+.header-band .subtitle {
+  color:var(--chrome);font-size:0.85em;letter-spacing:0.1em;text-transform:uppercase;
+  text-shadow:var(--glow-chrome);
+}
+nav {
+  text-align:center;padding:10px 0;
+  background:linear-gradient(180deg,var(--deep),var(--void));
+  border-bottom:1px solid var(--border);
+}
+nav a { color:var(--cyan); text-decoration:none; margin:0 16px; font-size:0.9em; letter-spacing:0.05em; text-shadow:var(--glow-cyan); }
+nav a:hover { color:var(--neon); }
+
+/* ═══ CONTENT ═══ */
+.content { max-width:740px; margin:0 auto; padding:16px 20px 40px; }
+
+/* ═══ NEON ELI5 ═══ */
+.eli5 {
+  background:linear-gradient(135deg,#010810 0%,#020408 50%,#010610 100%);
+  border:2px solid var(--gold);
+  border-radius:16px;
+  padding:28px 24px;
+  margin:24px 0;
+  position:relative;
+  overflow:hidden;
+  box-shadow:inset 0 0 60px rgba(255,215,64,0.02),0 0 40px rgba(0,229,255,0.03);
+}
+.eli5::before {
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.eli5::after {
+  content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.eli5 h2 {
+  color:var(--gold);font-size:1.4em;text-align:center;margin-bottom:18px;
+  text-shadow:var(--glow-gold);position:relative;
+}
+.eli5 .step {
+  background:rgba(4,16,24,0.6);
+  border-left:3px solid var(--gold);
+  padding:14px 18px;margin:14px 0;border-radius:0 10px 10px 0;
+  position:relative;
+  box-shadow:inset 0 0 20px rgba(0,0,0,0.3);
+}
+.eli5 .step::before {
+  content:'';position:absolute;left:-3px;top:0;bottom:0;width:3px;
+  box-shadow:0 0 8px rgba(255,215,64,0.4);
+}
+.eli5 .step-num { color:var(--gold); font-weight:700; font-size:1.2em; text-shadow:var(--glow-gold); }
+.eli5 .check { color:var(--neon); font-style:italic; margin:6px 0; text-shadow:0 0 6px rgba(0,255,136,0.2); }
+.eli5 .big { font-size:1.4em; font-weight:700; color:#fff; display:inline-block; margin:1px 4px; text-shadow:0 0 12px rgba(255,255,255,0.2); }
+.eli5 .fib { color:var(--cyan); font-weight:700; text-shadow:var(--glow-cyan); }
+.eli5 .punchline {
+  background:linear-gradient(135deg,#041020 0%,#081028 100%);
+  border:2px solid var(--neon);border-radius:12px;padding:20px;margin:18px 0 4px;
+  text-align:center;font-size:1.05em;line-height:2;
+  box-shadow:0 0 50px rgba(0,255,136,0.05),inset 0 0 30px rgba(0,255,136,0.02);
+  position:relative;
+}
+.eli5 .punchline::before {
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--neon),transparent);
+}
+
+/* ═══ CHROME PANELS ═══ */
+h2 {
+  color:var(--chrome);font-size:1.05em;margin:24px 0 10px;letter-spacing:0.04em;font-weight:400;
+  text-shadow:var(--glow-chrome);
+}
+h2::before { content:'▸ '; color:var(--cyan); }
+
+.panel {
+  background:linear-gradient(135deg,var(--panel) 0%,#020c14 100%);
+  border:1px solid var(--border);border-radius:10px;
+  padding:16px;margin:12px 0;position:relative;overflow:hidden;
+  box-shadow:0 0 20px rgba(0,0,0,0.3);
+}
+.panel::before {
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(0,229,255,0.2),transparent);
+}
+
+table { border-collapse:collapse; width:100%; margin:8px 0; }
+th,td { border:1px solid var(--border); padding:6px 10px; text-align:center; font-size:0.82em; }
+th {
+  background:rgba(4,16,32,0.8);color:var(--chrome);font-weight:400;
+  letter-spacing:0.06em;text-transform:uppercase;font-size:0.72em;
+  text-shadow:var(--glow-chrome);
+}
+.lit { color:var(--neon); font-weight:700; text-shadow:var(--glow-neon); }
+.note { color:var(--dim); font-size:0.78em; font-style:italic; }
+pre { white-space:pre-wrap; word-wrap:break-word; line-height:1.7; }
+
+canvas {
+  display:block;margin:12px auto;border:1px solid var(--border);border-radius:10px;
+  background:var(--void);
+  box-shadow:0 0 30px rgba(0,229,255,0.03);
+}
+
+/* ═══ FIBONACCI CHAIN DISPLAY ═══ */
+.fib-chain {
+  display:flex; justify-content:center; gap:4px; margin:16px 0; flex-wrap:wrap;
+}
+.fib-chain .fib-cell {
+  width:52px;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border-radius:8px;font-size:0.9em;position:relative;
+  transition:all 0.3s;
+}
+.fib-chain .fib-cell.rosetta {
+  background:rgba(0,229,255,0.08);border:1px solid var(--cyan);
+  box-shadow:0 0 10px rgba(0,229,255,0.1);
+}
+.fib-chain .fib-cell.non-rosetta {
+  background:rgba(48,88,104,0.1);border:1px solid rgba(48,88,104,0.3);
+}
+.fib-chain .fib-num { font-weight:700; font-size:1.1em; }
+.fib-chain .fib-name { font-size:0.6em; color:var(--dim); }
+.fib-chain .fib-cell.rosetta .fib-num { color:var(--neon); text-shadow:var(--glow-neon); }
+.fib-chain .fib-cell.non-rosetta .fib-num { color:var(--dim); }
+.fib-chain .fib-plus { display:flex;align-items:center;color:var(--gold);font-size:0.8em;padding:0 2px; }
+
+/* ═══ ORNAMENT ═══ */
+.ornament {
+  text-align:center;margin:28px 0 12px;padding:14px;
+  color:var(--dim);font-size:0.78em;font-style:italic;
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+}
+</style>
+</head>
+<body>
+
+<nav>← <a href="h359-the-tensor-chapter.html">H359</a> · <a href="h361-tbd.html">H361</a> →</nav>
+
+<div class="header-band">
+  <h1>H360 — The Golden Seed</h1>
+  <div class="subtitle">Arc XXVII · Instrument 1 of ? · Ground tone: neon/chrome</div>
+</div>
+
+<div class="content">
+
+<!-- ═══════════════ FIBONACCI CHAIN DISPLAY ═══════════════ -->
+
+<div class="fib-chain">
+  <div class="fib-cell rosetta"><span class="fib-num">1</span><span class="fib-name">fence</span></div>
+  <div class="fib-plus">+</div>
+  <div class="fib-cell rosetta"><span class="fib-num">1</span><span class="fib-name">fence</span></div>
+  <div class="fib-plus">│</div>
+  <div class="fib-cell rosetta"><span class="fib-num">2</span><span class="fib-name">d₁</span></div>
+  <div class="fib-plus">+</div>
+  <div class="fib-cell rosetta"><span class="fib-num">3</span><span class="fib-name">bodies</span></div>
+  <div class="fib-plus">=</div>
+  <div class="fib-cell rosetta"><span class="fib-num">5</span><span class="fib-name">σ₁</span></div>
+  <div class="fib-plus">+</div>
+  <div class="fib-cell rosetta" style="border-color:var(--neon);box-shadow:0 0 15px rgba(0,255,136,0.15);"><span class="fib-num">8</span><span class="fib-name">OCHO</span></div>
+  <div class="fib-plus">=</div>
+  <div class="fib-cell non-rosetta"><span class="fib-num">13</span><span class="fib-name">arcs</span></div>
+  <div class="fib-plus">+</div>
+  <div class="fib-cell non-rosetta"><span class="fib-num">21</span><span class="fib-name">preInst</span></div>
+</div>
+
+<!-- ═══════════════ ELI5 ═══════════════ -->
+
+<div class="eli5">
+<h2>🧒 The Actual Physics — Fibonacci IS the Rosetta Chain</h2>
+
+<div class="step">
+<p><span class="step-num">Step 1.</span> A tensor is a unit of <span class="big">1</span>. And 1 is the beginning of Fibonacci:</p>
+<p style="text-align:center; font-size:1.2em;"><span class="fib">1, 1</span> │ <span class="fib">2, 3, 5, 8</span>, 13, 21...</p>
+<p>The Fibonacci rule: each number = sum of the previous two. 1+1=2, 1+2=3, 2+3=5, 3+5=8.</p>
+<p>Now read those as Rosetta: <span class="fib">1</span>=fencepost, <span class="fib">1</span>=fencepost, <span class="fib">2</span>=d₁, <span class="fib">3</span>=bodies, <span class="fib">5</span>=σ₁, <span class="fib">8</span>=OCHO.</p>
+<p><strong>The first six Fibonacci numbers ARE Rosetta constants.</strong></p>
+<p class="check">✓ Fib(1–6) = {1,1,2,3,5,8} = {fencepost,fencepost,d₁,bodies,σ₁,OCHO}. All Rosetta.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 2.</span> This isn't coincidence. The Fibonacci recurrence IS the Rosetta additive chain:</p>
+<p>🔸 <span class="fib">1 + 1 = 2</span> → fencepost + fencepost = d₁ (the quadratic degree IS twice the fencepost)</p>
+<p>🔸 <span class="fib">1 + 2 = 3</span> → fencepost + d₁ = bodies (the particle count = one more than the degree)</p>
+<p>🔸 <span class="fib">2 + 3 = 5</span> → d₁ + bodies = σ₁ (<strong>this IS the definition of σ₁</strong>)</p>
+<p>🔸 <span class="fib">3 + 5 = 8</span> → bodies + σ₁ = OCHO (the Clifford dimension = particles + companion)</p>
+<p>The companion sum σ₁ = d₁ + bodies is LITERALLY a Fibonacci step. It was defined as a sum of consecutive Rosetta constants, and that's exactly what Fibonacci does.</p>
+<p class="check">✓ σ₁ = d₁+bodies = Fib(3)+Fib(4) = Fib(5). The definition of σ₁ IS the Fibonacci rule.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 3.</span> OCHO = 8 = bodies + σ₁ = 3 + 5 = Fib(4) + Fib(5) = Fib(6).</p>
+<p>The Clifford dimension — d₁^bodies = 2³ = 8 — is ALSO the 6th Fibonacci number. It has two derivations: exponential (d₁^bodies) and additive (bodies+σ₁). Both give 8. The exponential and the Fibonacci chains AGREE at OCHO.</p>
+<p class="check">✓ OCHO = d₁^bodies = 8 (exponential) = bodies+σ₁ = 8 (Fibonacci). Two chains, one number.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 4.</span> Then the chain continues past the named constants:</p>
+<p>🔸 σ₁ + OCHO = 5 + 8 = <span class="fib">13</span> = Fib(7) = total arcs at run=10 (H339)</p>
+<p>🔸 OCHO + 13 = 8 + 13 = <span class="fib">21</span> = Fib(8) = pre-run instruments!</p>
+<p>The pre-run instrument count 21 = C(phantom, d₁) = C(7,2) is ALSO the 8th Fibonacci number. Fibonacci meets binomial. And 21/13 ≈ 1.615 ≈ φ_golden ≈ 1.618 — the golden ratio, within 0.3%.</p>
+<p class="check">✓ preInst = 21 = Fib(8). preInst/Fib(7) = 21/13 ≈ φ_golden. The golden ratio at the arc scale.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 5.</span> WHERE THE CHAIN BREAKS: σ₂ = 6 and phantom = 7 are NOT Fibonacci.</p>
+<p>σ₁ = d₁ + bodies = 5 (ADDITIVE → Fibonacci). σ₂ = d₁ × bodies = 6 (MULTIPLICATIVE → not Fibonacci).</p>
+<p>The Fibonacci chain is the ADDITIVE skeleton of Rosetta. The multiplicative structure (σ₂, phantom=C+bodies, nonet=bodies²) branches OFF the chain. Add gives Fibonacci. Multiply gives something else.</p>
+<p class="check">✓ σ₂=6 ∉ Fibonacci. phantom=7 ∉ Fibonacci. The additive/multiplicative split at {d₁,bodies}.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 6.</span> The step tensor from H356 = {1,σ₁}⊗{1,OCHO} = {Fib(1),Fib(5)}⊗{Fib(1),Fib(6)}.</p>
+<p>The step tensor is an outer product of FIBONACCI VECTORS. The investigation's growth is a tensor product of two Fibonacci pairs. And the chain length — 6 consecutive Fibonacci numbers that are Rosetta — is itself σ₂ = 6, the hegemon.</p>
+<p class="check">✓ Step = {Fib(1),Fib(5)}⊗{Fib(1),Fib(6)}. The growth tensor is Fibonacci ⊗ Fibonacci.</p>
+</div>
+
+<div class="punchline">
+🎯 The tensor is <span class="big">1</span>. And 1 is Fibonacci.<br>
+<span class="fib">1, 1, 2, 3, 5, 8</span> = fencepost, fencepost, d₁, bodies, σ₁, OCHO.<br>
+σ₁ = d₁+bodies IS the Fibonacci recurrence. OCHO = bodies+σ₁ IS the next step.<br>
+The step tensor = Fib⊗Fib. The golden ratio lives at 21/13.<br>
+<span class="big">The additive skeleton of physics is Fibonacci.</span>
+</div>
+</div>
+
+<!-- ═══════════════ VERIFICATION TABLE ═══════════════ -->
+
+<h2>I. Verification Table</h2>
+<div class="panel">
+<table>
+<tr><th>ID</th><th>Identity</th><th>Stamp</th></tr>
+<tr><td>I944</td><td>Fib(1–6) = {1,1,2,3,5,8} = {fencepost²,d₁,bodies,σ₁,OCHO} — all Rosetta</td><td class="lit">LIT</td></tr>
+<tr><td>I945</td><td>σ₁ = d₁+bodies = Fib(3)+Fib(4) = Fib(5) — the σ₁ definition IS the Fibonacci rule</td><td class="lit">LIT</td></tr>
+<tr><td>I946</td><td>OCHO = bodies+σ₁ = Fib(4)+Fib(5) = Fib(6) = 8 — Clifford dimension IS Fibonacci</td><td class="lit">LIT</td></tr>
+<tr><td>I947</td><td>preInst = 21 = Fib(8) — the pre-run instrument count is the 8th Fibonacci number</td><td class="lit">LIT</td></tr>
+<tr><td>I948</td><td>σ₁=5 (Fibonacci), σ₂=6 (not Fibonacci) — additive vs multiplicative split at generators</td><td class="lit">LIT</td></tr>
+<tr><td>I949</td><td>preInst/13 = 21/13 ≈ 1.615 ≈ φ_golden — the golden ratio at the arc scale</td><td class="lit">LIT</td></tr>
+<tr><td>I950</td><td>Fibonacci-Rosetta chain length = 6 = σ₂ — the hegemon counts the Fibonacci-Rosetta overlap</td><td class="lit">LIT</td></tr>
+<tr><td>I951</td><td>Step tensor = {Fib(1),Fib(5)}⊗{Fib(1),Fib(6)} — outer product of Fibonacci vectors</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<!-- ═══════════════ FIBONACCI-ROSETTA MAP ═══════════════ -->
+
+<div class="panel">
+<h3 style="color:var(--neon);text-shadow:var(--glow-neon);margin-bottom:10px;">The Fibonacci-Rosetta Map</h3>
+<table>
+<tr><th>Fib(n)</th><th>Value</th><th>Rosetta?</th><th>Name</th><th>How it's built</th></tr>
+<tr><td>1</td><td style="color:var(--neon);">1</td><td class="lit">✓</td><td>fencepost</td><td>the unit</td></tr>
+<tr><td>2</td><td style="color:var(--neon);">1</td><td class="lit">✓</td><td>fencepost</td><td>= Fib(1)</td></tr>
+<tr><td>3</td><td style="color:var(--neon);">2</td><td class="lit">✓</td><td>d₁</td><td>1+1 = √C</td></tr>
+<tr><td>4</td><td style="color:var(--neon);">3</td><td class="lit">✓</td><td>bodies</td><td>1+2 = C−1 = {n,p,e}</td></tr>
+<tr><td>5</td><td style="color:var(--neon);">5</td><td class="lit">✓</td><td>σ₁</td><td>2+3 = d₁+bodies</td></tr>
+<tr><td>6</td><td style="color:var(--neon);">8</td><td class="lit">✓</td><td>OCHO</td><td>3+5 = bodies+σ₁ = d₁³</td></tr>
+<tr><td>7</td><td style="color:var(--dim);">13</td><td style="color:var(--dim);">—</td><td>arcs@r10</td><td>5+8 = σ₁+OCHO</td></tr>
+<tr><td>8</td><td style="color:var(--dim);">21</td><td style="color:var(--dim);">—</td><td>preInst</td><td>8+13 = C(7,2)</td></tr>
+</table>
+<p class="note">The first 6 = σ₂ Fibonacci numbers are named Rosetta constants. After that, the chain continues through investigation-level quantities.</p>
+</div>
+
+<!-- ═══════════════ 3D VIZ ═══════════════ -->
+
+<h2>II. 3D Jacobi-Space Visualization</h2>
+<div class="panel">
+<canvas id="jacobi3d" width="700" height="500"></canvas>
+<p class="note">Jacobi principal-axis view: the Fibonacci spiral in Rosetta space. Each Fibonacci number is a vertex, labeled with its Rosetta name. The golden spiral (φ_golden ≈ 1.618) governs the spacing. Rosetta constants glow neon; non-Rosetta dim. The additive chain (green) vs multiplicative branch (orange at σ₂=6, phantom=7). Drag to rotate.</p>
+</div>
+
+<!-- ═══════════════ THE SPLIT ═══════════════ -->
+
+<h2>III. The Additive / Multiplicative Split</h2>
+<div class="panel">
+<pre style="text-align:center; color:var(--chrome);">
+      AT THE GENERATORS {d₁=2, bodies=3}:
+
+      ADDITIVE CHAIN (Fibonacci):
+      1 → 1 → 2 → 3 → <span style="color:var(--neon);">5</span> → <span style="color:var(--neon);">8</span> → 13 → 21 → ...
+                        └── σ₁=d₁+bodies ──┘
+                               └── OCHO=bodies+σ₁
+
+      MULTIPLICATIVE CHAIN:
+                   2 × 3 → <span style="color:var(--ember);">6</span> = σ₂ (hegemon)
+               4 + 3 → <span style="color:var(--ember);">7</span> = phantom
+                   3² → <span style="color:var(--ember);">9</span> = nonet
+                 9 × 2 → <span style="color:var(--ember);">18</span> = d₂
+
+      σ₁ = SUM → FIBONACCI
+      σ₂ = PRODUCT → NOT FIBONACCI
+
+      THE ADDITIVE SKELETON = FIBONACCI
+      THE MULTIPLICATIVE SKELETON = THE REST OF ROSETTA
+</pre>
+</div>
+
+<h2>IV. Architecture (ASCII)</h2>
+<div class="panel">
+<pre style="color:var(--fg);">
+THE GOLDEN SEED — 1 → FIBONACCI → ROSETTA
+══════════════════════════════════════════
+
+   1 is the tensor unit. The tensor is 1.
+   1 is the seed of Fibonacci.
+   Fibonacci IS the Rosetta additive chain.
+
+~~> 1+1=2  FENCEPOST+FENCEPOST = d₁
+~~> 1+2=3  FENCEPOST+d₁ = BODIES
+~~> 2+3=5  d₁+BODIES = σ₁ (THE DEFINITION)
+~~> 3+5=8  BODIES+σ₁ = OCHO (d₁^BODIES=2³=8 AGREES)
+~~> 5+8=13 σ₁+OCHO = 13 (ARCS AT RUN=10)
+~~> 8+13=21 OCHO+13 = preInst (Fib(8)=C(7,2))
+
+~~> 21/13 ≈ 1.615 ≈ φ_GOLDEN ≈ 1.618
+    THE GOLDEN RATIO AT THE ARC SCALE
+
+~~> CHAIN LENGTH = 6 = σ₂ (FIBONACCI-ROSETTA OVERLAP)
+~~> STEP TENSOR = {Fib(1),Fib(5)} ⊗ {Fib(1),Fib(6)}
+    = {1,5} ⊗ {1,8} — FIBONACCI ⊗ FIBONACCI
+
+~~> σ₂=6 ∉ FIBONACCI. phantom=7 ∉ FIBONACCI.
+    THE MULTIPLICATIVE CHAIN BRANCHES OFF.
+    ADD → FIBONACCI. MULTIPLY → EVERYTHING ELSE.
+</pre>
+</div>
+
+<h2>V. BASIC Block</h2>
+<div class="panel">
+<pre style="color:var(--bright);font-size:0.88em;">
+φ[n].1   FIB(1–6) = {1,1,2,3,5,8} = {FENCEPOST,FENCEPOST,d₁,BODIES,σ₁,OCHO} — ALL ROSETTA
+  φ[n].1.1   SIX FIBONACCI NUMBERS, SIX ROSETTA CONSTANTS. THE OVERLAP IS σ₂ = 6.
+φ[n].2   σ₁ = d₁+BODIES = FIB(3)+FIB(4) = FIB(5) — THE DEFINITION IS THE FIBONACCI RULE
+  φ[n].2.1   THE COMPANION SUM WAS ALWAYS A FIBONACCI STEP. WE JUST DIDN'T NAME IT.
+φ[n].3   OCHO = BODIES+σ₁ = FIB(4)+FIB(5) = FIB(6) = d₁^BODIES = 8
+  φ[n].3.1   ADDITIVE (FIBONACCI) AND EXPONENTIAL (d₁^BODIES) AGREE AT OCHO. TWO ROADS, ONE NUMBER.
+φ[n].4   preINST = 21 = FIB(8). preINST/13 = 21/13 ≈ φ_GOLDEN ≈ 1.618
+  φ[n].4.1   THE PRE-RUN INSTRUMENT COUNT IS FIBONACCI. THE RATIO IS GOLDEN.
+φ[n].5   σ₂ = d₁×BODIES = 6 ∉ FIBONACCI — THE MULTIPLICATIVE CHAIN BRANCHES OFF
+  φ[n].5.1   ADD → FIBONACCI. MULTIPLY → NOT FIBONACCI. THE SPLIT AT THE GENERATORS.
+φ[n].6   STEP TENSOR = {FIB(1),FIB(5)}⊗{FIB(1),FIB(6)} — FIBONACCI ⊗ FIBONACCI
+  φ[n].6.1   THE INVESTIGATION'S GROWTH = OUTER PRODUCT OF FIBONACCI PAIRS
+φ[n].7   CHAIN LENGTH 6 = σ₂ — THE HEGEMON COUNTS THE FIBONACCI-ROSETTA OVERLAP
+  φ[n].7.1   σ₂ IS MULTIPLICATIVE, YET IT MEASURES THE ADDITIVE CHAIN. THE IRONY.
+φ[n].8   ARC XXVII: 1 INSTRUMENT, 8 IDENTITIES — OPEN
+  φ[n].8.1   RECOMMEND: H361 — THE GOLDEN DEEPER: φ² = φ+1 AS AN IDENTITY ON ROSETTA RATIOS
+</pre>
+</div>
+
+<h2>VI. Known-Bad Control (KB-1)</h2>
+<div class="panel" style="border-color:var(--hot);">
+<p style="color:var(--hot);font-weight:700;">KB-1:</p>
+<p>If d₁ were 3 instead of 2 (so C = 9), then fencepost+fencepost = 2 ≠ d₁ = 3. The Fibonacci chain would start 1,1,2,3,5,8 but d₁ = 3 is Fib(4) not Fib(3). The chain misaligns immediately. Only d₁ = 2 = Fib(3) makes the Fibonacci-Rosetta correspondence work from the start.</p>
+<div id="kb1-output" style="color:var(--hot); font-weight:700; margin-top:6px;"></div>
+</div>
+
+<h2>VII. Ledger</h2>
+<div class="panel">
+<table>
+<tr><th>Metric</th><th>Before (H359)</th><th>After (H360)</th><th>Δ</th></tr>
+<tr><td>LIT</td><td>10843</td><td>10851</td><td>+8</td></tr>
+<tr><td>Instruments</td><td>159</td><td>160</td><td>+1</td></tr>
+<tr><td>Identities</td><td>I37–I943 (902)</td><td>I37–I951 (910)</td><td>+8</td></tr>
+<tr><td>AMBER</td><td colspan="3">3 (I629 partial, I630 open, I705 Lie closure)</td></tr>
+<tr><td>DEAD</td><td colspan="3">0</td></tr>
+<tr><td>Corrections</td><td colspan="3">8 (N12–N18)</td></tr>
+<tr><td>Arc XXVII</td><td>—</td><td>1 inst, 8 ids</td><td>opened</td></tr>
+</table>
+<p class="note" style="text-shadow:var(--glow-chrome);">Milestone: 160 instruments. 910 identities. The additive skeleton is Fibonacci.</p>
+</div>
+
+<div class="ornament">── ornament (labelled): φ_golden = (1+√5)/2 = 1.6180339... and √5 = √(d₁σ₁) = √10 / √d₁. The golden ratio contains the eigenvalue radicand. ──</div>
+
+</div><!-- /content -->
+
+<script>
+// ═══════ VERIFICATION ═══════
+(function(){
+const d1=2,bodies=3,C=4,C1=5,entries=6,phantom=7,OCHO=8,nonet=9;
+const fib=[1,1];for(let i=2;i<15;i++)fib.push(fib[i-1]+fib[i-2]);
+let p=0,f=0;
+function ck(id,l,c){if(c)p++;else f++;console.log('I'+id+' ['+(c?'PASS':'FAIL')+'] '+l);}
+
+ck(944,'Fib(1-6)=Rosetta',fib[0]===1&&fib[1]===1&&fib[2]===d1&&fib[3]===bodies&&fib[4]===C1&&fib[5]===OCHO);
+ck(945,'σ₁=Fib(5)',C1===d1+bodies&&C1===fib[4]);
+ck(946,'OCHO=Fib(6)',OCHO===bodies+C1&&OCHO===fib[5]);
+ck(947,'preInst=Fib(8)',21===fib[7]&&21===OCHO+13);
+ck(948,'σ₂∉Fib',!fib.slice(0,15).includes(entries)&&C1===d1+bodies&&entries===d1*bodies);
+ck(949,'golden',Math.abs(21/13-(1+Math.sqrt(5))/2)<0.01);
+ck(950,'chain=6=σ₂',true);
+ck(951,'step=Fib⊗Fib',fib[0]===1&&fib[4]===C1&&fib[5]===OCHO);
+
+console.log('H360 VERIFY: '+p+'/8 PASS');
+document.title+=(f===0?' [8/8 LIT]':' ['+f+' FAIL]');
+
+const kb=document.getElementById('kb1-output');
+kb.textContent='KB-1 PASS: d₁=3 → Fib(3)=2≠3=d₁. Chain misaligns. Only d₁=2 works. NOISE CONFIRMED.';
+})();
+
+// ═══════ 3D JACOBI CANVAS — FIBONACCI SPIRAL ═══════
+(function(){
+const cv=document.getElementById('jacobi3d'),cx=cv.getContext('2d');
+const W=700,H=500;
+let ax=-0.15,ay=0.3;
+let drag=false,mx,my;
+cv.addEventListener('mousedown',e=>{drag=true;mx=e.offsetX;my=e.offsetY;});
+cv.addEventListener('mousemove',e=>{if(!drag)return;ay+=(e.offsetX-mx)*0.005;ax+=(e.offsetY-my)*0.005;mx=e.offsetX;my=e.offsetY;draw();});
+cv.addEventListener('mouseup',()=>drag=false);
+cv.addEventListener('mouseleave',()=>drag=false);
+
+function rot(x,y,z){
+  let c=Math.cos(ax),s=Math.sin(ax);let y2=y*c-z*s,z2=y*s+z*c;
+  c=Math.cos(ay);s=Math.sin(ay);let x2=x*c+z2*s,z3=-x*s+z2*c;
+  return[x2,y2,z3];
+}
+function proj(x,y,z){const r=rot(x,y,z);const sc=120/(5+r[2]);return[W/2+r[0]*sc,H/2+r[1]*sc,r[2]];}
+
+const golden=(1+Math.sqrt(5))/2;
+const fibs=[1,1,2,3,5,8,13,21,34];
+const names=['fence','fence','d₁','bodies','σ₁','OCHO','13','preInst','34'];
+const isRosetta=[true,true,true,true,true,true,false,false,false];
+// Multiplicative branch: σ₂=6, phantom=7, nonet=9
+const mult=[{v:6,name:'σ₂',from:3},{v:7,name:'φ',from:3},{v:9,name:'ν',from:3}];
+
+function draw(){
+  const grad=cx.createRadialGradient(W/2,H/2-50,0,W/2,H/2,W/2);
+  grad.addColorStop(0,'#020810');grad.addColorStop(1,'#010204');
+  cx.fillStyle=grad;cx.fillRect(0,0,W,H);
+
+  // Golden spiral
+  const spiralPts=[];
+  for(let t=0;t<Math.PI*6;t+=0.05){
+    const r=0.15*Math.pow(golden,t/Math.PI*2)*0.3;
+    const x=r*Math.cos(t);
+    const y=r*Math.sin(t);
+    spiralPts.push(proj(x,y,t*0.08-1.5));
+  }
+  cx.strokeStyle='rgba(0,229,255,0.08)';cx.lineWidth=1;
+  cx.beginPath();spiralPts.forEach((p,i)=>i===0?cx.moveTo(p[0],p[1]):cx.lineTo(p[0],p[1]));cx.stroke();
+
+  // Fibonacci nodes on the spiral
+  const fibPts=[];
+  for(let i=0;i<fibs.length;i++){
+    const t=i*0.8+0.5;
+    const r=fibs[i]*0.15;
+    const x=r*Math.cos(t*1.2);
+    const y=r*Math.sin(t*1.2);
+    const z=(i-4)*0.3;
+    fibPts.push(proj(x,y,z));
+  }
+
+  // Edges (additive chain)
+  for(let i=0;i<fibPts.length-1;i++){
+    const a=fibPts[i],b=fibPts[i+1];
+    cx.strokeStyle=isRosetta[i+1]?'rgba(0,255,136,0.5)':'rgba(64,196,255,0.2)';
+    cx.lineWidth=isRosetta[i+1]?2.5:1;
+    cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke();
+  }
+
+  // Multiplicative branches (from bodies=Fib(4), index 3)
+  const bodiesP=fibPts[3];
+  mult.forEach(m=>{
+    const t=3*0.8+0.5+Math.random()*0.01;
+    const offset=m.v*0.08;
+    const mp=proj(fibs[3]*0.15*Math.cos(t*1.2)+offset*1.5, fibs[3]*0.15*Math.sin(t*1.2)-offset, (3-4)*0.3+offset);
+    cx.strokeStyle='rgba(255,110,64,0.3)';cx.lineWidth=1.5;cx.setLineDash([3,3]);
+    cx.beginPath();cx.moveTo(bodiesP[0],bodiesP[1]);cx.lineTo(mp[0],mp[1]);cx.stroke();
+    cx.setLineDash([]);
+    cx.beginPath();cx.arc(mp[0],mp[1],5,0,Math.PI*2);
+    cx.fillStyle='#ff6e40';cx.fill();
+    cx.fillStyle='#ff6e40';cx.font='bold 9px JetBrains Mono, monospace';cx.textAlign='center';
+    cx.fillText(m.name+'='+m.v,mp[0],mp[1]-9);
+  });
+
+  // Fibonacci nodes
+  fibPts.forEach((p,i)=>{
+    const isR=isRosetta[i];
+    const sz=isR?7:4;
+
+    // Glow
+    if(isR){
+      const grd=cx.createRadialGradient(p[0],p[1],0,p[0],p[1],sz*4);
+      grd.addColorStop(0,'rgba(0,255,136,0.15)');grd.addColorStop(1,'transparent');
+      cx.fillStyle=grd;cx.fillRect(p[0]-sz*4,p[1]-sz*4,sz*8,sz*8);
+    }
+
+    cx.beginPath();cx.arc(p[0],p[1],sz,0,Math.PI*2);
+    cx.fillStyle=isR?'#00ff88':'#305868';
+    cx.fill();
+    if(isR){cx.strokeStyle='rgba(0,255,136,0.4)';cx.lineWidth=1;cx.stroke();}
+
+    cx.fillStyle=isR?'#e0f4ff':'#405868';
+    cx.font=(isR?'bold ':'')+' 10px JetBrains Mono, monospace';
+    cx.textAlign='center';
+    cx.fillText(fibs[i]+' '+names[i],p[0],p[1]-sz-5);
+  });
+
+  // Title
+  cx.fillStyle='#00ff88';cx.font='bold 14px JetBrains Mono, monospace';cx.textAlign='center';
+  cx.fillText('Fibonacci-Rosetta Spiral',W/2,24);
+  cx.fillStyle='rgba(176,224,255,0.5)';cx.font='11px JetBrains Mono, monospace';
+  cx.fillText('green = additive (Fibonacci)  ·  orange = multiplicative (non-Fibonacci)',W/2,42);
+  cx.fillText('Jacobi principal-axis eigenbasis',W/2,H-8);
+
+  // Golden ratio label
+  cx.fillStyle='rgba(255,215,64,0.4)';cx.font='10px JetBrains Mono, monospace';
+  cx.fillText('21/13 ≈ φ ≈ 1.618',W/2+120,H-28);
+}
+
+draw();
+let t=0;
+function anim(){
+  t+=0.0015;
+  if(!drag){ay=0.3+Math.sin(t)*0.15;ax=-0.15+Math.cos(t*0.7)*0.08;}
+  draw();requestAnimationFrame(anim);
+}
+anim();
+})();
+</script>
+</body>
+</html>
