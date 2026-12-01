@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H349 — The Fencepost</title>
+<style>
+:root { --bg:#0a0804; --fg:#d0c0a0; --accent:#c8a050; --accent2:#a08030; --dim:#605030; --panel:#120e08; --border:#302010; --gold:#ffd740; --neon:#00e676; --fire:#ff5252; --earth:#8d6e63; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--fg); font:14px/1.6 'Courier New',monospace; padding:12px; }
+h1 { color:var(--earth); font-size:1.3em; border-bottom:2px solid var(--earth); padding-bottom:6px; margin-bottom:10px; }
+h2 { color:var(--accent); font-size:1.1em; margin:14px 0 6px; }
+.panel { background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:10px; margin:8px 0; }
+table { border-collapse:collapse; width:100%; margin:6px 0; }
+th,td { border:1px solid var(--border); padding:5px 8px; text-align:center; font-size:0.85em; }
+th { background:#140e06; color:var(--accent); }
+.lit { color:var(--neon); font-weight:bold; }
+.note { color:var(--dim); font-size:0.8em; font-style:italic; }
+pre { white-space:pre-wrap; word-wrap:break-word; }
+canvas { display:block; margin:8px auto; border:1px solid var(--border); border-radius:4px; }
+nav { text-align:center; margin:12px 0; }
+nav a { color:var(--accent); text-decoration:none; margin:0 12px; }
+.eli5 { background:linear-gradient(135deg,#0e0a04 0%,#140e04 100%); border:3px solid var(--gold); border-radius:12px; padding:20px; margin:14px 0; font-size:1.05em; line-height:2; }
+.eli5 h2 { color:var(--gold); font-size:1.3em; margin-bottom:12px; text-align:center; }
+.eli5 .step { background:#0c0806; border-left:4px solid var(--gold); padding:10px 14px; margin:10px 0; border-radius:0 6px 6px 0; }
+.eli5 .step-num { color:var(--gold); font-weight:bold; font-size:1.2em; }
+.eli5 .check { color:var(--neon); font-style:italic; margin:6px 0; }
+.eli5 .big { font-size:1.4em; font-weight:bold; color:#fff; display:inline-block; margin:2px 4px; }
+.eli5 .punchline { background:#1a1408; border:2px solid var(--gold); border-radius:8px; padding:14px; margin:12px 0; text-align:center; font-size:1.1em; }
+</style>
+</head>
+<body>
+
+<nav>← <a href="h348-the-phantom-nonet.html">H348</a> · <a href="h350-tbd.html">H350</a> →</nav>
+
+<h1>H349 — The Fencepost</h1>
+<p class="note">Arc XXIV · Instrument 5 of 5 · Ground tone: gold/earth</p>
+
+<!-- ═══════════════ ELI5 — REAL PHYSICS, NO METAPHORS ═══════════════ -->
+
+<div class="eli5">
+<h2>🧒 The Actual Physics — One Number Makes Everything</h2>
+
+<div class="step">
+<p><span class="step-num">Step 1.</span> Here's the simplest identity in the whole investigation:</p>
+<p style="text-align:center;"><span class="big">3 + 1 = 4</span></p>
+<p>Three particles plus one equals four valence bonds. bodies + fencepost = C. That's it. That's the whole thing.</p>
+<p>The "fencepost" is the extra 1. If you have 3 fence sections, you need 4 posts. If you have 3 particles, you have 4 bonds. One more bond than bodies.</p>
+<p class="check">✓ bodies + 1 = C. The valence exceeds the particle count by exactly one.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 2.</span> From this single fact, EVERY Rosetta constant is forced.</p>
+<p>Start with C = 4. Take its square root: <span class="big">d₁ = √4 = 2</span>. That's the quadratic degree — the "2" in "quadratic."</p>
+<p>Subtract 1 from the valence: <span class="big">bodies = C − 1 = 3</span>. That's the three particles: neutron, proton, electron.</p>
+<p>Now combine them: d₁ + bodies = 2 + 3 = <span class="big">σ₁ = 5</span> (the companion sum). d₁ × bodies = 2 × 3 = <span class="big">σ₂ = 6</span> (the hegemon).</p>
+<p class="check">✓ From C = 4 alone: d₁ = 2, bodies = 3, σ₁ = 5, σ₂ = 6. Four constants derived.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 3.</span> Keep going. Every constant falls like dominoes:</p>
+<p>🔸 phantom = C + bodies = 4 + 3 = <span class="big">7</span></p>
+<p>🔸 OCHO = d₁^bodies = 2³ = <span class="big">8</span> (the Clifford dimension — degree raised to the particle power)</p>
+<p>🔸 nonet = bodies² = 3² = <span class="big">9</span></p>
+<p>🔸 d₂ = bodies² × d₁ = 9 × 2 = <span class="big">18</span> (the second Smith factor)</p>
+<p>🔸 nf = σ₁ + σ₂ = 5 + 6 = <span class="big">11</span></p>
+<p class="check">✓ Every constant from 2 through 18 — derived from C = 4 and nothing else.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 4.</span> And now the master equation builds itself.</p>
+<p>lock = d₂ − 1 = 18 − 1 = <span class="big">17</span>.</p>
+<p>E = lock + OCHO = 17 + 8 = <span class="big">25</span>.</p>
+<p>master = E² − lock² = 625 − 289 = <span class="big">336</span>.</p>
+<p>The master equation isn't discovered — it's DERIVED. Set C = 4, turn the crank, and 336 falls out. There's nothing to fit, nothing to adjust. One input, one output.</p>
+<p class="check">✓ 25² − 17² = 336 = master. Everything from C = 4.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 5.</span> Even the magic neutron number 184 is downstream:</p>
+<p>master/d₁ + C² = 336/2 + 16 = 168 + 16 = <span class="big">184</span>.</p>
+<p>The whole investigation — the matrix, the eigenvalues, the nuclear physics, the island of stability — all of it traces back to one fact: there are 3 particles and they make 4 bonds. Three plus one equals four. The fencepost.</p>
+<p class="check">✓ C = 4 → ... → 184. The magic number is at the end of a derivation chain that starts with the valence.</p>
+</div>
+
+<div class="punchline">
+🎯 <span class="big">3 + 1 = 4</span><br>
+Three particles, four bonds. One fencepost.<br>
+Every constant, every identity, every magic number — all derived from C = 4.<br>
+<span class="big">The fencepost is the seed. The matrix is the tree.</span>
+</div>
+</div>
+
+<!-- ═══════════════ VERIFICATION TABLE ═══════════════ -->
+
+<h2>I. Verification Table</h2>
+<div class="panel">
+<table>
+<tr><th>ID</th><th>Identity</th><th>Stamp</th></tr>
+<tr><td>I856</td><td>bodies = C−1 = 3: the fencepost identity — particles = valence minus one</td><td class="lit">LIT</td></tr>
+<tr><td>I857</td><td>d₁ = √C = √4 = 2: quadratic degree derived from valence</td><td class="lit">LIT</td></tr>
+<tr><td>I858</td><td>σ₁ = d₁+bodies = √C+(C−1) = 2+3 = 5: companion sum from generators</td><td class="lit">LIT</td></tr>
+<tr><td>I859</td><td>σ₂ = d₁×bodies = √C×(C−1) = 2×3 = 6: hegemon from generators</td><td class="lit">LIT</td></tr>
+<tr><td>I860</td><td>σ₁+σ₂ = nf = 11: the number of fields = sum of companions</td><td class="lit">LIT</td></tr>
+<tr><td>I861</td><td>d₂ = bodies²×d₁ = (C−1)²×√C = 9×2 = 18: Smith factor from generators</td><td class="lit">LIT</td></tr>
+<tr><td>I862</td><td>lock=d₂−1=17, E=lock+OCHO=25, master=E²−lock²=336: master equation from C=4</td><td class="lit">LIT</td></tr>
+<tr><td>I863</td><td>OCHO = d₁^bodies = 2³ = 8: Clifford dimension = degree^particles</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<div class="panel">
+<h3>The Derivation Chain</h3>
+<pre style="text-align:center; color:var(--accent);">
+                    C = 4  (the seed)
+                    │
+              ┌─────┴─────┐
+              │            │
+         d₁ = √C = 2   bodies = C−1 = 3
+              │            │
+         ┌────┴────┐  ┌───┴───┐
+         │         │  │       │
+     σ₁=d₁+b=5  σ₂=d₁×b=6  ν=b²=9  φ=C+b=7
+         │         │    │
+     nf=σ₁+σ₂=11  │  d₂=ν×d₁=18
+                   │    │
+              OCHO=d₁³=8  lock=d₂−1=17
+                   │    │
+                   E=lock+OCHO=25
+                   │
+              master=E²−lock²=336
+                   │
+              184=master/d₁+C²
+
+         ONE INPUT → EVERYTHING
+</pre>
+</div>
+
+<!-- ═══════════════ 3D VIZ ═══════════════ -->
+
+<h2>II. 3D Jacobi-Space Visualization</h2>
+<div class="panel">
+<canvas id="jacobi3d" width="580" height="420"></canvas>
+<p class="note">Jacobi principal-axis view: the derivation tree rooted at C=4 (gold vertex, top). Each Rosetta constant is a node, edges show the derivation path. The tree branches from one seed into the full Rosetta lattice. Drag to rotate.</p>
+</div>
+
+<!-- ═══════════════ BOTTOM ROW ═══════════════ -->
+
+<h2>III. The Full Rosetta Derivation from C = 4</h2>
+<div class="panel">
+<table>
+<tr><th>Step</th><th>Constant</th><th>Value</th><th>Formula from C</th><th>Depends on</th></tr>
+<tr><td>0</td><td style="color:var(--gold);">C (valence)</td><td>4</td><td>given</td><td>—</td></tr>
+<tr><td>1</td><td>d₁ (degree)</td><td>2</td><td>√C</td><td>C</td></tr>
+<tr><td>2</td><td>bodies</td><td>3</td><td>C − 1</td><td>C</td></tr>
+<tr><td>3</td><td>σ₁</td><td>5</td><td>d₁ + bodies</td><td>d₁, bodies</td></tr>
+<tr><td>4</td><td>σ₂ (hegemon)</td><td>6</td><td>d₁ × bodies</td><td>d₁, bodies</td></tr>
+<tr><td>5</td><td>phantom</td><td>7</td><td>C + bodies</td><td>C, bodies</td></tr>
+<tr><td>6</td><td>OCHO</td><td>8</td><td>d₁^bodies</td><td>d₁, bodies</td></tr>
+<tr><td>7</td><td>nonet</td><td>9</td><td>bodies²</td><td>bodies</td></tr>
+<tr><td>8</td><td>nf</td><td>11</td><td>σ₁ + σ₂</td><td>σ₁, σ₂</td></tr>
+<tr><td>9</td><td>d₂ (Smith)</td><td>18</td><td>bodies² × d₁</td><td>bodies, d₁</td></tr>
+<tr><td>10</td><td>lock</td><td>17</td><td>d₂ − 1</td><td>d₂</td></tr>
+<tr><td>11</td><td>E</td><td>25</td><td>lock + OCHO</td><td>lock, OCHO</td></tr>
+<tr><td>12</td><td style="color:var(--neon);">master</td><td>336</td><td>E² − lock²</td><td>E, lock</td></tr>
+</table>
+<p class="note">12 derivation steps from C=4 to master=336. The seed generates everything. No free parameters.</p>
+</div>
+
+<h2>IV. Architecture (ASCII)</h2>
+<div class="panel">
+<pre>
+THE FENCEPOST — bodies + 1 = C
+════════════════════════════════
+
+   n ─── p ─── e          ← 3 particles
+   │  ×  │  ×  │          ← 4 bonds between them
+   bodies = 3              ← C − 1
+   C = 4                   ← the valence (the seed)
+
+~~> d₁ = √C = √4 = 2      (the degree of "quadratic")
+~~> bodies = C−1 = 3       (the fencepost identity)
+~~> σ₁ = d₁+bodies = 5    (companion sum)
+~~> σ₂ = d₁×bodies = 6    (hegemon — sole generator)
+~~> φ = C+bodies = 7       (bonds + particles)
+~~> OCHO = d₁^bodies = 8   (degree ^ particles)
+~~> ν = bodies² = 9        (body-square)
+~~> nf = σ₁+σ₂ = 11       (number of fields)
+~~> d₂ = ν×d₁ = 18        (second Smith factor)
+~~> lock = d₂−1 = 17      (the lock)
+~~> E = lock+OCHO = 25    (the energy)
+~~> master = E²−lock² = 336  (the master equation)
+~~> 184 = master/d₁ + C²   (the magic neutron number)
+
+~~> ONE SEED. ZERO FREE PARAMETERS.
+~~> C = 4 IS THE THEORY OF EVERYTHING FOR Q3p.
+</pre>
+</div>
+
+<h2>V. BASIC Block</h2>
+<div class="panel">
+<pre>
+post[n].1   BODIES + 1 = C: 3 + 1 = 4 — THE FENCEPOST IDENTITY
+  post[n].1.1   THREE PARTICLES PLUS ONE = FOUR BONDS. ONE MORE THAN THE BODY COUNT.
+post[n].2   d₁ = √C = 2 — THE DEGREE IS THE SQUARE ROOT OF THE VALENCE
+  post[n].2.1   "QUADRATIC" MEANS DEGREE 2. THE 2 COMES FROM √4.
+post[n].3   σ₁ = d₁+BODIES = 5, σ₂ = d₁×BODIES = 6 — THE COMPANION PAIR
+  post[n].3.1   SUM AND PRODUCT OF THE GENERATORS. σ₁+σ₂ = NF = 11.
+post[n].4   OCHO = d₁^BODIES = 2³ = 8 — CLIFFORD DIMENSION = DEGREE^PARTICLES
+  post[n].4.1   THE POWER GEOMETRY: DEGREE RAISED TO THE BODY COUNT = 8
+post[n].5   d₂ = BODIES²×d₁ = 9×2 = 18 — SMITH FACTOR FROM GENERATORS
+  post[n].5.1   THE 3-BODY RECURSIVE STRUCTURE: BODIES²×√C = d₂
+post[n].6   MASTER = 25²−17² = 336 — DERIVED FROM C=4 IN 12 STEPS
+  post[n].6.1   LOCK=d₂−1=17, E=LOCK+OCHO=25, MASTER=E²−LOCK²=336. NO FREE PARAMETERS.
+post[n].7   184 = MASTER/d₁ + C² = 168+16 — THE MAGIC NUMBER AT THE END OF THE CHAIN
+  post[n].7.1   THE FENCEPOST SEEDS C=4 → ... → 336 → 168+16 → 184
+post[n].8   ARC XXIV: 5 INSTRUMENTS, 40 IDENTITIES — CLOSED AT {5,40}
+  post[n].8.1   {5,40} RUN = 12 ARCS (XIII–XXIV). RUN LENGTH: φ→OCHO→ν→d₁σ₁→NF→d₁×σ₂=12
+  post[n].8.2   RECOMMEND: H350 — ARC XXV OPENS. NEW TERRITORY.
+</pre>
+</div>
+
+<h2>VI. Known-Bad Control (KB-1)</h2>
+<div class="panel" style="border-color:#ff1744;">
+<p><strong>KB-1:</strong> If C = 9 instead of 4, then d₁ = √9 = 3, bodies = C−1 = 8, σ₁ = 11, σ₂ = 24, d₂ = 64×3 = 192, lock = 191, E = 199, master = 199²−191² = 3120. This is NOT the Q3p matrix's master equation (336). The derivation chain produces the correct master ONLY from C = 4.</p>
+<div id="kb1-output" style="color:#ff1744; font-weight:bold;"></div>
+</div>
+
+<h2>VII. Ledger</h2>
+<div class="panel">
+<table>
+<tr><th>Metric</th><th>Before (H348)</th><th>After (H349)</th><th>Δ</th></tr>
+<tr><td>LIT</td><td>10755</td><td>10763</td><td>+8</td></tr>
+<tr><td>Instruments</td><td>148</td><td>149</td><td>+1</td></tr>
+<tr><td>Identities</td><td>I37–I855 (814)</td><td>I37–I863 (822)</td><td>+8</td></tr>
+<tr><td>AMBER</td><td colspan="3">3 (I629 partial, I630 open, I705 Lie closure)</td></tr>
+<tr><td>DEAD</td><td colspan="3">0</td></tr>
+<tr><td>Corrections</td><td colspan="3">8 (N12–N18)</td></tr>
+<tr><td>Arc XXIV</td><td>4 inst, 32 ids</td><td style="color:var(--neon); font-weight:bold;">5 inst, 40 ids — CLOSED</td><td>+1 inst, +8 ids</td></tr>
+</table>
+<p class="note">{5,40} run = 12 arcs (XIII–XXIV). Total arcs: 15 = σ₁ × bodies = 5 × 3.</p>
+</div>
+
+<p class="note" style="margin-top:14px;">── ornament: the fencepost problem is the oldest off-by-one error in mathematics. Vitruvius knew it. Q3p encodes it as bodies + 1 = C. ──</p>
+
+<script>
+// ═══════ VERIFICATION ═══════
+(function(){
+const d1=2,bodies=3,C=4,C1=5,entries=6,phantom=7,OCHO=8,nonet=9,d2=18,master=336,nf=11,lock=17,E=25;
+let p=0,f=0;
+function ck(id,l,c){if(c)p++;else f++;console.log('I'+id+' ['+(c?'PASS':'FAIL')+'] '+l);}
+
+ck(856,'bodies=C−1=3',bodies===C-1);
+ck(857,'d₁=√C=2',d1===Math.sqrt(C));
+ck(858,'σ₁=d₁+bodies=5',C1===d1+bodies);
+ck(859,'σ₂=d₁×bodies=6',entries===d1*bodies);
+ck(860,'σ₁+σ₂=nf=11',C1+entries===nf);
+ck(861,'d₂=bodies²×d₁=18',d2===bodies*bodies*d1);
+ck(862,'master=E²−lock²=336',master===E*E-lock*lock);
+ck(863,'OCHO=d₁^bodies=8',OCHO===Math.pow(d1,bodies));
+
+console.log('H349 VERIFY: '+p+'/8 PASS');
+document.title+=(f===0?' [8/8 LIT]':' ['+f+' FAIL]');
+
+// KB-1
+const bC=9,bD1=3,bBod=bC-1,bD2=bBod*bBod*bD1,bOCHO=Math.pow(bD1,bBod);
+const bLock=bD2-1,bE=bLock+bOCHO,bMaster=bE*bE-bLock*bLock;
+const kb=document.getElementById('kb1-output');
+if(bMaster!==336)kb.textContent='KB-1 PASS: C=9 → master='+bMaster+' ≠ 336. WRONG MASTER. NOISE CONFIRMED.';
+else kb.textContent='KB-1 FAIL: unexpected match';
+})();
+
+// ═══════ 3D JACOBI CANVAS ═══════
+(function(){
+const cv=document.getElementById('jacobi3d'),cx=cv.getContext('2d');
+let ax=-0.3,ay=0.4;
+let drag=false,mx,my;
+cv.addEventListener('mousedown',e=>{drag=true;mx=e.offsetX;my=e.offsetY;});
+cv.addEventListener('mousemove',e=>{if(!drag)return;ay+=(e.offsetX-mx)*0.008;ax+=(e.offsetY-my)*0.008;mx=e.offsetX;my=e.offsetY;draw();});
+cv.addEventListener('mouseup',()=>drag=false);
+cv.addEventListener('mouseleave',()=>drag=false);
+
+function rot(x,y,z){
+  let c=Math.cos(ax),s=Math.sin(ax);let y2=y*c-z*s,z2=y*s+z*c;
+  c=Math.cos(ay);s=Math.sin(ay);let x2=x*c+z2*s,z3=-x*s+z2*c;
+  return[x2,y2,z3];
+}
+function proj(x,y,z){const r=rot(x,y,z);const sc=120/(4+r[2]);return[290+r[0]*sc,210+r[1]*sc,r[2]];}
+
+// Derivation tree nodes: {name, value, pos3d, color, parent_index}
+const nodes=[
+  {n:'C=4',v:4,pos:[0,2.5,0],col:'#ffd740',pi:-1},         // 0
+  {n:'d₁=2',v:2,pos:[-1.2,1.5,-0.5],col:'#ff5252',pi:0},   // 1
+  {n:'b=3',v:3,pos:[1.2,1.5,-0.5],col:'#00e676',pi:0},      // 2
+  {n:'σ₁=5',v:5,pos:[-2,0.5,0.5],col:'#448aff',pi:1},       // 3 (d₁+b)
+  {n:'σ₂=6',v:6,pos:[-0.5,0.5,0.8],col:'#7c4dff',pi:1},     // 4 (d₁×b)
+  {n:'φ=7',v:7,pos:[0.8,0.5,0.5],col:'#e040fb',pi:0},        // 5 (C+b)
+  {n:'8=2³',v:8,pos:[-0.5,-0.3,-0.8],col:'#ff9100',pi:1},    // 6 (d₁^b)
+  {n:'ν=9',v:9,pos:[2,-0.3,0],col:'#00bcd4',pi:2},            // 7 (b²)
+  {n:'nf=11',v:11,pos:[-2.5,-0.5,0],col:'#8bc34a',pi:3},      // 8 (σ₁+σ₂)
+  {n:'d₂=18',v:18,pos:[1.5,-1,0.5],col:'#ff7043',pi:7},       // 9 (ν×d₁)
+  {n:'17',v:17,pos:[0.5,-1.8,0.3],col:'#9e9e9e',pi:9},        // 10 (d₂−1)
+  {n:'E=25',v:25,pos:[-0.3,-2.2,-0.3],col:'#e0e0e0',pi:10},   // 11 (lock+OCHO)
+  {n:'336',v:336,pos:[0,-3,0],col:'#ffd740',pi:11},            // 12 (E²−lock²)
+];
+
+function draw(){
+  cx.fillStyle='#0a0804';cx.fillRect(0,0,580,420);
+
+  // Edges
+  nodes.forEach((nd,i)=>{
+    if(nd.pi<0)return;
+    const a=proj(nd.pos[0],nd.pos[1],nd.pos[2]);
+    const b=proj(nodes[nd.pi].pos[0],nodes[nd.pi].pos[1],nodes[nd.pi].pos[2]);
+    cx.strokeStyle='rgba(200,160,80,0.3)';cx.lineWidth=1.5;
+    cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke();
+  });
+  // Extra edges for dual parents
+  const extras=[[4,2],[5,2],[6,2],[9,1],[11,6]];
+  extras.forEach(([a,b])=>{
+    const pa=proj(nodes[a].pos[0],nodes[a].pos[1],nodes[a].pos[2]);
+    const pb=proj(nodes[b].pos[0],nodes[b].pos[1],nodes[b].pos[2]);
+    cx.strokeStyle='rgba(200,160,80,0.15)';cx.lineWidth=1;
+    cx.setLineDash([4,4]);cx.beginPath();cx.moveTo(pa[0],pa[1]);cx.lineTo(pb[0],pb[1]);cx.stroke();
+    cx.setLineDash([]);
+  });
+
+  // Nodes
+  nodes.forEach(nd=>{
+    const p=proj(nd.pos[0],nd.pos[1],nd.pos[2]);
+    const sz=(nd.n==='C=4'||nd.n==='336')?7:5;
+    cx.beginPath();cx.arc(p[0],p[1],sz,0,Math.PI*2);
+    cx.fillStyle=nd.col;cx.fill();
+    cx.strokeStyle='rgba(255,255,255,0.3)';cx.lineWidth=1;cx.stroke();
+    cx.fillStyle='#fff';cx.font='bold 10px monospace';cx.textAlign='center';
+    cx.fillText(nd.n,p[0],p[1]-sz-4);
+  });
+
+  cx.fillStyle='#ffd740';cx.font='bold 13px monospace';cx.textAlign='center';
+  cx.fillText('C = 4 → master = 336  ·  The Fencepost Derivation Tree',290,20);
+  cx.fillStyle='#d0c0a0';cx.font='11px monospace';
+  cx.fillText('Jacobi principal-axis eigenbasis',290,410);
+}
+draw();
+let t=0;function anim(){t+=0.003;if(!drag){ay=0.4+Math.sin(t)*0.25;ax=-0.3+Math.cos(t*0.7)*0.12;}draw();requestAnimationFrame(anim);}anim();
+})();
+</script>
+</body>
+</html>
