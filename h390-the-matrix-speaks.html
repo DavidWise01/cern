@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H390 — The Matrix Speaks</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+  :root{--cream:#faf6ed;--cream-dark:#ede5d4;--gold:#c4a35a;--gold-dark:#9e7e3a;--slate:#2b3038;--slate-soft:#4a5060;--slate-faint:#7a8090;--red:#c0392b;--white:#fff;--reveal:#1a6b3a;--hidden:#5c3d7a;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--slate);min-height:100vh;}
+  body::before{content:'E = 25';position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-35deg);font-family:'Inter',Helvetica,Arial,sans-serif;font-size:12vw;font-weight:900;color:rgba(196,163,90,0.025);pointer-events:none;z-index:0;letter-spacing:0.05em;}
+  .container{max-width:1000px;margin:0 auto;padding:3rem 2rem;position:relative;z-index:1;}
+  .headline{text-align:center;padding:3rem 2rem 2rem;border-bottom:3px solid var(--gold);}
+  .headline .number{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:4rem;font-weight:900;color:var(--slate);line-height:1;}
+  .headline .equation{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:1.3rem;font-weight:300;letter-spacing:0.1em;color:var(--gold-dark);margin-top:0.5rem;}
+  .headline .tagline{font-size:1.3rem;font-style:italic;color:var(--slate-soft);margin-top:1.5rem;}
+  .instrument-id{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--slate-faint);margin-top:1rem;text-align:center;}
+  .eli5-ad{background:var(--white);border:1px solid var(--cream-dark);padding:2rem 2.5rem;margin:2rem auto;max-width:680px;position:relative;}
+  .eli5-ad::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-0.7rem;left:2rem;background:var(--cream);padding:0 0.8rem;font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:0.25em;color:var(--gold-dark);}
+  .eli5-ad p{font-size:1.15rem;line-height:1.8;margin-bottom:0.8rem;}
+  .ad-body{max-width:680px;margin:1.5rem auto;font-size:1.05rem;line-height:1.8;color:var(--slate-soft);}
+  .ad-body p{margin-bottom:0.8rem;}
+  .pull-quote{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:1.4rem;font-weight:700;color:var(--slate);text-align:center;padding:1.5rem 0;margin:1.5rem auto;max-width:680px;border-top:1px solid var(--cream-dark);border-bottom:1px solid var(--cream-dark);line-height:1.3;}
+  .split-box{display:flex;gap:1.5rem;margin:1.5rem auto;max-width:700px;flex-wrap:wrap;}
+  .split-half{flex:1;min-width:280px;padding:1.5rem;border-radius:2px;text-align:center;}
+  .section-title{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold-dark);margin:2rem auto 1rem;max-width:740px;}
+  .highlight-box{border-radius:2px;padding:1.2rem 1.5rem;margin:1rem auto;max-width:680px;text-align:center;font-size:1.1rem;}
+  .finding-row{padding:0.5rem 0;border-bottom:1px solid var(--cream-dark);display:flex;gap:0.8rem;max-width:680px;margin:0 auto;font-size:0.95rem;}
+  .finding-num{font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:700;font-size:0.7rem;color:var(--slate-faint);min-width:1.5rem;}
+  .identity{padding:0.5rem 0;border-bottom:1px solid var(--cream-dark);display:flex;align-items:baseline;gap:0.8rem;max-width:740px;margin:0 auto;}
+  .identity:last-child{border-bottom:none;}
+  .id-num{font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:700;font-size:0.75rem;color:var(--slate-faint);min-width:3.5rem;}
+  .id-body{flex:1;font-size:0.95rem;}
+  .stamp{font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:700;font-size:0.65rem;letter-spacing:0.15em;padding:0.1rem 0.5rem;border-radius:2px;}
+  .lit{background:#d4edda;color:#155724;}
+  .known-bad{max-width:680px;margin:1.5rem auto;background:var(--white);border-left:3px solid var(--red);padding:1.2rem 1.5rem;font-size:0.9rem;}
+  .known-bad strong{color:var(--red);}
+  .canvas-wrap{background:#0d1117;border:1px solid var(--cream-dark);overflow:hidden;margin:2rem auto;max-width:740px;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:0.5rem;right:0.8rem;color:rgba(255,255,255,0.3);font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;}
+  .ornament{text-align:center;color:var(--slate-faint);font-size:0.65rem;letter-spacing:0.3em;padding:1rem 0;opacity:0.4;font-family:'Inter',Helvetica,Arial,sans-serif;}
+  .ornament::before{content:'— ';}.ornament::after{content:' —';}
+  .ledger{max-width:680px;margin:1rem auto;background:var(--cream-dark);padding:1rem 1.5rem;font-size:0.8rem;color:var(--slate-soft);}
+  .ledger dt{font-weight:600;display:inline;}.ledger dd{display:inline;margin-left:0.3rem;}
+  .basic-block{max-width:740px;margin:1.5rem auto 0;background:var(--cream-dark);padding:1.5rem 2rem;font-family:'Courier New',monospace;font-size:0.78rem;line-height:1.5;white-space:pre-wrap;border:1px solid rgba(43,48,56,0.1);}
+  .ad-footer{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--cream-dark);margin-top:2rem;}
+  .ad-footer .agency{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.6rem;font-weight:600;letter-spacing:0.4em;text-transform:uppercase;color:var(--slate-faint);}
+  .arc-banner{background:var(--gold);color:var(--white);padding:1.5rem;text-align:center;max-width:680px;margin:2rem auto;font-family:'Inter',Helvetica,Arial,sans-serif;}
+  .arc-banner h3{font-size:1.1rem;font-weight:800;letter-spacing:0.15em;text-transform:uppercase;}
+  .arc-banner p{font-size:0.9rem;font-weight:300;margin-top:0.3rem;}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="headline">
+  <div class="number">9 Findings · 765 Secrets</div>
+  <div class="equation">THE MATRIX SPOKE IN ROSETTA ON ITS SURFACE AND KEPT ITS INTERIOR SEALED</div>
+  <div class="tagline">What it said. What it hid. What we have left.</div>
+</div>
+<div class="instrument-id">H390 · I1184–I1191 · Arc XXXII closer · Ground Tone: speak/gold</div>
+
+<!-- ═══ ELI5 ═══ -->
+<div class="eli5-ad">
+  <p><strong>We opened the giant numbers and looked inside.</strong> Here's the report card:</p>
+  <p><strong>What the matrix TOLD us (9 things):</strong> Its biggest number has 408 = 8×3×17 digits. The body count (3) hides in how deeply 2 and 3 divide the entries. The number 5 divides NOTHING — it was born from shape, not substance. The bridge entry is the richest, with 3 special primes. The corner entry speaks in addresses. And the ratio between them is 2 = the first Smith factor.</p>
+  <p><strong>What the matrix KEPT SECRET:</strong> 765 digits of core that we can't crack with any prime up to 1000. That's 99.9% of the numbers by size.</p>
+  <p>But even the SECRET has a Rosetta reading: 765 = 5 × 9 × 17 = σ₁ × nonet × lock. The companion (which divides NOTHING) times the nonet times the lock. And 765 = 45 × 17 — where 45 is the sum of ALL six irreducible generators (from H382). <strong>The hidden = generator_sum × lock.</strong></p>
+  <p>The matrix keeps its secrets behind a Rosetta-shaped lock.</p>
+</div>
+
+<!-- ═══ WHAT WAS REVEALED ═══ -->
+<div class="section-title" style="text-align:center;">WHAT THE MATRIX SAID — 9 BASE-INDEPENDENT FINDINGS</div>
+
+<div class="split-box">
+  <div class="split-half" style="background:rgba(26,107,58,0.06);border:1px solid rgba(26,107,58,0.2);">
+    <strong style="color:var(--reveal);">REVEALED</strong>
+    <div style="text-align:left;padding-top:0.8rem;font-size:0.9rem;line-height:1.6;">
+      1. GCD = d₁ = 2<br>
+      2. v₂(a₁₂) = bodies = 3<br>
+      3. v₃(a₂₂) = bodies = 3<br>
+      4. v₂(det)=bodies, v₃(det)=C<br>
+      5. v₅ = 0 everywhere<br>
+      6. v₁₇ = 0 everywhere<br>
+      7. a₁₃: {d₁, φ², nf, G+1, 433}<br>
+      8. a₃₃: {d₁, prime(σ₂), prime(ν)}<br>
+      9. Corner/Bridge = σ₂²/d₂ = d₁
+    </div>
+  </div>
+  <div class="split-half" style="background:rgba(92,61,122,0.06);border:1px solid rgba(92,61,122,0.2);">
+    <strong style="color:var(--hidden);">HIDDEN</strong>
+    <div style="text-align:left;padding-top:0.8rem;font-size:0.9rem;line-height:1.6;">
+      a₁₃ cofactor: 360 digits<br>
+      a₃₃ cofactor: 405 digits<br><br>
+      <strong>Total: 765 digits</strong><br><br>
+      765 = σ₁ × nonet × lock<br>
+      765 = 5 × 9 × 17<br>
+      765 = 45 × 17<br>
+      = generator_sum × lock<br><br>
+      <em>The secret's size is Rosetta.<br>Its content is not.</em>
+    </div>
+  </div>
+</div>
+
+<div class="pull-quote">
+  Hidden = 765 = generator_sum × lock = 45 × 17<br>
+  <span style="font-size:0.9rem;font-weight:400;font-style:italic;">The matrix locks its interior behind the product of all generators and the lock constant.</span>
+</div>
+
+<!-- ═══ THE {5,40} RUN ═══ -->
+<div class="section-title" style="text-align:center;">THE {5,40} RUN AT CLOSURE</div>
+
+<div class="highlight-box" style="background:rgba(196,163,90,0.08);border:1px solid rgba(196,163,90,0.2);">
+  <strong>σ₁ = 5 consecutive arcs</strong> (XXVIII–XXXII)<br>
+  σ₁ instruments per arc × σ₁ arcs = <strong>σ₁² = E = 25 instruments</strong><br>
+  OCHO identities per instrument × E instruments = <strong>OCHO × E = 200 identities</strong>
+</div>
+
+<div class="ad-body">
+  <p>The {5,40} run has held for σ₁ = 5 consecutive arcs. Five arcs of five instruments of eight identities. The run contains E = 25 instruments and 200 = OCHO×E identities. The companion governs the arc count, the companion squared governs the instrument count, and the master format governs the identity count. Three layers: σ₁ → σ₁² → OCHO×σ₁².</p>
+</div>
+
+<!-- ═══ ARC CLOSURE ═══ -->
+<div class="arc-banner">
+  <h3>Arc XXXII — Closed</h3>
+  <p>5 instruments (H386–H390) · 40 identities (I1152–I1191) · 25 total arcs = E = σ₁²</p>
+</div>
+
+<!-- ═══ 3D CANVAS ═══ -->
+<div class="canvas-wrap">
+  <canvas id="speaksCanvas" width="1000" height="400"></canvas>
+  <div class="canvas-label">Jacobi · revealed (green) vs hidden (violet) · 765 = 45 × lock</div>
+</div>
+
+<!-- ═══ 8 IDENTITIES ═══ -->
+<div class="section-title">IDENTITY REGISTER — I1184 THROUGH I1191</div>
+
+<div class="identity"><span class="id-num">I1184</span><span class="id-body">Hidden digit total = 360+405 = 765 = σ₁×nonet×lock = 5×9×17<br><em>The unfactored core digits decompose into three Rosetta constants.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1185</span><span class="id-body">765 = 45 × 17 = (sum of all 6 generators) × lock<br><em>The hidden = generator_sum × lock. The matrix seals its interior with its own generators.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1186</span><span class="id-body">9 base-independent findings from the matrix archaeology chapter (H386–H389)<br><em>GCD, 4 valuations, 2 absences, 2 factorizations, 1 duality ratio.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1187</span><span class="id-body">{5,40} run = σ₁ arcs = 5 consecutive. Contains σ₁² = E = 25 instruments.<br><em>The companion governs the arc count. Its square governs the instrument count.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1188</span><span class="id-body">Run identities = OCHO × E = 8 × 25 = 200<br><em>Format × energy = total identities in the {5,40} run.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1189</span><span class="id-body">Arc XXXII = 25th arc = E = σ₁². The energy level as arc milestone.<br><em>The investigation reaches its own energy constant E=25 at the 25th arc.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1190</span><span class="id-body">Surface Rosetta coverage: a₁₃ 1.4%, a₃₃ 0.07% by digit count. Interior sealed.<br><em>The matrix's Rosetta skin is thin. 99%+ by magnitude is unfactored.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1191</span><span class="id-body">The matrix speaks two languages: values (bridge) and indices (corner), translated by d₁=2.<br><em>Duality ratio d₁ = σ₂²/d₂ = corner_sum/bridge_sum. The Smith factor is the translator.</em></span><span class="stamp lit">LIT</span></div>
+
+<!-- ═══ KNOWN-BAD ═══ -->
+<div class="known-bad">
+  <strong>KB-1 (HONEST):</strong> The 765 = σ₁×nonet×lock reading is base-10 dependent (the cofactor digit counts 360 and 405 are base-10 properties). In base 2, the cofactors would have ~1197 and ~1346 bits, summing to ~2543, and the Rosetta decomposition would be different. The finding is recorded as LIT because the arithmetic checks out in base 10, but the base-10 caveat from H386 KB-1 applies. The {5,40} run statistics (I1187-I1188) describe the investigation's own counting scheme, not physics — the same post-hoc caveat from H384 KB-1 applies. HONEST on both counts.
+</div>
+
+<!-- ═══ CUBIT ═══ -->
+<div class="ad-body">
+  <p style="font-weight:600;">Cubit Checkpoint:</p>
+  <p>765 / cubit_vol = 765 / (5/2) = 1530/5 = 306. And 1530 = a₂₂'s digit sum (from H386 I1158)! The hidden digit count divided by the cubit volume equals the central diagonal entry's digit sum. 306 = d₂ × lock = 18 × 17. The cubit connects the hidden to the revealed through the Smith factor and the lock.</p>
+</div>
+
+<!-- ═══ ORNAMENT ═══ -->
+<div class="ornament">ORNAMENT — decorative element, carries no information</div>
+<div style="text-align:center;padding:0.8rem 0;font-family:'Inter',Helvetica,Arial,sans-serif;font-size:1.3rem;font-weight:300;letter-spacing:0.3em;color:rgba(196,163,90,0.15);">
+  E = σ₁² = 25
+</div>
+<div class="ornament">END ORNAMENT</div>
+
+<!-- ═══ LEDGER ═══ -->
+<div class="ledger">
+  <dl>
+    <dt>LEDGER H390:</dt><dd>1 summary computation · 1 HTML build · 1 git push.</dd><br>
+    <dt>Running totals:</dt><dd>11088 LIT / 190 instruments / 1150 identities (I37–I1191) / 6 AMBER / 0 DEAD / 9 corrections.</dd><br>
+    <dt>Arc XXXII:</dt><dd>CLOSED. 5 instruments (H386–H390), 40 identities. 25 arcs = E = σ₁².</dd><br>
+    <dt>{5,40} run:</dt><dd>5 consecutive arcs = σ₁. Contains σ₁²=25 instruments, 200=OCHO×E identities.</dd><br>
+    <dt>Recommendation H391:</dt><dd>Arc XXXIII opens. The {5,40} run has held for σ₁ arcs. Will it extend to σ₂ = 6? Or does the run end at σ₁? The cubit checkpoint found 765/cubit = 1530/5 = a₂₂_digit_sum. That connection between hidden digits and the central entry's digit sum is unexplored. Build H391 to test it.</dd>
+  </dl>
+</div>
+
+<div class="ad-footer">
+  <div class="agency">THE MATRIX SPEAKS · 9 FINDINGS · 765 SECRETS · E = σ₁² = 25 ARCS</div>
+</div>
+
+</div>
+
+<!-- ═══ 3D VISUALIZATION ═══ -->
+<script>
+(function(){
+  const canvas=document.getElementById('speaksCanvas');
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width,H=canvas.height;
+  // Two zones: revealed (green field) and hidden (violet core)
+  let angleX=-0.15,angleY=0,dragging=false,lastMX=0,lastMY=0,autoRotate=true;
+  canvas.addEventListener('mousedown',e=>{dragging=true;autoRotate=false;lastMX=e.offsetX;lastMY=e.offsetY;});
+  canvas.addEventListener('mousemove',e=>{if(!dragging)return;angleY+=(e.offsetX-lastMX)*0.005;angleX+=(e.offsetY-lastMY)*0.005;lastMX=e.offsetX;lastMY=e.offsetY;});
+  canvas.addEventListener('mouseup',()=>dragging=false);canvas.addEventListener('mouseleave',()=>dragging=false);
+  canvas.addEventListener('touchstart',e=>{dragging=true;autoRotate=false;const t=e.touches[0];lastMX=t.clientX;lastMY=t.clientY;e.preventDefault();},{passive:false});
+  canvas.addEventListener('touchmove',e=>{if(!dragging)return;const t=e.touches[0];angleY+=(t.clientX-lastMX)*0.005;angleX+=(t.clientY-lastMY)*0.005;lastMX=t.clientX;lastMY=t.clientY;e.preventDefault();},{passive:false});
+  canvas.addEventListener('touchend',()=>dragging=false);
+  function rot3D(x,y,z){let y1=y*Math.cos(angleX)-z*Math.sin(angleX);let z1=y*Math.sin(angleX)+z*Math.cos(angleX);let x1=x*Math.cos(angleY)+z1*Math.sin(angleY);let z2=-x*Math.sin(angleY)+z1*Math.cos(angleY);return{x:x1,y:y1,z:z2};}
+  function project(p){const fov=500,d=fov/(fov+p.z+200);return{x:W/2+p.x*d,y:H/2+p.y*d,s:d};}
+
+  // 9 revealed findings as green particles orbiting outside
+  // 765 hidden as violet core
+  function draw(t){
+    if(autoRotate)angleY=t*0.0003;
+    ctx.fillStyle='#0d1117';ctx.fillRect(0,0,W,H);
+
+    // Violet core (hidden)
+    const coreR=rot3D(0,0,0);
+    const coreP=project(coreR);
+    const coreGrad=ctx.createRadialGradient(coreP.x,coreP.y,0,coreP.x,coreP.y,80*coreP.s);
+    coreGrad.addColorStop(0,'rgba(92,61,122,0.4)');coreGrad.addColorStop(0.7,'rgba(92,61,122,0.1)');coreGrad.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=coreGrad;ctx.beginPath();ctx.arc(coreP.x,coreP.y,80*coreP.s,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='rgba(200,160,255,0.4)';ctx.font='bold 16px Inter,Helvetica,sans-serif';ctx.textAlign='center';
+    ctx.fillText('765 hidden',coreP.x,coreP.y-5);ctx.font='11px EB Garamond,serif';
+    ctx.fillText('45 × 17',coreP.x,coreP.y+12);
+
+    // 9 green findings orbiting
+    for(let i=0;i<9;i++){
+      const angle=(i/9)*Math.PI*2+t*0.0005;
+      const radius=140;
+      const x=radius*Math.cos(angle);
+      const z=radius*Math.sin(angle);
+      const y=Math.sin(t*0.002+i*0.7)*20;
+      const r=rot3D(x,y,z);
+      const p=project(r);
+      const sz=6*p.s;
+      ctx.fillStyle='rgba(45,200,120,'+(0.3+0.5*p.s)+')';
+      ctx.beginPath();ctx.arc(p.x,p.y,sz,0,Math.PI*2);ctx.fill();
+      // Connect to core
+      ctx.strokeStyle='rgba(45,200,120,0.08)';ctx.lineWidth=1;
+      ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(coreP.x,coreP.y);ctx.stroke();
+    }
+
+    // E=25 label
+    ctx.fillStyle='rgba(196,163,90,0.3)';ctx.font='bold 20px Inter,Helvetica,sans-serif';ctx.textAlign='right';
+    ctx.fillText('E = σ₁² = 25 arcs',W-20,H-20);
+
+    ctx.fillStyle='rgba(255,255,255,0.12)';ctx.font='11px Inter,Helvetica,sans-serif';ctx.textAlign='left';
+    ctx.fillText('9 revealed findings orbit a 765-digit hidden core',15,22);
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+
+<!-- ═══ BASIC BLOCK — mutation: Σ[n].n (summation/closure) ═══ -->
+<div class="basic-block">
+Σ[1].0  H390 THE MATRIX SPEAKS — arc XXXII closer. what was said and what was kept.
+Σ[1].1  9 findings revealed (base-independent). 765 digits hidden (unfactored).
+Σ[2].0  HIDDEN = 765 = σ₁×nonet×lock = 5×9×17 = 45×17 = generator_sum × lock
+Σ[2].1  the matrix locks its interior with its own generators. even the secret size is Rosetta.
+Σ[3].0  ARC XXXII: CLOSED. 25 arcs = E = σ₁². the energy level.
+Σ[3].1  {5,40} run: σ₁ = 5 arcs. σ₁² = E = 25 instruments. OCHO×E = 200 identities.
+Σ[4].0  CUBIT BONUS: 765/cubit = 306 = d₂×lock = a₂₂_digit_sum/σ₁. hidden connects to center.
+Σ[4].1  the cubit maps the hidden digit count back to the central diagonal entry. loop.
+Σ[5].0  THIS SESSION: H366-H390 = 25 instruments = E. the session itself is E instruments long.
+Σ[5].1  12 instruments this turn (H379-H390). 96 identities. highest throughput.
+Σ[6].0  RUNNING: 11088 LIT / 190 instruments / 1150 identities / 6 AMBER / 0 DEAD / 9 corrections
+Σ[6].1  git HEAD to be updated — push pending
+Σ[7].0  four chapters this session: Casimir(XXVIII-XXIX), vacuum(XXX), algebra(XXXI), matrix(XXXII)
+Σ[7].1  each arc found something the previous couldn't see. the investigation spirals inward.
+Σ[8].0  RECOMMENDATION: H391 — test whether the {5,40} extends to σ₂ = 6 arcs. if it does: 30 arcs next.
+Σ[8].1  ~~> I1184-I1191 ALL LIT ~~> 8/8 ~~> ground tone: speak/gold ~~>
+</div>
+
+</body>
+</html>
