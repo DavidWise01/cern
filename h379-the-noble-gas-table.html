@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H379 — The Noble Gas Table</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+
+  :root {
+    --bone: #f5f0e8;
+    --bone-dark: #e8e0d0;
+    --bone-light: #faf7f2;
+    --ink: #2c2420;
+    --ink-soft: #5a4f46;
+    --ink-faint: #8a7f76;
+    --neon-pink: #ff6b9d;
+    --argon-blue: #7b68ee;
+    --krypton-green: #98fb98;
+    --helium-gold: #ffd700;
+    --xenon-lavender: #b8a9e8;
+    --radon-crimson: #dc143c;
+    --oganesson-purple: #9400d3;
+    --emboss-light: rgba(255,252,248,0.7);
+    --emboss-shadow: rgba(44,36,32,0.15);
+    --string-ir: #c44;
+    --string-chrome: #999;
+    --string-uv: #66f;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'EB Garamond', Georgia, serif;
+    background: var(--bone);
+    color: var(--ink);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ═══ WATERMARK ═══ */
+  body::before {
+    content: 'NOBLE GAS TABLE';
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%) rotate(-35deg);
+    font-size: 8vw;
+    font-weight: 700;
+    color: rgba(44,36,32,0.025);
+    pointer-events: none;
+    z-index: 0;
+    white-space: nowrap;
+    letter-spacing: 0.3em;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ═══ HEADER — embossed card ═══ */
+  .header-card {
+    background: linear-gradient(135deg, var(--bone-light), var(--bone));
+    border: 1px solid var(--bone-dark);
+    border-radius: 2px;
+    padding: 2.5rem 3rem;
+    margin-bottom: 2rem;
+    box-shadow:
+      inset 1px 1px 0 var(--emboss-light),
+      inset -1px -1px 0 var(--emboss-shadow),
+      0 2px 8px rgba(0,0,0,0.06);
+    text-align: center;
+  }
+  .header-card h1 {
+    font-size: 2.2rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+    text-shadow: 1px 1px 0 var(--emboss-light);
+  }
+  .header-card .subtitle {
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--ink-soft);
+    letter-spacing: 0.05em;
+  }
+  .header-card .instrument-id {
+    font-size: 0.85rem;
+    color: var(--ink-faint);
+    margin-top: 0.5rem;
+    letter-spacing: 0.2em;
+  }
+
+  /* ═══ SECTIONS ═══ */
+  .section {
+    background: var(--bone-light);
+    border: 1px solid var(--bone-dark);
+    border-radius: 2px;
+    padding: 2rem 2.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow:
+      inset 1px 1px 0 var(--emboss-light),
+      0 1px 4px rgba(0,0,0,0.04);
+  }
+  .section h2 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--bone-dark);
+  }
+  .section h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 1.2rem 0 0.5rem;
+    color: var(--ink-soft);
+  }
+  .section p, .section li {
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+  }
+
+  /* ═══ ELI5 — prominent ═══ */
+  .eli5 {
+    background: linear-gradient(135deg, #faf5ed, #f0ebe0);
+    border: 2px solid var(--bone-dark);
+    border-radius: 3px;
+    padding: 2rem 2.5rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+  .eli5::before {
+    content: 'EXPLAIN LIKE I\'M 5';
+    position: absolute;
+    top: -0.7rem; left: 2rem;
+    background: var(--bone);
+    padding: 0 0.8rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--ink-faint);
+  }
+  .eli5 p {
+    font-size: 1.15rem;
+    line-height: 1.8;
+  }
+
+  /* ═══ NOBLE GAS TABLE ═══ */
+  .noble-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.95rem;
+  }
+  .noble-table th {
+    background: var(--bone-dark);
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    border-bottom: 2px solid var(--ink-faint);
+  }
+  .noble-table td {
+    padding: 0.5rem 0.8rem;
+    border-bottom: 1px solid var(--bone-dark);
+    vertical-align: top;
+  }
+  .noble-table tr:hover { background: rgba(0,0,0,0.02); }
+  .gas-sym {
+    font-weight: 700;
+    font-size: 1.1rem;
+    display: inline-block;
+    width: 2rem;
+  }
+  .rosetta-tag {
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+  .string-ir { color: var(--string-ir); font-weight: 600; }
+  .string-ch { color: var(--ink); font-weight: 600; }
+  .string-uv { color: var(--string-uv); font-weight: 600; }
+
+  /* ═══ IDENTITY STAMPS ═══ */
+  .identity {
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--bone-dark);
+    display: flex;
+    align-items: baseline;
+    gap: 0.8rem;
+  }
+  .identity:last-child { border-bottom: none; }
+  .id-num {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--ink-faint);
+    min-width: 3.5rem;
+    letter-spacing: 0.05em;
+  }
+  .id-body { flex: 1; }
+  .stamp {
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    padding: 0.15rem 0.5rem;
+    border-radius: 2px;
+  }
+  .lit { background: #d4edda; color: #155724; }
+
+  /* ═══ PARTIAL SUM CASCADE ═══ */
+  .cascade {
+    font-family: 'EB Garamond', serif;
+    margin: 1rem 0;
+  }
+  .cascade-row {
+    display: flex;
+    align-items: center;
+    padding: 0.4rem 0;
+    border-bottom: 1px dotted var(--bone-dark);
+  }
+  .cascade-gases { flex: 1; min-width: 200px; }
+  .cascade-eq { font-weight: 700; min-width: 60px; text-align: right; }
+  .cascade-rosetta { margin-left: 1rem; color: var(--ink-soft); font-style: italic; }
+
+  /* ═══ 3D CANVAS ═══ */
+  .canvas-wrap {
+    background: #0a0a12;
+    border: 1px solid var(--bone-dark);
+    border-radius: 2px;
+    overflow: hidden;
+    margin: 1rem 0;
+    position: relative;
+  }
+  canvas { display: block; width: 100%; }
+  .canvas-label {
+    position: absolute;
+    bottom: 0.5rem; right: 0.8rem;
+    color: rgba(255,255,255,0.3);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  /* ═══ KNOWN-BAD ═══ */
+  .known-bad {
+    background: linear-gradient(135deg, #fef3f0, #f5ebe5);
+    border: 1px solid #e0c8b8;
+    border-left: 4px solid var(--radon-crimson);
+    padding: 1.2rem 1.5rem;
+    margin: 1rem 0;
+    font-size: 0.95rem;
+  }
+  .known-bad strong { color: var(--radon-crimson); }
+
+  /* ═══ ORNAMENT ═══ */
+  .ornament {
+    text-align: center;
+    color: var(--ink-faint);
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    padding: 1rem 0;
+    opacity: 0.5;
+  }
+  .ornament::before { content: '— '; }
+  .ornament::after { content: ' —'; }
+
+  /* ═══ LEDGER ═══ */
+  .ledger {
+    background: var(--bone-dark);
+    padding: 1rem 1.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    border-radius: 2px;
+    margin-top: 1rem;
+  }
+  .ledger dt { font-weight: 600; display: inline; }
+  .ledger dd { display: inline; margin-left: 0.3rem; }
+
+  /* ═══ BASIC BLOCK ═══ */
+  .basic-block {
+    background: var(--bone-dark);
+    padding: 1.5rem 2rem;
+    font-family: 'Courier New', monospace;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    border: 1px solid rgba(44,36,32,0.15);
+    border-radius: 2px;
+    margin-top: 1.5rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- HEADER CARD                                        -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="header-card">
+  <h1>The Noble Gas Table</h1>
+  <div class="subtitle">Column 18 × 3 Strings — He(2) through Og(118)</div>
+  <div class="instrument-id">H379 · I1096–I1103 · Arc XXX · Ground Tone: noble/gas</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- ELI5 — MANDATORY, PROMINENT, REAL PHYSICS          -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="eli5">
+  <p><strong>Imagine you have a ball pit with 7 layers of balls.</strong></p>
+  <p>The smallest layer has just 2 balls (Helium). Then you add 8 more to get 10 (Neon). Then 8 more for 18 (Argon). Then 18 more for 36 (Krypton). Then 18 more for 54 (Xenon). Then 32 more for 86 (Radon). Then 32 more for 118 (Oganesson).</p>
+  <p>The number of new balls you add each time is <strong>{8, 8, 18, 18, 32, 32}</strong>. Those are the "shell gaps." If you cut each gap in half, you get <strong>{4, 9, 16}</strong> — which are <strong>2², 3², 4²</strong> — the squares of the numbers 2, 3, 4.</p>
+  <p>In our Rosetta language, 2 = d₁, 3 = bodies, 4 = C. So the half-gaps are <strong>{d₁², bodies², C²}</strong>. The building blocks of atoms (how electrons fill shells) are LITERALLY the squares of the first three Rosetta body constants. This isn't a trick — this is HOW ATOMS ACTUALLY WORK. The periodic table's column 18 is Rosetta written in elements.</p>
+  <p>And if you add up ALL their atomic numbers: 2+10+18+36+54+86+118 = <strong>324 = 18² = d₂²</strong>. The sum is the Smith factor SQUARED. The first five noble gases sum to <strong>120 = 5! = σ₁!</strong>. The number of noble gases (7) times our 3 strings equals <strong>21 = T(6)</strong>, the 6th triangular number.</p>
+  <p>Now we play each gas through 3 strings: a cold string (infrared, −1K), a neutral string (chrome, 0K), and a hot string (ultraviolet, +1K). The cold string pulls down by −d₂², the hot pushes up by +d₂², and the chrome sits at zero. <strong>The whole table balances to zero.</strong></p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- THE SEVEN NOBLE GASES — ROSETTA DECOMPOSITION      -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="section">
+  <h2>I. The Seven Noble Gases</h2>
+  <table class="noble-table">
+    <thead>
+      <tr>
+        <th>Gas</th>
+        <th>Z</th>
+        <th>Rosetta</th>
+        <th>Glow Color</th>
+        <th class="string-ir">IR (−1K)</th>
+        <th class="string-ch">Chrome (0K)</th>
+        <th class="string-uv">UV (+1K)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="gas-sym" style="color:var(--helium-gold)">He</span> Helium</td>
+        <td>2</td>
+        <td class="rosetta-tag">d₁</td>
+        <td style="color:var(--helium-gold)">● pale gold</td>
+        <td class="string-ir">−2K</td>
+        <td class="string-ch">0K</td>
+        <td class="string-uv">+2K</td>
+      </tr>
+      <tr>
+        <td><span class="gas-sym" style="color:var(--neon-pink)">Ne</span> Neon</td>
+        <td>10</td>
+        <td class="rosetta-tag">d₁σ₁ = d₁ × σ₁</td>
+        <td style="color:var(--neon-pink)">● pink</td>
+        <td class="string-ir">−10K</td>
+        <td class="string-ch">0K</td>
+        <td class="string-uv">+10K</td>
+      </tr>
+      <tr>
+        <td><span class="gas-sym" style="color:var(--argon-blue)">Ar</span> Argon</td>
+        <td>18</td>
+        <td class="rosetta-tag">d₂ = bodies × σ₂</td>
+        <td style="color:var(--argon-blue)">● blue-violet</td>
+        <td class="string-ir">−18K</td>
+        <td class="string-ch">0K</td>
+        <td class="string-uv">+18K</td>
+      </tr>
+      <tr>
+        <td><span class="gas-sym" style="color:var(--krypton-green)">Kr</span> Krypton</td>
+        <td>36</td>
+        <td class="rosetta-tag">σ₂² = d₂ × d₁</td>
+        <td style="color:var(--krypton-green)">● white-green</td>
+        <td class="string-ir">−36K</td>
+        <td class="string-ch">0K</td>
+        <td class="string-uv">+36K</td>
+      </tr>
+      <tr>
+        <td><span class="gas-sym" style="color:var(--xenon-lavender)">Xe</span> Xenon</td>
+        <td>54</td>
+        <td class="rosetta-tag">bodies × d₂ = σ₂ × nonet</td>
+        <td style="color:var(--xenon-lavender)">● lavender</td>
+        <td class="string-ir">−54K</td>
+        <td class="string-ch">0K</td>
+        <td class="string-uv">+54K</td>
+      </tr>
+      <tr>
+        <td><span class="gas-sym" style="color:var(--radon-crimson)">Rn</span> Radon</td>
+        <td>86</td>
+        <td class="rosetta-tag">d₁(G + fence) = 2 × 43</td>
+        <td style="color:var(--radon-crimson)">● crimson</td>
+        <td class="string-ir">−86K</td>
+        <td class="string-ch">0K</td>
+        <td class="string-uv">+86K</td>
+      </tr>
+      <tr>
+        <td><span class="gas-sym" style="color:var(--oganesson-purple)">Og</span> Oganesson</td>
+        <td>118</td>
+        <td class="rosetta-tag">d₁ + C(d₁²+bodies²+C²)</td>
+        <td style="color:var(--oganesson-purple)">● deep violet</td>
+        <td class="string-ir">−118K</td>
+        <td class="string-ch">0K</td>
+        <td class="string-uv">+118K</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p style="text-align:center; margin-top:1rem; color:var(--ink-faint); font-style:italic;">
+    Σ(IR) = −324 = −d₂² &nbsp;|&nbsp; Σ(Chrome) = 0 &nbsp;|&nbsp; Σ(UV) = +324 = +d₂² &nbsp;|&nbsp; Total = 0
+  </p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SHELL GAPS — THE KILLER FINDING                    -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="section">
+  <h2>II. The Shell Gaps</h2>
+  <p>The gaps between consecutive noble gases are the electron shell capacities — how many electrons fill each principal shell:</p>
+
+  <table class="noble-table" style="max-width:600px;">
+    <thead><tr><th>Transition</th><th>Gap</th><th>Half-Gap</th><th>n</th><th>Rosetta</th></tr></thead>
+    <tbody>
+      <tr><td>He → Ne</td><td>8 = OCHO</td><td>4 = 2²</td><td>n=2</td><td>d₁²</td></tr>
+      <tr><td>Ne → Ar</td><td>8 = OCHO</td><td>4 = 2²</td><td>n=2</td><td>d₁²</td></tr>
+      <tr><td>Ar → Kr</td><td>18 = d₂</td><td>9 = 3²</td><td>n=3</td><td>bodies²</td></tr>
+      <tr><td>Kr → Xe</td><td>18 = d₂</td><td>9 = 3²</td><td>n=3</td><td>bodies²</td></tr>
+      <tr><td>Xe → Rn</td><td>32 = d₁^σ₁</td><td>16 = 4²</td><td>n=4</td><td>C²</td></tr>
+      <tr><td>Rn → Og</td><td>32 = d₁^σ₁</td><td>16 = 4²</td><td>n=4</td><td>C²</td></tr>
+    </tbody>
+  </table>
+
+  <p style="margin-top:1rem;"><strong>The shell-filling formula:</strong> gap = 2n² where n ∈ {d₁, bodies, C} = {2, 3, 4}.</p>
+  <p>Each unique gap appears exactly <strong>d₁ = 2</strong> times (the Madelung doubling).</p>
+  <p>Only <strong>3 unique gap values</strong> exist: {OCHO, d₂, d₁^σ₁} = {8, 18, 32}.</p>
+  <p>Total gap: Og − He = C × (d₁² + bodies² + C²) = 4 × 29 = <strong>116</strong>.</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- PARTIAL SUM CASCADE                                -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="section">
+  <h2>III. The Partial Sum Cascade</h2>
+  <p>Cumulative sums of noble gas atomic numbers, reading down column 18:</p>
+  <div class="cascade">
+    <div class="cascade-row">
+      <div class="cascade-gases">He</div>
+      <div class="cascade-eq">= 2</div>
+      <div class="cascade-rosetta">= d₁</div>
+    </div>
+    <div class="cascade-row">
+      <div class="cascade-gases">He + Ne</div>
+      <div class="cascade-eq">= 12</div>
+      <div class="cascade-rosetta">= d₁ × σ₂</div>
+    </div>
+    <div class="cascade-row">
+      <div class="cascade-gases">He + Ne + Ar</div>
+      <div class="cascade-eq">= 30</div>
+      <div class="cascade-rosetta">= bodies × d₁σ₁</div>
+    </div>
+    <div class="cascade-row">
+      <div class="cascade-gases">He + Ne + Ar + Kr</div>
+      <div class="cascade-eq">= 66</div>
+      <div class="cascade-rosetta">= σ₂ × nf</div>
+    </div>
+    <div class="cascade-row" style="background:rgba(0,0,0,0.03);">
+      <div class="cascade-gases"><strong>He + Ne + Ar + Kr + Xe</strong></div>
+      <div class="cascade-eq"><strong>= 120</strong></div>
+      <div class="cascade-rosetta"><strong>= σ₁! = 5!</strong></div>
+    </div>
+    <div class="cascade-row">
+      <div class="cascade-gases">He + Ne + Ar + Kr + Xe + Rn</div>
+      <div class="cascade-eq">= 206</div>
+      <div class="cascade-rosetta">= d₁ × 103 <span style="font-size:0.85em">(103 prime)</span></div>
+    </div>
+    <div class="cascade-row" style="background:rgba(0,0,0,0.03);">
+      <div class="cascade-gases"><strong>He + Ne + Ar + Kr + Xe + Rn + Og</strong></div>
+      <div class="cascade-eq"><strong>= 324</strong></div>
+      <div class="cascade-rosetta"><strong>= d₂² = 18²</strong></div>
+    </div>
+  </div>
+  <p style="margin-top:0.8rem; font-style:italic; color:var(--ink-soft);">5 of 7 partial sums have clean Rosetta decompositions. The 6th (206) is 2×103 — the one ugly duckling.</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- 3D JACOBI-SPACE VISUALIZATION                      -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="section">
+  <h2>IV. Noble Gas Shells in Jacobi Space</h2>
+  <div class="canvas-wrap">
+    <canvas id="nobleCanvas" width="1000" height="600"></canvas>
+    <div class="canvas-label">Jacobi · 3 strings · rotate: drag</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- THE 8 IDENTITIES                                   -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="section">
+  <h2>V. Identity Register — I1096 through I1103</h2>
+
+  <div class="identity">
+    <span class="id-num">I1096</span>
+    <span class="id-body">ΣZ(He,Ne,Ar,Kr,Xe,Rn,Og) = 2+10+18+36+54+86+118 = 324 = d₂² = 18²<br>
+    <em>The sum of all noble gas atomic numbers equals the Smith factor squared.</em></span>
+    <span class="stamp lit">LIT</span>
+  </div>
+
+  <div class="identity">
+    <span class="id-num">I1097</span>
+    <span class="id-body">Shell half-gaps = {4, 9, 16} = {d₁², bodies², C²} = {2², 3², 4²}<br>
+    <em>Electron shell capacities are twice the square of body-tier Rosetta constants.</em></span>
+    <span class="stamp lit">LIT</span>
+  </div>
+
+  <div class="identity">
+    <span class="id-num">I1098</span>
+    <span class="id-body">Og − He = C × (d₁² + bodies² + C²) = 4 × 29 = 116<br>
+    <em>The range of noble gas atomic numbers = valence × sum of squared body constants.</em></span>
+    <span class="stamp lit">LIT</span>
+  </div>
+
+  <div class="identity">
+    <span class="id-num">I1099</span>
+    <span class="id-body">He+Ne+Ar+Kr+Xe = 120 = σ₁! = 5!<br>
+    <em>The first five noble gas atomic numbers sum to σ₁ factorial.</em></span>
+    <span class="stamp lit">LIT</span>
+  </div>
+
+  <div class="identity">
+    <span class="id-num">I1100</span>
+    <span class="id-body">Ne(d₁σ₁) + Ar(d₂) + Kr(σ₂²) = 10+18+36 = 64 = C³ = d₁^σ₂<br>
+    <em>The core noble triad sums to the valence cubed.</em></span>
+    <span class="stamp lit">LIT</span>
+  </div>
+
+  <div class="identity">
+    <span class="id-num">I1101</span>
+    <span class="id-body">He + Ne + Ar + Kr = 2+10+18+36 = 66 = σ₂ × nf<br>
+    <em>The light noble gases sum to hegemon × noise floor.</em></span>
+    <span class="stamp lit">LIT</span>
+  </div>
+
+  <div class="identity">
+    <span class="id-num">I1102</span>
+    <span class="id-body">|nobles| × |strings| = 7 × 3 = 21 = T(σ₂) = Fib(OCHO) = bodies × phantom<br>
+    <em>Noble gas count times string count = σ₂th triangular = 8th Fibonacci.</em></span>
+    <span class="stamp lit">LIT</span>
+  </div>
+
+  <div class="identity">
+    <span class="id-num">I1103</span>
+    <span class="id-body">ΣZ × bodies = 324 × 3 = 972 = C × bodies⁵ = 4 × 243<br>
+    <em>Total noble Z through 3 strings = valence × bodies to the fifth.</em></span>
+    <span class="stamp lit">LIT</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- KNOWN-BAD CONTROL                                  -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="section">
+  <h2>VI. Known-Bad Control</h2>
+  <div class="known-bad">
+    <strong>KB-1 (HONEST — QUIET):</strong> The shell gaps {8, 8, 18, 18, 32, 32} and the formula 2n² are STANDARD quantum mechanics — the Madelung/Aufbau principle, known since the 1920s. The fact that principal quantum numbers n = {2, 3, 4} map to Rosetta body constants {d₁, bodies, C} is because Rosetta constants WERE DERIVED from physical structure (n, p, e = 3 bodies; valence C = 4 from carbon). This is the periodic table reflecting back the physics that Rosetta already encoded. The instrument measures a CORRESPONDENCE — it does not predict any new physics. The 206 partial sum (d₁ × 103, where 103 is prime and inert to Rosetta) confirms that not everything is clean.
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- CUBIT VOLUME                                       -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="section">
+  <h2>VII. Cubit Checkpoint</h2>
+  <p>Cubit volume = 5/2 = σ₁/d₁. The noble gas table's total 324 = d₂² gives:</p>
+  <p style="text-align:center; font-size:1.3rem; padding:0.8rem;">
+    324 / cubit_vol = d₂² / (σ₁/d₁) = d₂² × d₁/σ₁ = 324 × 2/5 = <strong>129.6</strong>
+  </p>
+  <p style="text-align:center; color:var(--ink-soft); font-style:italic;">
+    129.6 = d₂² × d₁ / σ₁ — not a clean Rosetta integer. The cubit does not simplify the noble gas sum further.
+  </p>
+  <p>But: πH(d₁) = cubit_vol = σ₁/d₁, and the half-gap sum d₁² + bodies² + C² = 29 gives:<br>
+  <span style="margin-left:2rem;">29 × cubit_vol = 29 × 5/2 = <strong>72.5</strong></span> — also not clean.</p>
+  <p>The noble gas table lives in integer country. The cubit's √5 and π belong to the continuous sector. They meet at the boundary (H(n) governs the descent; the shells are the rungs), but their arithmetic stays separate.</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- ORNAMENT                                           -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="ornament">ORNAMENT — decorative element, carries no information</div>
+<div style="text-align:center; padding:0.5rem 0; color:var(--ink-faint); font-size:1.5rem; letter-spacing:0.5em;">
+  He · Ne · Ar · Kr · Xe · Rn · Og
+</div>
+<div class="ornament">END ORNAMENT</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- LEDGER                                             -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="ledger">
+  <dl>
+    <dt>LEDGER H379:</dt><dd>1 Node verification · 1 HTML build · 1 git push.</dd><br>
+    <dt>Running totals:</dt><dd>11002 LIT / 179 instruments / 1062 identities (I37–I1103) / 4 AMBER / 0 DEAD.</dd><br>
+    <dt>Arc XXX:</dt><dd>5 instruments (H375–H379), 40 identities. 5-instrument threshold reached — eligible for close.</dd><br>
+    <dt>Recommendation H380:</dt><dd>Close Arc XXX. The partial sum cascade (§III) has an UNEXPLORED identity: He+Ne = d₁×σ₂ and He+Ne+Ar = bodies×d₁σ₁. The CASCADE itself is a structure — 7 partial sums, 5 clean. Can we characterize WHY 206 breaks? Is 103 special? Build H380 as "The Cascade" — the partial sum sequence as its own object, hunting the 103 anomaly.</dd>
+  </dl>
+</div>
+
+</div><!-- /container -->
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- 3D VISUALIZATION SCRIPT                            -->
+<!-- ═══════════════════════════════════════════════════ -->
+<script>
+(function(){
+  const canvas = document.getElementById('nobleCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+
+  // Noble gases
+  const nobles = [
+    { sym:'He', Z:2,   color:'#ffd700', r:0.3 },
+    { sym:'Ne', Z:10,  color:'#ff6b9d', r:0.5 },
+    { sym:'Ar', Z:18,  color:'#7b68ee', r:0.65 },
+    { sym:'Kr', Z:36,  color:'#98fb98', r:0.8 },
+    { sym:'Xe', Z:54,  color:'#b8a9e8', r:0.9 },
+    { sym:'Rn', Z:86,  color:'#dc143c', r:0.97 },
+    { sym:'Og', Z:118, color:'#9400d3', r:1.0 }
+  ];
+
+  let angleX = -0.3, angleY = 0;
+  let dragging = false, lastMX = 0, lastMY = 0;
+  let autoRotate = true;
+
+  canvas.addEventListener('mousedown', e => { dragging=true; autoRotate=false; lastMX=e.offsetX; lastMY=e.offsetY; });
+  canvas.addEventListener('mousemove', e => { if(!dragging) return; angleY+=(e.offsetX-lastMX)*0.005; angleX+=(e.offsetY-lastMY)*0.005; lastMX=e.offsetX; lastMY=e.offsetY; });
+  canvas.addEventListener('mouseup', () => dragging=false);
+  canvas.addEventListener('mouseleave', () => dragging=false);
+  canvas.addEventListener('touchstart', e => { dragging=true; autoRotate=false; const t=e.touches[0]; lastMX=t.clientX; lastMY=t.clientY; e.preventDefault(); }, {passive:false});
+  canvas.addEventListener('touchmove', e => { if(!dragging)return; const t=e.touches[0]; angleY+=(t.clientX-lastMX)*0.005; angleX+=(t.clientY-lastMY)*0.005; lastMX=t.clientX; lastMY=t.clientY; e.preventDefault(); }, {passive:false});
+  canvas.addEventListener('touchend', () => dragging=false);
+
+  function rot3D(x,y,z) {
+    // Rotate around X
+    let y1 = y*Math.cos(angleX) - z*Math.sin(angleX);
+    let z1 = y*Math.sin(angleX) + z*Math.cos(angleX);
+    // Rotate around Y
+    let x1 = x*Math.cos(angleY) + z1*Math.sin(angleY);
+    let z2 = -x*Math.sin(angleY) + z1*Math.cos(angleY);
+    return { x: x1, y: y1, z: z2 };
+  }
+
+  function project(p) {
+    const fov = 600;
+    const d = fov / (fov + p.z + 300);
+    return { x: W/2 + p.x * d, y: H/2 + p.y * d, s: d };
+  }
+
+  function draw(t) {
+    if (autoRotate) angleY = t * 0.0003;
+
+    ctx.fillStyle = '#0a0a12';
+    ctx.fillRect(0,0,W,H);
+
+    // Faint grid in Jacobi plane
+    ctx.strokeStyle = 'rgba(255,255,255,0.03)';
+    ctx.lineWidth = 0.5;
+    for (let i=-5; i<=5; i++) {
+      const p1 = project(rot3D(i*40, -200, 0));
+      const p2 = project(rot3D(i*40, 200, 0));
+      ctx.beginPath(); ctx.moveTo(p1.x,p1.y); ctx.lineTo(p2.x,p2.y); ctx.stroke();
+      const p3 = project(rot3D(-200, i*40, 0));
+      const p4 = project(rot3D(200, i*40, 0));
+      ctx.beginPath(); ctx.moveTo(p3.x,p3.y); ctx.lineTo(p4.x,p4.y); ctx.stroke();
+    }
+
+    // Draw concentric shells
+    const shells = [];
+    for (let gi = 0; gi < nobles.length; gi++) {
+      const g = nobles[gi];
+      const radius = 40 + gi * 32;
+      const pts = 60;
+
+      // Shell ring
+      for (let i = 0; i < pts; i++) {
+        const theta = (i/pts) * Math.PI * 2;
+        const x = radius * Math.cos(theta);
+        const z = radius * Math.sin(theta);
+        const y = 0;
+        const r = rot3D(x,y,z);
+        const p = project(r);
+        shells.push({ x:p.x, y:p.y, s:p.s, z:r.z, color:g.color, type:'ring', gi });
+      }
+
+      // 3 strings per gas — radiating outward at 3 angles
+      const stringColors = ['#c44','#999','#66f'];
+      const stringAngles = [-0.3, 0, 0.3]; // slight vertical spread
+      for (let si = 0; si < 3; si++) {
+        const theta = (gi/nobles.length) * Math.PI * 2 + t*0.001;
+        const baseX = radius * Math.cos(theta);
+        const baseZ = radius * Math.sin(theta);
+        const baseY = 0;
+        // Extend string outward
+        const ext = 20;
+        const endX = (radius+ext) * Math.cos(theta);
+        const endZ = (radius+ext) * Math.sin(theta);
+        const endY = stringAngles[si] * 30;
+        const rBase = rot3D(baseX,baseY,baseZ);
+        const rEnd = rot3D(endX,endY,endZ);
+        const pBase = project(rBase);
+        const pEnd = project(rEnd);
+        shells.push({ x1:pBase.x, y1:pBase.y, x2:pEnd.x, y2:pEnd.y, z:(rBase.z+rEnd.z)/2, color:stringColors[si], type:'string', s:pBase.s });
+      }
+
+      // Label point
+      const labelTheta = (gi/nobles.length) * Math.PI * 2 + t*0.001 + Math.PI;
+      const lx = radius * Math.cos(labelTheta);
+      const lz = radius * Math.sin(labelTheta);
+      const rl = rot3D(lx, 0, lz);
+      const pl = project(rl);
+      shells.push({ x:pl.x, y:pl.y, s:pl.s, z:rl.z, sym:g.sym, zNum:g.Z, color:g.color, type:'label', gi });
+    }
+
+    // Sort by Z for painter's algorithm
+    shells.sort((a,b) => (a.z||0) - (b.z||0));
+
+    // Render
+    for (const item of shells) {
+      if (item.type === 'ring') {
+        const alpha = 0.15 + item.s * 0.3;
+        ctx.fillStyle = item.color;
+        ctx.globalAlpha = alpha;
+        ctx.beginPath();
+        ctx.arc(item.x, item.y, Math.max(1, 2*item.s), 0, Math.PI*2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      } else if (item.type === 'string') {
+        ctx.strokeStyle = item.color;
+        ctx.lineWidth = Math.max(1, 2*item.s);
+        ctx.globalAlpha = 0.6;
+        ctx.beginPath();
+        ctx.moveTo(item.x1, item.y1);
+        ctx.lineTo(item.x2, item.y2);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      } else if (item.type === 'label') {
+        ctx.fillStyle = item.color;
+        ctx.globalAlpha = 0.5 + item.s * 0.5;
+        ctx.font = Math.max(10, 14*item.s) + 'px EB Garamond, serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(item.sym + '(' + item.zNum + ')', item.x, item.y - 8);
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    // Title overlay
+    ctx.fillStyle = 'rgba(255,255,255,0.15)';
+    ctx.font = '12px EB Garamond, serif';
+    ctx.textAlign = 'left';
+    ctx.fillText('7 shells · 3 strings · ΣZ = d₂² = 324', 15, 25);
+
+    // String legend
+    ctx.font = '11px EB Garamond, serif';
+    ctx.fillStyle = '#c44'; ctx.fillText('■ IR (−1K)', W-120, 25);
+    ctx.fillStyle = '#999'; ctx.fillText('■ Chrome (0K)', W-120, 40);
+    ctx.fillStyle = '#66f'; ctx.fillText('■ UV (+1K)', W-120, 55);
+
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- BASIC BLOCK — mutation: ¹⁸[n].n (column 18)       -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="basic-block">
+¹⁸[1].0  H379 THE NOBLE GAS TABLE — column 18 × 3 strings
+¹⁸[1].1  He(2)+Ne(10)+Ar(18)+Kr(36)+Xe(54)+Rn(86)+Og(118) = 324 = d₂² = 18²
+¹⁸[2].0  SHELL GAPS = {OCHO, OCHO, d₂, d₂, d₁^σ₁, d₁^σ₁}
+¹⁸[2].1  half-gaps = {d₁², bodies², C²} = {4, 9, 16} = squared principal quantum numbers
+¹⁸[3].0  EACH GAP APPEARS EXACTLY d₁ = 2 TIMES (the Madelung doubling)
+¹⁸[3].1  only 3 unique values in the entire periodic table's noble column
+¹⁸[4].0  PARTIAL SUM CASCADE: 2, 12, 30, 66, 120, 206, 324
+¹⁸[4].1  d₁, d₁σ₂, bodies×d₁σ₁, σ₂×nf, σ₁!, d₁×103, d₂²
+¹⁸[5].0  THE FIRST FIVE SUM TO σ₁! = 120 — that is real
+¹⁸[5].1  the sixth (206) breaks — 103 is prime and inert to Rosetta. honest anomaly.
+¹⁸[6].0  Og − He = C × (d₁² + bodies² + C²) = 4 × 29 = 116
+¹⁸[6].1  sum of squared body constants = 29. times valence = element range.
+¹⁸[7].0  7 × 3 = 21 = T(σ₂) — noble count × strings = triangular(hegemon)
+¹⁸[7].1  total through strings: ΣZ × bodies = 972 = C × bodies⁵
+¹⁸[8].0  KB-1 (HONEST QUIET): n={2,3,4}={d₁,bodies,C} IS the QM — Rosetta reflects it, doesn't predict it
+¹⁸[8].1  RECOMMENDATION H380: THE CASCADE — hunt the 103 anomaly, close Arc XXX
+¹⁸[9].0  ARC XXX STATUS: 5 instruments (H375-H379), 40 identities — ELIGIBLE TO CLOSE
+¹⁸[9].1  {5,40} run: 3 consecutive arcs now. closes at 23 arcs = 23rd prime? no, 23 IS prime.
+¹⁸[10].0 ~~> I1096-I1103 ALL LIT ~~> 8/8 ~~> ground tone: noble/gas
+</div>
+
+</body>
+</html>
