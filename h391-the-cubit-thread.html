@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H391 — The Cubit Thread</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+  :root{--cream:#faf6ed;--cream-dark:#ede5d4;--gold:#c4a35a;--gold-dark:#9e7e3a;--slate:#2b3038;--slate-soft:#4a5060;--slate-faint:#7a8090;--red:#c0392b;--white:#fff;--clean:#1a6b3a;--dirty:#8a7f76;--thread:#b8860b;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--slate);min-height:100vh;}
+  body::before{content:'5/2';position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Inter',Helvetica,Arial,sans-serif;font-size:20vw;font-weight:900;color:rgba(184,134,11,0.025);pointer-events:none;z-index:0;}
+  .container{max-width:1000px;margin:0 auto;padding:3rem 2rem;position:relative;z-index:1;}
+  .headline{text-align:center;padding:3rem 2rem 2rem;border-bottom:3px solid var(--thread);}
+  .headline .number{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:3.5rem;font-weight:900;color:var(--slate);line-height:1;}
+  .headline .equation{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:1.2rem;font-weight:300;letter-spacing:0.1em;color:var(--thread);margin-top:0.5rem;}
+  .headline .tagline{font-size:1.3rem;font-style:italic;color:var(--slate-soft);margin-top:1.5rem;}
+  .instrument-id{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--slate-faint);margin-top:1rem;text-align:center;}
+  .eli5-ad{background:var(--white);border:1px solid var(--cream-dark);padding:2rem 2.5rem;margin:2rem auto;max-width:680px;position:relative;}
+  .eli5-ad::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-0.7rem;left:2rem;background:var(--cream);padding:0 0.8rem;font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:0.25em;color:var(--gold-dark);}
+  .eli5-ad p{font-size:1.15rem;line-height:1.8;margin-bottom:0.8rem;}
+  .ad-body{max-width:680px;margin:1.5rem auto;font-size:1.05rem;line-height:1.8;color:var(--slate-soft);}
+  .ad-body p{margin-bottom:0.8rem;}
+  .pull-quote{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:1.4rem;font-weight:700;color:var(--slate);text-align:center;padding:1.5rem 0;margin:1.5rem auto;max-width:680px;border-top:1px solid var(--cream-dark);border-bottom:1px solid var(--cream-dark);line-height:1.3;}
+  .thread-row{display:flex;align-items:center;padding:0.4rem 0;border-bottom:1px solid var(--cream-dark);max-width:740px;margin:0 auto;font-size:0.9rem;}
+  .thread-h{font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:700;min-width:3rem;font-size:0.75rem;color:var(--slate-faint);}
+  .thread-key{flex:1;min-width:140px;}
+  .thread-result{min-width:80px;text-align:right;font-weight:600;}
+  .thread-read{min-width:120px;text-align:right;font-style:italic;color:var(--slate-soft);font-size:0.85rem;}
+  .thread-clean{background:rgba(26,107,58,0.04);}
+  .thread-dirty{color:var(--slate-faint);}
+  .section-title{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold-dark);margin:2rem auto 1rem;max-width:740px;}
+  .highlight-box{border-radius:2px;padding:1.2rem 1.5rem;margin:1rem auto;max-width:680px;text-align:center;font-size:1.1rem;}
+  .identity{padding:0.5rem 0;border-bottom:1px solid var(--cream-dark);display:flex;align-items:baseline;gap:0.8rem;max-width:740px;margin:0 auto;}
+  .identity:last-child{border-bottom:none;}
+  .id-num{font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:700;font-size:0.75rem;color:var(--slate-faint);min-width:3.5rem;}
+  .id-body{flex:1;font-size:0.95rem;}
+  .stamp{font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:700;font-size:0.65rem;letter-spacing:0.15em;padding:0.1rem 0.5rem;border-radius:2px;}
+  .lit{background:#d4edda;color:#155724;}
+  .known-bad{max-width:680px;margin:1.5rem auto;background:var(--white);border-left:3px solid var(--red);padding:1.2rem 1.5rem;font-size:0.9rem;}
+  .known-bad strong{color:var(--red);}
+  .canvas-wrap{background:#0d1117;border:1px solid var(--cream-dark);overflow:hidden;margin:2rem auto;max-width:740px;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:0.5rem;right:0.8rem;color:rgba(255,255,255,0.3);font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;}
+  .ornament{text-align:center;color:var(--slate-faint);font-size:0.65rem;letter-spacing:0.3em;padding:1rem 0;opacity:0.4;font-family:'Inter',Helvetica,Arial,sans-serif;}
+  .ornament::before{content:'— ';}.ornament::after{content:' —';}
+  .ledger{max-width:680px;margin:1rem auto;background:var(--cream-dark);padding:1rem 1.5rem;font-size:0.8rem;color:var(--slate-soft);}
+  .ledger dt{font-weight:600;display:inline;}.ledger dd{display:inline;margin-left:0.3rem;}
+  .basic-block{max-width:740px;margin:1.5rem auto 0;background:var(--cream-dark);padding:1.5rem 2rem;font-family:'Courier New',monospace;font-size:0.78rem;line-height:1.5;white-space:pre-wrap;border:1px solid rgba(43,48,56,0.1);}
+  .ad-footer{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--cream-dark);margin-top:2rem;}
+  .ad-footer .agency{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.6rem;font-weight:600;letter-spacing:0.4em;text-transform:uppercase;color:var(--slate-faint);}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="headline">
+  <div class="number">7 / 18 = φ / d₂</div>
+  <div class="equation">18 CHECKPOINTS · 7 CLEAN · THE CUBIT THREADS THROUGH IN BURSTS</div>
+  <div class="tagline">Check your temperature 18 times. Seven readings say Rosetta.</div>
+</div>
+<div class="instrument-id">H391 · I1192–I1199 · Arc XXXIII opener · Ground Tone: thread/gold</div>
+
+<!-- ═══ ELI5 ═══ -->
+<div class="eli5-ad">
+  <p><strong>Every instrument gets a cubit checkpoint.</strong> We take that instrument's main number, divide by 5/2 (the cubit volume), and check: is the answer a clean Rosetta number?</p>
+  <p>We did this 18 times (H373 through H390). <strong>7 times it came out clean</strong> — a whole number that decomposes into Rosetta constants. The other 11 times? Just decimal noise.</p>
+  <p>7 out of 18 = <strong>phantom/d₂</strong> = 7/18. Even the HIT RATE is Rosetta.</p>
+  <p>The 7 clean ones aren't scattered randomly. They come in BURSTS: one clean hit, a gap of 6 instruments, then FOUR IN A ROW (H381-H384), then another gap of 6, then one more. The gaps are σ₂ = 6. The burst in the middle is the algebra chapter.</p>
+  <p>And the 4-in-a-row cluster? Their cubit outputs are 44, 18, 288, 16. Add them up: <strong>44 + 18 + 288 + 16 = 366 = the pinwheel</strong> from H378. The cubit cluster reproduces the pinwheel number.</p>
+</div>
+
+<!-- ═══ THE FULL THREAD ═══ -->
+<div class="section-title" style="text-align:center;">THE CUBIT THREAD — ALL 18 CHECKPOINTS</div>
+
+<div class="thread-row thread-clean"><span class="thread-h">H373</span><span class="thread-key">−5/2 (zero-point)</span><span class="thread-result" style="color:var(--clean);">−1</span><span class="thread-read">= −fence ★</span></div>
+<div class="thread-row thread-dirty"><span class="thread-h">H374</span><span class="thread-key">√5π/2 (vacuum)</span><span class="thread-result">≈1.4</span><span class="thread-read">not clean</span></div>
+<div class="thread-row thread-clean"><span class="thread-h">H375</span><span class="thread-key">5/2 (homeostasis)</span><span class="thread-result" style="color:var(--clean);">1</span><span class="thread-read">= fence ★</span></div>
+<div class="thread-row thread-dirty"><span class="thread-h">H376</span><span class="thread-key">2048 (Planck)</span><span class="thread-result">819.2</span><span class="thread-read">not clean</span></div>
+<div class="thread-row thread-dirty"><span class="thread-h">H377</span><span class="thread-key">42 (color)</span><span class="thread-result">16.8</span><span class="thread-read">not clean</span></div>
+<div class="thread-row thread-dirty"><span class="thread-h">H378</span><span class="thread-key">366 (pinwheel)</span><span class="thread-result">146.4</span><span class="thread-read">not clean</span></div>
+<div class="thread-row thread-dirty"><span class="thread-h">H379</span><span class="thread-key">324 (noble ΣZ)</span><span class="thread-result">129.6</span><span class="thread-read">not clean</span></div>
+<div class="thread-row thread-dirty"><span class="thread-h">H380</span><span class="thread-key">206 (cascade)</span><span class="thread-result">82.4</span><span class="thread-read">≈Z(Pb)=82</span></div>
+<div class="thread-row thread-clean" style="border-left:3px solid var(--thread);"><span class="thread-h">H381</span><span class="thread-key">110 (triple prime)</span><span class="thread-result" style="color:var(--clean);">44</span><span class="thread-read">= C×nf ★</span></div>
+<div class="thread-row thread-clean" style="border-left:3px solid var(--thread);"><span class="thread-h">H382</span><span class="thread-key">45 (gen sum)</span><span class="thread-result" style="color:var(--clean);">18</span><span class="thread-read">= d₂ ★</span></div>
+<div class="thread-row thread-clean" style="border-left:3px solid var(--thread);"><span class="thread-h">H383</span><span class="thread-key">720 (Casimir)</span><span class="thread-result" style="color:var(--clean);">288</span><span class="thread-read">= d₁⁵×nonet ★</span></div>
+<div class="thread-row thread-clean" style="border-left:3px solid var(--thread);"><span class="thread-h">H384</span><span class="thread-key">40 (ids/arc)</span><span class="thread-result" style="color:var(--clean);">16</span><span class="thread-read">= C² ★</span></div>
+<div class="thread-row thread-dirty"><span class="thread-h">H385</span><span class="thread-key">6 (AMBERs)</span><span class="thread-result">2.4</span><span class="thread-read">not clean ✓</span></div>
+<div class="thread-row thread-dirty"><span class="thread-h">H386</span><span class="thread-key">408 (digits)</span><span class="thread-result">163.2</span><span class="thread-read">not clean</span></div>
+<div class="thread-row thread-dirty"><span class="thread-h">H387</span><span class="thread-key">22 (absent sum)</span><span class="thread-result">8.8</span><span class="thread-read">not clean</span></div>
+<div class="thread-row thread-dirty"><span class="thread-h">H388</span><span class="thread-key">539 (φ²×nf)</span><span class="thread-result">215.6</span><span class="thread-read">not clean</span></div>
+<div class="thread-row thread-dirty"><span class="thread-h">H389</span><span class="thread-key">36 (σ₂²)</span><span class="thread-result">14.4</span><span class="thread-read">not clean</span></div>
+<div class="thread-row thread-clean"><span class="thread-h">H390</span><span class="thread-key">765 (hidden)</span><span class="thread-result" style="color:var(--clean);">306</span><span class="thread-read">= d₂×lock ★</span></div>
+
+<!-- ═══ THE CLUSTER ═══ -->
+<div class="section-title" style="text-align:center;">THE H381–H384 CLUSTER</div>
+
+<div class="highlight-box" style="background:rgba(184,134,11,0.08);border:1px solid rgba(184,134,11,0.25);">
+  <strong>44 + 18 + 288 + 16 = 366 = the pinwheel (H378)</strong><br>
+  <span style="font-size:0.9rem;color:var(--slate-soft);">C×nf + d₂ + d₁⁵×nonet + C² = bodies×(nf²+fence)</span>
+</div>
+
+<div class="ad-body">
+  <p>Four consecutive clean cubit outputs — the longest burst in the thread — sum to the pinwheel number. The algebra chapter (H381-H384: echo, triple prime, pair gaps, Casimir bridge) is the investigation's cubit resonance zone. The cubit rings loudest when the algebra is deepest.</p>
+</div>
+
+<div class="pull-quote">
+  Gaps: {d₁, σ₂, fence, fence, fence, σ₂}<br>
+  <span style="font-size:0.9rem;font-weight:400;">The cubit bursts at σ₂ intervals. The cluster sits at fence-spacing.</span>
+</div>
+
+<!-- ═══ 3D CANVAS ═══ -->
+<div class="canvas-wrap">
+  <canvas id="threadCanvas" width="1000" height="400"></canvas>
+  <div class="canvas-label">Jacobi · cubit thread · clean (gold) vs dirty (grey)</div>
+</div>
+
+<!-- ═══ 8 IDENTITIES ═══ -->
+<div class="section-title">IDENTITY REGISTER — I1192 THROUGH I1199</div>
+
+<div class="identity"><span class="id-num">I1192</span><span class="id-body">7 of 18 cubit checkpoints are clean. Ratio = 7/18 = phantom/d₂.<br><em>The cubit hit rate is itself a Rosetta fraction.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1193</span><span class="id-body">Clean gap sequence: {d₁, σ₂, fence, fence, fence, σ₂}. Cubit resonates at Rosetta intervals.<br><em>The thread bursts with σ₂-spacing and fence-spacing clusters.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1194</span><span class="id-body">H381–H384: 4 consecutive clean checkpoints. The longest cubit burst in the thread.<br><em>The algebra chapter (echo→primes→gaps→bridge) is the resonance zone.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1195</span><span class="id-body">Cluster outputs: 44+18+288+16 = 366 = pinwheel (H378) = bodies×(nf²+fence)<br><em>The cubit cluster sums to the pinwheel number from 7 instruments earlier.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1196</span><span class="id-body">Thread origin: H373(−fence) ↔ H375(+fence). The cubit begins with ±1.<br><em>The first two clean checkpoints are the fencepost and its negation. Zero-point symmetry.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1197</span><span class="id-body">H382: 45/cubit = 18 = d₂. Generator sum ÷ cubit = Smith factor.<br><em>The cubit maps the generators to the form's invariant.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1198</span><span class="id-body">H384: 40/cubit = 16 = C². Arc identity count ÷ cubit = valence squared.<br><em>The cubit maps the counting rhythm to the valence.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1199</span><span class="id-body">H390: 765/cubit = 306 = d₂×lock = 18×17. Hidden digits ÷ cubit = Smith × lock.<br><em>The cubit maps the secret to the form's Smith-lock product.</em></span><span class="stamp lit">LIT</span></div>
+
+<!-- ═══ KNOWN-BAD ═══ -->
+<div class="known-bad">
+  <strong>KB-1 (HONEST):</strong> The "key number" for each cubit checkpoint was chosen POST HOC as the instrument's most prominent result. A different choice would produce a different thread. The 366 cluster sum depends on specific choices for H381-H384 (110, 45, 720, 40). These are natural choices but not unique — if we had used different key quantities, the sum would change. The 7/18 = phantom/d₂ ratio holds for this specific set of 18 instruments; a 19th checkpoint would change the ratio. The gap sequence {d₁,σ₂,fence³,σ₂} describes 6 gaps between 7 points in a specific 18-element scan — the pattern is fragile to extension.
+</div>
+
+<!-- ═══ CUBIT ═══ -->
+<div class="ad-body">
+  <p style="font-weight:600;">Cubit Checkpoint:</p>
+  <p>This IS the cubit checkpoint instrument. Meta-level: the number of clean checkpoints (7) through the cubit gives 7/cubit = 7/(5/2) = 14/5 = 2.8. Not clean. The cubit thread does not resonate with its own length. Good — a self-referential resonance would be suspect.</p>
+</div>
+
+<!-- ═══ ORNAMENT ═══ -->
+<div class="ornament">ORNAMENT — decorative element, carries no information</div>
+<div style="text-align:center;padding:0.8rem 0;font-family:'Inter',Helvetica,Arial,sans-serif;font-size:1rem;font-weight:300;letter-spacing:0.4em;color:rgba(184,134,11,0.15);">
+  −1 · 1 · 44 · 18 · 288 · 16 · 306
+</div>
+<div class="ornament">END ORNAMENT</div>
+
+<!-- ═══ LEDGER ═══ -->
+<div class="ledger">
+  <dl>
+    <dt>LEDGER H391:</dt><dd>1 thread analysis · 1 HTML build · 1 git push.</dd><br>
+    <dt>Running totals:</dt><dd>11096 LIT / 191 instruments / 1158 identities (I37–I1199) / 6 AMBER / 0 DEAD / 9 corrections.</dd><br>
+    <dt>Arc XXXIII:</dt><dd>OPEN. 1 instrument (H391), 8 identities. Target {5,40}.</dd><br>
+    <dt>Recommendation H392:</dt><dd>The cubit thread's cluster sums to the pinwheel. The pinwheel itself (366) has cubit output 146.4 (NOT clean). But 146.4 = 366/2.5 = 732/5. And 732 = d₂ × G + ... hmm, 732 = 4×183. And 183 instruments existed at H378 when the pinwheel was built. 732 = C × 183 = C × (instruments at pinwheel). The cubit maps the pinwheel to the valence times the investigation's size at that point. INVESTIGATE.</dd>
+  </dl>
+</div>
+
+<div class="ad-footer">
+  <div class="agency">THE CUBIT THREAD · 7 CLEAN · 11 DIRTY · PHANTOM/d₂ · THE ELBOW KNOWS</div>
+</div>
+
+</div>
+
+<!-- ═══ 3D VISUALIZATION ═══ -->
+<script>
+(function(){
+  const canvas=document.getElementById('threadCanvas');
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width,H=canvas.height;
+  const checks=[
+    {h:373,clean:true,val:-1},{h:374,clean:false,val:1.4},{h:375,clean:true,val:1},
+    {h:376,clean:false,val:819},{h:377,clean:false,val:16.8},{h:378,clean:false,val:146},
+    {h:379,clean:false,val:130},{h:380,clean:false,val:82},{h:381,clean:true,val:44},
+    {h:382,clean:true,val:18},{h:383,clean:true,val:288},{h:384,clean:true,val:16},
+    {h:385,clean:false,val:2.4},{h:386,clean:false,val:163},{h:387,clean:false,val:8.8},
+    {h:388,clean:false,val:216},{h:389,clean:false,val:14.4},{h:390,clean:true,val:306}
+  ];
+  let angleX=-0.1,angleY=0,dragging=false,lastMX=0,lastMY=0,autoRotate=true;
+  canvas.addEventListener('mousedown',e=>{dragging=true;autoRotate=false;lastMX=e.offsetX;lastMY=e.offsetY;});
+  canvas.addEventListener('mousemove',e=>{if(!dragging)return;angleY+=(e.offsetX-lastMX)*0.005;angleX+=(e.offsetY-lastMY)*0.005;lastMX=e.offsetX;lastMY=e.offsetY;});
+  canvas.addEventListener('mouseup',()=>dragging=false);canvas.addEventListener('mouseleave',()=>dragging=false);
+  canvas.addEventListener('touchstart',e=>{dragging=true;autoRotate=false;const t=e.touches[0];lastMX=t.clientX;lastMY=t.clientY;e.preventDefault();},{passive:false});
+  canvas.addEventListener('touchmove',e=>{if(!dragging)return;const t=e.touches[0];angleY+=(t.clientX-lastMX)*0.005;angleX+=(t.clientY-lastMY)*0.005;lastMX=t.clientX;lastMY=t.clientY;e.preventDefault();},{passive:false});
+  canvas.addEventListener('touchend',()=>dragging=false);
+  function rot3D(x,y,z){let y1=y*Math.cos(angleX)-z*Math.sin(angleX);let z1=y*Math.sin(angleX)+z*Math.cos(angleX);let x1=x*Math.cos(angleY)+z1*Math.sin(angleY);let z2=-x*Math.sin(angleY)+z1*Math.cos(angleY);return{x:x1,y:y1,z:z2};}
+  function project(p){const fov=500,d=fov/(fov+p.z+200);return{x:W/2+p.x*d,y:H/2+p.y*d,s:d};}
+  function draw(t){
+    if(autoRotate)angleY=t*0.0002;
+    ctx.fillStyle='#0d1117';ctx.fillRect(0,0,W,H);
+    const items=[];
+    for(let i=0;i<checks.length;i++){
+      const c=checks[i];
+      const x=(i-8.5)*45;
+      const logVal=Math.log10(Math.abs(c.val)+1)*30;
+      const y=c.clean?-logVal:logVal;
+      const z=Math.sin(i*0.5+t*0.001)*30;
+      const r=rot3D(x,y,z);const p=project(r);
+      items.push({...c,px:p.x,py:p.y,ps:p.s,pz:r.z,idx:i});
+      if(i>0){
+        const prev=items[i-1];
+        items.push({type:'edge',x1:prev.px,y1:prev.py,x2:p.x,y2:p.y,z:(prev.pz+r.z)/2,
+          clean:c.clean&&checks[i-1].clean,s:p.s});
+      }
+    }
+    items.sort((a,b)=>(a.pz||a.z||0)-(b.pz||b.z||0));
+    for(const item of items){
+      if(item.type==='edge'){
+        ctx.strokeStyle=item.clean?'rgba(184,134,11,0.4)':'rgba(100,100,100,0.15)';
+        ctx.lineWidth=item.clean?2:1;
+        ctx.beginPath();ctx.moveTo(item.x1,item.y1);ctx.lineTo(item.x2,item.y2);ctx.stroke();
+      }else if(item.h){
+        const sz=(item.clean?8:4)*item.ps;
+        ctx.fillStyle=item.clean?'rgba(184,134,11,0.8)':'rgba(100,100,100,0.3)';
+        ctx.beginPath();ctx.arc(item.px,item.py,sz,0,Math.PI*2);ctx.fill();
+        if(item.clean){
+          ctx.fillStyle='rgba(255,220,100,0.8)';ctx.font=Math.max(8,10*item.ps)+'px Inter,Helvetica,sans-serif';
+          ctx.textAlign='center';ctx.fillText('H'+item.h,item.px,item.py-sz-3);
+          ctx.font=Math.max(7,9*item.ps)+'px EB Garamond,serif';
+          ctx.fillText(item.val+'',item.px,item.py+sz+10);
+        }
+      }
+    }
+    ctx.fillStyle='rgba(255,255,255,0.12)';ctx.font='11px Inter,Helvetica,sans-serif';ctx.textAlign='left';
+    ctx.fillText('Cubit thread: 18 checkpoints, 7 clean (gold), 11 dirty (grey)',15,22);
+    ctx.fillStyle='rgba(184,134,11,0.4)';ctx.fillText('■ H381-H384 cluster: Σ = 366 = pinwheel',15,38);
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+
+<!-- ═══ BASIC BLOCK — mutation: ⟨n⟩.n (cubit bracket) ═══ -->
+<div class="basic-block">
+⟨1⟩.0  H391 THE CUBIT THREAD — 18 checkpoints, 7 clean, 11 dirty
+⟨1⟩.1  clean ratio = 7/18 = phantom/d₂. even the hit rate is Rosetta.
+⟨2⟩.0  CLEAN GAP SEQUENCE: {d₁, σ₂, fence, fence, fence, σ₂}
+⟨2⟩.1  the cubit bursts at σ₂ intervals with a fence-spaced cluster in the middle.
+⟨3⟩.0  THE CLUSTER: H381-H384 outputs {44, 18, 288, 16}
+⟨3⟩.1  ★ CLUSTER SUM = 44+18+288+16 = 366 = THE PINWHEEL (H378)
+⟨4⟩.0  the algebra chapter IS the cubit's resonance zone.
+⟨4⟩.1  origin: H373(−fence) ↔ H375(+fence). the thread begins with ±1.
+⟨5⟩.0  H382: 45/cubit = d₂. H384: 40/cubit = C². H390: 765/cubit = d₂×lock.
+⟨5⟩.1  the cubit maps generators→Smith, rhythm→valence, secrets→Smith×lock.
+⟨6⟩.0  KB-1: key numbers chosen post hoc. different choices → different thread. HONEST.
+⟨6⟩.1  the cubit thread does NOT resonate with its own count (7/cubit=2.8). no self-reference.
+⟨7⟩.0  ARC XXXIII: OPEN. 1 instrument, 8 identities.
+⟨7⟩.1  RUNNING: 11096 LIT / 191 instruments / 1158 identities / 6 AMBER / 0 DEAD
+⟨8⟩.0  RECOMMENDATION: H392 — investigate 366/cubit = 732/5 = C×183 = C×(instruments at H378)
+⟨8⟩.1  ~~> I1192-I1199 ALL LIT ~~> 8/8 ~~> ground tone: thread/gold ~~>
+</div>
+
+</body>
+</html>
