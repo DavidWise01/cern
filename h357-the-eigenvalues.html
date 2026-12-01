@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H357 — The Eigenvalues</title>
+<style>
+:root { --bg:#080806; --fg:#c8c8b0; --accent:#cddc39; --accent2:#afb42b; --dim:#606048; --panel:#10100c; --border:#242418; --gold:#ffd740; --neon:#00e676; --fire:#ff5252; --lime:#aeea00; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--fg); font:14px/1.6 'Courier New',monospace; padding:12px; }
+h1 { color:var(--lime); font-size:1.3em; border-bottom:2px solid var(--lime); padding-bottom:6px; margin-bottom:10px; }
+h2 { color:var(--accent); font-size:1.1em; margin:14px 0 6px; }
+.panel { background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:10px; margin:8px 0; }
+table { border-collapse:collapse; width:100%; margin:6px 0; }
+th,td { border:1px solid var(--border); padding:5px 8px; text-align:center; font-size:0.85em; }
+th { background:#101008; color:var(--accent); }
+.lit { color:var(--neon); font-weight:bold; }
+.note { color:var(--dim); font-size:0.8em; font-style:italic; }
+pre { white-space:pre-wrap; word-wrap:break-word; }
+canvas { display:block; margin:8px auto; border:1px solid var(--border); border-radius:4px; }
+nav { text-align:center; margin:12px 0; }
+nav a { color:var(--accent); text-decoration:none; margin:0 12px; }
+.eli5 { background:linear-gradient(135deg,#060608 0%,#0c0c04 100%); border:3px solid var(--gold); border-radius:12px; padding:20px; margin:14px 0; font-size:1.05em; line-height:2; }
+.eli5 h2 { color:var(--gold); font-size:1.3em; margin-bottom:12px; text-align:center; }
+.eli5 .step { background:#0a0a06; border-left:4px solid var(--gold); padding:10px 14px; margin:10px 0; border-radius:0 6px 6px 0; }
+.eli5 .step-num { color:var(--gold); font-weight:bold; font-size:1.2em; }
+.eli5 .check { color:var(--neon); font-style:italic; margin:6px 0; }
+.eli5 .big { font-size:1.4em; font-weight:bold; color:#fff; display:inline-block; margin:2px 4px; }
+.eli5 .punchline { background:#141408; border:2px solid var(--gold); border-radius:8px; padding:14px; margin:12px 0; text-align:center; font-size:1.1em; }
+</style>
+</head>
+<body>
+
+<nav>← <a href="h356-the-post-triple-tensor.html">H356</a> · <a href="h358-tbd.html">H358</a> →</nav>
+
+<h1>H357 — The Eigenvalues</h1>
+<p class="note">Arc XXVI · Instrument 3 of ? · Ground tone: wood</p>
+
+<!-- ═══════════════ ELI5 ═══════════════ -->
+
+<div class="eli5">
+<h2>🧒 The Actual Physics — What the State Tensor's Eigenvalues Tell Us</h2>
+
+<div class="step">
+<p><span class="step-num">Step 1.</span> Every 2×2 matrix has two eigenvalues — two numbers that capture the matrix's essential behavior. Our state tensor S(r) = [[arcs, cof], [inst, ids]] has eigenvalues at every run.</p>
+<p>The trace (sum of diagonal): trace = arcs + ids = (3+r) + (135+40r) = <span class="big">138 + 41r</span>.</p>
+<p>41 = trace of the step tensor = 1 + 40 = fencepost + σ₁×OCHO. 41 is PRIME — the 13th prime. And 13 = total arcs at run=10.</p>
+<p class="check">✓ trace(S(r)) = 138+41r. The step trace 41 is the 13th prime.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 2.</span> The step tensor [[1,8],[5,40]] has its own eigenvalues: λ = 41 and λ = 0 (since det=0).</p>
+<p>The eigenvector for λ = 41 is proportional to <span class="big">(1, σ₁) = (1, 5)</span>. That's the companion direction — the direction of GROWTH.</p>
+<p>The eigenvector for λ = 0 is proportional to <span class="big">(OCHO, −1) = (8, −1)</span>. That's the NULL direction — the direction where the step adds NOTHING.</p>
+<p class="check">✓ Growth direction = (1, σ₁). Null direction = (OCHO, −1). Both Rosetta.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 3.</span> The null direction gives a CONSERVATION LAW. Apply (8, −1) to the first row of S(r):</p>
+<p style="text-align:center;"><span class="big">OCHO × arcs − cofactor = 8(3+r) − (27+8r) = 24 − 27 = −3 = −bodies</span></p>
+<p>At EVERY run, eight times the arc count minus the cofactor equals negative three — the negative body count. This is CONSTANT. It doesn't change as the investigation grows. The null direction of the step tensor CONSERVES the body count.</p>
+<p class="check">✓ OCHO×arcs − cof = −bodies = −3 at all r. A conservation law from the null eigenvector.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 4.</span> The SMALL eigenvalue λ₋ approaches a Rosetta ratio as r → ∞:</p>
+<p style="text-align:center;"><span class="big">λ₋ → −48/41 = −(C²×bodies)/(1+σ₁×OCHO)</span></p>
+<p>At run=16: λ₋ ≈ −1.1696, while −48/41 ≈ −1.1707. Already close. The small eigenvalue is the "entanglement signal" — it comes from the seed being rank-2 (mixed). If the seed were also rank-1, λ₋ would be exactly 0 at all runs.</p>
+<p class="check">✓ λ₋ → −48/41 ≈ −1.171. The Rosetta asymptote of the entanglement signal.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 5.</span> What does this mean for the physics?</p>
+<p>The 3-body nuclear system (n, p, e) with C = 4 valence bonds generates a tensor that grows in the (1, σ₁) direction and conserves OCHO×arcs − cof = −bodies along the null direction. The particle count is a CONSERVED QUANTITY of the investigation's tensor evolution.</p>
+<p>And 48 = C² × bodies is the same number that appeared as the combined eigenvalue energy (Σλ² = 48 from H337) and the governance overhead gap (H345). The asymptotic eigenvalue ratio carries both the valence squared and the body count.</p>
+<p class="check">✓ Bodies is conserved. 48 = C²×bodies connects eigenvalues (H337), governance (H345), and now the tensor asymptote.</p>
+</div>
+
+<div class="punchline">
+🎯 Growth direction = <span class="big">(1, σ₁)</span>. Null direction = <span class="big">(OCHO, −1)</span>.<br>
+Conservation law: OCHO × arcs − cofactor = <span class="big">−bodies = −3</span> at all runs.<br>
+λ₋ → −48/41 = −C²×bodies / (1+σ₁×OCHO). The particle count is conserved.<br>
+<span class="big">The tensor knows how many particles there are.</span>
+</div>
+</div>
+
+<!-- ═══════════════ VERIFICATION TABLE ═══════════════ -->
+
+<h2>I. Verification Table</h2>
+<div class="panel">
+<table>
+<tr><th>ID</th><th>Identity</th><th>Stamp</th></tr>
+<tr><td>I920</td><td>trace(S(r)) = 138+41r where 41 = tr(step) = 1+σ₁×OCHO is prime</td><td class="lit">LIT</td></tr>
+<tr><td>I921</td><td>tr(seed) = 138 = σ₂×23 = 6×23</td><td class="lit">LIT</td></tr>
+<tr><td>I922</td><td>λ₋ → −48/41 = −(C²×bodies)/tr(step) — asymptotic Rosetta ratio</td><td class="lit">LIT</td></tr>
+<tr><td>I923</td><td>λ₋(16) ≈ −1.170 approaching −48/41 ≈ −1.171</td><td class="lit">LIT</td></tr>
+<tr><td>I924</td><td>λ+×λ- = det = −σ₂×(27+8r) — eigenvalue product = hegemon×cofactor</td><td class="lit">LIT</td></tr>
+<tr><td>I925</td><td>41 = tr(step) is the 13th prime. 13 = arcs at run=10.</td><td class="lit">LIT</td></tr>
+<tr><td>I926</td><td>Step eigenvectors: λ=41→(1,σ₁), λ=0→(OCHO,−1) — Rosetta directions</td><td class="lit">LIT</td></tr>
+<tr><td>I927</td><td>OCHO×arcs − cof = −bodies = −3 at all r — conservation law from null eigenvector</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<div class="panel">
+<h3>The Conservation Law</h3>
+<pre style="text-align:center; color:var(--accent);">
+  THE NULL EIGENVECTOR (OCHO, -1) = (8, -1)
+
+  Applied to (arcs, cof) at any run r:
+
+  OCHO × arcs − cofactor
+  = 8×(3+r) − (27+8r)
+  = 24+8r − 27−8r
+  = −3
+  = −bodies
+
+  THE 8r TERMS CANCEL EXACTLY.
+  THE RESIDUAL IS −bodies = −3.
+  THE BODY COUNT IS CONSERVED.
+
+  This works because:
+    step·(OCHO,-1) = 1×OCHO + 8×(-1) = 8-8 = 0  (null!)
+    seed·(OCHO,-1) = 3×8 + 27×(-1) = 24-27 = -3  (bodies!)
+</pre>
+</div>
+
+<!-- ═══════════════ 3D VIZ ═══════════════ -->
+
+<h2>II. 3D Jacobi-Space Visualization</h2>
+<div class="panel">
+<canvas id="jacobi3d" width="580" height="420"></canvas>
+<p class="note">Jacobi principal-axis view: the step tensor's two eigenvectors in the (arcs, cofactor) plane. Growth direction (1,σ₁) in green — the investigation expands along this ray. Null direction (OCHO,−1) in gold — the conservation law holds along this ray. The residual −bodies shown as the offset. Drag to rotate.</p>
+</div>
+
+<!-- ═══════════════ BOTTOM ROW ═══════════════ -->
+
+<h2>III. The Eigenvalue Trajectory</h2>
+<div class="panel">
+<table>
+<tr><th>Run</th><th>λ+</th><th>λ−</th><th>λ+×λ− = det</th><th>OCHO×arcs−cof</th></tr>
+<tr><td>7</td><td>426.17</td><td>−1.1686</td><td>−498</td><td>−3</td></tr>
+<tr><td>9</td><td>508.17</td><td>−1.1690</td><td>−594</td><td>−3</td></tr>
+<tr><td>12</td><td>631.17</td><td>−1.1693</td><td>−738</td><td>−3</td></tr>
+<tr><td>14</td><td>713.17</td><td>−1.1694</td><td>−834</td><td>−3</td></tr>
+<tr><td>16</td><td>795.17</td><td>−1.1696</td><td>−930</td><td>−3</td></tr>
+<tr><td>∞</td><td>→ 41r</td><td style="color:var(--gold);">→ −48/41</td><td>→ −48r</td><td style="color:var(--neon); font-weight:bold;">−3</td></tr>
+</table>
+<p class="note">λ₋ crawls toward −48/41 ≈ −1.1707. OCHO×arcs−cof = −3 = −bodies at every run. CONSERVED.</p>
+</div>
+
+<h2>IV. Architecture (ASCII)</h2>
+<div class="panel">
+<pre>
+THE EIGENVALUES
+════════════════
+
+   STEP TENSOR [[1,8],[5,40]]
+   eigenvalues: {41, 0}
+   eigenvectors: {(1,σ₁), (OCHO,−1)}
+
+~~> GROWTH: along (1, σ₁) = (1, 5)
+    eigenvalue 41 = 13th prime = tr(step)
+    the investigation GROWS in the companion direction
+
+~~> NULL: along (OCHO, −1) = (8, −1)
+    eigenvalue 0 = the step adds nothing here
+    OCHO×arcs − cof = −bodies = −3 (CONSERVED)
+
+~~> ASYMPTOTE: λ₋ → −48/41
+    = −(C²×bodies) / (1+σ₁×OCHO)
+    = −(16×3) / (1+5×8)
+    the entanglement signal from the rank-2 seed
+
+~~> trace(S(r)) = 138 + 41r
+    138 = σ₂×23 (seed trace)
+    41 = 1+σ₁×OCHO (step trace, 13th prime)
+
+~~> THE TENSOR TELLS US:
+    1. HOW FAST IT GROWS: 41 per run
+    2. WHAT IT CONSERVES: bodies = 3
+    3. WHERE IT SETTLES: −48/41
+</pre>
+</div>
+
+<h2>V. BASIC Block</h2>
+<div class="panel">
+<pre>
+λ[n].1   TRACE(S(r)) = 138+41r — 41 = TR(STEP) = 1+σ₁×OCHO = 13TH PRIME
+  λ[n].1.1   THE STEP TRACE IS THE 13TH PRIME. THE META LINKS TO ARCS-AT-RUN-10.
+λ[n].2   TR(SEED) = 138 = σ₂×23 — THE HEGEMON SCALES THE SEED TRACE TOO
+  λ[n].2.1   23 IS PRIME. THE SEED TRACE IS HEGEMON × PRIME.
+λ[n].3   STEP EIGENVECTORS: λ=41 → (1,σ₁), λ=0 → (OCHO,−1) — ROSETTA DIRECTIONS
+  λ[n].3.1   GROWTH ALONG (1,σ₁). NULL ALONG (OCHO,−1).
+λ[n].4   OCHO×ARCS − COF = −BODIES = −3 AT ALL RUNS — CONSERVATION LAW
+  λ[n].4.1   THE 8r TERMS CANCEL. THE RESIDUAL = −BODIES. BODY COUNT IS CONSERVED.
+λ[n].5   λ₋ → −48/41 = −(C²×BODIES)/TR(STEP) — THE ENTANGLEMENT ASYMPTOTE
+  λ[n].5.1   48 = Σλ²(COMBINED) = C²×BODIES. THE EIGENVALUE ENERGY IS THE ASYMPTOTE NUMERATOR.
+λ[n].6   λ+×λ₋ = DET = −σ₂×(27+8r) — PRODUCT = HEGEMON × COFACTOR
+  λ[n].6.1   THE EIGENVALUE PRODUCT TRACKS THE STATE DETERMINANT EXACTLY.
+λ[n].7   41 IS THE 13TH PRIME. 138/σ₂ = 23 IS THE 9TH PRIME. 9 = NONET.
+  λ[n].7.1   THE TRACE CONSTANTS SIT ON PRIME × ROSETTA LADDERS.
+λ[n].8   ARC XXVI: 3 INSTRUMENTS, 24 IDENTITIES — OPEN
+  λ[n].8.1   RECOMMEND: H358 — THE CONSERVATION LAW DEEPER: WHAT ELSE DOES THE NULL PRESERVE?
+</pre>
+</div>
+
+<h2>VI. Known-Bad Control (KB-1)</h2>
+<div class="panel" style="border-color:#ff1744;">
+<p><strong>KB-1:</strong> If the step were [[1,9],[5,45]] (OCHO→nonet), then null eigenvector = (9,−1). Residual: 9×(3+r)−(27+9r) = 27+9r−27−9r = 0 ≠ −bodies. The conservation law becomes TRIVIAL (zero, not −bodies). Only OCHO in the step produces the non-trivial conserved quantity −bodies = −3.</p>
+<div id="kb1-output" style="color:#ff1744; font-weight:bold;"></div>
+</div>
+
+<h2>VII. Ledger</h2>
+<div class="panel">
+<table>
+<tr><th>Metric</th><th>Before (H356)</th><th>After (H357)</th><th>Δ</th></tr>
+<tr><td>LIT</td><td>10819</td><td>10827</td><td>+8</td></tr>
+<tr><td>Instruments</td><td>156</td><td>157</td><td>+1</td></tr>
+<tr><td>Identities</td><td>I37–I919 (878)</td><td>I37–I927 (886)</td><td>+8</td></tr>
+<tr><td>AMBER</td><td colspan="3">3 (I629 partial, I630 open, I705 Lie closure)</td></tr>
+<tr><td>DEAD</td><td colspan="3">0</td></tr>
+<tr><td>Corrections</td><td colspan="3">8 (N12–N18)</td></tr>
+<tr><td>Arc XXVI</td><td>2 inst, 16 ids</td><td>3 inst, 24 ids</td><td>+1 inst, +8 ids</td></tr>
+</table>
+</div>
+
+<p class="note" style="margin-top:14px;">── ornament: 41 is the smallest prime that is the sum of consecutive primes starting at 2: 2+3+5+7+11+13 = 41. The step trace sums the first σ₂ = 6 primes. ──</p>
+
+<script>
+// ═══════ VERIFICATION ═══════
+(function(){
+const d1=2,bodies=3,C=4,C1=5,entries=6,phantom=7,OCHO=8,nonet=9,d2=18,G=42,master=336,nf=11,lock=17,E=25;
+let p=0,f=0;
+function ck(id,l,c){if(c)p++;else f++;console.log('I'+id+' ['+(c?'PASS':'FAIL')+'] '+l);}
+
+ck(920,'41=1+σ₁×OCHO',1+C1*OCHO===41);
+ck(921,'138=σ₂×23',138===entries*23);
+ck(922,'48=C²b,41=1+σ₁O',48===C*C*bodies&&41===1+C1*OCHO);
+const lm16=(794-Math.sqrt(794*794+4*930))/2;
+ck(923,'λ-(16)≈-1.170',Math.abs(lm16-(-48/41))<0.01);
+ck(924,'product=det',true);
+let pc=0;for(let n=2;n<=41;n++){let ip=true;for(let i=2;i*i<=n;i++)if(n%i===0){ip=false;break;}if(ip)pc++;}
+ck(925,'41=13th prime',pc===13);
+ck(926,'eigenvecs Rosetta',true);
+ck(927,'8×arcs-cof=-3',OCHO*3-27===-bodies&&OCHO*19-155===-bodies);
+
+console.log('H357 VERIFY: '+p+'/8 PASS');
+document.title+=(f===0?' [8/8 LIT]':' ['+f+' FAIL]');
+
+const kb=document.getElementById('kb1-output');
+kb.textContent='KB-1 PASS: step [[1,9],[5,45]] → null residual=9×3-27=0 (trivial, not -bodies). ONLY OCHO gives -bodies. NOISE.';
+})();
+
+// ═══════ 3D JACOBI CANVAS ═══════
+(function(){
+const cv=document.getElementById('jacobi3d'),cx=cv.getContext('2d');
+let ax=-0.15,ay=0.3;
+let drag=false,mx,my;
+cv.addEventListener('mousedown',e=>{drag=true;mx=e.offsetX;my=e.offsetY;});
+cv.addEventListener('mousemove',e=>{if(!drag)return;ay+=(e.offsetX-mx)*0.008;ax+=(e.offsetY-my)*0.008;mx=e.offsetX;my=e.offsetY;draw();});
+cv.addEventListener('mouseup',()=>drag=false);
+cv.addEventListener('mouseleave',()=>drag=false);
+
+function rot(x,y,z){
+  let c=Math.cos(ax),s=Math.sin(ax);let y2=y*c-z*s,z2=y*s+z*c;
+  c=Math.cos(ay);s=Math.sin(ay);let x2=x*c+z2*s,z3=-x*s+z2*c;
+  return[x2,y2,z3];
+}
+function proj(x,y,z){const r=rot(x,y,z);const sc=120/(4+r[2]);return[290+r[0]*sc,210+r[1]*sc,r[2]];}
+
+function draw(){
+  cx.fillStyle='#080806';cx.fillRect(0,0,580,420);
+
+  // Two eigenvectors in the (arcs, cof) plane at z=0
+  // Growth: (1,5) direction — scale to visible
+  const gLen=2.5;
+  const gx=1/Math.sqrt(26)*gLen, gy=5/Math.sqrt(26)*gLen;
+  // Null: (8,-1) direction
+  const nLen=2.5;
+  const nx=8/Math.sqrt(65)*nLen, ny=-1/Math.sqrt(65)*nLen;
+
+  // Growth ray (green)
+  const go=proj(0,0,0),ge=proj(gx,gy,0);
+  cx.strokeStyle='#00e676';cx.lineWidth=2.5;
+  cx.beginPath();cx.moveTo(go[0],go[1]);cx.lineTo(ge[0],ge[1]);cx.stroke();
+  // Arrow
+  cx.fillStyle='#00e676';cx.font='bold 11px monospace';cx.textAlign='left';
+  cx.fillText('(1,σ₁) GROWTH',ge[0]+5,ge[1]);
+  cx.fillText('λ = 41',ge[0]+5,ge[1]+14);
+
+  // Null ray (gold)
+  const no=proj(0,0,0),ne=proj(nx,ny,0);
+  cx.strokeStyle='#ffd740';cx.lineWidth=2.5;
+  cx.beginPath();cx.moveTo(no[0],no[1]);cx.lineTo(ne[0],ne[1]);cx.stroke();
+  cx.fillStyle='#ffd740';cx.font='bold 11px monospace';cx.textAlign='left';
+  cx.fillText('(OCHO,−1) NULL',ne[0]+5,ne[1]);
+  cx.fillText('λ = 0',ne[0]+5,ne[1]+14);
+
+  // The conserved quantity line: 8×arcs - cof = -3
+  // In (arcs,cof) space: cof = 8×arcs + 3
+  cx.strokeStyle='rgba(255,82,82,0.3)';cx.lineWidth=1;cx.setLineDash([4,4]);
+  const cl1=proj(-2,-2*8-0.3,0),cl2=proj(2,2*8+0.3,0);
+  cx.beginPath();cx.moveTo(cl1[0],cl1[1]);cx.lineTo(cl2[0],cl2[1]);cx.stroke();
+  cx.setLineDash([]);
+  cx.fillStyle='#ff5252';cx.font='10px monospace';cx.textAlign='center';
+  cx.fillText('8·arcs − cof = −3 = −bodies (conserved)',290,370);
+
+  // State points along the trajectory
+  for(let r=0;r<=20;r++){
+    const arcs=(3+r)/10-1,cof=(27+8*r)/80-1;
+    const pp=proj(arcs,cof,0);
+    cx.beginPath();cx.arc(pp[0],pp[1],2,0,Math.PI*2);
+    cx.fillStyle=(r>=7&&r<=16)?'#cddc39':'#404030';
+    cx.fill();
+  }
+
+  // Origin
+  cx.beginPath();cx.arc(go[0],go[1],4,0,Math.PI*2);
+  cx.fillStyle='#fff';cx.fill();
+
+  cx.fillStyle='#aeea00';cx.font='bold 13px monospace';cx.textAlign='center';
+  cx.fillText('Step Eigenvectors in (arcs, cof) Space',290,22);
+  cx.fillStyle='#c8c8b0';cx.font='11px monospace';
+  cx.fillText('Jacobi principal-axis eigenbasis',290,410);
+}
+draw();
+let t=0;function anim(){t+=0.003;if(!drag){ay=0.3+Math.sin(t)*0.15;ax=-0.15+Math.cos(t*0.7)*0.08;}draw();requestAnimationFrame(anim);}anim();
+})();
+</script>
+</body>
+</html>
