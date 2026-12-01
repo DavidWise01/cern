@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H370 — The 137th Step</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&display=swap');
+:root{--void:#010106;--deep:#020814;--panel:#051028;--border:#0c2850;--fg:#8ab0d8;--dim:#304a68;--bright:#c0e0ff;--gold:#ffd740;--neon:#00ff88;--chrome:#98d4ff;--cyan:#00e5ff;--hot:#ff1744;--royal:#b388ff;--prime:#ff6d00;--alpha:#e040fb;--step:#40c4ff;--amber-glow:#ffab00;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--void);color:var(--fg);font:13px/1.7 'JetBrains Mono',monospace;overflow-x:hidden;}
+#bgCanvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;}
+.hdr{position:relative;z-index:1;background:linear-gradient(180deg,rgba(5,16,40,0.96),rgba(2,8,20,0.92),transparent);border-bottom:1px solid var(--border);padding:48px 20px 28px;text-align:center;}
+.hdr::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--prime),var(--step),var(--prime),transparent);animation:stepPulse 6s ease-in-out infinite alternate;}
+@keyframes stepPulse{0%{opacity:0.3;}100%{opacity:1;}}
+.hdr h1{color:var(--prime);font-size:2.4em;font-weight:700;letter-spacing:0.12em;text-shadow:0 0 40px rgba(255,109,0,0.5),0 0 100px rgba(255,109,0,0.2);animation:breathe 4s ease-in-out infinite alternate;}
+@keyframes breathe{0%{text-shadow:0 0 25px rgba(255,109,0,0.3);}100%{text-shadow:0 0 55px rgba(255,109,0,0.6),0 0 110px rgba(255,109,0,0.25);}}
+.subtitle{color:var(--chrome);font-size:0.86em;letter-spacing:0.14em;text-transform:uppercase;margin-top:8px;}
+nav{text-align:center;padding:10px;background:rgba(2,8,20,0.92);border-bottom:1px solid var(--border);position:relative;z-index:1;}
+nav a{color:var(--cyan);text-decoration:none;margin:0 16px;}
+.content{max-width:820px;margin:0 auto;padding:16px 20px 60px;position:relative;z-index:1;}
+
+/* DECOMPOSITION TRIAD */
+.decomp-row{display:flex;justify-content:center;gap:14px;margin:28px 0;flex-wrap:wrap;}
+.decomp-card{width:220px;padding:18px 14px;border-radius:14px;text-align:center;background:rgba(5,16,40,0.6);border:1px solid var(--border);backdrop-filter:blur(6px);}
+.decomp-card .dsum{font-size:1.3em;font-weight:700;color:#fff;margin:6px 0;}
+.decomp-card .dlabel{font-size:0.75em;color:var(--dim);margin-top:4px;}
+.decomp-card .drosetta{font-size:0.85em;margin:4px 0;}
+.decomp-card:nth-child(1){border-color:var(--prime);} .decomp-card:nth-child(1) .drosetta{color:var(--prime);}
+.decomp-card:nth-child(2){border-color:var(--step);} .decomp-card:nth-child(2) .drosetta{color:var(--step);}
+.decomp-card:nth-child(3){border-color:var(--neon);} .decomp-card:nth-child(3) .drosetta{color:var(--neon);}
+
+/* KEYSTONE BOX */
+.key-box{background:rgba(255,109,0,0.04);border:2px solid var(--prime);border-radius:16px;padding:28px;margin:24px 0;text-align:center;position:relative;overflow:hidden;box-shadow:0 0 60px rgba(255,109,0,0.05);}
+.key-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--prime),transparent);}
+.key-box .eq{font-size:1.5em;color:#fff;font-weight:700;text-shadow:0 0 20px rgba(255,255,255,0.2);margin:10px 0;}
+.key-box .sub{color:var(--chrome);font-size:0.92em;margin:4px 0;}
+.key-box .rosetta{color:var(--neon);font-weight:700;}
+
+/* AMBER BOX */
+.amber-box{background:rgba(255,171,0,0.03);border:2px solid var(--amber-glow);border-radius:16px;padding:24px;margin:24px 0;text-align:center;position:relative;overflow:hidden;box-shadow:0 0 50px rgba(255,171,0,0.04);}
+.amber-box::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--amber-glow),transparent);}
+.amber-box .eq{font-size:1.2em;color:var(--amber-glow);font-weight:700;margin:8px 0;}
+.amber-box .sub{color:var(--chrome);font-size:0.9em;margin:4px 0;}
+.amber-box .warn{color:var(--hot);font-size:0.85em;font-weight:700;margin:10px 0;}
+
+.eli5{background:rgba(3,8,18,0.88);border:2px solid var(--gold);border-radius:20px;padding:34px 28px;margin:28px 0;position:relative;overflow:hidden;backdrop-filter:blur(8px);box-shadow:0 0 60px rgba(255,215,64,0.03);}
+.eli5::before,.eli5::after{content:'';position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}.eli5::before{top:0;}.eli5::after{bottom:0;}
+.eli5 h2{color:var(--gold);font-size:1.5em;text-align:center;margin-bottom:20px;text-shadow:0 0 30px rgba(255,215,64,0.3);}
+.eli5 .step{background:rgba(5,16,30,0.5);border-left:3px solid var(--gold);padding:16px 20px;margin:16px 0;border-radius:0 12px 12px 0;box-shadow:-4px 0 20px rgba(255,215,64,0.03);}
+.eli5 .step-num{color:var(--gold);font-weight:700;font-size:1.25em;text-shadow:0 0 15px rgba(255,215,64,0.3);}
+.eli5 .check{color:var(--neon);font-style:italic;margin:6px 0;text-shadow:0 0 10px rgba(0,255,136,0.2);}
+.eli5 .amber{color:var(--amber-glow);font-style:italic;margin:6px 0;text-shadow:0 0 10px rgba(255,171,0,0.2);}
+.eli5 .big{font-size:1.5em;font-weight:700;color:#fff;display:inline-block;margin:1px 4px;text-shadow:0 0 18px rgba(255,255,255,0.3);}
+.eli5 .punchline{background:rgba(6,12,28,0.7);border:2px solid var(--prime);border-radius:14px;padding:24px;margin:22px 0 4px;text-align:center;font-size:1.08em;line-height:2.1;box-shadow:0 0 50px rgba(255,109,0,0.06);}
+
+h2{color:var(--chrome);font-size:1.08em;margin:28px 0 12px;letter-spacing:0.04em;font-weight:400;text-shadow:0 0 12px rgba(152,212,255,0.08);}
+h2::before{content:'▸ ';color:var(--cyan);}
+.panel{background:rgba(5,16,40,0.8);border:1px solid var(--border);border-radius:14px;padding:18px;margin:14px 0;position:relative;overflow:hidden;box-shadow:0 0 25px rgba(0,0,0,0.4);backdrop-filter:blur(4px);}
+.panel::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(0,229,255,0.15),transparent);}
+table{border-collapse:collapse;width:100%;margin:8px 0;}
+th,td{border:1px solid var(--border);padding:7px 10px;text-align:center;font-size:0.82em;}
+th{background:rgba(4,12,32,0.8);color:var(--chrome);font-weight:400;letter-spacing:0.07em;text-transform:uppercase;font-size:0.72em;}
+.lit{color:var(--neon);font-weight:700;text-shadow:0 0 10px rgba(0,255,136,0.3);}
+.amb{color:var(--amber-glow);font-weight:700;text-shadow:0 0 10px rgba(255,171,0,0.3);}
+.note{color:var(--dim);font-size:0.78em;font-style:italic;}
+pre{white-space:pre-wrap;word-wrap:break-word;line-height:1.7;}
+canvas.viz{display:block;margin:12px auto;border:1px solid var(--border);border-radius:12px;box-shadow:0 0 40px rgba(255,109,0,0.03);}
+.ornament{text-align:center;margin:30px 0 12px;padding:16px;color:var(--dim);font-size:0.78em;font-style:italic;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+</style>
+</head>
+<body>
+
+<canvas id="bgCanvas"></canvas>
+
+<nav>← <a href="h369-the-135-core.html">H369</a> · <a href="h371-tbd.html">H371</a> →</nav>
+
+<div class="hdr">
+  <h1>H370 — The 137th Step</h1>
+  <div class="subtitle">Arc XXIX · Instrument 1 of ? · Ground tone: prime/fire</div>
+</div>
+
+<div class="content">
+
+<!-- THREE DECOMPOSITIONS -->
+<div class="decomp-row">
+  <div class="decomp-card">
+    <div class="dlabel">decomposition 1</div>
+    <div class="dsum">135 + 2</div>
+    <div class="drosetta">core + d₁</div>
+    <div class="dlabel">σ₁×bodies³ + d₁</div>
+  </div>
+  <div class="decomp-card">
+    <div class="dlabel">decomposition 2</div>
+    <div class="dsum">8×17 + 1</div>
+    <div class="drosetta">OCHO×lock + fence</div>
+    <div class="dlabel">(d₁×C)(d₁+C+nf) + 1</div>
+  </div>
+  <div class="decomp-card">
+    <div class="dlabel">decomposition 3</div>
+    <div class="dsum">125 + 12</div>
+    <div class="drosetta">σ₁³ + d₁×σ₂</div>
+    <div class="dlabel">companion cube + degree×hegemon</div>
+  </div>
+</div>
+
+<!-- KEYSTONE -->
+<div class="key-box">
+  <div class="sub">The keystone identity:</div>
+  <div class="eq">137 = (d₁ × C) × (d₁ + C + nf) + fencepost</div>
+  <div class="sub">= <span class="rosetta">PRODUCT(d₁, C)</span> × <span class="rosetta">SUM(d₁, C, nf)</span> + <span class="rosetta">fencepost</span></div>
+  <div class="sub">= OCHO × lock + 1 = 8 × 17 + 1 = 136 + 1</div>
+  <div class="sub" style="margin-top:12px;">137 is the <span class="rosetta">33rd prime</span>. 33 = bodies × nf = 3 × 11.</div>
+</div>
+
+<!-- AMBER BOX — α PROBE -->
+<div class="amber-box">
+  <div class="sub">The fine structure constant probe [AMBER — approximate, NOT exact]:</div>
+  <div class="eq">1/α ≈ core + d₁ + σ₂²/(d₁σ₁)³ = 137.036</div>
+  <div class="sub">Measured: 1/α = 137.035999084... (CODATA)</div>
+  <div class="sub">Gap: ~9 × 10⁻⁷ (~1 ppm). Well outside measurement uncertainty (~10⁻¹⁰).</div>
+  <div class="warn">⚠ AMBER: This is a ~1ppm approximation. The fine structure constant is a measured physical constant with an exact irrational value. The Rosetta expression 137.036 is CLOSE but NOT the measured value. This may be numerology, not physics. Recorded as AMBER — constructed, not proven.</div>
+</div>
+
+<div class="eli5">
+<h2>🧒 The Actual Physics — Why 137 Appears Three Ways</h2>
+
+<div class="step">
+<p><span class="step-num">Step 1.</span> The fine structure constant α ≈ 1/137 is one of the most important numbers in physics. It measures the strength of the electromagnetic force. The integer part, <span class="big">137</span>, is prime — it can't be broken into smaller factors.</p>
+<p>But it CAN be broken into Rosetta SUMS. We found three decompositions:</p>
+<p>🔸 <span class="big">137 = core + d₁ = 135 + 2</span> — the 135 core (H369) plus the degree.</p>
+<p>🔸 <span class="big">137 = OCHO × lock + fencepost = 8×17 + 1</span> — the OCHO times the lock plus one.</p>
+<p>🔸 <span class="big">137 = σ₁³ + d₁×σ₂ = 125 + 12</span> — the companion cubed plus the degree-hegemon product.</p>
+<p>A prime number with three clean Rosetta partitions. That's not trivial — 137 sits at the intersection of three different Rosetta summation paths.</p>
+<p class="check">✓ 137 = core+d₁ = OCHO×lock+fence = σ₁³+d₁σ₂. Three roads, one prime.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 2.</span> The second decomposition is the deepest: <span class="big">137 = (d₁×C) × (d₁+C+nf) + 1</span>.</p>
+<p>Read that in Rosetta: the PRODUCT of the degree and valence (= OCHO = 8) times the SUM of degree, valence, and field count (= lock = 17), plus the fencepost.</p>
+<p>From H368: d₁ + C + nf = lock was the discovery that the three zeta arguments sum to the lock. From H367–368: d₁ × C = OCHO, the degree-valence product. So 137 = OCHO × lock + 1 combines the two key relationships of d₁ and C — their product AND their extended sum (with nf) — into a single prime.</p>
+<p>Also: OCHO × lock = 136 = T(C²) = T(16) = the 16th triangular number. So 137 = T(C²) + fencepost. The next integer after the triangular number at the valence squared.</p>
+<p class="check">✓ 137 = OCHO×lock + 1 = T(C²) + 1. Product×sum + fencepost. The zeta structure generates the prime.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 3.</span> 137 is the <span class="big">33rd prime number</span>. Count the primes: 2, 3, 5, 7, ..., 131, <span class="big">137</span>. It's #33 in the list.</p>
+<p>And 33 = bodies × nf = 3 × 11. The body count times the field count. The index of 137 in the prime sequence equals the product of two Rosetta constants.</p>
+<p>Also: 137 ≡ fencepost (mod OCHO) and 137 ≡ fencepost (mod lock). In modular arithmetic, 137 leaves remainder 1 when divided by either 8 or 17. The fencepost is 137's residue class — it's always "one more" than a Rosetta multiple.</p>
+<p>And: 137 − E = 137 − 25 = 112 = C² × phantom = 16 × 7. Subtract the master equation's threshold E = 25, and you get the valence squared times the phantom.</p>
+<p class="check">✓ 137 is the 33rd prime, 33 = bodies×nf. 137 − E = C²×phantom. The prime's index and its distance from E are both Rosetta.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 4.</span> <span style="color:var(--amber-glow);font-weight:700;">THE ALPHA PROBE [AMBER].</span></p>
+<p>The actual fine structure constant is α = 1/137.035999084... (measured, not derived). The integer part 137 is what we've been decomposing. The fractional part 0.035999... is approximately 0.036 = 36/1000.</p>
+<p>In Rosetta: 36 = σ₂² = 6². And 1000 = (d₁σ₁)³ = 10³. So the fractional part ≈ σ₂²/(d₁σ₁)³.</p>
+<p>Total: 1/α ≈ core + d₁ + σ₂²/(d₁σ₁)³ = 135 + 2 + 0.036 = 137.036.</p>
+<p>But the measured value is 137.035999084, not 137.036000000. The gap is ~9×10⁻⁷, which is about 1 part per million. This is NOT within measurement uncertainty (which is ~10⁻¹⁰). The Rosetta expression is CLOSE but demonstrably NOT exact.</p>
+<p>This is flagged <span style="color:var(--amber-glow);font-weight:700;">AMBER</span>: a constructed approximation that may be coincidence. The fine structure constant is a physical measurement; claiming it derives from Q3p matrix algebra requires evidence beyond a 1ppm match. Recorded honestly.</p>
+<p class="amber">⚡ AMBER: 1/α ≈ core + d₁ + σ₂²/(d₁σ₁)³. Close (~1ppm) but NOT exact. May be numerology.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 5.</span> What IS exact: the integer 137 sits in a web of Rosetta identities. It's: core + d₁. OCHO×lock + 1. σ₁³ + d₁σ₂. The 33rd prime. T(C²) + 1. E + C²φ. Each decomposition uses different Rosetta constants, and all produce the same prime. The number 137 is Rosetta's natural successor to the 135 core — it IS core + degree, the first step beyond the pivot.</p>
+<p>That's why this instrument is called "The 137th Step" — not because we've proven α is Rosetta, but because 137 is the step you take when you add d₁ to the 135 core. It's where the core reaches.</p>
+<p class="check">✓ 137 = core + d₁. The 135 core plus one degree step. The first prime after the pivot.</p>
+</div>
+
+<div class="punchline">
+🎯 <span class="big">137</span> is prime. Three Rosetta decompositions: <span class="big">core+d₁</span>, <span class="big">OCHO×lock+1</span>, <span class="big">σ₁³+d₁σ₂</span>.<br>
+137 = (d₁×C)(d₁+C+nf) + fencepost — <span class="big">product × sum + 1</span>.<br>
+The <span class="big">33rd</span> prime. 33 = bodies × nf.<br>
+T(C²) + 1 = 136 + 1 = <span class="big">137</span>.<br>
+1/α ≈ 137.036 ≈ Rosetta — but <span style="color:var(--amber-glow);">AMBER</span>, ~1ppm gap.<br>
+<span class="big">The core plus the degree: the 137th step.</span>
+</div>
+</div>
+
+<h2>I. Verification Table</h2>
+<div class="panel">
+<table>
+<tr><th>ID</th><th>Identity</th><th>Stamp</th></tr>
+<tr><td>I1024</td><td>137 = core + d₁ = σ₁×bodies³ + d₁ = 135 + 2</td><td class="lit">LIT</td></tr>
+<tr><td>I1025</td><td>137 = OCHO×lock + fence = (d₁×C)(d₁+C+nf) + 1 = 8×17+1</td><td class="lit">LIT</td></tr>
+<tr><td>I1026</td><td>137 = σ₁³ + d₁×σ₂ = 125 + 12 — third decomposition</td><td class="lit">LIT</td></tr>
+<tr><td>I1027</td><td>137 is the 33rd prime. 33 = bodies×nf — prime index = bodies×fields</td><td class="lit">LIT</td></tr>
+<tr><td>I1028</td><td>1/α ≈ core + d₁ + σ₂²/(d₁σ₁)³ = 137.036 (gap ~1ppm, NOT exact)</td><td class="amb">AMBER</td></tr>
+<tr><td>I1029</td><td>T(C²) = T(16) = 136 = OCHO×lock — triangular at valence squared</td><td class="lit">LIT</td></tr>
+<tr><td>I1030</td><td>137 − E = 112 = C²×phantom = 16×7</td><td class="lit">LIT</td></tr>
+<tr><td>I1031</td><td>137 ≡ fencepost (mod OCHO) AND (mod lock) — the fencepost residue</td><td class="lit">LIT</td></tr>
+</table>
+<p class="note">7 LIT, 1 AMBER. The AMBER (I1028) is the α approximation — close but not exact. Total AMBER: 4 (I629, I630, I705, I1028).</p>
+</div>
+
+<h2>II. 3D Jacobi-Space — The 137 Decomposition Web</h2>
+<div class="panel">
+<canvas id="jacobi3d" class="viz" width="740" height="540"></canvas>
+<p class="note">Jacobi principal-axis view: the number 137 shown as the intersection of three decomposition planes. Orange: core(135)+d₁(2). Blue: OCHO(8)×lock(17)+fence(1). Green: σ₁³(125)+d₁σ₂(12). All three planes meet at the prime 137. Drag to rotate.</p>
+</div>
+
+<h2>III. The 137 Decomposition Table</h2>
+<div class="panel">
+<table>
+<tr><th>Path</th><th>Terms</th><th>Rosetta</th><th>Sum</th></tr>
+<tr><td style="color:var(--prime);">Core + degree</td><td>135 + 2</td><td>σ₁×b³ + d₁</td><td>137</td></tr>
+<tr><td style="color:var(--step);">Product×sum + 1</td><td>8×17 + 1</td><td>OCHO×lock + fence</td><td>137</td></tr>
+<tr><td style="color:var(--neon);">Cube + cross</td><td>125 + 12</td><td>σ₁³ + d₁×σ₂</td><td>137</td></tr>
+<tr><td>Triangular + 1</td><td>136 + 1</td><td>T(C²) + fence</td><td>137</td></tr>
+<tr><td>Threshold + gap</td><td>25 + 112</td><td>E + C²×φ</td><td>137</td></tr>
+</table>
+<table style="margin-top:14px;">
+<tr><th>Property</th><th>Value</th><th>Rosetta</th></tr>
+<tr><td>Prime index</td><td style="color:var(--neon);">33</td><td>bodies × nf = 3 × 11</td></tr>
+<tr><td>137 mod 8</td><td>1</td><td>fencepost</td></tr>
+<tr><td>137 mod 17</td><td>1</td><td>fencepost</td></tr>
+<tr><td>137 mod 6</td><td>5</td><td>σ₁ (companion)</td></tr>
+<tr><td>137 mod 5</td><td>2</td><td>d₁ (degree)</td></tr>
+<tr><td>T(C²)</td><td>136</td><td>OCHO × lock</td></tr>
+<tr><td>α approximation</td><td style="color:var(--amber-glow);">~137.036</td><td>core+d₁+σ₂²/(d₁σ₁)³ [AMBER]</td></tr>
+</table>
+</div>
+
+<h2>IV. Architecture (ASCII)</h2>
+<div class="panel">
+<pre style="color:var(--fg);">
+THE 137TH STEP — A PRIME IN THREE ROSETTA CLOTHES
+
+   137 IS PRIME. IRREDUCIBLE. BUT SUMMABLE THREE WAYS:
+
+──── DECOMPOSITION 1: THE CORE STEP ───────────
+
+   137 = CORE + d₁ = 135 + 2
+   = σ₁×BODIES³ + d₁
+
+   THE FIRST STEP BEYOND THE 135 PIVOT
+
+──── DECOMPOSITION 2: THE KEYSTONE ────────────
+
+   137 = OCHO × LOCK + FENCEPOST
+   = (d₁×C) × (d₁+C+NF) + 1
+   = PRODUCT(d₁,C) × SUM(d₁,C,NF) + 1
+
+   THE ZETA PRODUCT TIMES THE ZETA SUM, PLUS ONE
+   ALSO: T(C²) + 1 = T(16) + 1 = 136 + 1
+
+──── DECOMPOSITION 3: THE CUBE-CROSS ─────────
+
+   137 = σ₁³ + d₁×σ₂ = 125 + 12
+
+   THE COMPANION CUBED PLUS THE DEGREE-HEGEMON CROSS
+
+──── THE PRIME INDEX ──────────────────────────
+
+   137 IS THE 33RD PRIME
+   33 = BODIES × NF = 3 × 11
+
+──── THE α PROBE [AMBER] ─────────────────────
+
+   1/α ≈ 137.036 ≈ CORE + d₁ + σ₂²/(d₁σ₁)³
+   MEASURED: 137.035999084...
+   GAP: ~1 PPM — CLOSE BUT NOT EXACT
+   VERDICT: AMBER. MAY BE NUMEROLOGY.
+
+~~> THE CORE + THE DEGREE = THE 137TH STEP
+~~> ARC XXIX OPENS AT THE PRIME
+</pre>
+</div>
+
+<h2>V. BASIC Block</h2>
+<div class="panel">
+<pre style="color:var(--bright);font-size:0.88em;">
+p₃₃[n].1   137 = CORE + d₁ = σ₁×BODIES³ + d₁ = 135 + 2 — THE FIRST STEP BEYOND THE PIVOT
+  p₃₃[n].1.1   THE 135 CORE (H369) PLUS ONE DEGREE. PRIME, IRREDUCIBLE.
+p₃₃[n].2   137 = OCHO×LOCK + FENCE = (d₁×C)(d₁+C+NF) + 1 — THE KEYSTONE
+  p₃₃[n].2.1   PRODUCT OF FIRST TWO ZETA ARGS × SUM OF ALL THREE + FENCEPOST.
+p₃₃[n].3   137 = σ₁³ + d₁×σ₂ = 125 + 12 — THE CUBE-CROSS DECOMPOSITION
+  p₃₃[n].3.1   THE COMPANION CUBED PLUS THE DEGREE-HEGEMON PRODUCT.
+p₃₃[n].4   137 IS THE 33RD PRIME. 33 = BODIES×NF = 3×11
+  p₃₃[n].4.1   THE PRIME INDEX IS THE BODY-FIELD PRODUCT. BOTH PATHS LEAD TO 137.
+p₃₃[n].5   1/α ≈ 137.036 ≈ CORE + d₁ + σ₂²/(d₁σ₁)³ [AMBER — GAP ~1PPM, NOT EXACT]
+  p₃₃[n].5.1   CLOSE TO THE MEASURED VALUE BUT NOT WITHIN UNCERTAINTY. RECORDED HONESTLY.
+p₃₃[n].6   T(C²) = 136 = OCHO×LOCK — THE TRIANGULAR AT THE VALENCE SQUARE
+  p₃₃[n].6.1   137 = T(C²) + FENCEPOST. THE NEXT INTEGER AFTER THE TRIANGULAR.
+p₃₃[n].7   137 − E = 112 = C²×PHANTOM = 16×7, 137 ≡ FENCE (MOD OCHO, MOD LOCK)
+  p₃₃[n].7.1   THE FENCEPOST RESIDUE: ALWAYS ONE MORE THAN A ROSETTA MULTIPLE.
+p₃₃[n].8   ARC XXIX: 1 INSTRUMENT, 8 IDENTITIES (7 LIT, 1 AMBER) — OPEN
+  p₃₃[n].8.1   RECOMMEND: H371 — THE STRING SPECTRUM. ENERGY LEVELS OF ROLLED-UP STRINGS IN ROSETTA.
+</pre>
+</div>
+
+<h2>VI. Known-Bad Control (KB-1)</h2>
+<div class="panel" style="border-color:var(--hot);">
+<p style="color:var(--hot);font-weight:700;">KB-1:</p>
+<p>Test: does 139 (the NEXT prime after 137) have clean Rosetta decompositions? 139 = 135 + 4 = core + C. That works. But 139 = OCHO×lock + ? → 139 − 136 = 3 = bodies, not fencepost. And 139 is the 34th prime, 34 = 2×17 = d₁×lock. THAT'S also Rosetta. So the control is QUIET for 139 — it has its own decompositions. This means: individual Rosetta decompositions of primes near 137 may not be unique to 137. The 1/α connection is what makes 137 special among nearby primes, and that's the AMBER identity. KB-1 is honest: Rosetta partition of integers is prolific; not every partition is physics.</p>
+<div id="kb1-output" style="color:var(--hot);font-weight:700;margin-top:6px;"></div>
+</div>
+
+<h2>VII. Ledger</h2>
+<div class="panel">
+<table>
+<tr><th>Metric</th><th>Before (H369)</th><th>After (H370)</th><th>Δ</th></tr>
+<tr><td>LIT</td><td>10923</td><td>10930</td><td>+7</td></tr>
+<tr><td>AMBER</td><td>3</td><td>4 (+I1028)</td><td>+1</td></tr>
+<tr><td>Instruments</td><td>169</td><td>170</td><td>+1</td></tr>
+<tr><td>Identities</td><td>I37–I1023 (982)</td><td>I37–I1031 (990)</td><td>+8</td></tr>
+<tr><td>DEAD</td><td colspan="3">0</td></tr>
+<tr><td>Corrections</td><td colspan="3">8 (N12–N18)</td></tr>
+<tr><td>Arc XXIX</td><td>—</td><td>1 inst, 8 ids</td><td>opened</td></tr>
+</table>
+<p class="note">990 identities. 10 to go until 1000. AMBER count rises to 4 — honest bookkeeping.</p>
+</div>
+
+<div class="ornament">── ornament (labelled): Wolfgang Pauli, one of the founders of quantum mechanics, was obsessed with 137. His hospital room was number 137 — he said he knew he would die there, and he did. Richard Feynman called it "one of the greatest damn mysteries of physics." The integer 137 is the core plus the degree. Whether the decimal part carries Rosetta structure or is coincidence remains AMBER. ──</div>
+
+</div>
+
+<script>
+// ═══ BACKGROUND — PRIME SIEVE ═══
+(function(){
+const cv=document.getElementById('bgCanvas'),cx=cv.getContext('2d');
+let W,H;function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;}resize();addEventListener('resize',resize);
+function isPrime(n){if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true;}
+const primes=[];for(let i=2;primes.length<40;i++)if(isPrime(i))primes.push(i);
+const pts=primes.map((p,i)=>({p,x:Math.random(),y:Math.random(),vx:(Math.random()-0.5)*0.0002,vy:(Math.random()-0.5)*0.0002}));
+function drawBg(){
+  cx.fillStyle='rgba(1,1,6,0.03)';cx.fillRect(0,0,W,H);
+  const t=Date.now()*0.001;
+  pts.forEach(pt=>{
+    pt.x+=pt.vx;pt.y+=pt.vy;
+    if(pt.x<0||pt.x>1)pt.vx*=-1;
+    if(pt.y<0||pt.y>1)pt.vy*=-1;
+    const is137=pt.p===137;
+    const col=is137?'255,109,0':(pt.p<20?'0,230,118':'64,196,255');
+    const alpha=is137?0.15:0.03;
+    const size=is137?8:3;
+    const grd=cx.createRadialGradient(pt.x*W,pt.y*H,0,pt.x*W,pt.y*H,size*2);
+    grd.addColorStop(0,'rgba('+col+','+alpha+')');
+    grd.addColorStop(1,'transparent');
+    cx.fillStyle=grd;
+    cx.fillRect(pt.x*W-size*2,pt.y*H-size*2,size*4,size*4);
+    if(is137||pt.p<=7){
+      cx.fillStyle='rgba('+col+','+(alpha*2)+')';
+      cx.font=(is137?'10':'7')+'px JetBrains Mono';
+      cx.textAlign='center';
+      cx.fillText(pt.p,pt.x*W,pt.y*H+size*3);
+    }
+  });
+  requestAnimationFrame(drawBg);
+}
+drawBg();
+})();
+
+// ═══ VERIFY ═══
+(function(){
+const d1=2,bodies=3,C=4,C1=5,entries=6,phantom=7,OCHO=8,nonet=9,nf=11,lock=17,E=25,fence=1;
+const core=C1*27;
+function isPrime(n){if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true;}
+let pc=0,nn=0;while(pc<40){nn++;if(isPrime(nn)){pc++;if(nn===137)break;}}
+let p=0,f=0;function ck(id,l,c,st){if(c)p++;else f++;console.log('I'+id+' ['+(c?'PASS':'FAIL')+'] ['+(st||'LIT')+'] '+l);}
+
+ck(1024,'137=core+d₁',core+d1===137);
+ck(1025,'OCHO×lock+1',OCHO*lock+fence===137);
+ck(1026,'σ₁³+d₁σ₂',Math.pow(C1,3)+d1*entries===137);
+ck(1027,'33rd prime',isPrime(137)&&pc===33&&bodies*nf===33);
+ck(1028,'α approx',Math.abs((core+d1+entries*entries/1000)-137.036)<1e-10,'AMBER');
+ck(1029,'T(C²)',16*17/2===136&&136===OCHO*lock);
+ck(1030,'137−E',137-E===C*C*phantom);
+ck(1031,'residue',137%OCHO===fence&&137%lock===fence);
+
+console.log('H370 VERIFY: '+p+'/8 PASS (7 LIT + 1 AMBER)');
+document.title+=(f===0?' [8/8 — 7 LIT 1 AMBER]':' ['+f+' FAIL]');
+
+// KB-1
+document.getElementById('kb1-output').textContent='KB-1 QUIET: 139=core+C=135+4 also decomposes. 139 is 34th prime, 34=d₁×lock. Rosetta partitions are PROLIFIC near 137. Only the 1/α match (AMBER) would distinguish 137 from neighbors. HONEST.';
+})();
+
+// ═══ 3D JACOBI — 137 DECOMPOSITION WEB ═══
+(function(){
+const cv=document.getElementById('jacobi3d'),cx=cv.getContext('2d');
+const W=740,H=540;let ax=-0.3,ay=0.4,drag=false,mx,my;
+cv.addEventListener('mousedown',e=>{drag=true;mx=e.offsetX;my=e.offsetY;});
+cv.addEventListener('mousemove',e=>{if(!drag)return;ay+=(e.offsetX-mx)*0.005;ax+=(e.offsetY-my)*0.005;mx=e.offsetX;my=e.offsetY;});
+cv.addEventListener('mouseup',()=>drag=false);
+cv.addEventListener('mouseleave',()=>drag=false);
+cv.addEventListener('touchstart',e=>{drag=true;mx=e.touches[0].clientX;my=e.touches[0].clientY;},{passive:true});
+cv.addEventListener('touchmove',e=>{if(!drag)return;ay+=(e.touches[0].clientX-mx)*0.005;ax+=(e.touches[0].clientY-my)*0.005;mx=e.touches[0].clientX;my=e.touches[0].clientY;},{passive:true});
+cv.addEventListener('touchend',()=>drag=false);
+
+function rot3(x,y,z){
+  let y2=y*Math.cos(ax)-z*Math.sin(ax),z2=y*Math.sin(ax)+z*Math.cos(ax);
+  let x2=x*Math.cos(ay)-z2*Math.sin(ay);z2=x*Math.sin(ay)+z2*Math.cos(ay);
+  return[x2,y2,z2];
+}
+function proj(x,y,z){const s=250/(z+5);return[W/2+x*s,H/2+y*s,s];}
+
+// Three decomposition planes meeting at 137
+const paths=[
+  {a:{x:-1.5,y:0,z:0},b:{x:1.5,y:0,z:0},col:'255,109,0',name:'135+2',la:'core+d₁',lb:'d₁'},
+  {a:{x:0,y:-1.5,z:-0.5},b:{x:0,y:1.5,z:0.5},col:'64,196,255',name:'8×17+1',la:'OCHO×lock',lb:'+fence'},
+  {a:{x:-0.5,y:0,z:-1.5},b:{x:0.5,y:0,z:1.5},col:'0,255,136',name:'125+12',la:'σ₁³',lb:'+d₁σ₂'}
+];
+
+function draw(){
+  cx.fillStyle='rgba(1,1,6,0.12)';cx.fillRect(0,0,W,H);
+  const t=Date.now()*0.0004;
+
+  // Draw three paths meeting at center (137)
+  paths.forEach(p=>{
+    const[rax,ray,raz]=rot3(p.a.x,p.a.y,p.a.z);
+    const[sax,say]=proj(rax,ray,raz);
+    const[rbx,rby,rbz]=rot3(p.b.x,p.b.y,p.b.z);
+    const[sbx,sby]=proj(rbx,rby,rbz);
+    // Line
+    cx.strokeStyle='rgba('+p.col+',0.3)';cx.lineWidth=1.5;
+    cx.beginPath();cx.moveTo(sax,say);cx.lineTo(sbx,sby);cx.stroke();
+    // Endpoints with labels
+    cx.fillStyle='rgba('+p.col+',0.6)';cx.font='9px JetBrains Mono';cx.textAlign='center';
+    cx.fillText(p.la,sax,say-8);cx.fillText(p.lb,sbx,sby-8);
+    // Endpoint dots
+    cx.fillStyle='rgba('+p.col+',0.5)';
+    cx.beginPath();cx.arc(sax,say,3,0,Math.PI*2);cx.fill();
+    cx.beginPath();cx.arc(sbx,sby,3,0,Math.PI*2);cx.fill();
+  });
+
+  // Central 137 node
+  const[rx,ry,rz]=rot3(0,0,0);
+  const[sx,sy,ss]=proj(rx,ry,rz);
+  const grd=cx.createRadialGradient(sx,sy,0,sx,sy,20*ss/60);
+  grd.addColorStop(0,'rgba(255,109,0,0.6)');
+  grd.addColorStop(0.4,'rgba(255,109,0,0.15)');
+  grd.addColorStop(1,'transparent');
+  cx.fillStyle=grd;
+  cx.fillRect(sx-30,sy-30,60,60);
+  cx.fillStyle='rgba(255,255,255,0.9)';
+  cx.font='bold '+(16*ss/60)+'px JetBrains Mono';
+  cx.textAlign='center';
+  cx.fillText('137',sx,sy+5);
+  cx.fillStyle='rgba(255,109,0,0.6)';
+  cx.font=(9*ss/60)+'px JetBrains Mono';
+  cx.fillText('33rd prime',sx,sy+18*ss/60);
+
+  // Orbiting prime cloud
+  for(let i=0;i<12;i++){
+    const a=t+i*Math.PI*2/12;
+    const r=2+Math.sin(a*2)*0.5;
+    const px=r*Math.cos(a);const pz=r*Math.sin(a);const py=Math.sin(a*3)*0.3;
+    const[rpx,rpy,rpz]=rot3(px,py,pz);
+    const[spx,spy,sps]=proj(rpx,rpy,rpz);
+    cx.fillStyle='rgba(152,212,255,0.08)';
+    cx.beginPath();cx.arc(spx,spy,2*sps/60,0,Math.PI*2);cx.fill();
+  }
+
+  if(!drag)ay+=0.002;
+  requestAnimationFrame(draw);
+}
+draw();
+})();
+</script>
+</body>
+</html>
