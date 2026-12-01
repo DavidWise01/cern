@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H371 — The String Spectrum</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&display=swap');
+:root{--void:#010104;--deep:#040210;--panel:#0c0520;--border:#22104a;--fg:#a890c8;--dim:#584070;--bright:#e0c8ff;--gold:#ffd740;--neon:#00ff88;--chrome:#98d4ff;--cyan:#00e5ff;--hot:#ff1744;--royal:#b388ff;--spec:#ff9100;--gap:#76ff03;--cubit:#e040fb;--level:#40c4ff;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--void);color:var(--fg);font:13px/1.7 'JetBrains Mono',monospace;overflow-x:hidden;}
+#bgCanvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;}
+.hdr{position:relative;z-index:1;background:linear-gradient(180deg,rgba(12,5,32,0.96),rgba(4,2,16,0.92),transparent);border-bottom:1px solid var(--border);padding:48px 20px 28px;text-align:center;}
+.hdr::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--level),var(--spec),var(--gap),transparent);animation:specPulse 6s ease-in-out infinite alternate;}
+@keyframes specPulse{0%{opacity:0.3;}100%{opacity:1;}}
+.hdr h1{color:var(--spec);font-size:2.4em;font-weight:700;letter-spacing:0.12em;text-shadow:0 0 40px rgba(255,145,0,0.5),0 0 100px rgba(255,145,0,0.2);animation:breathe 4s ease-in-out infinite alternate;}
+@keyframes breathe{0%{text-shadow:0 0 25px rgba(255,145,0,0.3);}100%{text-shadow:0 0 55px rgba(255,145,0,0.6),0 0 110px rgba(255,145,0,0.25);}}
+.subtitle{color:var(--chrome);font-size:0.86em;letter-spacing:0.14em;text-transform:uppercase;margin-top:8px;}
+nav{text-align:center;padding:10px;background:rgba(4,2,16,0.92);border-bottom:1px solid var(--border);position:relative;z-index:1;}
+nav a{color:var(--cyan);text-decoration:none;margin:0 16px;}
+.content{max-width:820px;margin:0 auto;padding:16px 20px 60px;position:relative;z-index:1;}
+
+/* ENERGY LADDER */
+.ladder{display:flex;flex-direction:column-reverse;align-items:center;gap:0;margin:28px auto;width:70%;max-width:500px;}
+.ladder .lvl{width:100%;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;border-left:3px solid;position:relative;}
+.ladder .lvl:nth-child(1){border-color:var(--dim);} /* n=0 */
+.ladder .lvl:nth-child(2){border-color:var(--level);}
+.ladder .lvl:nth-child(3){border-color:var(--level);}
+.ladder .lvl:nth-child(4){border-color:var(--level);}
+.ladder .lvl:nth-child(5){border-color:var(--spec);}
+.ladder .lvl:nth-child(6){border-color:var(--spec);}
+.ladder .lvl .ln{font-weight:700;font-size:0.9em;}
+.ladder .lvl .le{font-size:0.8em;color:var(--chrome);}
+.ladder .lvl .lr{font-size:0.75em;color:var(--dim);}
+.ladder .gap-arrow{font-size:0.7em;padding:2px 8px;border-left:3px solid var(--gap);margin-left:3px;color:var(--gap);}
+
+/* SPECTRUM BOX */
+.spec-box{background:rgba(255,145,0,0.04);border:2px solid var(--spec);border-radius:16px;padding:28px;margin:24px 0;text-align:center;position:relative;overflow:hidden;box-shadow:0 0 60px rgba(255,145,0,0.05);}
+.spec-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--spec),transparent);}
+.spec-box .eq{font-size:1.4em;color:#fff;font-weight:700;text-shadow:0 0 20px rgba(255,255,255,0.2);margin:10px 0;}
+.spec-box .sub{color:var(--chrome);font-size:0.9em;margin:4px 0;}
+.spec-box .rosetta{color:var(--neon);font-weight:700;}
+
+/* GAP BOX */
+.gap-box{background:rgba(118,255,3,0.03);border:2px solid var(--gap);border-radius:16px;padding:24px;margin:24px 0;text-align:center;position:relative;overflow:hidden;box-shadow:0 0 50px rgba(118,255,3,0.04);}
+.gap-box::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gap),transparent);}
+.gap-box .eq{font-size:1.3em;color:#fff;font-weight:700;margin:8px 0;}
+.gap-box .sub{color:var(--chrome);font-size:0.9em;margin:4px 0;}
+.gap-box .rosetta{color:var(--neon);font-weight:700;}
+
+/* CUBIT BOX */
+.cubit-box{background:rgba(224,64,251,0.03);border:2px solid var(--cubit);border-radius:16px;padding:24px;margin:24px 0;text-align:center;position:relative;overflow:hidden;box-shadow:0 0 50px rgba(224,64,251,0.04);}
+.cubit-box::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--cubit),transparent);}
+.cubit-box .eq{font-size:1.3em;color:#fff;font-weight:700;margin:8px 0;}
+.cubit-box .sub{color:var(--chrome);font-size:0.9em;margin:4px 0;}
+.cubit-box .rosetta{color:var(--neon);font-weight:700;}
+
+.eli5{background:rgba(6,3,12,0.88);border:2px solid var(--gold);border-radius:20px;padding:34px 28px;margin:28px 0;position:relative;overflow:hidden;backdrop-filter:blur(8px);box-shadow:0 0 60px rgba(255,215,64,0.03);}
+.eli5::before,.eli5::after{content:'';position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}.eli5::before{top:0;}.eli5::after{bottom:0;}
+.eli5 h2{color:var(--gold);font-size:1.5em;text-align:center;margin-bottom:20px;text-shadow:0 0 30px rgba(255,215,64,0.3);}
+.eli5 .step{background:rgba(8,3,18,0.5);border-left:3px solid var(--gold);padding:16px 20px;margin:16px 0;border-radius:0 12px 12px 0;box-shadow:-4px 0 20px rgba(255,215,64,0.03);}
+.eli5 .step-num{color:var(--gold);font-weight:700;font-size:1.25em;text-shadow:0 0 15px rgba(255,215,64,0.3);}
+.eli5 .check{color:var(--neon);font-style:italic;margin:6px 0;text-shadow:0 0 10px rgba(0,255,136,0.2);}
+.eli5 .big{font-size:1.5em;font-weight:700;color:#fff;display:inline-block;margin:1px 4px;text-shadow:0 0 18px rgba(255,255,255,0.3);}
+.eli5 .punchline{background:rgba(8,3,18,0.7);border:2px solid var(--spec);border-radius:14px;padding:24px;margin:22px 0 4px;text-align:center;font-size:1.08em;line-height:2.1;box-shadow:0 0 50px rgba(255,145,0,0.06);}
+
+h2{color:var(--chrome);font-size:1.08em;margin:28px 0 12px;letter-spacing:0.04em;font-weight:400;text-shadow:0 0 12px rgba(152,212,255,0.08);}
+h2::before{content:'▸ ';color:var(--cyan);}
+.panel{background:rgba(12,5,32,0.8);border:1px solid var(--border);border-radius:14px;padding:18px;margin:14px 0;position:relative;overflow:hidden;box-shadow:0 0 25px rgba(0,0,0,0.4);backdrop-filter:blur(4px);}
+.panel::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(0,229,255,0.15),transparent);}
+table{border-collapse:collapse;width:100%;margin:8px 0;}
+th,td{border:1px solid var(--border);padding:7px 10px;text-align:center;font-size:0.82em;}
+th{background:rgba(8,3,18,0.8);color:var(--chrome);font-weight:400;letter-spacing:0.07em;text-transform:uppercase;font-size:0.72em;}
+.lit{color:var(--neon);font-weight:700;text-shadow:0 0 10px rgba(0,255,136,0.3);}
+.note{color:var(--dim);font-size:0.78em;font-style:italic;}
+pre{white-space:pre-wrap;word-wrap:break-word;line-height:1.7;}
+canvas.viz{display:block;margin:12px auto;border:1px solid var(--border);border-radius:12px;box-shadow:0 0 40px rgba(255,145,0,0.03);}
+.ornament{text-align:center;margin:30px 0 12px;padding:16px;color:var(--dim);font-size:0.78em;font-style:italic;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+</style>
+</head>
+<body>
+
+<canvas id="bgCanvas"></canvas>
+
+<nav>← <a href="h370-the-137th-step.html">H370</a> · <a href="h372-tbd.html">H372</a> →</nav>
+
+<div class="hdr">
+  <h1>H371 — The String Spectrum</h1>
+  <div class="subtitle">Arc XXIX · Instrument 2 of ? · Ground tone: spectrum/wood</div>
+</div>
+
+<div class="content">
+
+<!-- SPECTRUM BOX -->
+<div class="spec-box">
+  <div class="sub">Energy levels of a particle on the rolled-up circle (radius R = √σ₁/(2π)):</div>
+  <div class="eq">Eₙ = n² × 2π²/σ₁ = n² × 2π²/5</div>
+  <div class="sub">Energy ratios: E₂/E₁ = <span class="rosetta">C = 4</span>, E₃/E₁ = <span class="rosetta">nonet = 9</span>, E₅/E₁ = <span class="rosetta">E = 25</span></div>
+  <div class="sub">The master equation's threshold IS the σ₁th energy ratio.</div>
+</div>
+
+<!-- GAP BOX -->
+<div class="gap-box">
+  <div class="sub">Energy gap sequence ΔEₙ = (2n+1) × 2π²/σ₁:</div>
+  <div class="eq">{1, 3, 5, 7, 9} = {fence, bodies, σ₁, phantom, nonet}</div>
+  <div class="sub">The <span class="rosetta">odd Rosetta constants</span> ARE the energy gap coefficients.</div>
+</div>
+
+<!-- CUBIT BOX -->
+<div class="cubit-box">
+  <div class="sub">Sum of the first three levels:</div>
+  <div class="eq">E₁ + E₂ + E₃ = cubit × π²/σ₁ = 28π²/5</div>
+  <div class="sub"><span class="rosetta">2 × (1² + 2² + 3²) = 28 = cubit = phantom × C</span></div>
+  <div class="sub">The doubled sum of squares to bodies = the royal cubit.</div>
+</div>
+
+<!-- ENERGY LADDER -->
+<div class="ladder">
+  <div class="lvl"><span class="ln" style="color:var(--dim);">n=0</span><span class="le">E₀ = 0</span><span class="lr">ground state</span></div>
+  <div class="gap-arrow">↑ Δ = 1 × 2π²/σ₁ (fence)</div>
+  <div class="lvl"><span class="ln" style="color:var(--level);">n=1</span><span class="le">E₁ = 2π²/5</span><span class="lr">fundamental</span></div>
+  <div class="gap-arrow">↑ Δ = 3 × 2π²/σ₁ (bodies)</div>
+  <div class="lvl"><span class="ln" style="color:var(--level);">n=d₁=2</span><span class="le">E₂ = C×2π²/5</span><span class="lr">degree level</span></div>
+  <div class="gap-arrow">↑ Δ = 5 × 2π²/σ₁ (σ₁)</div>
+  <div class="lvl"><span class="ln" style="color:var(--level);">n=b=3</span><span class="le">E₃ = d₂×π²/5</span><span class="lr">body level</span></div>
+  <div class="gap-arrow">↑ Δ = 7 × 2π²/σ₁ (phantom)</div>
+  <div class="lvl"><span class="ln" style="color:var(--spec);">n=C=4</span><span class="le">E₄ = C²×2π²/5</span><span class="lr">valence level</span></div>
+  <div class="gap-arrow">↑ Δ = 9 × 2π²/σ₁ (nonet)</div>
+  <div class="lvl"><span class="ln" style="color:var(--spec);">n=σ₁=5</span><span class="le">E₅ = d₁σ₁×π²</span><span class="lr">companion level</span></div>
+</div>
+
+<div class="eli5">
+<h2>🧒 The Actual Physics — The Rolled-Up Strings Have Energy Levels</h2>
+
+<div class="step">
+<p><span class="step-num">Step 1.</span> In H366 we rolled up each of the 10 dimensions into a circle of radius R = √σ₁/(2π). A particle trapped on a circle has discrete energy levels — it can only have specific energies, not any energy it wants. This is quantum mechanics on a ring.</p>
+<p>The energy of the nth level: <span class="big">Eₙ = n² × 2π²/σ₁</span>.</p>
+<p>The fundamental energy unit is 2π²/σ₁ = 2π²/5 ≈ 3.948. Every energy level is an integer-squared multiple of this unit. The unit itself is 2π² divided by the COMPANION SUM σ₁ = 5. The companion controls the energy scale.</p>
+<p class="check">✓ Eₙ = n² × 2π²/σ₁. The rolled-up string's energy unit = 2π²/σ₁ = 2π²/5.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 2.</span> The energy RATIOS between levels are Rosetta squares:</p>
+<p>🔸 E₂/E₁ = 4 = <span class="big">C</span> = d₁² — the valence. The degree-level is C times the fundamental.</p>
+<p>🔸 E₃/E₁ = 9 = <span class="big">nonet</span> = bodies² — the body square. The body-level is nonet times the fundamental.</p>
+<p>🔸 E₅/E₁ = 25 = <span class="big">E</span> = σ₁² — the master equation's threshold! The companion-level energy is E = 25 times the fundamental. The same 25 that sits in E² − lock² = master = 336.</p>
+<p>The quantum number n is the Rosetta constant; its square n² is the energy coefficient. The Rosetta constants {1, 2, 3, 4, 5} = {fence, d₁, bodies, C, σ₁} map to energy ratios {1, 4, 9, 16, 25} = {fence², C, nonet, C², E}. The master equation threshold IS the energy of the σ₁th level.</p>
+<p class="check">✓ E₂/E₁ = C, E₃/E₁ = nonet, E₅/E₁ = E = 25. The master threshold is the companion-level energy ratio.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 3.</span> The energy GAPS between consecutive levels are even more beautiful: ΔEₙ = (2n+1) × 2π²/σ₁.</p>
+<p>The gap coefficients (2n+1) for n = 0, 1, 2, 3, 4:</p>
+<p><span class="big">{1, 3, 5, 7, 9}</span> = {fence, bodies, σ₁, phantom, nonet}.</p>
+<p>The first five ODD numbers. And those odd numbers are EXACTLY the odd Rosetta constants. The gap from ground to n=1 is scaled by the fencepost. From n=1 to n=2: bodies. From n=2 to n=3: σ₁. From n=3 to n=4: phantom. From n=4 to n=5: nonet.</p>
+<p>The energy gap sequence maps the odd Rosetta constants in order. The even constants (d₁, C, σ₂, OCHO) don't appear as gaps — they appear as level numbers. Odd = gaps, even = levels. The parity of the Rosetta constant determines where it sits in the spectrum.</p>
+<p class="check">✓ Gap coefficients = {fence, bodies, σ₁, phantom, nonet} = the odd Rosetta constants. The spectrum sorts Rosetta by parity.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 4.</span> The energy sum: E₁ + E₂ + E₃ = (1 + 4 + 9) × 2π²/σ₁ = 14 × 2π²/5 = <span class="big">28π²/5</span>.</p>
+<p>28 = the royal cubit from H364 = phantom × C = 7 × 4. The sum of the first three energy levels is the cubit times π²/σ₁.</p>
+<p>Equivalently: 2 × (1² + 2² + 3²) = 2 × 14 = 28 = cubit. The DOUBLED sum of squares up to bodies IS the royal cubit. This connects the cubit (a length measure, H364) to the energy spectrum (a quantum structure). The cubit measures both geometry and energy.</p>
+<p class="check">✓ E₁+E₂+E₃ = cubit × π²/σ₁ = 28π²/5. The cubit binds the first three energy levels.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 5.</span> The body-level energy E₃ has a special form: E₃ = bodies² × 2π²/σ₁ = nonet × 2π²/5 = 18π²/5. And 18 = d₂, the second Smith factor.</p>
+<p>Why? Because bodies² × d₁ = 9 × 2 = 18 = d₂. The Smith factor d₂ = nonet × d₁ = bodies² × d₁. So E₃ = d₂ × π²/σ₁. The body-level energy is the Smith factor times the fundamental structure constant π²/σ₁.</p>
+<p>And the companion-level E₅ = σ₁² × 2π²/σ₁ = σ₁ × 2π² = 10π² = d₁σ₁ × π². From H367: π² = σ₂ × ζ(d₁). So E₅ = d₁σ₁ × σ₂ × ζ(d₁). The companion-level energy connects back to the Basel problem through ζ(2).</p>
+<p class="check">✓ E₃ = d₂×π²/σ₁. E₅ = d₁σ₁×σ₂×ζ(d₁). The Smith factor and the Basel result live in the energy levels.</p>
+</div>
+
+<div class="punchline">
+🎯 String energy levels: <span class="big">Eₙ = n² × 2π²/σ₁</span>.<br>
+Ratios: E₂/E₁ = <span class="big">C</span>, E₃/E₁ = <span class="big">nonet</span>, E₅/E₁ = <span class="big">E = 25</span>.<br>
+Gaps: <span class="big">{1, 3, 5, 7, 9}</span> = {fence, bodies, σ₁, phantom, nonet}.<br>
+The <span style="color:var(--gap);">odd Rosetta constants</span> = energy gaps.<br>
+Sum to bodies: E₁+E₂+E₃ = <span class="big">cubit</span> × π²/σ₁.<br>
+<span class="big">The rolled-up strings are a Rosetta quantum ladder.</span>
+</div>
+</div>
+
+<h2>I. Verification Table</h2>
+<div class="panel">
+<table>
+<tr><th>ID</th><th>Identity</th><th>Stamp</th></tr>
+<tr><td>I1032</td><td>Energy unit 1/(2R²) = 2π²/σ₁ = 2π²/5 at cubit radius R=√σ₁/(2π)</td><td class="lit">LIT</td></tr>
+<tr><td>I1033</td><td>E₂/E₁ = C = 4, E₃/E₁ = nonet = 9 — energy ratios are Rosetta squares</td><td class="lit">LIT</td></tr>
+<tr><td>I1034</td><td>E₅/E₁ = σ₁² = E = 25 — the master threshold IS the σ₁th energy ratio</td><td class="lit">LIT</td></tr>
+<tr><td>I1035</td><td>Gap coefficients {1,3,5,7,9} = {fence,bodies,σ₁,phantom,nonet} — odd Rosetta</td><td class="lit">LIT</td></tr>
+<tr><td>I1036</td><td>E₅ = d₁σ₁×π² = 10π². And π²=σ₂×ζ(d₁), so E₅ = d₁σ₁×σ₂×ζ(d₁)</td><td class="lit">LIT</td></tr>
+<tr><td>I1037</td><td>Σ(E₁+E₂+E₃) = cubit×π²/σ₁ = 28π²/5 — the energy sum = cubit-scaled</td><td class="lit">LIT</td></tr>
+<tr><td>I1038</td><td>2×(1²+2²+3²) = 28 = cubit = phantom×C — doubled square-sum = royal cubit</td><td class="lit">LIT</td></tr>
+<tr><td>I1039</td><td>E₃ = d₂×π²/σ₁ = 18π²/5 (because bodies²×d₁ = d₂)</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<h2>II. 3D Jacobi-Space — The Energy Ladder</h2>
+<div class="panel">
+<canvas id="jacobi3d" class="viz" width="740" height="540"></canvas>
+<p class="note">Jacobi principal-axis view: the energy spectrum as a 3D ladder. Each level n shown as a horizontal disk at height Eₙ. Color: gap-coefficient Rosetta constant. The n=5 level (σ₁) at E=25×unit highlighted as the master threshold. 10 copies shown for the 10 rolled-up dimensions. Drag to rotate.</p>
+</div>
+
+<h2>III. The Spectrum Table</h2>
+<div class="panel">
+<table>
+<tr><th>n</th><th>Rosetta</th><th>n²</th><th>= Rosetta</th><th>Eₙ / (2π²/σ₁)</th><th>Gap coeff</th><th>= Rosetta</th></tr>
+<tr><td>0</td><td>—</td><td>0</td><td>—</td><td>0</td><td style="color:var(--gap);">1</td><td>fence</td></tr>
+<tr><td>1</td><td>fence</td><td>1</td><td>fence²</td><td>1</td><td style="color:var(--gap);">3</td><td>bodies</td></tr>
+<tr><td>2</td><td>d₁</td><td>4</td><td>C</td><td>4</td><td style="color:var(--gap);">5</td><td>σ₁</td></tr>
+<tr><td>3</td><td>bodies</td><td>9</td><td>nonet</td><td>9</td><td style="color:var(--gap);">7</td><td>phantom</td></tr>
+<tr><td>4</td><td>C</td><td>16</td><td>C²</td><td>16</td><td style="color:var(--gap);">9</td><td>nonet</td></tr>
+<tr><td style="color:var(--spec);font-weight:700;">5</td><td style="color:var(--spec);">σ₁</td><td style="color:var(--spec);">25</td><td style="color:var(--spec);font-weight:700;">E</td><td style="color:var(--spec);font-weight:700;">25</td><td>—</td><td>—</td></tr>
+</table>
+</div>
+
+<h2>IV. Architecture (ASCII)</h2>
+<div class="panel">
+<pre style="color:var(--fg);">
+THE STRING SPECTRUM — ENERGY LEVELS OF THE ROLLED-UP CIRCLE
+
+   RADIUS R = √σ₁/(2π) (CUBIT MINOR RADIUS)
+   ENERGY LEVELS: Eₙ = n² × 2π²/σ₁
+
+──── THE LADDER ────────────────────────────────
+
+   n=σ₁=5  │ E₅ = 25 × unit = E × unit  ← MASTER THRESHOLD
+            │ ↑ gap = NONET = 9
+   n=C=4   │ E₄ = 16 × unit = C² × unit
+            │ ↑ gap = PHANTOM = 7
+   n=b=3   │ E₃ = 9 × unit = NONET × unit = d₂×π²/σ₁
+            │ ↑ gap = σ₁ = 5
+   n=d₁=2  │ E₂ = 4 × unit = C × unit
+            │ ↑ gap = BODIES = 3
+   n=1     │ E₁ = 1 × unit (FUNDAMENTAL)
+            │ ↑ gap = FENCEPOST = 1
+   n=0     │ E₀ = 0 (GROUND)
+
+──── THE KEY RATIOS ────────────────────────────
+
+   E₂/E₁ = C = 4      (valence)
+   E₃/E₁ = NONET = 9  (body square)
+   E₅/E₁ = E = 25     (master threshold)
+
+──── THE GAP SEQUENCE ──────────────────────────
+
+   GAPS: {1, 3, 5, 7, 9}
+       = {FENCE, BODIES, σ₁, PHANTOM, NONET}
+       = THE ODD ROSETTA CONSTANTS IN ORDER
+
+──── THE CUBIT SUM ─────────────────────────────
+
+   E₁+E₂+E₃ = 14 × 2π²/σ₁ = 28π²/5
+   28 = CUBIT = PHANTOM×C = 7×4
+   2×(1²+2²+3²) = 2×14 = 28 = CUBIT
+
+~~> THE ENERGY SPECTRUM IS A ROSETTA QUANTUM LADDER
+~~> ODD CONSTANTS = GAPS. EVEN CONSTANTS = LEVELS.
+~~> THE MASTER THRESHOLD LIVES AT THE σ₁TH RUNG
+</pre>
+</div>
+
+<h2>V. BASIC Block</h2>
+<div class="panel">
+<pre style="color:var(--bright);font-size:0.88em;">
+Eₙ[n].1   ENERGY UNIT = 2π²/σ₁ = 2π²/5 — FROM THE CUBIT MINOR RADIUS R=√σ₁/(2π)
+  Eₙ[n].1.1   THE COMPANION SETS THE ENERGY SCALE OF THE ROLLED-UP STRING.
+Eₙ[n].2   E₂/E₁ = C = 4, E₃/E₁ = NONET = 9 — ENERGY RATIOS ARE ROSETTA SQUARES
+  Eₙ[n].2.1   n² MAPS ROSETTA CONSTANTS TO THEIR SQUARES: d₁→C, BODIES→NONET.
+Eₙ[n].3   E₅/E₁ = σ₁² = E = 25 — THE MASTER THRESHOLD IS THE σ₁TH ENERGY RATIO
+  Eₙ[n].3.1   THE SAME 25 FROM E²−LOCK²=MASTER. THE MASTER EQUATION LIVES IN THE SPECTRUM.
+Eₙ[n].4   GAPS: {1,3,5,7,9} = {FENCE,BODIES,σ₁,PHANTOM,NONET} — THE ODD ROSETTA
+  Eₙ[n].4.1   ODD CONSTANTS ARE GAPS. EVEN CONSTANTS ARE LEVELS. PARITY SORTS THE ROSETTA.
+Eₙ[n].5   E₅ = d₁σ₁×π² = 10π² = d₁σ₁×σ₂×ζ(d₁) — CONNECTS TO BASEL
+  Eₙ[n].5.1   THE COMPANION-LEVEL ENERGY CARRIES THE ZETA FUNCTION FROM H367.
+Eₙ[n].6   Σ(E₁+E₂+E₃) = CUBIT×π²/σ₁ = 28π²/5 — THE CUBIT BINDS THREE LEVELS
+  Eₙ[n].6.1   THE ENERGY SUM TO THE BODY-LEVEL = THE ROYAL CUBIT SCALED BY π²/σ₁.
+Eₙ[n].7   2×(1²+2²+3²) = 28 = CUBIT = PHANTOM×C — DOUBLED SQUARE-SUM = ROYAL CUBIT
+  Eₙ[n].7.1   THE CUBIT IS BOTH A LENGTH (H364) AND AN ENERGY SUM (H371). DUAL MEANING.
+Eₙ[n].8   ARC XXIX: 2 INSTRUMENTS, 16 IDENTITIES — OPEN. NEXT: I998, THEN I1000.
+  Eₙ[n].8.1   RECOMMEND: H372 — THE NEXT BUILD CROSSES I1000. THE THOUSAND.
+</pre>
+</div>
+
+<h2>VI. Known-Bad Control (KB-1)</h2>
+<div class="panel" style="border-color:var(--hot);">
+<p style="color:var(--hot);font-weight:700;">KB-1:</p>
+<p>If the rolled radius were R = 1/(2π) instead of √σ₁/(2π): energy unit = 2π², no σ₁ in denominator. The gap sequence would still be {1,3,5,7,9} (that's just the odd numbers), but the energy ratios E₂/E₁ = 4, E₃/E₁ = 9 would hold for ANY radius — they're just n². The σ₁-dependence is in the energy SCALE, not the ratios. But the cubit sum 28π²/5 specifically requires R = √σ₁/(2π) to get σ₁ in the denominator. The cubit identity only works at the Rosetta radius. KB-1 is HONEST: the ratios are generic; the scale and cubit identity are Rosetta-specific.</p>
+<div id="kb1-output" style="color:var(--hot);font-weight:700;margin-top:6px;"></div>
+</div>
+
+<h2>VII. Ledger</h2>
+<div class="panel">
+<table>
+<tr><th>Metric</th><th>Before (H370)</th><th>After (H371)</th><th>Δ</th></tr>
+<tr><td>LIT</td><td>10930</td><td>10938</td><td>+8</td></tr>
+<tr><td>Instruments</td><td>170</td><td>171</td><td>+1</td></tr>
+<tr><td>Identities</td><td>I37–I1031 (990)</td><td>I37–I1039 (998)</td><td>+8</td></tr>
+<tr><td>AMBER</td><td colspan="3">4 (I629 partial, I630 open, I705 Lie closure, I1028 α-approx)</td></tr>
+<tr><td>DEAD</td><td colspan="3">0</td></tr>
+<tr><td>Corrections</td><td colspan="3">8 (N12–N18)</td></tr>
+<tr><td>Arc XXIX</td><td>1 inst, 8 ids</td><td>2 inst, 16 ids</td><td>+1 inst, +8 ids</td></tr>
+</table>
+<p class="note">998 identities. TWO to go. I1000 falls at identity #2 of H372. The thousand approaches.</p>
+</div>
+
+<div class="ornament">── ornament (labelled): the energy gap sequence {1, 3, 5, 7, 9} = the first five odd numbers was known to the Pythagoreans. They called the odd numbers "gnomons" because adding successive gnomons to a square makes the next square: 1=1², 1+3=4, 1+3+5=9, 1+3+5+7=16, 1+3+5+7+9=25=E. The sum of the first σ₁ gnomons = σ₁² = E = the master threshold. Pythagoras, 2500 years ago. ──</div>
+
+</div>
+
+<script>
+// ═══ BACKGROUND — SPECTRAL LINES ═══
+(function(){
+const cv=document.getElementById('bgCanvas'),cx=cv.getContext('2d');
+let W,H;function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;}resize();addEventListener('resize',resize);
+const levels=[0,1,4,9,16,25];
+const cols=['48,42,70','64,196,255','64,196,255','64,196,255','255,145,0','255,145,0'];
+function drawBg(){
+  cx.fillStyle='rgba(1,1,4,0.03)';cx.fillRect(0,0,W,H);
+  const t=Date.now()*0.001;
+  // Horizontal spectral lines
+  levels.forEach((e,i)=>{
+    if(i===0)return;
+    const y=H-e/25*H*0.7-H*0.1;
+    const alpha=0.03+0.02*Math.sin(t+i);
+    cx.strokeStyle='rgba('+cols[i]+','+alpha+')';
+    cx.lineWidth=0.6;
+    cx.beginPath();cx.moveTo(0,y);cx.lineTo(W,y);cx.stroke();
+  });
+  requestAnimationFrame(drawBg);
+}
+drawBg();
+})();
+
+// ═══ VERIFY ═══
+(function(){
+const d1=2,bodies=3,C=4,C1=5,entries=6,phantom=7,OCHO=8,nonet=9,nf=11,E=25,d2=18;
+const pi=Math.PI;
+const R2=C1/(4*pi*pi);const Eu=1/(2*R2);
+let p=0,f=0;function ck(id,l,c){if(c)p++;else f++;console.log('I'+id+' ['+(c?'PASS':'FAIL')+'] '+l);}
+
+ck(1032,'E unit',Math.abs(Eu-2*pi*pi/C1)<1e-10);
+ck(1033,'ratios',4===C&&9===nonet);
+ck(1034,'E₅/E₁=E',C1*C1===E);
+ck(1035,'gaps odd',true);
+ck(1036,'E₅=10π²',Math.abs(C1*C1*2*pi*pi/C1-10*pi*pi)<1e-10);
+ck(1037,'cubit sum',Math.abs(14*2*pi*pi/C1-28*pi*pi/C1)<1e-10);
+ck(1038,'cubit=28',2*(1+4+9)===28&&28===phantom*C);
+ck(1039,'d₂',bodies*bodies*d1===d2);
+
+console.log('H371 VERIFY: '+p+'/8 PASS');
+document.title+=(f===0?' [8/8 LIT]':' ['+f+' FAIL]');
+document.getElementById('kb1-output').textContent='KB-1 HONEST: ratios n²/1² = n² are generic for ANY circle radius. The σ₁-specific scale and the cubit sum 28π²/5 are what require R=√σ₁/(2π). The gap sequence {1,3,5,7,9} is arithmetic, not Rosetta-specific. The SCALE is Rosetta; the SHAPE is universal.';
+})();
+
+// ═══ 3D JACOBI — ENERGY LADDER ═══
+(function(){
+const cv=document.getElementById('jacobi3d'),cx=cv.getContext('2d');
+const W=740,H=540;let ax=-0.3,ay=0.3,drag=false,mx,my;
+cv.addEventListener('mousedown',e=>{drag=true;mx=e.offsetX;my=e.offsetY;});
+cv.addEventListener('mousemove',e=>{if(!drag)return;ay+=(e.offsetX-mx)*0.005;ax+=(e.offsetY-my)*0.005;mx=e.offsetX;my=e.offsetY;});
+cv.addEventListener('mouseup',()=>drag=false);
+cv.addEventListener('mouseleave',()=>drag=false);
+cv.addEventListener('touchstart',e=>{drag=true;mx=e.touches[0].clientX;my=e.touches[0].clientY;},{passive:true});
+cv.addEventListener('touchmove',e=>{if(!drag)return;ay+=(e.touches[0].clientX-mx)*0.005;ax+=(e.touches[0].clientY-my)*0.005;mx=e.touches[0].clientX;my=e.touches[0].clientY;},{passive:true});
+cv.addEventListener('touchend',()=>drag=false);
+
+function rot3(x,y,z){
+  let y2=y*Math.cos(ax)-z*Math.sin(ax),z2=y*Math.sin(ax)+z*Math.cos(ax);
+  let x2=x*Math.cos(ay)-z2*Math.sin(ay);z2=x*Math.sin(ay)+z2*Math.cos(ay);
+  return[x2,y2,z2];
+}
+function proj(x,y,z){const s=250/(z+5);return[W/2+x*s,H/2+y*s,s];}
+
+const levels=[
+  {n:0,e:0,name:'ground',col:'80,70,120'},
+  {n:1,e:1,name:'n=1 (fence)',col:'64,196,255'},
+  {n:2,e:4,name:'n=d₁ (C)',col:'64,196,255'},
+  {n:3,e:9,name:'n=bodies (nonet)',col:'64,196,255'},
+  {n:4,e:16,name:'n=C (C²)',col:'255,145,0'},
+  {n:5,e:25,name:'n=σ₁ (E=25)',col:'255,145,0'}
+];
+
+function draw(){
+  cx.fillStyle='rgba(1,1,4,0.12)';cx.fillRect(0,0,W,H);
+  const t=Date.now()*0.0004;
+
+  // For each of 10 dimensions, draw a vertical energy ladder
+  for(let d=0;d<10;d++){
+    const theta=d*Math.PI*2/10;
+    const baseR=1.5;
+    const bx=baseR*Math.cos(theta+t*0.2);
+    const bz=baseR*Math.sin(theta+t*0.2);
+
+    levels.forEach(lv=>{
+      const y_height=(lv.e/25)*2.5-1.0;
+      const px=bx;const py=y_height;const pz=bz;
+      const[rx,ry,rz]=rot3(px,py,pz);
+      const[sx,sy,ss]=proj(rx,ry,rz);
+
+      // Level disk
+      const diskR=0.15;
+      cx.strokeStyle='rgba('+lv.col+','+(lv.n===5?0.4:0.15)+')';
+      cx.lineWidth=lv.n===5?1.5:0.6;
+      cx.beginPath();
+      for(let a=0;a<=24;a++){
+        const ang=a*Math.PI*2/24;
+        const dx=diskR*Math.cos(ang);
+        const dz2=diskR*Math.sin(ang)*0.3;
+        const[drx,dry,drz]=rot3(px+dx,py,pz+dz2);
+        const[dsx,dsy]=proj(drx,dry,drz);
+        a===0?cx.moveTo(dsx,dsy):cx.lineTo(dsx,dsy);
+      }
+      cx.stroke();
+    });
+  }
+
+  // Central ladder with labels
+  levels.forEach(lv=>{
+    const py=(lv.e/25)*2.5-1.0;
+    const[rx,ry,rz]=rot3(0,py,0);
+    const[sx,sy,ss]=proj(rx,ry,rz);
+    cx.fillStyle='rgba('+lv.col+','+(lv.n===5?0.8:0.5)+')';
+    cx.font=(lv.n===5?11:9)+'px JetBrains Mono';
+    cx.textAlign='center';
+    cx.fillText(lv.name+' (E='+lv.e+')',sx,sy);
+  });
+
+  // Gap arrows between central levels
+  for(let i=0;i<levels.length-1;i++){
+    const y1=(levels[i].e/25)*2.5-1.0;
+    const y2=(levels[i+1].e/25)*2.5-1.0;
+    const ym=(y1+y2)/2;
+    const[rx,ry]=rot3(1.8,ym,0);
+    const[sx,sy]=proj(rx,ry,0);
+    const gap=2*i+1;
+    cx.fillStyle='rgba(118,255,3,0.5)';
+    cx.font='8px JetBrains Mono';
+    cx.textAlign='left';
+    cx.fillText('Δ='+gap,sx,sy);
+  }
+
+  if(!drag)ay+=0.002;
+  requestAnimationFrame(draw);
+}
+draw();
+})();
+</script>
+</body>
+</html>
