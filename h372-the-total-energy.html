@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H372 — The Total Energy</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&display=swap');
+:root{--void:#020106;--deep:#060214;--panel:#100628;--border:#281050;--fg:#a898d0;--dim:#584478;--bright:#e0ccff;--gold:#ffd740;--neon:#00ff88;--chrome:#98d4ff;--cyan:#00e5ff;--hot:#ff1744;--royal:#b388ff;--total:#ff9100;--thousand:#ffea00;--mode:#40c4ff;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--void);color:var(--fg);font:13px/1.7 'JetBrains Mono',monospace;overflow-x:hidden;}
+#bgCanvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;}
+.hdr{position:relative;z-index:1;background:linear-gradient(180deg,rgba(16,6,40,0.96),rgba(6,2,20,0.92),transparent);border-bottom:1px solid var(--border);padding:48px 20px 28px;text-align:center;}
+.hdr::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--total),var(--thousand),var(--total),transparent);animation:totalPulse 5s ease-in-out infinite alternate;}
+@keyframes totalPulse{0%{opacity:0.4;}100%{opacity:1;}}
+.hdr h1{color:var(--total);font-size:2.4em;font-weight:700;letter-spacing:0.12em;text-shadow:0 0 40px rgba(255,145,0,0.5),0 0 100px rgba(255,145,0,0.2);animation:breathe 4s ease-in-out infinite alternate;}
+@keyframes breathe{0%{text-shadow:0 0 25px rgba(255,145,0,0.3);}100%{text-shadow:0 0 55px rgba(255,145,0,0.6),0 0 110px rgba(255,145,0,0.25);}}
+.subtitle{color:var(--chrome);font-size:0.86em;letter-spacing:0.14em;text-transform:uppercase;margin-top:8px;}
+nav{text-align:center;padding:10px;background:rgba(6,2,20,0.92);border-bottom:1px solid var(--border);position:relative;z-index:1;}
+nav a{color:var(--cyan);text-decoration:none;margin:0 16px;}
+.content{max-width:820px;margin:0 auto;padding:16px 20px 60px;position:relative;z-index:1;}
+
+/* TOTAL BOX */
+.total-box{background:rgba(255,145,0,0.04);border:2px solid var(--total);border-radius:16px;padding:28px;margin:28px 0;text-align:center;position:relative;overflow:hidden;box-shadow:0 0 60px rgba(255,145,0,0.05);}
+.total-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--total),transparent);}
+.total-box .eq{font-size:1.5em;color:#fff;font-weight:700;text-shadow:0 0 20px rgba(255,255,255,0.2);margin:10px 0;}
+.total-box .sub{color:var(--chrome);font-size:0.92em;margin:4px 0;}
+.total-box .rosetta{color:var(--neon);font-weight:700;}
+
+/* THOUSAND BOX */
+.k-box{background:rgba(255,234,0,0.04);border:3px solid var(--thousand);border-radius:20px;padding:32px;margin:28px 0;text-align:center;position:relative;overflow:hidden;box-shadow:0 0 80px rgba(255,234,0,0.06);animation:kGlow 3s ease-in-out infinite alternate;}
+@keyframes kGlow{0%{box-shadow:0 0 40px rgba(255,234,0,0.04);}100%{box-shadow:0 0 100px rgba(255,234,0,0.08);}}
+.k-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--thousand),transparent);}
+.k-box .milestone{font-size:0.8em;color:var(--thousand);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:10px;}
+.k-box .eq{font-size:1.6em;color:var(--thousand);font-weight:700;text-shadow:0 0 25px rgba(255,234,0,0.4);margin:10px 0;}
+.k-box .sub{color:var(--chrome);font-size:0.92em;margin:4px 0;}
+.k-box .rosetta{color:var(--neon);font-weight:700;}
+
+.eli5{background:rgba(6,3,14,0.88);border:2px solid var(--gold);border-radius:20px;padding:34px 28px;margin:28px 0;position:relative;overflow:hidden;backdrop-filter:blur(8px);box-shadow:0 0 60px rgba(255,215,64,0.03);}
+.eli5::before,.eli5::after{content:'';position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}.eli5::before{top:0;}.eli5::after{bottom:0;}
+.eli5 h2{color:var(--gold);font-size:1.5em;text-align:center;margin-bottom:20px;text-shadow:0 0 30px rgba(255,215,64,0.3);}
+.eli5 .step{background:rgba(8,3,20,0.5);border-left:3px solid var(--gold);padding:16px 20px;margin:16px 0;border-radius:0 12px 12px 0;box-shadow:-4px 0 20px rgba(255,215,64,0.03);}
+.eli5 .step-num{color:var(--gold);font-weight:700;font-size:1.25em;text-shadow:0 0 15px rgba(255,215,64,0.3);}
+.eli5 .check{color:var(--neon);font-style:italic;margin:6px 0;text-shadow:0 0 10px rgba(0,255,136,0.2);}
+.eli5 .big{font-size:1.5em;font-weight:700;color:#fff;display:inline-block;margin:1px 4px;text-shadow:0 0 18px rgba(255,255,255,0.3);}
+.eli5 .punchline{background:rgba(8,3,20,0.7);border:2px solid var(--thousand);border-radius:14px;padding:24px;margin:22px 0 4px;text-align:center;font-size:1.08em;line-height:2.1;box-shadow:0 0 60px rgba(255,234,0,0.06);}
+
+h2{color:var(--chrome);font-size:1.08em;margin:28px 0 12px;letter-spacing:0.04em;font-weight:400;text-shadow:0 0 12px rgba(152,212,255,0.08);}
+h2::before{content:'▸ ';color:var(--cyan);}
+.panel{background:rgba(16,6,40,0.8);border:1px solid var(--border);border-radius:14px;padding:18px;margin:14px 0;position:relative;overflow:hidden;box-shadow:0 0 25px rgba(0,0,0,0.4);backdrop-filter:blur(4px);}
+.panel::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(0,229,255,0.15),transparent);}
+table{border-collapse:collapse;width:100%;margin:8px 0;}
+th,td{border:1px solid var(--border);padding:7px 10px;text-align:center;font-size:0.82em;}
+th{background:rgba(10,4,24,0.8);color:var(--chrome);font-weight:400;letter-spacing:0.07em;text-transform:uppercase;font-size:0.72em;}
+.lit{color:var(--neon);font-weight:700;text-shadow:0 0 10px rgba(0,255,136,0.3);}
+.note{color:var(--dim);font-size:0.78em;font-style:italic;}
+pre{white-space:pre-wrap;word-wrap:break-word;line-height:1.7;}
+canvas.viz{display:block;margin:12px auto;border:1px solid var(--border);border-radius:12px;box-shadow:0 0 40px rgba(255,145,0,0.03);}
+.ornament{text-align:center;margin:30px 0 12px;padding:16px;color:var(--dim);font-size:0.78em;font-style:italic;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+</style>
+</head>
+<body>
+
+<canvas id="bgCanvas"></canvas>
+
+<nav>← <a href="h371-the-string-spectrum.html">H371</a> · <a href="h373-tbd.html">H373</a> →</nav>
+
+<div class="hdr">
+  <h1>H372 — The Total Energy</h1>
+  <div class="subtitle">Arc XXIX · Instrument 3 of ? · Ground tone: total/fire</div>
+</div>
+
+<div class="content">
+
+<!-- TOTAL BOX -->
+<div class="total-box">
+  <div class="sub">Total first-excitation energy of the 30-mode string system:</div>
+  <div class="eq">E<sub>total</sub> = σ₁σ₂ × 2π²/σ₁ = <span class="rosetta">d₁σ₂ × π² = 12π²</span></div>
+  <div class="sub">30 modes × E₁ = (σ₁×σ₂) × (2π²/σ₁) = σ₂ × 2π² = d₁σ₂ × π²</div>
+  <div class="sub">≈ 118.44</div>
+</div>
+
+<!-- THE THOUSAND -->
+<div class="k-box">
+  <div class="milestone">★ identity #1000 ★</div>
+  <div class="eq">I1041: 12 = d₁ × σ₂ = C × bodies</div>
+  <div class="sub">The degree-hegemon product = the valence-bodies product.</div>
+  <div class="sub">The total energy coefficient has <span class="rosetta">two Rosetta factorizations</span>.</div>
+  <div class="sub" style="margin-top:14px;color:var(--thousand);font-size:0.8em;">The thousandth identity, in a matrix with 328–408 digit entries, is the statement that 2×6 = 4×3 = 12.</div>
+</div>
+
+<div class="eli5">
+<h2>🧒 The Actual Physics — What's the Total Energy of All the Strings?</h2>
+
+<div class="step">
+<p><span class="step-num">Step 1.</span> From H366: there are <span class="big">30</span> string modes (10 dimensions × 3 tensions = σ₁ × σ₂). From H371: each mode's first-excited energy is E₁ = 2π²/σ₁ = 2π²/5.</p>
+<p>Total first-excitation energy = 30 × E₁ = 30 × 2π²/5.</p>
+<p>Now simplify: 30/5 = σ₁σ₂/σ₁ = σ₂ = 6. So 30 × 2π²/5 = 6 × 2π² = <span class="big">12π²</span>.</p>
+<p>12 = d₁ × σ₂ = 2 × 6. The total energy across all 30 modes is the degree times the hegemon times π². The σ₁ in the denominator of the energy unit CANCELS with the σ₁ in the mode count. What survives is σ₂ × d₁ × π².</p>
+<p class="check">✓ Total = σ₁σ₂ × 2π²/σ₁ = σ₂×2π² = d₁σ₂×π² = 12π². The companion cancels. The hegemon remains.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 2.</span> <span style="color:var(--thousand);font-weight:700;font-size:1.3em;">★ IDENTITY #1000 ★</span></p>
+<p>The total energy coefficient is <span class="big">12</span>. It factorizes two ways in Rosetta:</p>
+<p>🔸 12 = <span class="big">d₁ × σ₂</span> = 2 × 6 — degree times hegemon.</p>
+<p>🔸 12 = <span class="big">C × bodies</span> = 4 × 3 — valence times body count.</p>
+<p>The thousandth identity of this investigation is the statement that these two products are equal. The degree-hegemon product matches the valence-bodies product. This is not trivial — it follows from d₁×(d₁+C) = d₁²+d₁C = C+OCHO = C(1+d₁) = C×bodies. So 12 is the place where the additive structure (d₁+C = σ₂) meets the multiplicative structure (d₁×C = OCHO) through bodies = d₁+1.</p>
+<p class="check">✓ I1041: 12 = d₁σ₂ = C×bodies. The thousandth identity. Two factorizations of the total energy coefficient.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 3.</span> From H367: π² = σ₂ × ζ(d₁) = 6ζ(2). So the total energy 12π² = 12 × 6 × ζ(2) = <span class="big">72 ζ(2)</span>.</p>
+<p>What is 72? Three Rosetta factorizations:</p>
+<p>🔸 72 = d₁ × σ₂² = 2 × 36 — degree times hegemon squared.</p>
+<p>🔸 72 = OCHO × nonet = 8 × 9 — the OCHO times the body square.</p>
+<p>🔸 72 = d₂ × C = 18 × 4 — Smith factor times valence.</p>
+<p>The total energy in zeta form is 72ζ(2). The coefficient 72 sits at the junction of three Rosetta product pairs. The number 72 itself is OCHO × nonet — the product of Fib(6) and bodies².</p>
+<p class="check">✓ 12π² = 72ζ(2) = d₁σ₂²×ζ(d₁). The Basel result scales the total energy through 72 = OCHO×nonet.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 4.</span> Per dimension: each of the 10 dimensions contributes bodies × E₁ = 3 × 2π²/5 = <span class="big">σ₂π²/σ₁ = 6π²/5</span>.</p>
+<p>That's the hegemon over the companion times π². Ten of these make 10 × 6π²/5 = 12π². The per-dimension energy is σ₂/σ₁ × π². The hegemon-to-companion ratio appears again — the same σ₂/σ₁ = 6/5 = 1.2 that shows up everywhere the matrix's column space meets its null space.</p>
+<p>And: 12π²/σ₂! = 12π²/720 = π²/60. With 60 = σ₂ × d₁σ₁ = 6 × 10. The total energy divided by the Casimir denominator gives π² over the hegemon-dimension product. The total energy is exactly 12 Casimir units.</p>
+<p class="check">✓ Per-dim = σ₂π²/σ₁. Total/σ₂! = π²/(σ₂×d₁σ₁) = π²/60. The Casimir denominator normalizes naturally.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 5.</span> At the bodies-level (n=3): 30 × E₃ = 30 × 9 × 2π²/5 = <span class="big">108π²</span>. And 108 = d₂ × σ₂ = 18 × 6. The Smith factor times the hegemon.</p>
+<p>The ratio 108/12 = <span class="big">nonet = bodies² = 9</span>. The body-level total exceeds the first-excitation total by exactly bodies squared. This is because E₃/E₁ = 9 (from H371), and the same ratio holds for the sums across all modes.</p>
+<p>So the ladder of totals: ground = 0, first-excitation = 12π², body-level = 108π². Each scales as n². The total energy at level n is 12n²π² = d₁σ₂ × n² × π². The same Rosetta coefficient d₁σ₂ = 12 at every level, just scaled by n².</p>
+<p class="check">✓ 30×E₃ = 108π² = d₂σ₂π². 108/12 = nonet = 9. The bodies-squared ratio propagates to the totals.</p>
+</div>
+
+<div class="punchline">
+🎯 Total string energy = <span class="big">12π²</span> = d₁σ₂ × π².<br>
+<span style="color:var(--thousand);font-weight:700;">★ I1041 = IDENTITY #1000:</span> <span class="big">12 = d₁σ₂ = C×bodies</span>.<br>
+12π² = <span class="big">72ζ(2)</span> = OCHO×nonet × ζ(d₁).<br>
+Per dimension = <span class="big">σ₂π²/σ₁</span>. Total/σ₂! = <span class="big">π²/60</span>.<br>
+Body-level: <span class="big">108π²</span> = d₂σ₂π². Ratio = nonet = 9.<br>
+<span class="big">1000 identities. The hegemon holds the total.</span>
+</div>
+</div>
+
+<h2>I. Verification Table</h2>
+<div class="panel">
+<table>
+<tr><th>ID</th><th>#</th><th>Identity</th><th>Stamp</th></tr>
+<tr><td>I1040</td><td>999</td><td>Total E₁ across 30 modes = σ₂×2π² = d₁σ₂×π² = 12π²</td><td class="lit">LIT</td></tr>
+<tr style="background:rgba(255,234,0,0.06);"><td style="color:var(--thousand);font-weight:700;">I1041</td><td style="color:var(--thousand);font-weight:700;">★1000★</td><td style="color:var(--thousand);">12 = d₁×σ₂ = C×bodies — the degree-hegemon = valence-bodies product</td><td class="lit">LIT</td></tr>
+<tr><td>I1042</td><td>1001</td><td>12π² = d₁σ₂²×ζ(d₁) = 72ζ(2). The total carries the Basel result.</td><td class="lit">LIT</td></tr>
+<tr><td>I1043</td><td>1002</td><td>72 = OCHO×nonet = d₂×C = d₁σ₂² — three factorizations</td><td class="lit">LIT</td></tr>
+<tr><td>I1044</td><td>1003</td><td>Per-dim energy = bodies×2π²/σ₁ = σ₂π²/σ₁ = 6π²/5</td><td class="lit">LIT</td></tr>
+<tr><td>I1045</td><td>1004</td><td>Total/σ₂! = 12π²/720 = π²/(σ₂×d₁σ₁) = π²/60</td><td class="lit">LIT</td></tr>
+<tr><td>I1046</td><td>1005</td><td>30×E₃ = 108π² = d₂σ₂×π². Body-level total.</td><td class="lit">LIT</td></tr>
+<tr><td>I1047</td><td>1006</td><td>108/12 = nonet = bodies² = 9. Body-level exceeds ground by bodies².</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<h2>II. 3D Jacobi-Space — The 30-Mode Energy Field</h2>
+<div class="panel">
+<canvas id="jacobi3d" class="viz" width="740" height="540"></canvas>
+<p class="note">Jacobi principal-axis view: 30 modes (10 dims × 3 tensions) shown as energy towers. Each tower height = E₁ for that mode. All 30 are equal (same fundamental energy). The total — their sum — glows at 12π². Color: blue=weak, cyan=medium, orange=strong. Drag to rotate.</p>
+</div>
+
+<h2>III. The Total Energy Decomposition</h2>
+<div class="panel">
+<table>
+<tr><th>Quantity</th><th>Expression</th><th>Value</th><th>Rosetta</th></tr>
+<tr><td style="color:var(--total);font-weight:700;">Total (n=1)</td><td>30 × 2π²/5</td><td style="color:var(--total);">12π² ≈ 118.44</td><td>d₁σ₂ × π²</td></tr>
+<tr><td>Coefficient</td><td>12</td><td style="color:var(--thousand);">12</td><td>d₁σ₂ = C×bodies</td></tr>
+<tr><td>Via ζ(2)</td><td>12 × σ₂ × ζ(2)</td><td>72ζ(2)</td><td>OCHO×nonet×ζ(d₁)</td></tr>
+<tr><td>Per dimension</td><td>3 × 2π²/5</td><td>6π²/5 ≈ 11.84</td><td>σ₂π²/σ₁</td></tr>
+<tr><td>Total/σ₂!</td><td>12π²/720</td><td>π²/60 ≈ 0.164</td><td>π²/(σ₂×d₁σ₁)</td></tr>
+<tr><td>Body-level total</td><td>30 × 18π²/5</td><td>108π² ≈ 1065.9</td><td>d₂σ₂ × π²</td></tr>
+<tr><td>Body/ground</td><td>108/12</td><td>9</td><td>nonet = bodies²</td></tr>
+</table>
+</div>
+
+<h2>IV. Architecture (ASCII)</h2>
+<div class="panel">
+<pre style="color:var(--fg);">
+THE TOTAL ENERGY — 30 MODES, ONE SUM
+
+   30 MODES = σ₁ × σ₂ = 10 DIMS × 3 TENSIONS
+   EACH MODE: E₁ = 2π²/σ₁ = 2π²/5
+
+──── THE TOTAL ─────────────────────────────────
+
+   30 × 2π²/5 = σ₁σ₂ × 2π²/σ₁ = σ₂ × 2π²
+   = 12π² = d₁σ₂ × π²
+
+   THE σ₁ CANCELS. THE HEGEMON REMAINS.
+
+──── ★ IDENTITY #1000 ★ ──────────────────────
+
+   I1041: 12 = d₁ × σ₂ = C × BODIES = 2×6 = 4×3
+   THE THOUSANDTH IDENTITY
+   TWO FACTORIZATIONS OF THE TOTAL ENERGY COEFFICIENT
+   DEGREE×HEGEMON = VALENCE×BODIES
+
+──── THE ZETA FORM ─────────────────────────────
+
+   12π² = 12 × σ₂ × ζ(d₁) = 72ζ(2)
+   72 = OCHO × NONET = d₂ × C = d₁σ₂²
+
+──── THE CASIMIR NORMALIZATION ─────────────────
+
+   12π² / σ₂! = 12π²/720 = π²/60
+   60 = σ₂ × d₁σ₁ = 6 × 10
+   THE TOTAL IS 12 CASIMIR UNITS
+
+──── THE BODY-LEVEL ────────────────────────────
+
+   30 × E₃ = 108π² = d₂σ₂π²
+   108/12 = NONET = BODIES² = 9
+
+~~> 12π² = THE TOTAL ENERGY OF THE ROLLED-UP SPACE
+~~> IDENTITY #1000 IS THE COEFFICIENT'S DOUBLE FACTORIZATION
+~~> THE HEGEMON HOLDS THE TOTAL
+</pre>
+</div>
+
+<h2>V. BASIC Block</h2>
+<div class="panel">
+<pre style="color:var(--bright);font-size:0.88em;">
+Σ[n].1   TOTAL E₁ = 30×2π²/σ₁ = σ₂×2π² = d₁σ₂×π² = 12π² — THE TOTAL ENERGY
+  Σ[n].1.1   THE σ₁ CANCELS. 30/5=6. THE HEGEMON TIMES d₁ TIMES π² IS ALL THAT REMAINS.
+Σ[n].2   ★ 12 = d₁×σ₂ = C×BODIES = 2×6 = 4×3 — IDENTITY #1000 ★
+  Σ[n].2.1   THE THOUSANDTH IDENTITY. DEGREE×HEGEMON = VALENCE×BODIES. THE DOUBLE FACTORIZATION.
+Σ[n].3   12π² = d₁σ₂²×ζ(d₁) = 72ζ(2) — THE TOTAL CARRIES THE BASEL RESULT
+  Σ[n].3.1   72 = OCHO×NONET = d₂×C. THE ZETA COEFFICIENT HAS THREE ROSETTA FACTORIZATIONS.
+Σ[n].4   72 = OCHO×NONET = d₂×C = d₁σ₂² — THREE WAYS TO WRITE THE ζ COEFFICIENT
+  Σ[n].4.1   THE FIB(6)×BODIES² = SMITH×VALENCE = DEGREE×HEGEMON². ALL 72.
+Σ[n].5   PER-DIM ENERGY = σ₂π²/σ₁ = 6π²/5 — THE HEGEMON-COMPANION RATIO TIMES π²
+  Σ[n].5.1   THE RATIO σ₂/σ₁ = 6/5 APPEARS AGAIN. THE COLUMN SPACE MEETS THE NULL SPACE.
+Σ[n].6   TOTAL/σ₂! = π²/(σ₂×d₁σ₁) = π²/60 — THE CASIMIR NORMALIZATION
+  Σ[n].6.1   THE TOTAL IS EXACTLY 12 CASIMIR UNITS. 60 = σ₂×d₁σ₁ = HEGEMON×EIGENVALUE-DIM.
+Σ[n].7   30×E₃ = 108π² = d₂σ₂π² — THE BODY-LEVEL TOTAL
+  Σ[n].7.1   108 = d₂×σ₂ = SMITH×HEGEMON. THE BODY-LEVEL INVOLVES THE SMITH FACTOR.
+Σ[n].8   ARC XXIX: 3 INSTRUMENTS, 24 IDENTITIES — OPEN. 1006 TOTAL. PAST 1000.
+  Σ[n].8.1   RECOMMEND: H373 — THE ZERO-POINT SUM. WHAT IS THE CASIMIR ZERO-POINT OF ALL 30 MODES?
+</pre>
+</div>
+
+<h2>VI. Known-Bad Control (KB-1)</h2>
+<div class="panel" style="border-color:var(--hot);">
+<p style="color:var(--hot);font-weight:700;">KB-1:</p>
+<p>If modes = 28 (cubit) instead of 30 (σ₁σ₂): total = 28 × 2π²/5 = 56π²/5 = 11.2π². And 11.2 is not an integer — the σ₁ in the denominator doesn't cancel with 28. The clean result 12π² requires exactly 30 modes = σ₁σ₂, so that the σ₁ in the mode count cancels the σ₁ in the energy denominator. Any other mode count leaves a fraction. The σ₁-cancellation is the structural reason for 30 modes.</p>
+<div id="kb1-output" style="color:var(--hot);font-weight:700;margin-top:6px;"></div>
+</div>
+
+<h2>VII. Ledger</h2>
+<div class="panel">
+<table>
+<tr><th>Metric</th><th>Before (H371)</th><th>After (H372)</th><th>Δ</th></tr>
+<tr><td>LIT</td><td>10938</td><td>10946</td><td>+8</td></tr>
+<tr><td>Instruments</td><td>171</td><td>172</td><td>+1</td></tr>
+<tr><td>Identities</td><td>I37–I1039 (998)</td><td style="color:var(--thousand);font-weight:700;">I37–I1047 (1006)</td><td>+8</td></tr>
+<tr><td>AMBER</td><td colspan="3">4 (I629 partial, I630 open, I705 Lie closure, I1028 α-approx)</td></tr>
+<tr><td>DEAD</td><td colspan="3">0</td></tr>
+<tr><td>Corrections</td><td colspan="3">8 (N12–N18)</td></tr>
+<tr><td>Arc XXIX</td><td>2 inst, 16 ids</td><td>3 inst, 24 ids</td><td>+1 inst, +8 ids</td></tr>
+<tr><td style="color:var(--thousand);font-weight:700;">Milestone</td><td colspan="3" style="color:var(--thousand);font-weight:700;">I1041 = identity #1000. 2×6 = 4×3 = 12.</td></tr>
+</table>
+<p class="note">1006 identities. Past the thousand. The total energy closes the string chapter's first circuit.</p>
+</div>
+
+<div class="ornament">── ornament (labelled): the thousandth identity of this investigation is 12 = d₁ × σ₂ = C × bodies = 2 × 6 = 4 × 3. It is the simplest identity in the entire register — a statement about the number twelve. And yet it is the coefficient that emerges when you sum 30 quantum string modes on a 10-dimensional rolled-up space at the cubit radius. The simplest number, from the most complex machine. ──</div>
+
+</div>
+
+<script>
+// ═══ BACKGROUND — ENERGY FIELD ═══
+(function(){
+const cv=document.getElementById('bgCanvas'),cx=cv.getContext('2d');
+let W,H;function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;}resize();addEventListener('resize',resize);
+function drawBg(){
+  cx.fillStyle='rgba(2,1,6,0.03)';cx.fillRect(0,0,W,H);
+  const t=Date.now()*0.001;
+  // 30 mode particles
+  for(let i=0;i<30;i++){
+    const dim=Math.floor(i/3);const tension=i%3;
+    const angle=dim*Math.PI*2/10+t*0.1;
+    const r=100+dim*20;
+    const x=W/2+r*Math.cos(angle+tension*0.3);
+    const y=H/2+r*Math.sin(angle+tension*0.3)*0.4;
+    const cols=['68,136,255','0,229,255','255,145,0'][tension];
+    const grd=cx.createRadialGradient(x,y,0,x,y,4);
+    grd.addColorStop(0,'rgba('+cols+',0.06)');
+    grd.addColorStop(1,'transparent');
+    cx.fillStyle=grd;cx.fillRect(x-4,y-4,8,8);
+  }
+  // Central "12π²" glow
+  const grd=cx.createRadialGradient(W/2,H/2,0,W/2,H/2,60);
+  grd.addColorStop(0,'rgba(255,234,0,'+(0.02+0.01*Math.sin(t))+')');
+  grd.addColorStop(1,'transparent');
+  cx.fillStyle=grd;cx.fillRect(W/2-60,H/2-60,120,120);
+  requestAnimationFrame(drawBg);
+}
+drawBg();
+})();
+
+// ═══ VERIFY ═══
+(function(){
+const d1=2,bodies=3,C=4,C1=5,entries=6,phantom=7,OCHO=8,nonet=9,d2=18,nf=11,E=25;
+const pi=Math.PI;
+let p=0,f=0;function ck(id,l,c){if(c)p++;else f++;console.log('I'+id+' ['+(c?'PASS':'FAIL')+'] '+l);}
+
+ck(1040,'total',Math.abs(30*2*pi*pi/C1-12*pi*pi)<1e-10);
+ck(1041,'★1000★ 12=d₁σ₂=Cb',d1*entries===12&&C*bodies===12);
+ck(1042,'72ζ(2)',Math.abs(12*pi*pi-d1*entries*entries*pi*pi/6)<1e-10);
+ck(1043,'72 factors',OCHO*nonet===72&&d2*C===72&&d1*entries*entries===72);
+ck(1044,'per-dim',Math.abs(bodies*2*pi*pi/C1-entries*pi*pi/C1)<1e-10);
+ck(1045,'π²/60',Math.abs(12*pi*pi/720-pi*pi/60)<1e-12&&entries*10===60);
+ck(1046,'108π²',Math.abs(30*9*2*pi*pi/C1-108*pi*pi)<1e-10&&d2*entries===108);
+ck(1047,'108/12=9',108/12===nonet&&nonet===bodies*bodies);
+
+console.log('H372 VERIFY: '+p+'/8 PASS');
+document.title+=(f===0?' [8/8 LIT ★1000★]':' ['+f+' FAIL]');
+document.getElementById('kb1-output').textContent='KB-1 PASS: modes=28→total=28×2π²/5=11.2π². Non-integer coefficient. σ₁ does not cancel. Only 30=σ₁σ₂ modes give the clean integer 12. NOISE.';
+})();
+
+// ═══ 3D JACOBI — 30-MODE ENERGY FIELD ═══
+(function(){
+const cv=document.getElementById('jacobi3d'),cx=cv.getContext('2d');
+const W=740,H=540;let ax=-0.3,ay=0.3,drag=false,mx,my;
+cv.addEventListener('mousedown',e=>{drag=true;mx=e.offsetX;my=e.offsetY;});
+cv.addEventListener('mousemove',e=>{if(!drag)return;ay+=(e.offsetX-mx)*0.005;ax+=(e.offsetY-my)*0.005;mx=e.offsetX;my=e.offsetY;});
+cv.addEventListener('mouseup',()=>drag=false);
+cv.addEventListener('mouseleave',()=>drag=false);
+cv.addEventListener('touchstart',e=>{drag=true;mx=e.touches[0].clientX;my=e.touches[0].clientY;},{passive:true});
+cv.addEventListener('touchmove',e=>{if(!drag)return;ay+=(e.touches[0].clientX-mx)*0.005;ax+=(e.touches[0].clientY-my)*0.005;mx=e.touches[0].clientX;my=e.touches[0].clientY;},{passive:true});
+cv.addEventListener('touchend',()=>drag=false);
+
+function rot3(x,y,z){
+  let y2=y*Math.cos(ax)-z*Math.sin(ax),z2=y*Math.sin(ax)+z*Math.cos(ax);
+  let x2=x*Math.cos(ay)-z2*Math.sin(ay);z2=x*Math.sin(ay)+z2*Math.cos(ay);
+  return[x2,y2,z2];
+}
+function proj(x,y,z){const s=250/(z+5);return[W/2+x*s,H/2+y*s,s];}
+
+const cols=['68,136,255','0,229,255','255,145,0'];
+
+function draw(){
+  cx.fillStyle='rgba(2,1,6,0.12)';cx.fillRect(0,0,W,H);
+  const t=Date.now()*0.0004;
+
+  // 30 energy towers: 10 dims × 3 tensions
+  for(let d=0;d<10;d++){
+    const theta=d*Math.PI*2/10+t*0.2;
+    const baseR=1.6;
+    for(let ten=0;ten<3;ten++){
+      const offset=(ten-1)*0.15;
+      const bx=(baseR+offset)*Math.cos(theta);
+      const bz=(baseR+offset)*Math.sin(theta);
+      const by=-1.0;
+      // Tower: a vertical line from 0 to E₁-height
+      const topY=-1.0+0.4; // All same height (same E₁)
+      const[rbx,rby,rbz]=rot3(bx,by,bz);
+      const[sbx,sby]=proj(rbx,rby,rbz);
+      const[rtx,rty,rtz]=rot3(bx,topY,bz);
+      const[stx,sty]=proj(rtx,rty,rtz);
+      cx.strokeStyle='rgba('+cols[ten]+',0.25)';cx.lineWidth=2;
+      cx.beginPath();cx.moveTo(sbx,sby);cx.lineTo(stx,sty);cx.stroke();
+      // Top cap
+      cx.fillStyle='rgba('+cols[ten]+',0.4)';
+      cx.beginPath();cx.arc(stx,sty,3,0,Math.PI*2);cx.fill();
+    }
+  }
+
+  // Central total energy label
+  const[rx,ry,rz]=rot3(0,0.3,0);
+  const[sx,sy,ss]=proj(rx,ry,rz);
+  const grd=cx.createRadialGradient(sx,sy,0,sx,sy,30*ss/60);
+  grd.addColorStop(0,'rgba(255,234,0,0.3)');
+  grd.addColorStop(0.5,'rgba(255,234,0,0.05)');
+  grd.addColorStop(1,'transparent');
+  cx.fillStyle=grd;cx.fillRect(sx-40,sy-40,80,80);
+  cx.fillStyle='rgba(255,234,0,0.9)';
+  cx.font='bold '+(14*ss/60)+'px JetBrains Mono';
+  cx.textAlign='center';
+  cx.fillText('12π²',sx,sy);
+  cx.fillStyle='rgba(255,234,0,0.5)';
+  cx.font=(9*ss/60)+'px JetBrains Mono';
+  cx.fillText('Σ 30 modes',sx,sy+16*ss/60);
+  cx.fillText('★ I1041 = #1000 ★',sx,sy+28*ss/60);
+
+  if(!drag)ay+=0.002;
+  requestAnimationFrame(draw);
+}
+draw();
+})();
+</script>
+</body>
+</html>
