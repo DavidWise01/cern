@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H382 — The Triple Prime</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+  :root {
+    --bone:#f5f0e8;--bone-dark:#e8e0d0;--bone-light:#faf7f2;
+    --ink:#2c2420;--ink-soft:#5a4f46;--ink-faint:#8a7f76;
+    --sel:#2d6a4f;--skip:#8b4513;--both:#1d4e89;
+    --emboss-light:rgba(255,252,248,0.7);--emboss-shadow:rgba(44,36,32,0.15);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--bone);color:var(--ink);min-height:100vh;line-height:1.6;}
+  body::before{content:'TRIPLE PRIME';position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-35deg);font-size:9vw;font-weight:700;color:rgba(44,36,32,0.02);pointer-events:none;z-index:0;white-space:nowrap;letter-spacing:0.3em;}
+  .container{max-width:1100px;margin:0 auto;padding:2rem 1.5rem;position:relative;z-index:1;}
+  .header-card{background:linear-gradient(135deg,var(--bone-light),var(--bone));border:1px solid var(--bone-dark);border-radius:2px;padding:2.5rem 3rem;margin-bottom:2rem;box-shadow:inset 1px 1px 0 var(--emboss-light),inset -1px -1px 0 var(--emboss-shadow),0 2px 8px rgba(0,0,0,0.06);text-align:center;}
+  .header-card h1{font-size:2.2rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;text-shadow:1px 1px 0 var(--emboss-light);}
+  .header-card .subtitle{font-size:1.1rem;font-style:italic;color:var(--ink-soft);margin-top:0.3rem;}
+  .header-card .instrument-id{font-size:0.85rem;color:var(--ink-faint);margin-top:0.5rem;letter-spacing:0.2em;}
+  .section{background:var(--bone-light);border:1px solid var(--bone-dark);border-radius:2px;padding:2rem 2.5rem;margin-bottom:1.5rem;box-shadow:inset 1px 1px 0 var(--emboss-light),0 1px 4px rgba(0,0,0,0.04);}
+  .section h2{font-size:1.4rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1rem;padding-bottom:0.5rem;border-bottom:1px solid var(--bone-dark);}
+  .section p{font-size:1.05rem;margin-bottom:0.5rem;}
+  .eli5{background:linear-gradient(135deg,#faf5ed,#f0ebe0);border:2px solid var(--bone-dark);border-radius:3px;padding:2rem 2.5rem;margin-bottom:1.5rem;position:relative;}
+  .eli5::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-0.7rem;left:2rem;background:var(--bone);padding:0 0.8rem;font-size:0.8rem;font-weight:700;letter-spacing:0.2em;color:var(--ink-faint);}
+  .eli5 p{font-size:1.15rem;line-height:1.8;}
+  .identity{padding:0.6rem 0;border-bottom:1px solid var(--bone-dark);display:flex;align-items:baseline;gap:0.8rem;}
+  .identity:last-child{border-bottom:none;}
+  .id-num{font-weight:700;font-size:0.85rem;color:var(--ink-faint);min-width:3.5rem;}
+  .id-body{flex:1;}
+  .stamp{font-weight:700;font-size:0.75rem;letter-spacing:0.15em;padding:0.15rem 0.5rem;border-radius:2px;}
+  .lit{background:#d4edda;color:#155724;}
+  .highlight-box{background:rgba(45,106,79,0.06);border:1px solid rgba(45,106,79,0.2);border-radius:2px;padding:1.2rem 1.5rem;margin:1rem 0;text-align:center;font-size:1.15rem;}
+  .split-box{display:flex;gap:1.5rem;margin:1rem 0;flex-wrap:wrap;}
+  .split-half{flex:1;min-width:280px;padding:1.2rem 1.5rem;border-radius:2px;text-align:center;}
+  .split-sel{background:rgba(45,106,79,0.06);border:1px solid rgba(45,106,79,0.2);}
+  .split-skip{background:rgba(139,69,19,0.06);border:1px solid rgba(139,69,19,0.2);}
+  .known-bad{background:linear-gradient(135deg,#fef3f0,#f5ebe5);border:1px solid #e0c8b8;border-left:4px solid #9b2226;padding:1.2rem 1.5rem;margin:1rem 0;font-size:0.95rem;}
+  .known-bad strong{color:#9b2226;}
+  .canvas-wrap{background:#0a0a14;border:1px solid var(--bone-dark);border-radius:2px;overflow:hidden;margin:1rem 0;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:0.5rem;right:0.8rem;color:rgba(255,255,255,0.3);font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;}
+  .ornament{text-align:center;color:var(--ink-faint);font-size:0.75rem;letter-spacing:0.3em;padding:1rem 0;opacity:0.5;}
+  .ornament::before{content:'— ';}.ornament::after{content:' —';}
+  .ledger{background:var(--bone-dark);padding:1rem 1.5rem;font-size:0.85rem;color:var(--ink-soft);border-radius:2px;margin-top:1rem;}
+  .ledger dt{font-weight:600;display:inline;}
+  .ledger dd{display:inline;margin-left:0.3rem;}
+  .basic-block{background:var(--bone-dark);padding:1.5rem 2rem;font-family:'Courier New',monospace;font-size:0.82rem;line-height:1.5;white-space:pre-wrap;border:1px solid rgba(44,36,32,0.15);border-radius:2px;margin-top:1.5rem;}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header-card">
+  <h1>The Triple Prime</h1>
+  <div class="subtitle">Six Irreducible Generators, Two Triads, One Self-Reference</div>
+  <div class="instrument-id">H382 · I1120–I1127 · Arc XXXI · Ground Tone: prime/metal</div>
+</div>
+
+<!-- ═══ ELI5 ═══ -->
+<div class="eli5">
+  <p><strong>Remember how we said the recipe has 3 special bricks?</strong> We were wrong — it has <strong>6</strong>.</p>
+  <p>The Rosetta recipe has 13 numbers: 4, 2, 3, 5, 6, 7, 8, 9, 10, 11, 18, 17, 25. Most of them can be BUILT by multiplying smaller ones (like 6=2×3, or 25=5×5). But SIX of them can't be built from anything smaller: <strong>2, 3, 5, 7, 11, 17</strong>. These are the TRUE bricks — everything else is a wall.</p>
+  <p>Now here's the magic: the echo from H381 split these 6 bricks into two teams of 3:</p>
+  <p style="margin-left:2rem;">
+    <strong style="color:var(--sel);">Team Selected: 2, 5, 11</strong> (the ones the echo picked)<br>
+    <strong style="color:var(--skip);">Team Skipped: 3, 7, 17</strong> (the ones the echo left behind)
+  </p>
+  <p>The SPOOKY part: Team Selected sits at recipe positions {1, 3, 9}. Team Skipped sits at positions {2, 5, 11}. Look at those skipped positions — <strong>{2, 5, 11} — they're the same numbers as Team Selected!</strong> The echo picks itself. The selected values become the skipped positions.</p>
+  <p>And the SUMS: Team Selected adds up to <strong>18 = d₂</strong> (our Smith factor). Team Skipped adds up to <strong>27 = 3³</strong> (our 27-cell cube). The two teams sum to the two most important structural numbers in the whole investigation.</p>
+  <p>Oh, and one more: all primes up to 17 are {2,3,5,7,11,<strong>13</strong>,17}. The recipe uses all of them EXCEPT 13. And the recipe has exactly <strong>13 elements</strong>. It skips its own size.</p>
+</div>
+
+<!-- ═══ THE SIX GENERATORS ═══ -->
+<div class="section">
+  <h2>I. The Six Irreducible Generators</h2>
+  <p>The derivation chain has 13 elements. Each element is either <strong>irreducible</strong> (cannot be expressed as a product of earlier chain values) or <strong>reducible</strong> (can be):</p>
+
+  <table style="width:100%;border-collapse:collapse;margin:1rem 0;font-size:0.95rem;">
+    <thead><tr style="border-bottom:2px solid var(--ink-faint);"><th style="text-align:left;padding:0.4rem;">Element</th><th style="text-align:right;padding:0.4rem;">Value</th><th style="text-align:left;padding:0.4rem 0.4rem 0.4rem 1rem;">Status</th><th style="text-align:left;padding:0.4rem;">Factorization</th></tr></thead>
+    <tbody>
+      <tr style="border-bottom:1px solid var(--bone-dark);background:rgba(45,106,79,0.04);"><td style="padding:0.4rem;">d₁</td><td style="text-align:right;">2</td><td style="padding:0.4rem 0.4rem 0.4rem 1rem;color:var(--sel);font-weight:700;">★ IRREDUCIBLE</td><td>—</td></tr>
+      <tr style="border-bottom:1px solid var(--bone-dark);background:rgba(139,69,19,0.04);"><td style="padding:0.4rem;">bodies</td><td style="text-align:right;">3</td><td style="padding:0.4rem 0.4rem 0.4rem 1rem;color:var(--skip);font-weight:700;">★ IRREDUCIBLE</td><td>—</td></tr>
+      <tr style="border-bottom:1px solid var(--bone-dark);"><td style="padding:0.4rem;">C</td><td style="text-align:right;">4</td><td style="padding:0.4rem 0.4rem 0.4rem 1rem;color:var(--ink-faint);">reducible</td><td>= d₁²</td></tr>
+      <tr style="border-bottom:1px solid var(--bone-dark);background:rgba(45,106,79,0.04);"><td style="padding:0.4rem;">σ₁</td><td style="text-align:right;">5</td><td style="padding:0.4rem 0.4rem 0.4rem 1rem;color:var(--sel);font-weight:700;">★ IRREDUCIBLE</td><td>—</td></tr>
+      <tr style="border-bottom:1px solid var(--bone-dark);"><td style="padding:0.4rem;">σ₂</td><td style="text-align:right;">6</td><td style="padding:0.4rem 0.4rem 0.4rem 1rem;color:var(--ink-faint);">reducible</td><td>= d₁ × bodies</td></tr>
+      <tr style="border-bottom:1px solid var(--bone-dark);background:rgba(139,69,19,0.04);"><td style="padding:0.4rem;">phantom</td><td style="text-align:right;">7</td><td style="padding:0.4rem 0.4rem 0.4rem 1rem;color:var(--skip);font-weight:700;">★ IRREDUCIBLE</td><td>—</td></tr>
+      <tr style="border-bottom:1px solid var(--bone-dark);"><td style="padding:0.4rem;">OCHO</td><td style="text-align:right;">8</td><td style="padding:0.4rem 0.4rem 0.4rem 1rem;color:var(--ink-faint);">reducible</td><td>= d₁³</td></tr>
+      <tr style="border-bottom:1px solid var(--bone-dark);"><td style="padding:0.4rem;">nonet</td><td style="text-align:right;">9</td><td style="padding:0.4rem 0.4rem 0.4rem 1rem;color:var(--ink-faint);">reducible</td><td>= bodies²</td></tr>
+      <tr style="border-bottom:1px solid var(--bone-dark);"><td style="padding:0.4rem;">d₁σ₁</td><td style="text-align:right;">10</td><td style="padding:0.4rem 0.4rem 0.4rem 1rem;color:var(--ink-faint);">reducible</td><td>= d₁ × σ₁</td></tr>
+      <tr style="border-bottom:1px solid var(--bone-dark);background:rgba(45,106,79,0.04);"><td style="padding:0.4rem;">nf</td><td style="text-align:right;">11</td><td style="padding:0.4rem 0.4rem 0.4rem 1rem;color:var(--sel);font-weight:700;">★ IRREDUCIBLE</td><td>—</td></tr>
+      <tr style="border-bottom:1px solid var(--bone-dark);"><td style="padding:0.4rem;">d₂</td><td style="text-align:right;">18</td><td style="padding:0.4rem 0.4rem 0.4rem 1rem;color:var(--ink-faint);">reducible</td><td>= d₁ × bodies²</td></tr>
+      <tr style="border-bottom:1px solid var(--bone-dark);background:rgba(139,69,19,0.04);"><td style="padding:0.4rem;">lock</td><td style="text-align:right;">17</td><td style="padding:0.4rem 0.4rem 0.4rem 1rem;color:var(--skip);font-weight:700;">★ IRREDUCIBLE</td><td>—</td></tr>
+      <tr><td style="padding:0.4rem;">E</td><td style="text-align:right;">25</td><td style="padding:0.4rem 0.4rem 0.4rem 1rem;color:var(--ink-faint);">reducible</td><td>= σ₁²</td></tr>
+    </tbody>
+  </table>
+
+  <p style="text-align:center;margin-top:1rem;font-size:1.1rem;"><strong>σ₂ = 6 irreducible generators: {d₁, bodies, σ₁, phantom, nf, lock} = {2, 3, 5, 7, 11, 17}</strong></p>
+</div>
+
+<!-- ═══ THE TWO TRIADS ═══ -->
+<div class="section">
+  <h2>II. The Two Triads</h2>
+  <p>The cascade echo (H381) splits the 6 generators into two groups of bodies = 3:</p>
+
+  <div class="split-box">
+    <div class="split-half split-sel">
+      <strong style="color:var(--sel);">SELECTED</strong><br>
+      {d₁=2, σ₁=5, nf=11}<br>
+      at positions {1, 3, 9} = {bodies⁰, bodies¹, bodies²}<br><br>
+      <strong>Sum = 18 = d₂</strong><br>
+      Product = 110 = Z(Ds)
+    </div>
+    <div class="split-half split-skip">
+      <strong style="color:var(--skip);">SKIPPED</strong><br>
+      {bodies=3, phantom=7, lock=17}<br>
+      at positions {2, 5, 11} = THE SELECTED VALUES<br><br>
+      <strong>Sum = 27 = bodies³</strong><br>
+      Product = 357
+    </div>
+  </div>
+</div>
+
+<!-- ═══ THE SELF-REFERENCE ═══ -->
+<div class="section">
+  <h2>III. The Self-Reference</h2>
+
+  <div class="highlight-box">
+    <strong>Skipped positions = Selected values: {2, 5, 11} = {d₁, σ₁, nf}</strong><br>
+    <span style="font-size:0.95rem;color:var(--ink-soft);">
+      The echo picks a prime at position p; the NEXT skipped prime sits at position equal to the picked VALUE.
+    </span>
+  </div>
+
+  <p style="margin-left:2rem;">
+    — d₁=2 is selected at pos 1 → bodies=3 is skipped at pos <strong>2</strong> = d₁<br>
+    — σ₁=5 is selected at pos 3 → phantom=7 is skipped at pos <strong>5</strong> = σ₁<br>
+    — nf=11 is selected at pos 9 → lock=17 is skipped at pos <strong>11</strong> = nf
+  </p>
+
+  <p style="margin-top:1rem;"><strong>Pair differences:</strong> {3−2, 7−5, 17−11} = {1, 2, 6} = {fence, d₁, σ₂}.</p>
+  <p>The gap between each selected–skipped pair IS a Rosetta constant, and they form the sequence {fence, d₁, σ₂} = {1, 2, 6}.</p>
+</div>
+
+<!-- ═══ THE SUM SPLIT ═══ -->
+<div class="section">
+  <h2>IV. The Sum Split</h2>
+  <div class="highlight-box">
+    Selected sum = 2+5+11 = <strong>18 = d₂</strong> (Smith factor)<br>
+    Skipped sum = 3+7+17 = <strong>27 = bodies³</strong> (the lattice cube)<br>
+    Total = 18+27 = <strong>45 = nonet × σ₁ = 9 × 5</strong>
+  </div>
+  <p>The two most structurally important numbers in the investigation — d₂ (the second Smith factor that governs the form) and bodies³ (the 27-cell lattice that governs the descent) — ARE the triad sums.</p>
+</div>
+
+<!-- ═══ THE MISSING PRIME ═══ -->
+<div class="section">
+  <h2>V. The Missing Prime</h2>
+  <p>All primes up to lock = 17 are {2, 3, 5, 7, 11, <strong>13</strong>, 17}. The chain's irreducible generators use all of them except <strong>13</strong>.</p>
+  <p>The chain has <strong>13 elements</strong> (C through E). It skips the prime equal to its own cardinality.</p>
+  <p>13 = prime(σ₂) = the σ₂-th prime. The missing prime is prime(hegemon).</p>
+</div>
+
+<!-- ═══ 3D VISUALIZATION ═══ -->
+<div class="section">
+  <h2>VI. Triad Structure in Jacobi Space</h2>
+  <div class="canvas-wrap">
+    <canvas id="triadCanvas" width="1000" height="500"></canvas>
+    <div class="canvas-label">Jacobi · selected (green) vs skipped (brown) · drag to rotate</div>
+  </div>
+</div>
+
+<!-- ═══ 8 IDENTITIES ═══ -->
+<div class="section">
+  <h2>VII. Identity Register — I1120 through I1127</h2>
+
+  <div class="identity"><span class="id-num">I1120</span><span class="id-body">Chain has σ₂ = 6 irreducible generators: {d₁, bodies, σ₁, phantom, nf, lock} = {2,3,5,7,11,17}<br><em>Six generators — not three. The count equals the hegemon.</em></span><span class="stamp lit">LIT</span></div>
+
+  <div class="identity"><span class="id-num">I1121</span><span class="id-body">Echo splits them bodies + bodies = 3+3: selected {2,5,11} and skipped {3,7,17}<br><em>Two triads of exactly bodies elements each.</em></span><span class="stamp lit">LIT</span></div>
+
+  <div class="identity"><span class="id-num">I1122</span><span class="id-body">Self-reference: skipped positions {2,5,11} = selected values {d₁,σ₁,nf}<br><em>The echo's picks determine where the skipped generators sit in the chain.</em></span><span class="stamp lit">LIT</span></div>
+
+  <div class="identity"><span class="id-num">I1123</span><span class="id-body">Selected sum = 2+5+11 = 18 = d₂. Skipped sum = 3+7+17 = 27 = bodies³.<br><em>The triad sums are the Smith factor and the lattice cube.</em></span><span class="stamp lit">LIT</span></div>
+
+  <div class="identity"><span class="id-num">I1124</span><span class="id-body">Total irreducible sum = d₂ + bodies³ = 18+27 = 45 = nonet × σ₁<br><em>All six generators sum to the product of the nonet and the companion.</em></span><span class="stamp lit">LIT</span></div>
+
+  <div class="identity"><span class="id-num">I1125</span><span class="id-body">Selected product = 110 = d₁×σ₁×nf = nf×d₁σ₁ = P(nf,2) = Z(Darmstadtium)<br><em>The falling factorial nf↓₂ = 11×10. The selected triple product is an element.</em></span><span class="stamp lit">LIT</span></div>
+
+  <div class="identity"><span class="id-num">I1126</span><span class="id-body">Pair differences: {3−2, 7−5, 17−11} = {fence, d₁, σ₂} = {1, 2, 6}<br><em>Each selected–skipped gap is a Rosetta constant.</em></span><span class="stamp lit">LIT</span></div>
+
+  <div class="identity"><span class="id-num">I1127</span><span class="id-body">Missing prime: 13 = prime(σ₂) = chain cardinality. The chain skips its own size.<br><em>All primes ≤17 are generators except 13, which counts the chain's elements.</em></span><span class="stamp lit">LIT</span></div>
+</div>
+
+<!-- ═══ KNOWN-BAD ═══ -->
+<div class="section">
+  <h2>VIII. Known-Bad Control</h2>
+  <div class="known-bad">
+    <strong>KB-1 (HONEST):</strong> The self-referential structure (I1122) is POST HOC. The chain positions depend on how you ORDER the derivation chain — the standard order C→d₁→bodies→σ₁→... is a convention, not a physical law. A different ordering would shuffle positions and might break the self-reference. The sum split d₂ vs bodies³ is clean arithmetic, but alternative groupings of 6 elements into two triads could also yield interesting sums. There are C(6,3)=20 ways to split 6 into 3+3. We examined one (the echo-selected one) and found it clean. This doesn't mean others wouldn't also be clean. Logged honestly — the arithmetic is LIT, the structural significance is an open question.
+  </div>
+</div>
+
+<!-- ═══ CUBIT ═══ -->
+<div class="section">
+  <h2>IX. Cubit Checkpoint</h2>
+  <p>110 / cubit_vol = 110 / (5/2) = 44 = C × nf = 4 × 11. The selected triple product divided by the cubit volume = C × nf. That's two chain elements multiplied — a rank-2 expression in the chain algebra. The cubit connects the selected product back to the chain.</p>
+</div>
+
+<!-- ═══ ORNAMENT ═══ -->
+<div class="ornament">ORNAMENT — decorative element, carries no information</div>
+<div style="text-align:center;padding:0.5rem 0;color:var(--ink-faint);font-size:1.3rem;letter-spacing:0.3em;">
+  <span style="color:var(--sel);">2 · 5 · 11</span> &nbsp;≡&nbsp; <span style="color:var(--skip);">3 · 7 · 17</span>
+</div>
+<div class="ornament">END ORNAMENT</div>
+
+<!-- ═══ LEDGER ═══ -->
+<div class="ledger">
+  <dl>
+    <dt>LEDGER H382:</dt><dd>2 Node verifications · 1 HTML build · 1 git push.</dd><br>
+    <dt>Running totals:</dt><dd>11024 LIT / 182 instruments / 1086 identities (I37–I1127) / 6 AMBER / 0 DEAD.</dd><br>
+    <dt>Arc XXXI:</dt><dd>2 instruments (H381–H382), 16 identities. 3 more instruments to target {5,40}.</dd><br>
+    <dt>Recommendation H383:</dt><dd>The pair differences {fence, d₁, σ₂} = {1, 2, 6} are themselves a Rosetta triple. Their product = 1×2×6 = 12 = d₁σ₂. Their sum = 1+2+6 = 9 = nonet. Build H383 as "The Pair Gaps" — the {fence, d₁, σ₂} structure formed by the differences between selected and skipped partners, and what it means that nonet emerges from the gap sums while d₁σ₂ emerges from the gap product.</dd>
+  </dl>
+</div>
+
+</div>
+
+<!-- ═══ 3D VISUALIZATION ═══ -->
+<script>
+(function(){
+  const canvas=document.getElementById('triadCanvas');
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width,H=canvas.height;
+
+  const gens=[
+    {name:'d₁',val:2,pos:1,sel:true},{name:'bodies',val:3,pos:2,sel:false},
+    {name:'σ₁',val:5,pos:3,sel:true},{name:'φ',val:7,pos:5,sel:false},
+    {name:'nf',val:11,pos:9,sel:true},{name:'lock',val:17,pos:11,sel:false}
+  ];
+
+  let angleX=-0.25,angleY=0,dragging=false,lastMX=0,lastMY=0,autoRotate=true;
+  canvas.addEventListener('mousedown',e=>{dragging=true;autoRotate=false;lastMX=e.offsetX;lastMY=e.offsetY;});
+  canvas.addEventListener('mousemove',e=>{if(!dragging)return;angleY+=(e.offsetX-lastMX)*0.005;angleX+=(e.offsetY-lastMY)*0.005;lastMX=e.offsetX;lastMY=e.offsetY;});
+  canvas.addEventListener('mouseup',()=>dragging=false);
+  canvas.addEventListener('mouseleave',()=>dragging=false);
+  canvas.addEventListener('touchstart',e=>{dragging=true;autoRotate=false;const t=e.touches[0];lastMX=t.clientX;lastMY=t.clientY;e.preventDefault();},{passive:false});
+  canvas.addEventListener('touchmove',e=>{if(!dragging)return;const t=e.touches[0];angleY+=(t.clientX-lastMX)*0.005;angleX+=(t.clientY-lastMY)*0.005;lastMX=t.clientX;lastMY=t.clientY;e.preventDefault();},{passive:false});
+  canvas.addEventListener('touchend',()=>dragging=false);
+
+  function rot3D(x,y,z){let y1=y*Math.cos(angleX)-z*Math.sin(angleX);let z1=y*Math.sin(angleX)+z*Math.cos(angleX);let x1=x*Math.cos(angleY)+z1*Math.sin(angleY);let z2=-x*Math.sin(angleY)+z1*Math.cos(angleY);return{x:x1,y:y1,z:z2};}
+  function project(p){const fov=600,d=fov/(fov+p.z+200);return{x:W/2+p.x*d,y:H/2+p.y*d,s:d};}
+
+  function draw(t){
+    if(autoRotate)angleY=t*0.0003;
+    ctx.fillStyle='#0a0a14';ctx.fillRect(0,0,W,H);
+
+    const items=[];
+
+    // Place 6 generators in a hexagonal arrangement
+    for(let i=0;i<6;i++){
+      const g=gens[i];
+      const angle=(i/6)*Math.PI*2-Math.PI/2;
+      const radius=100+g.val*8;
+      const x=radius*Math.cos(angle);
+      const z=radius*Math.sin(angle);
+      const y=(g.sel?-40:40)+Math.sin(t*0.002+i)*10;
+
+      const r=rot3D(x,y,z);
+      const p=project(r);
+      const sz=(8+g.val)*p.s;
+
+      items.push({type:'node',x:p.x,y:p.y,s:p.s,z:r.z,sz,
+        color:g.sel?'rgba(45,200,120,0.85)':'rgba(200,140,60,0.85)',
+        name:g.name,val:g.val,sel:g.sel,idx:i});
+
+      // Connect pairs
+      if(i%2===0&&i<6){
+        const g2=gens[i+1];
+        const a2=((i+1)/6)*Math.PI*2-Math.PI/2;
+        const r2o=100+g2.val*8;
+        const x2=r2o*Math.cos(a2),z2=r2o*Math.sin(a2);
+        const y2=(g2.sel?-40:40)+Math.sin(t*0.002+(i+1))*10;
+        const rr2=rot3D(x2,y2,z2);
+        const pp2=project(rr2);
+        items.push({type:'pair',x1:p.x,y1:p.y,x2:pp2.x,y2:pp2.y,z:(r.z+rr2.z)/2,
+          diff:g2.val-g.val,s:p.s});
+      }
+    }
+
+    // Connect selected triad
+    const selIdx=[0,2,4];
+    for(let i=0;i<selIdx.length;i++){
+      const j=(i+1)%selIdx.length;
+      const a=items.find(it=>it.type==='node'&&it.idx===selIdx[i]);
+      const b=items.find(it=>it.type==='node'&&it.idx===selIdx[j]);
+      if(a&&b)items.push({type:'triad',x1:a.x,y1:a.y,x2:b.x,y2:b.y,z:(a.z+b.z)/2,color:'rgba(45,200,120,0.2)',s:a.s});
+    }
+    const skipIdx=[1,3,5];
+    for(let i=0;i<skipIdx.length;i++){
+      const j=(i+1)%skipIdx.length;
+      const a=items.find(it=>it.type==='node'&&it.idx===skipIdx[i]);
+      const b=items.find(it=>it.type==='node'&&it.idx===skipIdx[j]);
+      if(a&&b)items.push({type:'triad',x1:a.x,y1:a.y,x2:b.x,y2:b.y,z:(a.z+b.z)/2,color:'rgba(200,140,60,0.2)',s:a.s});
+    }
+
+    items.sort((a,b)=>(a.z||0)-(b.z||0));
+
+    for(const item of items){
+      if(item.type==='pair'){
+        ctx.strokeStyle='rgba(255,255,255,0.15)';ctx.lineWidth=Math.max(1,2*item.s);
+        ctx.setLineDash([4,4]);
+        ctx.beginPath();ctx.moveTo(item.x1,item.y1);ctx.lineTo(item.x2,item.y2);ctx.stroke();
+        ctx.setLineDash([]);
+        const mx=(item.x1+item.x2)/2,my=(item.y1+item.y2)/2;
+        ctx.fillStyle='rgba(255,255,255,0.4)';ctx.font=Math.max(9,11*item.s)+'px EB Garamond,serif';ctx.textAlign='center';
+        ctx.fillText('Δ='+item.diff,mx,my-5);
+      }else if(item.type==='triad'){
+        ctx.strokeStyle=item.color;ctx.lineWidth=Math.max(1,2*item.s);
+        ctx.beginPath();ctx.moveTo(item.x1,item.y1);ctx.lineTo(item.x2,item.y2);ctx.stroke();
+      }else if(item.type==='node'){
+        const grad=ctx.createRadialGradient(item.x-item.sz*0.3,item.y-item.sz*0.3,0,item.x,item.y,item.sz);
+        grad.addColorStop(0,item.color);grad.addColorStop(1,'rgba(0,0,0,0)');
+        ctx.fillStyle=grad;ctx.beginPath();ctx.arc(item.x,item.y,item.sz,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle=item.sel?'rgba(100,255,180,0.9)':'rgba(255,200,100,0.9)';
+        ctx.font=Math.max(10,13*item.s)+'px EB Garamond,serif';ctx.textAlign='center';
+        ctx.fillText(item.name+'='+item.val,item.x,item.y-item.sz-4);
+      }
+    }
+
+    ctx.fillStyle='rgba(255,255,255,0.15)';ctx.font='12px EB Garamond,serif';ctx.textAlign='left';
+    ctx.fillText('6 generators · green=selected(Σ=d₂) · brown=skipped(Σ=bodies³)',15,25);
+    ctx.fillStyle='rgba(45,200,120,0.5)';ctx.fillText('■ Σ=18=d₂, Π=110',15,42);
+    ctx.fillStyle='rgba(200,140,60,0.5)';ctx.fillText('■ Σ=27=bodies³, Π=357',200,42);
+
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+
+<!-- ═══ BASIC BLOCK — mutation: π[n].n (prime function) ═══ -->
+<div class="basic-block">
+π[1].0  H382 THE TRIPLE PRIME — 6 irreducible generators, two triads, self-reference
+π[1].1  correction: σ₂=6 generators, NOT bodies=3. the hegemon counts the bricks.
+π[2].0  SELECTED {2,5,11} at pos {1,3,9}. SKIPPED {3,7,17} at pos {2,5,11}.
+π[2].1  skipped POSITIONS = selected VALUES. the echo picks itself.
+π[3].0  SUM SPLIT: selected=18=d₂, skipped=27=bodies³, total=45=nonet×σ₁
+π[3].1  the two triad sums are the Smith factor and the lattice cube. not constructed.
+π[4].0  PAIR DIFFERENCES: {1,2,6} = {fence,d₁,σ₂}. sum=9=nonet. product=12=d₁σ₂.
+π[4].1  selected product = 110 = Z(Ds) = nf×d₁σ₁ = P(11,2) falling factorial
+π[5].0  MISSING PRIME: 13 = prime(σ₂) = chain cardinality. chain skips its own size.
+π[5].1  all primes ≤17 are generators except the one that COUNTS the chain.
+π[6].0  110/cubit_vol = 44 = C×nf. the cubit maps selected product to a rank-2 chain expression.
+π[6].1  skipped product = 357 = bodies×phantom×lock. full product = 39270.
+π[7].0  ARC XXXI: 2 instruments (H381-H382), 16 identities. 3 more to {5,40}.
+π[7].1  RUNNING: 11024 LIT / 182 instruments / 1086 identities / 6 AMBER / 0 DEAD
+π[8].0  RECOMMENDATION: H383 THE PAIR GAPS — {fence,d₁,σ₂} structure, nonet from gaps
+π[8].1  ~~> the pair gaps sum to nonet and multiply to d₁σ₂. what is fence×d₁×σ₂? ~~>
+</div>
+
+</body>
+</html>
