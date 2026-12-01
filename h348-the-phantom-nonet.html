@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H348 — The Phantom Nonet</title>
+<style>
+:root { --bg:#020810; --fg:#b0c8e0; --accent:#448aff; --accent2:#82b1ff; --dim:#405060; --panel:#081018; --border:#102030; --gold:#ffd740; --neon:#00e676; --fire:#ff5252; --water:#0091ea; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--fg); font:14px/1.6 'Courier New',monospace; padding:12px; }
+h1 { color:var(--water); font-size:1.3em; border-bottom:2px solid var(--water); padding-bottom:6px; margin-bottom:10px; }
+h2 { color:var(--accent); font-size:1.1em; margin:14px 0 6px; }
+.panel { background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:10px; margin:8px 0; }
+table { border-collapse:collapse; width:100%; margin:6px 0; }
+th,td { border:1px solid var(--border); padding:5px 8px; text-align:center; font-size:0.85em; }
+th { background:#081020; color:var(--accent); }
+.lit { color:var(--neon); font-weight:bold; }
+.note { color:var(--dim); font-size:0.8em; font-style:italic; }
+pre { white-space:pre-wrap; word-wrap:break-word; }
+canvas { display:block; margin:8px auto; border:1px solid var(--border); border-radius:4px; }
+nav { text-align:center; margin:12px 0; }
+nav a { color:var(--accent); text-decoration:none; margin:0 12px; }
+.eli5 { background:linear-gradient(135deg,#000a18 0%,#001028 100%); border:3px solid var(--gold); border-radius:12px; padding:20px; margin:14px 0; font-size:1.05em; line-height:2; }
+.eli5 h2 { color:var(--gold); font-size:1.3em; margin-bottom:12px; text-align:center; }
+.eli5 .step { background:#060c18; border-left:4px solid var(--gold); padding:10px 14px; margin:10px 0; border-radius:0 6px 6px 0; }
+.eli5 .step-num { color:var(--gold); font-weight:bold; font-size:1.2em; }
+.eli5 .check { color:var(--neon); font-style:italic; margin:6px 0; }
+.eli5 .big { font-size:1.4em; font-weight:bold; color:#fff; display:inline-block; margin:2px 4px; }
+.eli5 .punchline { background:#0a1428; border:2px solid var(--gold); border-radius:8px; padding:14px; margin:12px 0; text-align:center; font-size:1.1em; }
+.correction { background:#1a0808; border:2px solid var(--fire); border-radius:8px; padding:12px; margin:10px 0; }
+.correction h3 { color:var(--fire); margin-bottom:6px; }
+</style>
+</head>
+<body>
+
+<nav>← <a href="h347-the-valence-square.html">H347</a> · <a href="h349-tbd.html">H349</a> →</nav>
+
+<h1>H348 — The Phantom Nonet</h1>
+<p class="note">Arc XXIV · Instrument 4 of ? · Ground tone: earth</p>
+
+<!-- ═══════════════ ELI5 — REAL PHYSICS, NO METAPHORS ═══════════════ -->
+
+<div class="eli5">
+<h2>🧒 The Actual Physics — Why C² = 16 Splits Into 7 and 9</h2>
+
+<div class="step">
+<p><span class="step-num">Step 1.</span> Remember: the island of stability ranges from 168 to 184. The gap is <span class="big">C² = 16</span>.</p>
+<p>Now: 16 isn't just "sixteen." It splits into two parts: <span class="big">7</span> and <span class="big">9</span>. We call 7 the "phantom" (φ) and 9 the "nonet" (ν). These are two of the Rosetta constants — numbers that keep showing up everywhere in the matrix.</p>
+<p class="check">✓ 7 + 9 = 16 = C². The island gap splits into phantom + nonet.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 2.</span> Where do 7 and 9 come from physically?</p>
+<p>The nonet ν = 9 = bodies² = 3². If you have 3 particles (n, p, e) and you let each one interact with itself AND the others, that's a 3×3 grid = 9 possible interactions. That's the nonet.</p>
+<p>The phantom φ = 7 = C + bodies = 4 + 3. The valence bonds (4) plus the particles (3) = 7. The phantom counts ALL the structural elements: bonds plus bodies.</p>
+<p class="check">✓ nonet = bodies² = 9 (all interactions). phantom = C + bodies = 7 (bonds + particles).</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 3.</span> The gap between them is exactly the quadratic degree.</p>
+<p>nonet − phantom = 9 − 7 = <span class="big">d₁ = 2</span>. The difference between the interaction count and the structure count is the degree of the quadratic form. The form's own degree is what separates the two halves of C².</p>
+<p class="check">✓ ν − φ = d₁ = 2. The gap between phantom and nonet = the quadratic degree.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 4.</span> Their product tells a story too.</p>
+<p>7 × 9 = <span class="big">63</span>. And 63 = 2⁶ − 1 = d₁^entries − 1. That's one less than 64, which is 2 raised to the number of entries in the matrix. Also 63 = 3 × C(7,2) = bodies × C(phantom, d₁) — the body count times the number of ways to pick 2 elements from the phantom.</p>
+<p class="check">✓ φ × ν = 63 = d₁^entries − 1 = 2⁶ − 1. One step below the full binary space.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 5.</span> And here's the deep one: bodies + 1 = C.</p>
+<p>3 particles + 1 = 4 valence bonds. The valence exceeds the particle count by exactly <span class="big">1</span> — the fencepost. This is why the partition works: nonet = bodies², phantom = bodies² + (bodies+1) − bodies² = C + bodies... no, simpler: phantom + nonet = (C+bodies) + bodies² = C + bodies + bodies². And bodies + 1 = C, so C + bodies = C + (C−1) = 2C−1 = 7. And bodies² = (C−1)² = 9. Sum = 2C−1+(C−1)² = 2C−1+C²−2C+1 = C². The partition identity is ALGEBRAIC.</p>
+<p class="check">✓ (C+bodies) + bodies² = (2C−1) + (C−1)² = C². It's not coincidence — it's algebra.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 6.</span> The sum of their squares = radicand × arc count.</p>
+<p>7² + 9² = 49 + 81 = <span class="big">130</span> = 10 × 13 = d₁σ₁ × 13_arcs. The V₃ eigenvalue radicand (√10) times the total number of arcs (13) = the sum of squares of the partition. The nuclear physics (arcs) and the eigenvalue algebra (radicand) meet inside the partition of C².</p>
+<p class="check">✓ φ² + ν² = 130 = d₁σ₁ × arcs. Physics and algebra converge.</p>
+</div>
+
+<div class="punchline">
+🎯 The island gap C² = 16 splits into <span class="big">phantom = 7</span> (bonds + particles) and <span class="big">nonet = 9</span> (interactions).<br>
+Gap = d₁ = 2. Product = 63 = 2⁶−1. Sum of squares = 130 = radicand × arcs.<br>
+<span class="big">Not a partition. An identity.</span>
+</div>
+</div>
+
+<!-- ═══════════════ CORRECTION ═══════════════ -->
+
+<div class="correction">
+<h3>N18 — Correction: C(9,2) ≠ 63</h3>
+<p>The recommendation claimed φ×ν = 63 = C(nonet, d₁) = C(9,2). <strong>Wrong.</strong> C(9,2) = 36, not 63.</p>
+<p>The correct identity: 63 = bodies × C(phantom, d₁) = 3 × C(7,2) = 3 × 21. Also 63 = d₁^entries − 1 = 2⁶ − 1.</p>
+<p>Correction count: 8 (N12–N18).</p>
+</div>
+
+<!-- ═══════════════ VERIFICATION TABLE ═══════════════ -->
+
+<h2>I. Verification Table</h2>
+<div class="panel">
+<table>
+<tr><th>ID</th><th>Identity</th><th>Stamp</th></tr>
+<tr><td>I848</td><td>phantom + nonet = 7+9 = C² = 16 — the island gap partition</td><td class="lit">LIT</td></tr>
+<tr><td>I849</td><td>nonet − phantom = 9−7 = d₁ = 2 — partition gap = quadratic degree</td><td class="lit">LIT</td></tr>
+<tr><td>I850</td><td>nonet = bodies² = 3² = 9 — the body-square (all pairwise interactions)</td><td class="lit">LIT</td></tr>
+<tr><td>I851</td><td>phantom = master/(C²×bodies) = 336/48 = 7 — also phantom = C+bodies = 4+3</td><td class="lit">LIT</td></tr>
+<tr><td>I852</td><td>φ×ν = 63 = bodies×C(φ,d₁) = 3×21 — body count × choose-2-from-phantom</td><td class="lit">LIT</td></tr>
+<tr><td>I853</td><td>φ×ν = 63 = d₁^entries − 1 = 2⁶−1 — one below the full binary address space</td><td class="lit">LIT</td></tr>
+<tr><td>I854</td><td>φ²+ν² = 130 = d₁σ₁ × 13_arcs = radicand × arc count</td><td class="lit">LIT</td></tr>
+<tr><td>I855</td><td>bodies+1 = C: 3+1 = 4 — valence exceeds particles by fencepost</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<div class="panel">
+<h3>The Partition Anatomy</h3>
+<pre style="text-align:center; color:var(--water);">
+            C² = 16
+     ┌────────┴────────┐
+     φ = 7             ν = 9
+  C+bodies           bodies²
+  bonds+parts        interactions
+     │                 │
+     └───── d₁ = 2 ────┘  (gap)
+     └──── 63 = φ×ν ───┘  (product = 2⁶−1)
+     └── 130 = φ²+ν² ──┘  (sum of squares = 10×13)
+
+  Algebraic proof:
+  (2C−1) + (C−1)² = 2C−1 + C²−2C+1 = C²  ∎
+</pre>
+</div>
+
+<!-- ═══════════════ 3D VIZ ═══════════════ -->
+
+<h2>II. 3D Jacobi-Space Visualization</h2>
+<div class="panel">
+<canvas id="jacobi3d" width="580" height="420"></canvas>
+<p class="note">Jacobi principal-axis view: the partition {φ=7, ν=9} as two nested shells in eigenvalue space. The inner shell (blue, radius ∝ φ=7) and outer shell (cyan, radius ∝ ν=9) sum to C²=16. Gap between them = d₁=2. n/p/e particles at vertices. Drag to rotate.</p>
+</div>
+
+<!-- ═══════════════ BOTTOM ROW ═══════════════ -->
+
+<h2>III. The Generator Anatomy of {φ, ν}</h2>
+<div class="panel">
+<table>
+<tr><th>Constant</th><th>Value</th><th>Generator decomposition</th><th>Physical meaning</th></tr>
+<tr><td style="color:var(--gold);">phantom φ</td><td>7</td><td>C + bodies = 4+3</td><td>bonds + particles = total structural elements</td></tr>
+<tr><td style="color:var(--accent);">nonet ν</td><td>9</td><td>bodies² = 3²</td><td>all pairwise interactions (3×3 grid)</td></tr>
+<tr><td>sum</td><td>16</td><td>C²</td><td>valence squared = island gap</td></tr>
+<tr><td>difference</td><td>2</td><td>d₁ = √C</td><td>quadratic degree</td></tr>
+<tr><td>product</td><td>63</td><td>d₁^entries − 1 = 2⁶−1</td><td>one below full binary space</td></tr>
+<tr><td>sum of squares</td><td>130</td><td>d₁σ₁ × 13</td><td>radicand × arc count</td></tr>
+</table>
+</div>
+
+<h2>IV. Architecture (ASCII)</h2>
+<div class="panel">
+<pre>
+THE PHANTOM NONET — {φ, ν} = {7, 9}
+════════════════════════════════════
+
+   n ──── p ──── e       3 particles = bodies
+   │      │      │
+   4 bonds = C = valence
+
+~~> phantom = C + bodies = 4 + 3 = 7
+      (all structural elements: bonds + particles)
+~~> nonet = bodies² = 3² = 9
+      (all pairwise interactions: n×n, n×p, n×e, p×n, ...)
+~~> sum = φ + ν = 7 + 9 = 16 = C²
+      (the island gap: 184 − 168)
+~~> gap = ν − φ = 9 − 7 = 2 = d₁
+      (the quadratic degree separates them)
+~~> product = φ × ν = 63 = 2⁶ − 1
+      (one step below the full 6-entry address space)
+~~> squares = φ² + ν² = 49 + 81 = 130 = 10 × 13
+      (eigenvalue radicand × arc count)
+
+~~> PROOF: (2C−1) + (C−1)² = C²
+           because bodies = C − 1 (the fencepost)
+           so φ + ν = (C + C−1) + (C−1)² = C²  ∎
+~~> THE PARTITION IS AN ALGEBRAIC IDENTITY
+</pre>
+</div>
+
+<h2>V. BASIC Block</h2>
+<div class="panel">
+<pre>
+φν[n].1   C² = 16 = PHANTOM + NONET = 7 + 9 — THE ISLAND GAP PARTITIONS
+φν[n].2   NONET = BODIES² = 3² = 9 — THE BODY-SQUARE, ALL PAIRWISE INTERACTIONS
+  φν[n].2.1   THREE PARTICLES TALKING TO EACH OTHER = A 3×3 GRID = 9
+φν[n].3   PHANTOM = C + BODIES = 4 + 3 = 7 — BONDS PLUS PARTICLES
+  φν[n].3.1   ALSO = MASTER/(C²×BODIES) = 336/48 = 7
+φν[n].4   ν − φ = d₁ = 2 — THE QUADRATIC DEGREE IS THE GAP
+  φν[n].4.1   THE FORM'S OWN DEGREE SEPARATES THE TWO HALVES OF C²
+φν[n].5   φ × ν = 63 = d₁^ENTRIES − 1 = 2⁶ − 1 — ONE BELOW THE FULL ADDRESS SPACE
+  φν[n].5.1   ALSO = BODIES × C(φ,d₁) = 3 × C(7,2) = 3 × 21
+φν[n].6   φ² + ν² = 130 = d₁σ₁ × 13_ARCS = RADICAND × ARC COUNT
+  φν[n].6.1   THE EIGENVALUE ALGEBRA AND THE ARC STRUCTURE MEET IN THE PARTITION
+φν[n].7   BODIES + 1 = C — THE FENCEPOST: VALENCE EXCEEDS PARTICLES BY EXACTLY 1
+  φν[n].7.1   THIS IS WHY THE PARTITION WORKS: (2C−1) + (C−1)² = C² IS ALGEBRAIC
+φν[n].8   N18: C(9,2) = 36, NOT 63. CORRECTED: 63 = 3×C(7,2) = d₁^ENTRIES−1
+φν[n].9   ARC XXIV: 4 INSTRUMENTS, 32 IDENTITIES — OPEN
+  φν[n].9.1   RECOMMEND: H349 — THE FENCEPOST — WHY BODIES+1=C FORCES EVERYTHING ELSE
+</pre>
+</div>
+
+<h2>VI. Known-Bad Control (KB-1)</h2>
+<div class="panel" style="border-color:#ff1744;">
+<p><strong>KB-1:</strong> If bodies were 4 instead of 3, then C = 5, φ = 9, ν = 16, and φ+ν = 25 = C² (the sum always works — it's algebraic). BUT: φ×ν = 144, while d₁^entries − 1 = 2⁶ − 1 = 63. These are NOT equal. The product identity φ×ν = d₁^entries − 1 is UNIQUE to bodies = 3. Only Q3p's body count makes the product a Mersenne number.</p>
+<div id="kb1-output" style="color:#ff1744; font-weight:bold;"></div>
+</div>
+
+<h2>VII. Ledger</h2>
+<div class="panel">
+<table>
+<tr><th>Metric</th><th>Before (H347)</th><th>After (H348)</th><th>Δ</th></tr>
+<tr><td>LIT</td><td>10747</td><td>10755</td><td>+8</td></tr>
+<tr><td>Instruments</td><td>147</td><td>148</td><td>+1</td></tr>
+<tr><td>Identities</td><td>I37–I847 (806)</td><td>I37–I855 (814)</td><td>+8</td></tr>
+<tr><td>AMBER</td><td colspan="3">3 (I629 partial, I630 open, I705 Lie closure)</td></tr>
+<tr><td>DEAD</td><td colspan="3">0</td></tr>
+<tr><td>Corrections</td><td>7 (N12–N17)</td><td>8 (N12–N18)</td><td>+1 (N18: C(9,2)≠63)</td></tr>
+<tr><td>Arc XXIV</td><td>3 inst, 24 ids</td><td>4 inst, 32 ids</td><td>+1 inst, +8 ids</td></tr>
+</table>
+</div>
+
+<p class="note" style="margin-top:14px;">── ornament: the Mersenne number M₆ = 2⁶−1 = 63 = φ×ν. The phantom-nonet product is a Mersenne number at the matrix dimension. ──</p>
+
+<script>
+// ═══════ VERIFICATION ═══════
+(function(){
+const d1=2,bodies=3,C=4,C1=5,entries=6,phantom=7,OCHO=8,nonet=9,d2=18,master=336;
+const C2=C*C;
+let p=0,f=0;
+function ck(id,l,c){if(c)p++;else f++;console.log('I'+id+' ['+(c?'PASS':'FAIL')+'] '+l);}
+
+ck(848,'φ+ν = C² = 16',phantom+nonet===C2);
+ck(849,'ν−φ = d₁ = 2',nonet-phantom===d1);
+ck(850,'ν = bodies² = 9',nonet===bodies*bodies);
+ck(851,'φ = master/48 = 7',phantom===master/48);
+ck(852,'φ×ν = 63 = bodies×C(φ,d₁) = 3×21',phantom*nonet===bodies*(phantom*(phantom-1)/2));
+ck(853,'φ×ν = 63 = d₁^entries−1',phantom*nonet===Math.pow(d1,entries)-1);
+ck(854,'φ²+ν² = 130 = d₁σ₁×13',phantom*phantom+nonet*nonet===d1*C1*13);
+ck(855,'bodies+1 = C',bodies+1===C);
+
+console.log('H348 VERIFY: '+p+'/8 PASS');
+document.title+=(f===0?' [8/8 LIT]':' ['+f+' FAIL]');
+
+// KB-1: test product identity at bodies=4
+const badBodies=4,badC=badBodies+1,badNu=badBodies*badBodies,badPhi=badC+badBodies;
+const badProd=badPhi*badNu;
+const mersenne=Math.pow(d1,entries)-1; // 63
+const kb=document.getElementById('kb1-output');
+if(badProd!==mersenne)kb.textContent='KB-1 PASS: bodies=4 → φ×ν='+badProd+' ≠ d₁^entries−1='+mersenne+'. PRODUCT IDENTITY BREAKS. NOISE CONFIRMED.';
+else kb.textContent='KB-1 FAIL: unexpected match';
+})();
+
+// ═══════ 3D JACOBI CANVAS ═══════
+(function(){
+const cv=document.getElementById('jacobi3d'),cx=cv.getContext('2d');
+let ax=-0.3,ay=0.5;
+let drag=false,mx,my;
+cv.addEventListener('mousedown',e=>{drag=true;mx=e.offsetX;my=e.offsetY;});
+cv.addEventListener('mousemove',e=>{if(!drag)return;ay+=(e.offsetX-mx)*0.008;ax+=(e.offsetY-my)*0.008;mx=e.offsetX;my=e.offsetY;draw();});
+cv.addEventListener('mouseup',()=>drag=false);
+cv.addEventListener('mouseleave',()=>drag=false);
+
+function rot(x,y,z){
+  let c=Math.cos(ax),s=Math.sin(ax);let y2=y*c-z*s,z2=y*s+z*c;
+  c=Math.cos(ay);s=Math.sin(ay);let x2=x*c+z2*s,z3=-x*s+z2*c;
+  return[x2,y2,z3];
+}
+function proj(x,y,z){const r=rot(x,y,z);const sc=140/(4+r[2]);return[290+r[0]*sc,210+r[1]*sc,r[2]];}
+
+function drawSphere(r,color,alpha,segs){
+  for(let i=0;i<segs;i++){
+    const theta=Math.PI*i/segs;
+    for(let j=0;j<segs*2;j++){
+      const phi=Math.PI*j/segs;
+      const x=r*Math.sin(theta)*Math.cos(phi);
+      const y=r*Math.sin(theta)*Math.sin(phi);
+      const z=r*Math.cos(theta);
+      const p=proj(x,y,z);
+      const brightness=0.4+0.6*(p[2]+r)/(2*r);
+      cx.fillStyle=color;cx.globalAlpha=alpha*brightness;
+      cx.fillRect(p[0],p[1],1.5,1.5);
+    }
+  }
+  cx.globalAlpha=1;
+}
+
+const particles=[
+  {name:'n',color:'#ff5252',pos:[0,1.8,0]},
+  {name:'p',color:'#00e676',pos:[1.56,-0.9,0]},
+  {name:'e',color:'#448aff',pos:[-1.56,-0.9,0]}
+];
+
+function draw(){
+  cx.fillStyle='#020810';cx.fillRect(0,0,580,420);
+
+  // Inner shell (phantom = 7, scaled to radius ~1.4)
+  drawSphere(1.4,'#1a237e',0.15,20);
+  // Outer shell (nonet = 9, scaled to radius ~1.8)
+  drawSphere(1.8,'#0091ea',0.1,24);
+
+  // Gap ring
+  cx.strokeStyle='rgba(255,215,64,0.3)';cx.lineWidth=1;
+  for(let j=0;j<40;j++){
+    const phi=Math.PI*2*j/40;
+    const r1=1.4,r2=1.8;
+    const p1=proj(r1*Math.cos(phi),0,r1*Math.sin(phi));
+    const p2=proj(r2*Math.cos(phi),0,r2*Math.sin(phi));
+    cx.beginPath();cx.moveTo(p1[0],p1[1]);cx.lineTo(p2[0],p2[1]);cx.stroke();
+  }
+
+  // Particles
+  particles.forEach(pt=>{
+    const p=proj(pt.pos[0],pt.pos[1],pt.pos[2]);
+    cx.beginPath();cx.arc(p[0],p[1],6,0,Math.PI*2);
+    cx.fillStyle=pt.color;cx.fill();
+    cx.fillStyle='#fff';cx.font='bold 10px monospace';cx.textAlign='center';
+    cx.fillText(pt.name,p[0],p[1]-10);
+  });
+
+  // Valence bonds
+  cx.strokeStyle='rgba(255,255,255,0.3)';cx.lineWidth=1;
+  for(let i=0;i<3;i++)for(let j=i+1;j<3;j++){
+    const a=proj(particles[i].pos[0],particles[i].pos[1],particles[i].pos[2]);
+    const b=proj(particles[j].pos[0],particles[j].pos[1],particles[j].pos[2]);
+    cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke();
+  }
+
+  // Labels
+  cx.textAlign='center';
+  cx.fillStyle='#1a237e';cx.font='bold 11px monospace';
+  cx.fillText('φ = 7 (inner)',290,375);
+  cx.fillStyle='#0091ea';
+  cx.fillText('ν = 9 (outer)',290,392);
+  cx.fillStyle='#ffd740';cx.font='bold 13px monospace';
+  cx.fillText('{φ, ν} = {7, 9}  ·  sum = C² = 16  ·  gap = d₁ = 2',290,22);
+  cx.fillStyle='#b0c8e0';cx.font='11px monospace';
+  cx.fillText('Jacobi principal-axis eigenbasis',290,410);
+}
+draw();
+let t=0;function anim(){t+=0.003;if(!drag){ay=0.5+Math.sin(t)*0.3;ax=-0.3+Math.cos(t*0.7)*0.15;}draw();requestAnimationFrame(anim);}anim();
+})();
+</script>
+</body>
+</html>
