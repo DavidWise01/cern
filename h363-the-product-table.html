@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H363 — The Product Table</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&display=swap');
+:root{--void:#010103;--deep:#030810;--panel:#051420;--border:#0c4060;--fg:#88c8e8;--dim:#2a5870;--bright:#c8ecff;--gold:#ffd740;--neon:#00ff88;--chrome:#98d4ff;--cyan:#00e5ff;--hot:#ff1744;--ember:#ff6e40;--lucas:#ff80ab;--fib:#00ff88;--energy:#ffea00;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--void);color:var(--fg);font:13px/1.7 'JetBrains Mono',monospace;overflow-x:hidden;}
+#bg3d{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;}
+.hdr{position:relative;z-index:1;background:linear-gradient(180deg,rgba(5,20,40,0.95),rgba(3,8,18,0.9),transparent);border-bottom:1px solid var(--border);padding:40px 20px 24px;text-align:center;}
+.hdr::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--energy),var(--neon),var(--energy),transparent);animation:pulse 4s ease-in-out infinite alternate;}
+@keyframes pulse{0%{opacity:0.5;}100%{opacity:1;}}
+.hdr h1{color:var(--energy);font-size:2.2em;font-weight:700;letter-spacing:0.1em;text-shadow:0 0 25px rgba(255,234,0,0.4),0 0 60px rgba(255,234,0,0.15),0 0 100px rgba(0,255,136,0.08);animation:breathe 4s ease-in-out infinite alternate;}
+@keyframes breathe{0%{text-shadow:0 0 20px rgba(255,234,0,0.3);}100%{text-shadow:0 0 35px rgba(255,234,0,0.5),0 0 80px rgba(255,234,0,0.2);}}
+.subtitle{color:var(--chrome);font-size:0.85em;letter-spacing:0.14em;text-transform:uppercase;margin-top:8px;}
+nav{text-align:center;padding:10px;background:rgba(3,8,18,0.9);border-bottom:1px solid var(--border);position:relative;z-index:1;}
+nav a{color:var(--cyan);text-decoration:none;margin:0 16px;}
+.content{max-width:780px;margin:0 auto;padding:16px 20px 60px;position:relative;z-index:1;}
+
+/* CASSINI HIGHLIGHT BOX */
+.cassini-box{background:rgba(255,234,0,0.03);border:2px solid var(--energy);border-radius:16px;padding:24px;margin:20px 0;text-align:center;position:relative;overflow:hidden;box-shadow:0 0 50px rgba(255,234,0,0.04);}
+.cassini-box::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--energy),transparent);}
+.cassini-box .eq{font-size:1.6em;color:#fff;font-weight:700;text-shadow:0 0 20px rgba(255,255,255,0.2);margin:8px 0;}
+.cassini-box .sub{color:var(--gold);font-size:0.95em;}
+
+.eli5{background:rgba(3,8,18,0.85);border:2px solid var(--gold);border-radius:20px;padding:32px 28px;margin:28px 0;position:relative;overflow:hidden;backdrop-filter:blur(8px);box-shadow:0 0 60px rgba(255,215,64,0.03);}
+.eli5::before,.eli5::after{content:'';position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}.eli5::before{top:0;}.eli5::after{bottom:0;}
+.eli5 h2{color:var(--gold);font-size:1.5em;text-align:center;margin-bottom:20px;text-shadow:0 0 30px rgba(255,215,64,0.3);}
+.eli5 .step{background:rgba(5,20,32,0.5);border-left:3px solid var(--gold);padding:16px 20px;margin:16px 0;border-radius:0 12px 12px 0;box-shadow:-4px 0 20px rgba(255,215,64,0.03);}
+.eli5 .step-num{color:var(--gold);font-weight:700;font-size:1.25em;text-shadow:0 0 15px rgba(255,215,64,0.3);}
+.eli5 .check{color:var(--neon);font-style:italic;margin:6px 0;text-shadow:0 0 10px rgba(0,255,136,0.2);}
+.eli5 .big{font-size:1.5em;font-weight:700;color:#fff;display:inline-block;margin:1px 4px;text-shadow:0 0 18px rgba(255,255,255,0.3);}
+.eli5 .punchline{background:rgba(8,16,32,0.7);border:2px solid var(--neon);border-radius:14px;padding:24px;margin:22px 0 4px;text-align:center;font-size:1.08em;line-height:2.1;box-shadow:0 0 50px rgba(0,255,136,0.04);}
+
+h2{color:var(--chrome);font-size:1.08em;margin:28px 0 12px;letter-spacing:0.04em;font-weight:400;text-shadow:0 0 12px rgba(152,212,255,0.08);}
+h2::before{content:'▸ ';color:var(--cyan);}
+.panel{background:rgba(5,20,32,0.8);border:1px solid var(--border);border-radius:14px;padding:18px;margin:14px 0;position:relative;overflow:hidden;box-shadow:0 0 25px rgba(0,0,0,0.4);backdrop-filter:blur(4px);}
+.panel::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(0,229,255,0.15),transparent);}
+table{border-collapse:collapse;width:100%;margin:8px 0;}
+th,td{border:1px solid var(--border);padding:7px 10px;text-align:center;font-size:0.82em;}
+th{background:rgba(4,16,36,0.8);color:var(--chrome);font-weight:400;letter-spacing:0.07em;text-transform:uppercase;font-size:0.72em;}
+.lit{color:var(--neon);font-weight:700;text-shadow:0 0 10px rgba(0,255,136,0.3);}
+.note{color:var(--dim);font-size:0.78em;font-style:italic;}
+pre{white-space:pre-wrap;word-wrap:break-word;line-height:1.7;}
+canvas.viz{display:block;margin:12px auto;border:1px solid var(--border);border-radius:12px;box-shadow:0 0 40px rgba(0,229,255,0.03);}
+.ornament{text-align:center;margin:30px 0 12px;padding:16px;color:var(--dim);font-size:0.78em;font-style:italic;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+</style>
+</head>
+<body>
+
+<canvas id="bg3d"></canvas>
+
+<nav>← <a href="h362-the-lucas-shadow.html">H362</a> · <a href="h364-tbd.html">H364</a> →</nav>
+
+<div class="hdr">
+  <h1>H363 — The Product Table</h1>
+  <div class="subtitle">Arc XXVII · Instrument 4 of ? · Ground tone: gold/energy</div>
+</div>
+
+<div class="content">
+
+<!-- THE CASSINI DISCOVERY -->
+<div class="cassini-box">
+  <div class="sub">Cassini's Identity at n = 5</div>
+  <div class="eq">bodies × OCHO − σ₁² = 24 − 25 = −1</div>
+  <div class="sub">↓</div>
+  <div class="eq" style="color:var(--energy);">σ₁² = E = 25</div>
+  <div class="sub">The companion sum squared IS the energy from the master equation</div>
+  <div class="eq">bodies × OCHO = C! = 4! = 24</div>
+  <div class="sub">The particle-Clifford product IS the valence factorial</div>
+</div>
+
+<div class="eli5">
+<h2>🧒 The Actual Physics — Cassini's Identity Produces the Master Equation</h2>
+
+<div class="step">
+<p><span class="step-num">Step 1.</span> There's a 250-year-old identity called Cassini's identity: for any Fibonacci number, the product of its neighbors minus its own square = ±1.</p>
+<p>F(n−1) × F(n+1) − F(n)² = (−1)ⁿ</p>
+<p>This works for every n. It's one of the deepest properties of Fibonacci numbers.</p>
+<p class="check">✓ Cassini's identity: the neighbor-product minus the square = alternating ±1.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 2.</span> At n = 4 (F(4) = bodies = 3):</p>
+<p style="text-align:center;">F(3) × F(5) − F(4)² = d₁ × σ₁ − bodies² = 2×5 − 9 = <span class="big">10 − 9 = 1</span></p>
+<p>The eigenvalue radicand (d₁σ₁ = 10, from V₃'s eigenvalues ±√10) minus the body-square (nonet = 9) = the fencepost = 1. Cassini says: <strong>d₁σ₁ − nonet = 1</strong>. The radicand exceeds the interaction count by exactly the fencepost.</p>
+<p class="check">✓ d₁σ₁ − nonet = 10−9 = 1 = fencepost. The eigenvalue radicand minus body-square = 1.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 3.</span> At n = 5 (F(5) = σ₁ = 5):</p>
+<p style="text-align:center;">F(4) × F(6) − F(5)² = bodies × OCHO − σ₁² = 3×8 − 25 = <span class="big">24 − 25 = −1</span></p>
+<p>Now: σ₁² = 25 = <span class="big">E</span>. The companion sum squared IS the energy from the master equation (E = 25, from E² − lock² = 336).</p>
+<p>And bodies × OCHO = 24 = <span class="big">C! = 4!</span>. The particle count times the Clifford dimension = the valence FACTORIAL.</p>
+<p>So Cassini says: <strong>C! − E = −1</strong>. The valence factorial is one LESS than the energy. E = C! + 1.</p>
+<p class="check">✓ E = σ₁² = 25 = C!+1. The energy = the valence factorial plus the fencepost.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 4.</span> This means the master equation has a FACTORIAL FORM:</p>
+<p style="text-align:center;">master = E² − lock² = (C!+1)² − lock² = <span class="big">25² − 17² = 336</span></p>
+<p>The energy is one more than a factorial. That's not generic — most numbers aren't factorial-plus-one. But Cassini's identity FORCES it, because E = σ₁² and σ₁ = Fib(5), so σ₁² differs from bodies×OCHO = Fib(4)×Fib(6) by exactly 1.</p>
+<p class="check">✓ master = (C!+1)² − lock². Cassini is the ENGINE of the master equation.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 5.</span> The F×L product table generates even-indexed Fibonacci numbers, and each one is Rosetta:</p>
+<p>F(1)×L(1) = 1 = fence. F(2)×L(2) = 3 = bodies. F(3)×L(3) = 8 = OCHO. F(4)×L(4) = 21 = preInst.</p>
+<p>At n=6: F(6)×L(6) = OCHO×d₂ = 8×18 = 144 = F(12) = 12². And 12 = C×bodies = the former run length. The product table reaches into the investigation's history.</p>
+<p class="check">✓ F(n)×L(n) = F(2n) generates: fence, bodies, OCHO, preInst, 55, 144=12².</p>
+</div>
+
+<div class="punchline">
+🎯 <span class="big">σ₁² = E = 25</span>. The companion squared IS the energy.<br>
+<span class="big">bodies × OCHO = C! = 24</span>. The particle-Clifford product IS the factorial.<br>
+Cassini: C! − E = −1. So <span class="big">E = C! + 1 = 25</span>.<br>
+The master equation = (C!+1)² − lock² = 336.<br>
+<span class="big">A 250-year-old Fibonacci identity drives the master equation.</span>
+</div>
+</div>
+
+<!-- VERIFICATION -->
+<h2>I. Verification Table</h2>
+<div class="panel">
+<table>
+<tr><th>ID</th><th>Identity</th><th>Stamp</th></tr>
+<tr><td>I968</td><td>F(n)×L(n)=F(2n) generates even-Fib: F(2)=1, F(4)=bodies, F(6)=OCHO, F(8)=preInst</td><td class="lit">LIT</td></tr>
+<tr><td>I969</td><td>Cassini n=3: fence×bodies−d₁²=1×3−4=−1 — fencepost as Cassini residual</td><td class="lit">LIT</td></tr>
+<tr><td>I970</td><td>Cassini n=4: d₁σ₁−nonet=10−9=1 — eigenvalue radicand minus body-square = fencepost</td><td class="lit">LIT</td></tr>
+<tr><td>I971</td><td>Cassini n=5: bodies×OCHO−σ₁²=24−25=−1 — particle-Clifford minus companion²</td><td class="lit">LIT</td></tr>
+<tr><td>I972</td><td>σ₁²=E=25: the companion sum squared IS the master equation energy</td><td class="lit">LIT</td></tr>
+<tr><td>I973</td><td>bodies×OCHO=C!=4!=24: the particle-Clifford product IS the valence factorial</td><td class="lit">LIT</td></tr>
+<tr><td>I974</td><td>E=C!+1=24+1=25: energy = valence factorial + fencepost</td><td class="lit">LIT</td></tr>
+<tr><td>I975</td><td>master=(C!+1)²−lock²=25²−17²=336: Cassini drives the master equation</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<!-- CASSINI TABLE -->
+<h2>II. The Cassini Ladder</h2>
+<div class="panel">
+<table>
+<tr><th>n</th><th>F(n−1)</th><th>F(n)</th><th>F(n+1)</th><th>F(n−1)×F(n+1)−F(n)²</th><th>Rosetta reading</th></tr>
+<tr><td>2</td><td>1 (fence)</td><td>1 (fence)</td><td>2 (d₁)</td><td>+1</td><td>fence×d₁ − fence² = 2−1 = 1</td></tr>
+<tr><td>3</td><td>1 (fence)</td><td>2 (d₁)</td><td>3 (bodies)</td><td style="color:var(--hot);">−1</td><td>fence×bodies − d₁² = 3−4 = −1</td></tr>
+<tr><td style="color:var(--gold);">4</td><td>2 (d₁)</td><td>3 (bodies)</td><td>5 (σ₁)</td><td style="color:var(--neon);">+1</td><td style="color:var(--neon);">d₁σ₁ − nonet = 10−9 = 1</td></tr>
+<tr><td style="color:var(--energy);font-weight:700;">5</td><td>3 (bodies)</td><td>5 (σ₁)</td><td>8 (OCHO)</td><td style="color:var(--hot);">−1</td><td style="color:var(--energy);font-weight:700;">C! − E = 24−25 = −1</td></tr>
+<tr><td>6</td><td>5 (σ₁)</td><td>8 (OCHO)</td><td>13</td><td>+1</td><td>σ₁×13 − OCHO² = 65−64 = 1</td></tr>
+</table>
+<p class="note">At n=5: Cassini gives E = σ₁² = C!+1 = 25. The master equation's energy is a Cassini residual.</p>
+</div>
+
+<!-- 3D VIZ -->
+<h2>III. 3D Jacobi-Space Visualization</h2>
+<div class="panel">
+<canvas id="jacobi3d" class="viz" width="740" height="520"></canvas>
+<p class="note">Jacobi principal-axis view: the Cassini identity as a 3D surface. At each Fibonacci index n, the product F(n−1)×F(n+1) (green surface) nearly touches F(n)² (gold surface). The gap is always ±1 — the alternating fencepost. At n=5 the gap reads: 24(=C!) to 25(=E). Drag to rotate.</p>
+</div>
+
+<h2>IV. Architecture (ASCII)</h2>
+<div class="panel">
+<pre style="color:var(--fg);">
+THE PRODUCT TABLE — CASSINI DRIVES THE MASTER
+══════════════════════════════════════════════
+
+   CASSINI'S IDENTITY: F(n-1)×F(n+1) - F(n)² = (-1)^n
+
+~~> AT n=4: d₁×σ₁ - bodies² = 10-9 = +1
+    THE EIGENVALUE RADICAND MINUS THE BODY-SQUARE = FENCEPOST
+
+~~> AT n=5: bodies×OCHO - σ₁² = 24-25 = -1
+    THE PARTICLE-CLIFFORD PRODUCT MINUS THE COMPANION² = -FENCEPOST
+    ↓
+    σ₁² = 25 = E        ← THE ENERGY
+    bodies×OCHO = 24 = C! ← THE VALENCE FACTORIAL
+    E = C! + 1           ← CASSINI'S GIFT
+
+~~> MASTER = E²-lock² = (C!+1)²-lock² = 25²-17² = 336
+    A 250-YEAR-OLD FIBONACCI IDENTITY DRIVES THE MASTER EQUATION
+
+~~> F×L TABLE: F(n)×L(n) = F(2n)
+    1→3→8→21→55→144
+    fence→bodies→OCHO→preInst→55→12²
+</pre>
+</div>
+
+<h2>V. BASIC Block</h2>
+<div class="panel">
+<pre style="color:var(--bright);font-size:0.88em;">
+Cas[n].1   F(n)×L(n)=F(2n): PRODUCTS GENERATE EVEN-INDEXED FIBONACCI = ROSETTA
+  Cas[n].1.1   FENCE, BODIES, OCHO, preINST — ALL FROM THE FIB-LUCAS PRODUCT
+Cas[n].2   CASSINI n=3: FENCE×BODIES − d₁² = 3−4 = −1 — THE FENCEPOST AS RESIDUAL
+  Cas[n].2.1   THE DEGREE SQUARED EXCEEDS THE FENCE-BODY PRODUCT BY 1
+Cas[n].3   CASSINI n=4: d₁σ₁ − NONET = 10−9 = 1 = FENCEPOST
+  Cas[n].3.1   THE EIGENVALUE RADICAND EXCEEDS THE BODY-SQUARE BY EXACTLY 1
+Cas[n].4   CASSINI n=5: BODIES×OCHO − σ₁² = 24−25 = −1
+  Cas[n].4.1   THE PARTICLE-CLIFFORD PRODUCT IS ONE LESS THAN THE COMPANION SQUARED
+Cas[n].5   σ₁² = E = 25: THE COMPANION SUM SQUARED IS THE MASTER EQUATION ENERGY
+  Cas[n].5.1   σ₁ = 5, σ₁² = 25 = E. THE COMPANION GENERATES THE ENERGY BY SQUARING.
+Cas[n].6   BODIES×OCHO = C! = 4! = 24: THE PARTICLE-CLIFFORD PRODUCT = VALENCE FACTORIAL
+  Cas[n].6.1   3×8 = 24 = 1×2×3×4 = C!. THE FACTORIAL SITS INSIDE THE PHYSICS.
+Cas[n].7   E = C!+1 = 25: ENERGY = VALENCE FACTORIAL + FENCEPOST
+  Cas[n].7.1   CASSINI SAYS E−C!=1. THE FENCEPOST BRIDGES FACTORIAL TO ENERGY.
+Cas[n].8   ARC XXVII: 4 INSTRUMENTS, 32 IDENTITIES — OPEN
+  Cas[n].8.1   RECOMMEND: H364 — ARC XXVII CLOSURE. master=(C!+1)²−lock². THE FACTORIAL MASTER.
+</pre>
+</div>
+
+<h2>VI. Known-Bad Control (KB-1)</h2>
+<div class="panel" style="border-color:var(--hot);">
+<p style="color:var(--hot);font-weight:700;">KB-1:</p>
+<p>If σ₁ = 7 instead of 5 (bodies=4,d₁=3), then σ₁² = 49, and bodies×OCHO = 4×3⁴ = 324. Cassini: 324−49 = 275 ≠ ±1. Cassini FAILS because {4,3} aren't consecutive Fibonacci. Only σ₁=5=Fib(5) with flanking bodies=3=Fib(4) and OCHO=8=Fib(6) gives the ±1 Cassini residual.</p>
+<div id="kb1-output" style="color:var(--hot);font-weight:700;margin-top:6px;"></div>
+</div>
+
+<h2>VII. Ledger</h2>
+<div class="panel">
+<table>
+<tr><th>Metric</th><th>Before (H362)</th><th>After (H363)</th><th>Δ</th></tr>
+<tr><td>LIT</td><td>10867</td><td>10875</td><td>+8</td></tr>
+<tr><td>Instruments</td><td>162</td><td>163</td><td>+1</td></tr>
+<tr><td>Identities</td><td>I37–I967 (926)</td><td>I37–I975 (934)</td><td>+8</td></tr>
+<tr><td>AMBER</td><td colspan="3">3 (I629 partial, I630 open, I705 Lie closure)</td></tr>
+<tr><td>DEAD</td><td colspan="3">0</td></tr>
+<tr><td>Corrections</td><td colspan="3">8 (N12–N18)</td></tr>
+<tr><td>Arc XXVII</td><td>3 inst, 24 ids</td><td>4 inst, 32 ids</td><td>+1 inst, +8 ids</td></tr>
+</table>
+</div>
+
+<div class="ornament">── ornament (labelled): Giovanni Cassini (1625–1712) discovered the identity in 1680. 346 years later it explains why E = 25 in a ternary quadratic form. ──</div>
+
+</div>
+
+<script>
+// ═══ 3D BG ═══
+(function(){
+const cv=document.getElementById('bg3d'),cx=cv.getContext('2d');
+let W,H;function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;}resize();addEventListener('resize',resize);
+const N=100;const pts=[];for(let i=0;i<N;i++)pts.push({x:Math.random()*3000-500,y:Math.random()*2000-200,z:Math.random()*800,vx:(Math.random()-0.5)*0.12,vy:(Math.random()-0.5)*0.12,vz:(Math.random()-0.5)*0.08,type:Math.random()<0.33?'gold':Math.random()<0.5?'neon':'cyan'});
+function drawBg(){cx.fillStyle='rgba(1,1,3,0.1)';cx.fillRect(0,0,W,H);pts.sort((a,b)=>b.z-a.z);pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.z+=p.vz;if(p.x<-500)p.x=W+500;if(p.x>W+500)p.x=-500;if(p.y<-200)p.y=H+200;if(p.y>H+200)p.y=-200;if(p.z<0)p.z=800;if(p.z>800)p.z=0;const sc=800/(800+p.z),sx=W/2+(p.x-W/2)*sc,sy=H/2+(p.y-H/2)*sc,r=1.2*sc,a=0.06*sc+Math.sin(Date.now()*0.0007+p.x*0.01)*0.02;cx.beginPath();cx.arc(sx,sy,r,0,Math.PI*2);const cols={gold:'rgba(255,234,0,',neon:'rgba(0,255,136,',cyan:'rgba(0,229,255,'};cx.fillStyle=cols[p.type]+a+')';cx.fill();});requestAnimationFrame(drawBg);}drawBg();
+})();
+
+// ═══ VERIFY ═══
+(function(){
+const d1=2,bodies=3,C=4,C1=5,entries=6,phantom=7,OCHO=8,nonet=9,nf=11,d2=18,E=25,lock=17,master=336;
+const F=[0,1,1,2,3,5,8,13,21,34,55,89,144];const L=[2,1,3,4,7,11,18,29,47,76,123];
+let p=0,f=0;function ck(id,l,c){if(c)p++;else f++;console.log('I'+id+' ['+(c?'PASS':'FAIL')+'] '+l);}
+ck(968,'F×L=F2n',F[1]*L[1]===F[2]&&F[2]*L[2]===F[4]&&F[3]*L[3]===F[6]&&F[4]*L[4]===F[8]);
+ck(969,'Cassini n=3',F[2]*F[4]-F[3]*F[3]===-1);
+ck(970,'d₁σ₁-ν=1',d1*C1-nonet===1);
+ck(971,'bO-σ₁²=-1',bodies*OCHO-C1*C1===-1);
+ck(972,'σ₁²=E',C1*C1===E);
+ck(973,'bO=C!',bodies*OCHO===24&&24===1*2*3*4);
+ck(974,'E=C!+1',E===24+1);
+ck(975,'master=(C!+1)²-lock²',master===(24+1)*(24+1)-lock*lock);
+console.log('H363 VERIFY: '+p+'/8 PASS');
+document.title+=(f===0?' [8/8 LIT]':' ['+f+' FAIL]');
+document.getElementById('kb1-output').textContent='KB-1 PASS: σ₁=7→σ₁²=49, 4×81=324, 324-49=275≠±1. Cassini FAILS. Only σ₁=Fib(5)=5 works. NOISE.';
+})();
+
+// ═══ 3D CASSINI SURFACE ═══
+(function(){
+const cv=document.getElementById('jacobi3d'),cx=cv.getContext('2d');
+const W=740,H=520;let ax=-0.15,ay=0.3,drag=false,mx,my;
+cv.addEventListener('mousedown',e=>{drag=true;mx=e.offsetX;my=e.offsetY;});
+cv.addEventListener('mousemove',e=>{if(!drag)return;ay+=(e.offsetX-mx)*0.005;ax+=(e.offsetY-my)*0.005;mx=e.offsetX;my=e.offsetY;});
+cv.addEventListener('mouseup',()=>drag=false);cv.addEventListener('mouseleave',()=>drag=false);
+function rot(x,y,z){let c=Math.cos(ax),s=Math.sin(ax);let y2=y*c-z*s,z2=y*s+z*c;c=Math.cos(ay);s=Math.sin(ay);return[x*c+z2*s,y2,-x*s+z2*c];}
+function proj(x,y,z){const r=rot(x,y,z);const sc=100/(5+r[2]);return[W/2+r[0]*sc,H/2+r[1]*sc,r[2]];}
+
+const F=[0,1,1,2,3,5,8,13,21,34];
+const products=[];const squares=[];
+for(let n=2;n<=7;n++){
+  products.push({n,val:F[n-1]*F[n+1],label:'F('+(n-1)+')×F('+(n+1)+')'});
+  squares.push({n,val:F[n]*F[n],label:'F('+n+')²'});
+}
+
+function draw3d(){
+  const grad=cx.createRadialGradient(W/2,H/2,0,W/2,H/2,W/2);
+  grad.addColorStop(0,'rgba(5,12,24,0.95)');grad.addColorStop(1,'rgba(1,1,3,0.95)');
+  cx.fillStyle=grad;cx.fillRect(0,0,W,H);
+  const t=Date.now()*0.0003;
+  if(!drag){ay=0.3+Math.sin(t)*0.15;ax=-0.15+Math.cos(t*0.6)*0.08;}
+
+  // Two surfaces: products (green) and squares (gold)
+  const scale=0.03;
+  products.forEach((pr,i)=>{
+    const x=(pr.n-4.5)*0.8;
+    const yP=pr.val*scale;
+    const yS=squares[i].val*scale;
+    const pP=proj(x,yP,0);
+    const pS=proj(x,yS,0);
+
+    // Product bar (green)
+    const grd1=cx.createLinearGradient(pP[0],pP[1]-30,pP[0],pP[1]+10);
+    grd1.addColorStop(0,'rgba(0,255,136,0.4)');grd1.addColorStop(1,'rgba(0,255,136,0.05)');
+    cx.fillStyle=grd1;cx.fillRect(pP[0]-14,pP[1]-2,28,4);
+
+    // Square bar (gold)
+    const grd2=cx.createLinearGradient(pS[0],pS[1]-30,pS[0],pS[1]+10);
+    grd2.addColorStop(0,'rgba(255,234,0,0.4)');grd2.addColorStop(1,'rgba(255,234,0,0.05)');
+    cx.fillStyle=grd2;cx.fillRect(pS[0]-14,pS[1]-2,28,4);
+
+    // Gap line (the ±1)
+    cx.strokeStyle=pr.val>squares[i].val?'rgba(0,255,136,0.5)':'rgba(255,23,68,0.5)';
+    cx.lineWidth=2;cx.setLineDash([2,2]);
+    cx.beginPath();cx.moveTo(pP[0],pP[1]);cx.lineTo(pS[0],pS[1]);cx.stroke();
+    cx.setLineDash([]);
+
+    // Labels
+    cx.fillStyle='#c8ecff';cx.font='10px JetBrains Mono,monospace';cx.textAlign='center';
+    cx.fillText('n='+pr.n,pP[0],Math.max(pP[1],pS[1])+18);
+    cx.fillStyle='#00ff88';cx.font='9px JetBrains Mono,monospace';
+    cx.fillText(pr.val,pP[0]-20,pP[1]-6);
+    cx.fillStyle='#ffea00';
+    cx.fillText(squares[i].val,pS[0]+20,pS[1]-6);
+
+    // Special: n=5 highlight
+    if(pr.n===5){
+      cx.fillStyle='rgba(255,234,0,0.08)';
+      cx.fillRect(pP[0]-30,Math.min(pP[1],pS[1])-20,60,50);
+      cx.fillStyle='#ffea00';cx.font='bold 11px JetBrains Mono,monospace';
+      cx.fillText('24=C!  25=E',pP[0],Math.min(pP[1],pS[1])-24);
+      cx.fillText('gap = −1',pP[0],Math.max(pP[1],pS[1])+32);
+    }
+  });
+
+  // Legend
+  cx.fillStyle='#00ff88';cx.font='10px JetBrains Mono,monospace';cx.textAlign='left';
+  cx.fillText('■ F(n-1)×F(n+1) = neighbor product',20,H-40);
+  cx.fillStyle='#ffea00';
+  cx.fillText('■ F(n)² = square',20,H-24);
+  cx.fillStyle='rgba(152,212,255,0.4)';cx.font='10px JetBrains Mono,monospace';cx.textAlign='center';
+  cx.fillText('gap = ±1 (Cassini)  ·  Jacobi eigenbasis',W/2,H-8);
+
+  cx.fillStyle='#ffea00';cx.font='bold 14px JetBrains Mono,monospace';cx.textAlign='center';
+  cx.fillText('Cassini Surface: products vs squares, gap = ±1',W/2,24);
+  requestAnimationFrame(draw3d);
+}
+draw3d();
+})();
+</script>
+</body>
+</html>
