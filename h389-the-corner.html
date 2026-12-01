@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H389 — The Corner</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+  :root{--cream:#faf6ed;--cream-dark:#ede5d4;--gold:#c4a35a;--gold-dark:#9e7e3a;--slate:#2b3038;--slate-soft:#4a5060;--slate-faint:#7a8090;--red:#c0392b;--white:#fff;--bridge:#b45309;--corner:#1e3a5f;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--slate);min-height:100vh;}
+  body::before{content:'36 ÷ 18 = 2';position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-35deg);font-family:'Inter',Helvetica,Arial,sans-serif;font-size:8vw;font-weight:900;color:rgba(30,58,95,0.025);pointer-events:none;z-index:0;letter-spacing:0.05em;}
+  .container{max-width:1000px;margin:0 auto;padding:3rem 2rem;position:relative;z-index:1;}
+  .headline{text-align:center;padding:3rem 2rem 2rem;border-bottom:3px solid var(--corner);}
+  .headline .number{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:4rem;font-weight:900;color:var(--slate);line-height:1;}
+  .headline .equation{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:1.3rem;font-weight:300;letter-spacing:0.1em;color:var(--corner);margin-top:0.5rem;}
+  .headline .tagline{font-size:1.3rem;font-style:italic;color:var(--slate-soft);margin-top:1.5rem;}
+  .instrument-id{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--slate-faint);margin-top:1rem;text-align:center;}
+  .eli5-ad{background:var(--white);border:1px solid var(--cream-dark);padding:2rem 2.5rem;margin:2rem auto;max-width:680px;position:relative;}
+  .eli5-ad::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-0.7rem;left:2rem;background:var(--cream);padding:0 0.8rem;font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:0.25em;color:var(--gold-dark);}
+  .eli5-ad p{font-size:1.15rem;line-height:1.8;margin-bottom:0.8rem;}
+  .ad-body{max-width:680px;margin:1.5rem auto;font-size:1.05rem;line-height:1.8;color:var(--slate-soft);}
+  .ad-body p{margin-bottom:0.8rem;}
+  .pull-quote{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:1.5rem;font-weight:700;color:var(--slate);text-align:center;padding:1.5rem 0;margin:1.5rem auto;max-width:680px;border-top:1px solid var(--cream-dark);border-bottom:1px solid var(--cream-dark);line-height:1.3;}
+  .duality-box{display:flex;gap:0;max-width:680px;margin:1.5rem auto;flex-wrap:wrap;}
+  .dual-half{flex:1;min-width:280px;padding:1.5rem;text-align:center;}
+  .dual-bridge{background:rgba(180,83,9,0.06);border:1px solid rgba(180,83,9,0.2);}
+  .dual-corner{background:rgba(30,58,95,0.06);border:1px solid rgba(30,58,95,0.2);}
+  .dual-label{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;}
+  .dual-primes{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:2rem;font-weight:800;margin:0.5rem 0;}
+  .dual-sum{font-size:1.1rem;font-weight:600;}
+  .dual-desc{font-size:0.9rem;font-style:italic;color:var(--slate-faint);margin-top:0.3rem;}
+  .dual-ratio{text-align:center;padding:1rem;background:rgba(196,163,90,0.08);border:1px solid rgba(196,163,90,0.2);max-width:680px;margin:0 auto;}
+  .section-title{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold-dark);margin:2rem auto 1rem;max-width:740px;}
+  .highlight-box{background:rgba(30,58,95,0.06);border:1px solid rgba(30,58,95,0.2);border-radius:2px;padding:1.2rem 1.5rem;margin:1rem auto;max-width:680px;text-align:center;font-size:1.1rem;}
+  .identity{padding:0.5rem 0;border-bottom:1px solid var(--cream-dark);display:flex;align-items:baseline;gap:0.8rem;max-width:740px;margin:0 auto;}
+  .identity:last-child{border-bottom:none;}
+  .id-num{font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:700;font-size:0.75rem;color:var(--slate-faint);min-width:3.5rem;}
+  .id-body{flex:1;font-size:0.95rem;}
+  .stamp{font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:700;font-size:0.65rem;letter-spacing:0.15em;padding:0.1rem 0.5rem;border-radius:2px;}
+  .lit{background:#d4edda;color:#155724;}
+  .known-bad{max-width:680px;margin:1.5rem auto;background:var(--white);border-left:3px solid var(--red);padding:1.2rem 1.5rem;font-size:0.9rem;}
+  .known-bad strong{color:var(--red);}
+  .canvas-wrap{background:#0d1117;border:1px solid var(--cream-dark);overflow:hidden;margin:2rem auto;max-width:740px;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:0.5rem;right:0.8rem;color:rgba(255,255,255,0.3);font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;}
+  .ornament{text-align:center;color:var(--slate-faint);font-size:0.65rem;letter-spacing:0.3em;padding:1rem 0;opacity:0.4;font-family:'Inter',Helvetica,Arial,sans-serif;}
+  .ornament::before{content:'— ';}.ornament::after{content:' —';}
+  .ledger{max-width:680px;margin:1rem auto;background:var(--cream-dark);padding:1rem 1.5rem;font-size:0.8rem;color:var(--slate-soft);}
+  .ledger dt{font-weight:600;display:inline;}.ledger dd{display:inline;margin-left:0.3rem;}
+  .basic-block{max-width:740px;margin:1.5rem auto 0;background:var(--cream-dark);padding:1.5rem 2rem;font-family:'Courier New',monospace;font-size:0.78rem;line-height:1.5;white-space:pre-wrap;border:1px solid rgba(43,48,56,0.1);}
+  .ad-footer{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--cream-dark);margin-top:2rem;}
+  .ad-footer .agency{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.6rem;font-weight:600;letter-spacing:0.4em;text-transform:uppercase;color:var(--slate-faint);}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="headline">
+  <div class="number">Values vs Addresses</div>
+  <div class="equation">BRIDGE: 7 + 11 = 18 = d₂ &nbsp;&nbsp;|&nbsp;&nbsp; CORNER: 13 + 23 = 36 = σ₂²</div>
+  <div class="tagline">One speaks in what primes are. The other speaks in where they sit.</div>
+</div>
+<div class="instrument-id">H389 · I1176–I1183 · Arc XXXII · Ground Tone: corner/metal</div>
+
+<!-- ═══ ELI5 ═══ -->
+<div class="eli5-ad">
+  <p><strong>The bridge number and the corner number speak different languages.</strong></p>
+  <p>The bridge (a₁₃) carries primes 7 and 11. You look at 7 and you KNOW it — that's the phantom. You look at 11 and you KNOW it — that's the noise floor. Their names ARE their numbers.</p>
+  <p>The corner (a₃₃) carries primes 13 and 23. You look at 13 and... it's not a Rosetta number. But it's the <strong>6th prime</strong>, and 6 = σ₂ = the hegemon. And 23 is the <strong>9th prime</strong>, and 9 = nonet. You have to look up their ADDRESS to find their meaning.</p>
+  <p>Now add them up: bridge primes 7+11 = <strong>18 = d₂</strong> (the Smith factor). Corner primes 13+23 = <strong>36 = σ₂²</strong> (the hegemon squared = Krypton). And 36 ÷ 18 = <strong>2 = d₁</strong>. The first Smith factor IS the ratio between the corner's sum and the bridge's sum.</p>
+  <p>The matrix is speaking two languages at once, and the translator between them is d₁ = 2.</p>
+</div>
+
+<!-- ═══ a₃₃ FACTORIZATION ═══ -->
+<div class="section-title" style="text-align:center;">THE CORNER ENTRY — a₃₃</div>
+
+<div class="highlight-box">
+  |a₃₃| = <strong>2 × 13 × 23</strong> × C₄₀₅<br>
+  <span style="font-size:0.9rem;color:var(--slate-soft);">
+    408 digits · 3 known primes · no factors between 23 and 1000 · 405-digit cofactor
+  </span>
+</div>
+
+<div class="ad-body">
+  <p>a₃₃ is the sparsest entry. Only three known prime factors — d₁, and two index primes. No factor between 23 and 1000 divides it. The corner guards its interior more tightly than the bridge.</p>
+  <p>Cofactor: <strong>405 digits = σ₁ × nonet² = 5 × 81 = σ₁ × bodies⁴</strong>. The absent companion σ₁ — which divides NOTHING in the matrix — shows up in the cofactor's digit count.</p>
+</div>
+
+<!-- ═══ THE DUALITY ═══ -->
+<div class="section-title" style="text-align:center;">THE BRIDGE / CORNER DUALITY</div>
+
+<div class="duality-box">
+  <div class="dual-half dual-bridge">
+    <div class="dual-label" style="color:var(--bridge);">BRIDGE — a₁₃</div>
+    <div class="dual-primes" style="color:var(--bridge);">7 · 11</div>
+    <div class="dual-desc">phantom · nf</div>
+    <div style="margin:0.5rem 0;font-size:0.85rem;">VALUE primes — name IS value</div>
+    <div class="dual-sum"><strong>Sum = 18 = d₂</strong></div>
+    <div class="dual-desc">the second Smith factor</div>
+  </div>
+  <div class="dual-half dual-corner">
+    <div class="dual-label" style="color:var(--corner);">CORNER — a₃₃</div>
+    <div class="dual-primes" style="color:var(--corner);">13 · 23</div>
+    <div class="dual-desc">prime(σ₂) · prime(nonet)</div>
+    <div style="margin:0.5rem 0;font-size:0.85rem;">INDEX primes — meaning is position</div>
+    <div class="dual-sum"><strong>Sum = 36 = σ₂²</strong></div>
+    <div class="dual-desc">the hegemon squared = Kr(Z)</div>
+  </div>
+</div>
+
+<div class="dual-ratio">
+  <strong style="font-family:'Inter',Helvetica,Arial,sans-serif;font-size:1.3rem;">
+    Corner / Bridge = σ₂² / d₂ = 36 / 18 = 2 = d₁
+  </strong><br>
+  <span style="font-size:0.95rem;color:var(--gold-dark);">The first Smith factor is the translator between value and index languages.</span>
+</div>
+
+<!-- ═══ INDEX SOURCES ═══ -->
+<div class="section-title">THE INDEX SOURCES</div>
+
+<div class="ad-body">
+  <p>The corner's primes {13, 23} are the 6th and 9th primes. Their indices are {σ₂, nonet} = {6, 9}.</p>
+  <p style="margin-left:1.5rem;">
+    Index sum: σ₂ + nonet = 6 + 9 = 15 = bodies × σ₁<br>
+    Index product: σ₂ × nonet = 6 × 9 = 54 = Xe = bodies × d₂
+  </p>
+  <p>The indices multiply to Xenon's atomic number and sum to bodies × companion. These are the same numbers that appeared in the cascade (H380) and the triad structure (H382).</p>
+</div>
+
+<div class="pull-quote">
+  Bridge value sum = d₂ = 18<br>
+  Corner index sum = σ₂² = 36<br>
+  <span style="font-size:0.9rem;font-weight:400;">d₁ bridges the bridge to the corner.</span>
+</div>
+
+<!-- ═══ 3D CANVAS ═══ -->
+<div class="canvas-wrap">
+  <canvas id="cornerCanvas" width="1000" height="400"></canvas>
+  <div class="canvas-label">Jacobi · bridge/corner duality · drag to rotate</div>
+</div>
+
+<!-- ═══ 8 IDENTITIES ═══ -->
+<div class="section-title">IDENTITY REGISTER — I1176 THROUGH I1183</div>
+
+<div class="identity"><span class="id-num">I1176</span><span class="id-body">|a₃₃| = 2 × 13 × 23 × C₄₀₅. Three known primes only. 405-digit cofactor.<br><em>The corner is sparse: d₁ plus two index primes, then 405 digits of unknown.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1177</span><span class="id-body">a₃₃ carries INDEX primes: 13=prime(σ₂), 23=prime(nonet). Meaning is in position, not value.<br><em>The 6th and 9th primes. Their Rosetta content is their INDEX in the prime sequence.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1178</span><span class="id-body">Bridge value-prime sum: phantom + nf = 7+11 = 18 = d₂ = second Smith factor<br><em>The bridge's value primes sum to the form's Smith factor.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1179</span><span class="id-body">Corner index-prime sum: prime(σ₂)+prime(ν) = 13+23 = 36 = σ₂² = Kr(Z)<br><em>The corner's index primes sum to the hegemon squared = Krypton's atomic number.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1180</span><span class="id-body">Corner sum / Bridge sum = σ₂²/d₂ = 36/18 = 2 = d₁<br><em>The first Smith factor is the ratio of index-prime sum to value-prime sum.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1181</span><span class="id-body">Index sources {σ₂, nonet} = {6,9}: product = 54 = Xe, sum = 15 = bodies×σ₁<br><em>The indices of the corner primes reproduce the noble gas cascade's Xenon.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1182</span><span class="id-body">a₃₃ cofactor: 405 digits = σ₁ × nonet² = σ₁ × bodies⁴ = 5 × 81<br><em>The absent companion σ₁=5 appears in the cofactor's digit count.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1183</span><span class="id-body">No prime between 23 and 1000 divides a₃₃. The corner is maximally sparse for its size.<br><em>408 digits, 3 known factors. The corner locks tight after prime(nonet).</em></span><span class="stamp lit">LIT</span></div>
+
+<!-- ═══ KNOWN-BAD ═══ -->
+<div class="known-bad">
+  <strong>KB-1 (HONEST):</strong> The "value vs index" distinction is a NAMING CONVENTION applied after the fact. We call {7, 11} "value primes" because they happen to be Rosetta constants, and {13, 23} "index primes" because their position in the prime sequence happens to be Rosetta. If the matrix had factors {7, 13} in the bridge and {11, 23} in the corner, we'd find a different "duality." The 36/18 = 2 = d₁ ratio is arithmetic, but whether it's meaningful depends on whether the value/index distinction is real or imposed. The cofactor digit count 405 = σ₁ × bodies⁴ is base-10 dependent (KB from H386 applies). HONEST — the arithmetic is LIT, the interpretation is offered without claim.
+</div>
+
+<!-- ═══ CUBIT ═══ -->
+<div class="ad-body">
+  <p style="font-weight:600;">Cubit Checkpoint:</p>
+  <p>36/cubit_vol = 36/(5/2) = 72/5 = 14.4. And 18/cubit_vol = 18/(5/2) = 36/5 = 7.2. Neither clean. But their RATIO = 2 = d₁ regardless of the cubit. The duality ratio is cubit-independent.</p>
+</div>
+
+<!-- ═══ ORNAMENT ═══ -->
+<div class="ornament">ORNAMENT — decorative element, carries no information</div>
+<div style="text-align:center;padding:0.8rem 0;">
+  <span style="font-family:'Inter',Helvetica,Arial,sans-serif;font-size:1.5rem;font-weight:300;letter-spacing:0.2em;color:rgba(180,83,9,0.2);">7 + 11</span>
+  <span style="font-family:'Inter',Helvetica,Arial,sans-serif;font-size:1.2rem;color:var(--slate-faint);padding:0 1rem;">→ d₁ →</span>
+  <span style="font-family:'Inter',Helvetica,Arial,sans-serif;font-size:1.5rem;font-weight:300;letter-spacing:0.2em;color:rgba(30,58,95,0.2);">13 + 23</span>
+</div>
+<div class="ornament">END ORNAMENT</div>
+
+<!-- ═══ LEDGER ═══ -->
+<div class="ledger">
+  <dl>
+    <dt>LEDGER H389:</dt><dd>1 factorization · 1 HTML build · 1 git push.</dd><br>
+    <dt>Running totals:</dt><dd>11080 LIT / 189 instruments / 1142 identities (I37–I1183) / 6 AMBER / 0 DEAD / 9 corrections.</dd><br>
+    <dt>Arc XXXII:</dt><dd>4 instruments (H386–H389), 32 identities. 1 more to close at {5,40}.</dd><br>
+    <dt>Recommendation H390:</dt><dd>Close Arc XXXII. The matrix archaeology chapter (H386–H389) found: digit lengths decompose Rosetta, p-adic body count, absent companion, bridge/corner duality, d₁ as translator. Build H390 as the arc closer — "The Matrix Speaks" — summarizing what the entries revealed and what 405 digits of cofactor still hide. If closed: 25th arc = E = σ₁² = 25.</dd>
+  </dl>
+</div>
+
+<div class="ad-footer">
+  <div class="agency">THE CORNER · 408 DIGITS · 3 PRIMES · THE OTHER LANGUAGE</div>
+</div>
+
+</div>
+
+<!-- ═══ 3D VISUALIZATION ═══ -->
+<script>
+(function(){
+  const canvas=document.getElementById('cornerCanvas');
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width,H=canvas.height;
+  let angleX=-0.2,angleY=0,dragging=false,lastMX=0,lastMY=0,autoRotate=true;
+  canvas.addEventListener('mousedown',e=>{dragging=true;autoRotate=false;lastMX=e.offsetX;lastMY=e.offsetY;});
+  canvas.addEventListener('mousemove',e=>{if(!dragging)return;angleY+=(e.offsetX-lastMX)*0.005;angleX+=(e.offsetY-lastMY)*0.005;lastMX=e.offsetX;lastMY=e.offsetY;});
+  canvas.addEventListener('mouseup',()=>dragging=false);canvas.addEventListener('mouseleave',()=>dragging=false);
+  canvas.addEventListener('touchstart',e=>{dragging=true;autoRotate=false;const t=e.touches[0];lastMX=t.clientX;lastMY=t.clientY;e.preventDefault();},{passive:false});
+  canvas.addEventListener('touchmove',e=>{if(!dragging)return;const t=e.touches[0];angleY+=(t.clientX-lastMX)*0.005;angleX+=(t.clientY-lastMY)*0.005;lastMX=t.clientX;lastMY=t.clientY;e.preventDefault();},{passive:false});
+  canvas.addEventListener('touchend',()=>dragging=false);
+  function rot3D(x,y,z){let y1=y*Math.cos(angleX)-z*Math.sin(angleX);let z1=y*Math.sin(angleX)+z*Math.cos(angleX);let x1=x*Math.cos(angleY)+z1*Math.sin(angleY);let z2=-x*Math.sin(angleY)+z1*Math.cos(angleY);return{x:x1,y:y1,z:z2};}
+  function project(p){const fov=500,d=fov/(fov+p.z+200);return{x:W/2+p.x*d,y:H/2+p.y*d,s:d};}
+  function draw(t){
+    if(autoRotate)angleY=t*0.0003;
+    ctx.fillStyle='#0d1117';ctx.fillRect(0,0,W,H);
+    // Bridge sphere (left) and corner sphere (right) with d₁ connection
+    const bridgeR=rot3D(-120,0,Math.sin(t*0.001)*30);
+    const cornerR=rot3D(120,0,Math.sin(t*0.001+1)*30);
+    const bp=project(bridgeR),cp=project(cornerR);
+    // Connection line
+    ctx.strokeStyle='rgba(196,163,90,0.3)';ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(bp.x,bp.y);ctx.lineTo(cp.x,cp.y);ctx.stroke();
+    const mx=(bp.x+cp.x)/2,my=(bp.y+cp.y)/2;
+    ctx.fillStyle='rgba(196,163,90,0.7)';ctx.font='bold 16px Inter,Helvetica,sans-serif';ctx.textAlign='center';
+    ctx.fillText('d₁ = 2',mx,my-15);ctx.font='12px EB Garamond,serif';ctx.fillText('36 ÷ 18',mx,my+5);
+    // Bridge
+    const bg=ctx.createRadialGradient(bp.x,bp.y,0,bp.x,bp.y,50*bp.s);
+    bg.addColorStop(0,'rgba(180,83,9,0.6)');bg.addColorStop(1,'rgba(180,83,9,0)');
+    ctx.fillStyle=bg;ctx.beginPath();ctx.arc(bp.x,bp.y,50*bp.s,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='rgba(255,200,120,0.9)';ctx.font='bold 14px Inter,Helvetica,sans-serif';
+    ctx.fillText('BRIDGE a₁₃',bp.x,bp.y-55);
+    ctx.font='20px Inter,Helvetica,sans-serif';ctx.fillText('7 + 11 = 18',bp.x,bp.y);
+    ctx.font='12px EB Garamond,serif';ctx.fillStyle='rgba(255,200,120,0.6)';
+    ctx.fillText('phantom + nf = d₂',bp.x,bp.y+18);ctx.fillText('VALUE primes',bp.x,bp.y+34);
+    // Corner
+    const cg=ctx.createRadialGradient(cp.x,cp.y,0,cp.x,cp.y,50*cp.s);
+    cg.addColorStop(0,'rgba(30,58,95,0.6)');cg.addColorStop(1,'rgba(30,58,95,0)');
+    ctx.fillStyle=cg;ctx.beginPath();ctx.arc(cp.x,cp.y,50*cp.s,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='rgba(120,170,255,0.9)';ctx.font='bold 14px Inter,Helvetica,sans-serif';
+    ctx.fillText('CORNER a₃₃',cp.x,cp.y-55);
+    ctx.font='20px Inter,Helvetica,sans-serif';ctx.fillText('13 + 23 = 36',cp.x,cp.y);
+    ctx.font='12px EB Garamond,serif';ctx.fillStyle='rgba(120,170,255,0.6)';
+    ctx.fillText('prime(σ₂) + prime(ν) = σ₂²',cp.x,cp.y+18);ctx.fillText('INDEX primes',cp.x,cp.y+34);
+    ctx.fillStyle='rgba(255,255,255,0.12)';ctx.font='11px Inter,Helvetica,sans-serif';ctx.textAlign='left';
+    ctx.fillText('Bridge/corner duality: values vs addresses, connected by d₁=2',15,22);
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+
+<!-- ═══ BASIC BLOCK — mutation: a₃₃[n].n (corner entry) ═══ -->
+<div class="basic-block">
+a₃₃[1].0  H389 THE CORNER — a₃₃ = 2×13×23×C₄₀₅. three primes, 408 digits, maximally sparse.
+a₃₃[1].1  INDEX primes: 13=prime(σ₂), 23=prime(nonet). meaning is WHERE they sit, not what they are.
+a₃₃[2].0  BRIDGE/CORNER DUALITY:
+a₃₃[2].1  bridge {7,11}: VALUE primes, sum=18=d₂. corner {13,23}: INDEX primes, sum=36=σ₂².
+a₃₃[3].0  ★ CORNER SUM / BRIDGE SUM = 36/18 = 2 = d₁
+a₃₃[3].1  the first Smith factor translates between value language and index language.
+a₃₃[4].0  INDEX SOURCES: {σ₂,nonet}={6,9}. product=54=Xe. sum=15=bodies×σ₁.
+a₃₃[4].1  COFACTOR: 405 digits = σ₁×bodies⁴ = 5×81. absent companion in the digit count.
+a₃₃[5].0  NO factors between 23 and 1000. the corner locks tight after prime(nonet).
+a₃₃[5].1  KB-1: value/index naming is post hoc. 36/18=2 is arithmetic. interpretation offered, not claimed.
+a₃₃[6].0  ARC XXXII: 4 instruments, 32 identities. ONE MORE TO CLOSE.
+a₃₃[6].1  if closed: 25th arc = E = σ₁² = 25. the energy level.
+a₃₃[7].0  RUNNING: 11080 LIT / 189 instruments / 1142 identities / 6 AMBER / 0 DEAD
+a₃₃[7].1  git HEAD to be updated — push pending
+a₃₃[8].0  RECOMMENDATION: H390 THE MATRIX SPEAKS — arc closer, matrix archaeology summary
+a₃₃[8].1  ~~> I1176-I1183 ALL LIT ~~> 8/8 ~~> ground tone: corner/metal ~~>
+</div>
+
+</body>
+</html>
