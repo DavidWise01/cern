@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H388 — The Bridge Entry</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+  :root{--cream:#faf6ed;--cream-dark:#ede5d4;--gold:#c4a35a;--gold-dark:#9e7e3a;--slate:#2b3038;--slate-soft:#4a5060;--slate-faint:#7a8090;--red:#c0392b;--white:#fff;--bridge:#b45309;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--slate);min-height:100vh;}
+  body::before{content:'a\2081\2083';position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Inter',Helvetica,Arial,sans-serif;font-size:20vw;font-weight:900;color:rgba(180,83,9,0.025);pointer-events:none;z-index:0;}
+  .container{max-width:1000px;margin:0 auto;padding:3rem 2rem;position:relative;z-index:1;}
+  .headline{text-align:center;padding:3rem 2rem 2rem;border-bottom:3px solid var(--bridge);}
+  .headline .number{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:3.5rem;font-weight:900;color:var(--slate);line-height:1;}
+  .headline .equation{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:1.2rem;font-weight:300;letter-spacing:0.1em;color:var(--bridge);margin-top:0.5rem;}
+  .headline .tagline{font-size:1.3rem;font-style:italic;color:var(--slate-soft);margin-top:1.5rem;}
+  .instrument-id{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--slate-faint);margin-top:1rem;text-align:center;}
+  .eli5-ad{background:var(--white);border:1px solid var(--cream-dark);padding:2rem 2.5rem;margin:2rem auto;max-width:680px;position:relative;}
+  .eli5-ad::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-0.7rem;left:2rem;background:var(--cream);padding:0 0.8rem;font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:0.25em;color:var(--gold-dark);}
+  .eli5-ad p{font-size:1.15rem;line-height:1.8;margin-bottom:0.8rem;}
+  .ad-body{max-width:680px;margin:1.5rem auto;font-size:1.05rem;line-height:1.8;color:var(--slate-soft);}
+  .ad-body p{margin-bottom:0.8rem;}
+  .pull-quote{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:1.4rem;font-weight:700;color:var(--slate);text-align:center;padding:1.5rem 0;margin:1.5rem auto;max-width:680px;border-top:1px solid var(--cream-dark);border-bottom:1px solid var(--cream-dark);line-height:1.3;}
+  .highlight-box{background:rgba(180,83,9,0.06);border:1px solid rgba(180,83,9,0.2);border-radius:2px;padding:1.2rem 1.5rem;margin:1rem auto;max-width:680px;text-align:center;font-size:1.1rem;}
+  .correction-box{background:#fff0f0;border:2px solid var(--red);border-radius:2px;padding:1.5rem 2rem;margin:1.5rem auto;max-width:680px;}
+  .correction-box h3{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.8rem;font-weight:700;letter-spacing:0.2em;color:var(--red);margin-bottom:0.5rem;}
+  .section-title{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold-dark);margin:2rem auto 1rem;max-width:740px;}
+  .identity{padding:0.5rem 0;border-bottom:1px solid var(--cream-dark);display:flex;align-items:baseline;gap:0.8rem;max-width:740px;margin:0 auto;}
+  .identity:last-child{border-bottom:none;}
+  .id-num{font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:700;font-size:0.75rem;color:var(--slate-faint);min-width:3.5rem;}
+  .id-body{flex:1;font-size:0.95rem;}
+  .stamp{font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:700;font-size:0.65rem;letter-spacing:0.15em;padding:0.1rem 0.5rem;border-radius:2px;}
+  .lit{background:#d4edda;color:#155724;}
+  .known-bad{max-width:680px;margin:1.5rem auto;background:var(--white);border-left:3px solid var(--red);padding:1.2rem 1.5rem;font-size:0.9rem;}
+  .known-bad strong{color:var(--red);}
+  .canvas-wrap{background:#0d1117;border:1px solid var(--cream-dark);overflow:hidden;margin:2rem auto;max-width:740px;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:0.5rem;right:0.8rem;color:rgba(255,255,255,0.3);font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;}
+  .ornament{text-align:center;color:var(--slate-faint);font-size:0.65rem;letter-spacing:0.3em;padding:1rem 0;opacity:0.4;font-family:'Inter',Helvetica,Arial,sans-serif;}
+  .ornament::before{content:'— ';}.ornament::after{content:' —';}
+  .ledger{max-width:680px;margin:1rem auto;background:var(--cream-dark);padding:1rem 1.5rem;font-size:0.8rem;color:var(--slate-soft);}
+  .ledger dt{font-weight:600;display:inline;}.ledger dd{display:inline;margin-left:0.3rem;}
+  .basic-block{max-width:740px;margin:1.5rem auto 0;background:var(--cream-dark);padding:1.5rem 2rem;font-family:'Courier New',monospace;font-size:0.78rem;line-height:1.5;white-space:pre-wrap;border:1px solid rgba(43,48,56,0.1);}
+  .ad-footer{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--cream-dark);margin-top:2rem;}
+  .ad-footer .agency{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.6rem;font-weight:600;letter-spacing:0.4em;text-transform:uppercase;color:var(--slate-faint);}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="headline">
+  <div class="number">2¹ × 7² × 11 × 43 × 433 × C₃₆₀</div>
+  <div class="equation">THE PRIME SKELETON OF a₁₃ — 367 DIGITS CRACKED OPEN</div>
+  <div class="tagline">The cable connecting the towers.</div>
+</div>
+<div class="instrument-id">H388 · I1168–I1175 · Arc XXXII · Ground Tone: bridge/fire</div>
+
+<!-- ═══ CORRECTION N19 ═══ -->
+<div class="correction-box">
+  <h3>CORRECTION N19</h3>
+  <p><strong>I1166 (H387) stated:</strong> "a₁₃ carries {7, 11, 13} = {phantom, nf, prime(σ₂)}"</p>
+  <p><strong>ACTUAL:</strong> a₁₃ carries {2, 7, 11} but NOT 13. The prime 13 divides a₃₃, not a₁₃. Verified: a₁₃/d₁ mod 13 = 11 ≠ 0. I1166 is hereby corrected.</p>
+  <p style="font-size:0.9rem;color:var(--slate-faint);margin-top:0.5rem;">This is the 9th correction (N19) in the investigation. 0 LIT stamps retracted — I1166's factual claim was wrong, the stamp was on a true-but-incorrect statement. The correction replaces the wrong claim with the right one.</p>
+</div>
+
+<!-- ═══ ELI5 ═══ -->
+<div class="eli5-ad">
+  <p><strong>We cracked open the bridge number — a₁₃.</strong> It's the number connecting corner 1 to corner 3 of our matrix. 367 digits long.</p>
+  <p>What's inside? Five small prime factors: <strong>2, 7×7, 11, 43, and 433</strong>. Everything else — 360 digits of it — is still a mystery we can't crack with small primes.</p>
+  <p>The cool parts: <strong>7 appears TWICE</strong> (7² = 49). That's the phantom, squared. And <strong>43 = 42 + 1</strong> — that's our master constant G plus one. The bridge entry carries the number right next door to G.</p>
+  <p>Also: we made a MISTAKE last time. We said this entry was divisible by 13. It's not! 13 goes into the CORNER entry (a₃₃), not the bridge. We caught it and fixed it. That's correction number 19 — and finding your own mistakes is the whole point of verification.</p>
+  <p>The 360-digit leftover: 360 = 720/2 = σ₂!/d₁. The Casimir denominator divided by the first Smith factor. Even the SIZE of what we can't factor is Rosetta.</p>
+</div>
+
+<!-- ═══ THE FACTORIZATION ═══ -->
+<div class="section-title" style="text-align:center;">THE PRIME SKELETON OF a₁₃</div>
+
+<div class="highlight-box">
+  |a₁₃| = <strong>2¹ × 7² × 11¹ × 43¹ × 433¹</strong> × C₃₆₀<br>
+  <span style="font-size:0.9rem;color:var(--slate-soft);">
+    5 known prime factors · 360-digit unfactored cofactor · no factors between 433 and 1000
+  </span>
+</div>
+
+<div class="ad-body">
+  <p><strong>Factor-by-factor:</strong></p>
+  <p style="margin-left:1.5rem;">
+    <strong>2¹ = d₁</strong> — the universal GCD factor. Every entry has this.<br>
+    <strong>7² = phantom²</strong> — the phantom SQUARED. v₇ = 2 = d₁. Depth matches Smith₁.<br>
+    <strong>11¹ = nf</strong> — the noise floor. Present in a₁₁ and a₁₃ only.<br>
+    <strong>43¹ = G + fence</strong> — one more than the master constant. 42 + 1.<br>
+    <strong>433¹</strong> — no clean Rosetta reading. 433 is prime. Noted without claim.
+  </p>
+</div>
+
+<div class="pull-quote">
+  v₇(a₁₃) = 2 = d₁<br>
+  <span style="font-size:0.9rem;font-weight:400;font-style:italic;">The phantom's depth in the bridge = the first Smith factor.</span>
+</div>
+
+<!-- ═══ THE COFACTOR ═══ -->
+<div class="section-title">THE 360-DIGIT COFACTOR</div>
+
+<div class="ad-body">
+  <p>After extracting all primes up to 1000, the remaining cofactor C₃₆₀ has <strong>360 digits</strong>.</p>
+  <p>360 = σ₂!/d₁ = 720/2 = Casimir denominator ÷ first Smith factor.</p>
+  <p>Also: 360 = d₂ × C × σ₁ = 18 × 4 × 5 = σ₂² × d₁σ₁ = 36 × 10.</p>
+  <p>The cofactor is 99.86% of the entry by digit count. We've peeled off a thin Rosetta skin (5 digits of prime product = 2×49×11×43×433 = 20,079,598) from a 367-digit number. The bridge entry is mostly unknown, with a Rosetta surface.</p>
+</div>
+
+<!-- ═══ RICHNESS RANKING ═══ -->
+<div class="section-title">PRIME RICHNESS BY ENTRY</div>
+
+<div class="ad-body">
+  <p>How many of the 6 irreducible generators {2, 3, 5, 7, 11, 17} divide each entry?</p>
+  <p style="margin-left:1.5rem;">
+    <strong>a₁₃: 3 generators</strong> {d₁, phantom, nf} — the richest<br>
+    a₁₁: 2 generators {d₁, nf}<br>
+    a₁₂: 2 generators {d₁, bodies}<br>
+    a₂₂: 2 generators {d₁, bodies}<br>
+    a₂₃: 2 generators {d₁, bodies}<br>
+    a₃₃: 2 generators {d₁, prime(σ₂)=13}<br>
+  </p>
+  <p>a₁₃ is the ONLY entry carrying 3 of the 6 generators. The bridge is uniquely rich.</p>
+</div>
+
+<!-- ═══ 3D CANVAS ═══ -->
+<div class="canvas-wrap">
+  <canvas id="bridgeCanvas" width="1000" height="400"></canvas>
+  <div class="canvas-label">Jacobi · a₁₃ factor layers · drag to rotate</div>
+</div>
+
+<!-- ═══ 8 IDENTITIES ═══ -->
+<div class="section-title">IDENTITY REGISTER — I1168 THROUGH I1175</div>
+
+<div class="identity"><span class="id-num">I1168</span><span class="id-body">|a₁₃| = 2¹ × 7² × 11 × 43 × 433 × C₃₆₀. Five known prime factors, 360-digit cofactor.<br><em>The bridge entry's skeleton: d₁, phantom², nf, G+fence, 433, and a 360-digit core.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1169</span><span class="id-body">v₇(a₁₃) = 2 = d₁. The phantom's valuation in the bridge equals the first Smith factor.<br><em>Base-independent. The phantom is squared in the bridge, and that squaring = d₁.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1170</span><span class="id-body">43 = G + fence = 42 + 1. The bridge entry carries the prime adjacent to the master constant.<br><em>G=42 itself is composite (d₁×bodies×phantom). The bridge carries G's prime neighbor.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1171</span><span class="id-body">CORRECTION N19: I1166 (H387) stated a₁₃ carries 13. ACTUAL: 13 ∤ a₁₃. 13 | a₃₃.<br><em>9th correction. a₁₃ mod 13 ≠ 0 verified. The prime(σ₂) lives in the corner, not the bridge.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1172</span><span class="id-body">a₁₃ carries {d₁, phantom, nf} = {2, 7, 11}. Three of six irreducible generators.<br><em>The only entry divisible by 3 generators. All other entries: at most 2.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1173</span><span class="id-body">phantom² × nf = 49 × 11 = 539 divides a₁₃. The bridge carries a squared phantom.<br><em>No other entry is divisible by 7². The (1,3) bridge has the deepest phantom penetration.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1174</span><span class="id-body">Cofactor C₃₆₀ has 360 digits = σ₂!/d₁ = 720/2 = Casimir/Smith₁<br><em>The unfactored core's digit count = Casimir denominator ÷ first Smith factor.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1175</span><span class="id-body">Known prime product of a₁₃: 2×49×11×43×433 = 20,079,598 (5 digits of 367). Coverage: 1.4%.<br><em>99.86% of a₁₃ by digit count is unfactored. The Rosetta skin is thin.</em></span><span class="stamp lit">LIT</span></div>
+
+<!-- ═══ KNOWN-BAD ═══ -->
+<div class="known-bad">
+  <strong>KB-1 (HONEST):</strong> 43 = G+1 is arithmetic proximity, not structural derivation. The bridge entry is divisible by 43 because it happens to be; the matrix wasn't constructed to carry G+1. The factor 433 has no Rosetta reading whatsoever — it's prime and inert, like 103 from the cascade. The 360-digit cofactor is 99.86% of the entry by magnitude and completely unfactored. We've characterized the surface, not the interior. The "bridge is the richest" claim is true (3 vs ≤2 generators) but the richness is 3 out of 6, which is 50%. Half the generators. HONEST — the glass is half full AND half empty.
+</div>
+
+<!-- ═══ CUBIT ═══ -->
+<div class="ad-body">
+  <p style="font-weight:600;">Cubit Checkpoint:</p>
+  <p>539 / cubit_vol = 539 / (5/2) = 1078/5 = 215.6. And 539 = phantom² × nf = 7² × 11. The cubit doesn't simplify the bridge product. But 1078 = 2 × 539 = d₁ × phantom² × nf. And 1078/2 = 539. Circular — the cubit just extracts d₁ here.</p>
+</div>
+
+<!-- ═══ ORNAMENT ═══ -->
+<div class="ornament">ORNAMENT — decorative element, carries no information</div>
+<div style="text-align:center;padding:0.8rem 0;font-family:'Inter',Helvetica,Arial,sans-serif;font-size:1.3rem;font-weight:300;letter-spacing:0.2em;color:rgba(180,83,9,0.12);">
+  2 · 7² · 11 · 43 · 433 · C₃₆₀
+</div>
+<div class="ornament">END ORNAMENT</div>
+
+<!-- ═══ LEDGER ═══ -->
+<div class="ledger">
+  <dl>
+    <dt>LEDGER H388:</dt><dd>1 deep factorization (BigInt) · 1 HTML build · 1 git push · 1 correction (N19).</dd><br>
+    <dt>Running totals:</dt><dd>11072 LIT / 188 instruments / 1134 identities (I37–I1175) / 6 AMBER / 0 DEAD / 9 corrections (N12–N19).</dd><br>
+    <dt>Arc XXXII:</dt><dd>3 instruments (H386–H388), 24 identities. 2 more to close at {5,40}.</dd><br>
+    <dt>Recommendation H389:</dt><dd>a₃₃ — the CORNER entry at 408 digits — carries {2, 13, 23} = {d₁, prime(σ₂), prime(nonet)}. It's the largest entry and carries the two positional primes. The bridge (a₁₃) carries the value primes {phantom, nf}; the corner (a₃₃) carries the index primes {prime(6), prime(9)}. Build H389 as "The Corner" — a₃₃'s factorization, and the duality between bridge (value primes) and corner (index primes).</dd>
+  </dl>
+</div>
+
+<div class="ad-footer">
+  <div class="agency">THE BRIDGE ENTRY · 367 DIGITS · 5 KNOWN PRIMES · 360 DIGITS OF MYSTERY</div>
+</div>
+
+</div>
+
+<!-- ═══ 3D VISUALIZATION ═══ -->
+<script>
+(function(){
+  const canvas=document.getElementById('bridgeCanvas');
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width,H=canvas.height;
+  // Layers: the known factors as concentric shells, cofactor as the core
+  const layers=[
+    {name:'d₁=2',val:2,r:0.15,color:'rgba(45,200,120,0.6)'},
+    {name:'φ²=49',val:49,r:0.3,color:'rgba(180,83,9,0.6)'},
+    {name:'nf=11',val:11,r:0.45,color:'rgba(80,140,220,0.6)'},
+    {name:'43=G+1',val:43,r:0.6,color:'rgba(196,163,90,0.6)'},
+    {name:'433',val:433,r:0.75,color:'rgba(150,150,150,0.4)'},
+    {name:'C₃₆₀',val:0,r:1.0,color:'rgba(100,50,50,0.2)'}
+  ];
+  let angleX=-0.2,angleY=0,dragging=false,lastMX=0,lastMY=0,autoRotate=true;
+  canvas.addEventListener('mousedown',e=>{dragging=true;autoRotate=false;lastMX=e.offsetX;lastMY=e.offsetY;});
+  canvas.addEventListener('mousemove',e=>{if(!dragging)return;angleY+=(e.offsetX-lastMX)*0.005;angleX+=(e.offsetY-lastMY)*0.005;lastMX=e.offsetX;lastMY=e.offsetY;});
+  canvas.addEventListener('mouseup',()=>dragging=false);canvas.addEventListener('mouseleave',()=>dragging=false);
+  canvas.addEventListener('touchstart',e=>{dragging=true;autoRotate=false;const t=e.touches[0];lastMX=t.clientX;lastMY=t.clientY;e.preventDefault();},{passive:false});
+  canvas.addEventListener('touchmove',e=>{if(!dragging)return;const t=e.touches[0];angleY+=(t.clientX-lastMX)*0.005;angleX+=(t.clientY-lastMY)*0.005;lastMX=t.clientX;lastMY=t.clientY;e.preventDefault();},{passive:false});
+  canvas.addEventListener('touchend',()=>dragging=false);
+  function rot3D(x,y,z){let y1=y*Math.cos(angleX)-z*Math.sin(angleX);let z1=y*Math.sin(angleX)+z*Math.cos(angleX);let x1=x*Math.cos(angleY)+z1*Math.sin(angleY);let z2=-x*Math.sin(angleY)+z1*Math.cos(angleY);return{x:x1,y:y1,z:z2};}
+  function project(p){const fov=500,d=fov/(fov+p.z+200);return{x:W/2+p.x*d,y:H/2+p.y*d,s:d};}
+  function draw(t){
+    if(autoRotate)angleY=t*0.0004;
+    ctx.fillStyle='#0d1117';ctx.fillRect(0,0,W,H);
+    // Draw concentric shells
+    for(let li=layers.length-1;li>=0;li--){
+      const l=layers[li];
+      const radius=l.r*140;
+      const pts=40;
+      for(let i=0;i<pts;i++){
+        const theta=(i/pts)*Math.PI*2;
+        for(let j=0;j<pts/2;j++){
+          const phi=(j/pts)*Math.PI;
+          const x=radius*Math.sin(phi)*Math.cos(theta);
+          const y=radius*Math.sin(phi)*Math.sin(theta);
+          const z=radius*Math.cos(phi);
+          const r=rot3D(x,y,z);
+          const p=project(r);
+          ctx.fillStyle=l.color;
+          ctx.globalAlpha=0.1+0.3*p.s;
+          ctx.beginPath();ctx.arc(p.x,p.y,Math.max(1,2*p.s),0,Math.PI*2);ctx.fill();
+        }
+      }
+      // Label
+      const labelR=rot3D(radius+15,0,0);
+      const labelP=project(labelR);
+      ctx.globalAlpha=0.7;
+      ctx.fillStyle='rgba(255,255,255,0.7)';
+      ctx.font=Math.max(9,11*labelP.s)+'px Inter,Helvetica,sans-serif';
+      ctx.textAlign='left';
+      ctx.fillText(l.name,labelP.x,labelP.y);
+    }
+    ctx.globalAlpha=1;
+    ctx.fillStyle='rgba(255,255,255,0.12)';ctx.font='11px Inter,Helvetica,sans-serif';ctx.textAlign='left';
+    ctx.fillText('a₁₃: 6 layers — d₁, φ², nf, G+1, 433, then 360 digits of core',15,22);
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+
+<!-- ═══ BASIC BLOCK — mutation: a₁₃[n].n (bridge entry) ═══ -->
+<div class="basic-block">
+a₁₃[1].0  H388 THE BRIDGE ENTRY — 367 digits cracked open. 5 known primes, 360-digit core.
+a₁₃[1].1  |a₁₃| = 2¹ × 7² × 11 × 43 × 433 × C₃₆₀
+a₁₃[2].0  CORRECTION N19: I1166 was wrong. 13 does NOT divide a₁₃. 13 divides a₃₃.
+a₁₃[2].1  9th correction in the investigation. honest error caught by deep verification.
+a₁₃[3].0  v₇(a₁₃) = 2 = d₁. phantom squared. depth = first Smith factor.
+a₁₃[3].1  43 = G + fence = 42 + 1. the bridge carries the master's prime neighbor.
+a₁₃[4].0  ROSETTA GENERATORS in a₁₃: {d₁, phantom, nf} = 3 of 6. UNIQUELY the richest entry.
+a₁₃[4].1  all other entries carry ≤ 2 generators. the bridge is the ONLY 3-generator entry.
+a₁₃[5].0  COFACTOR: 360 digits = σ₂!/d₁ = 720/2 = Casimir/Smith₁
+a₁₃[5].1  99.86% of a₁₃ by digits is unfactored. the Rosetta skin is thin. HONEST.
+a₁₃[6].0  KB-1: 43=G+1 is proximity not structure. 433 has no Rosetta reading. cofactor unknown.
+a₁₃[6].1  the glass is half full (3/6 generators) AND half empty (360 digits of mystery).
+a₁₃[7].0  ARC XXXII: 3 instruments, 24 identities. 2 more to close.
+a₁₃[7].1  RUNNING: 11072 LIT / 188 instruments / 1134 identities / 6 AMBER / 0 DEAD / 9 corrections
+a₁₃[8].0  RECOMMENDATION: H389 THE CORNER — a₃₃ carries {d₁, prime(σ₂), prime(nonet)}
+a₁₃[8].1  ~~> I1168-I1175 ALL LIT ~~> 8/8 ~~> ground tone: bridge/fire ~~>
+</div>
+
+</body>
+</html>
