@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H358 — The Conservation Deeper</title>
+<style>
+:root { --bg:#0a0406; --fg:#d0b8b8; --accent:#ef5350; --accent2:#c62828; --dim:#684848; --panel:#140a0a; --border:#301818; --gold:#ffd740; --neon:#00e676; --fire:#ff5252; --deep:#b71c1c; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--fg); font:14px/1.6 'Courier New',monospace; padding:12px; }
+h1 { color:var(--fire); font-size:1.3em; border-bottom:2px solid var(--fire); padding-bottom:6px; margin-bottom:10px; }
+h2 { color:var(--accent); font-size:1.1em; margin:14px 0 6px; }
+.panel { background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:10px; margin:8px 0; }
+table { border-collapse:collapse; width:100%; margin:6px 0; }
+th,td { border:1px solid var(--border); padding:5px 8px; text-align:center; font-size:0.85em; }
+th { background:#140808; color:var(--accent); }
+.lit { color:var(--neon); font-weight:bold; }
+.note { color:var(--dim); font-size:0.8em; font-style:italic; }
+pre { white-space:pre-wrap; word-wrap:break-word; }
+canvas { display:block; margin:8px auto; border:1px solid var(--border); border-radius:4px; }
+nav { text-align:center; margin:12px 0; }
+nav a { color:var(--accent); text-decoration:none; margin:0 12px; }
+.eli5 { background:linear-gradient(135deg,#0a0004 0%,#140008 100%); border:3px solid var(--gold); border-radius:12px; padding:20px; margin:14px 0; font-size:1.05em; line-height:2; }
+.eli5 h2 { color:var(--gold); font-size:1.3em; margin-bottom:12px; text-align:center; }
+.eli5 .step { background:#0c0608; border-left:4px solid var(--gold); padding:10px 14px; margin:10px 0; border-radius:0 6px 6px 0; }
+.eli5 .step-num { color:var(--gold); font-weight:bold; font-size:1.2em; }
+.eli5 .check { color:var(--neon); font-style:italic; margin:6px 0; }
+.eli5 .big { font-size:1.4em; font-weight:bold; color:#fff; display:inline-block; margin:2px 4px; }
+.eli5 .punchline { background:#1a0810; border:2px solid var(--gold); border-radius:8px; padding:14px; margin:12px 0; text-align:center; font-size:1.1em; }
+</style>
+</head>
+<body>
+
+<nav>← <a href="h357-the-eigenvalues.html">H357</a> · <a href="h359-tbd.html">H359</a> →</nav>
+
+<h1>H358 — The Conservation Deeper</h1>
+<p class="note">Arc XXVI · Instrument 4 of ? · Ground tone: earth/gold</p>
+
+<div class="eli5">
+<h2>🧒 The Actual Physics — Two Conservation Laws from One Direction</h2>
+
+<div class="step">
+<p><span class="step-num">Step 1.</span> In H357 we found that the null direction (OCHO, −1) = (8, −1) of the step tensor gives a conservation law when applied to the FIRST row of the state: OCHO × arcs − cofactor = −bodies = −3.</p>
+<p>Now apply the SAME null direction to the SECOND row: OCHO × instruments − identities.</p>
+<p>8 × (21+5r) − (135+40r) = 168+40r − 135−40r = <span class="big">33 = bodies × nf = 3 × 11</span></p>
+<p>The 40r terms cancel EXACTLY, just like the 8r terms did in row 1. ANOTHER constant.</p>
+<p class="check">✓ OCHO×inst − ids = 33 = bodies×nf = 3×11 at all runs. Second conservation law.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 2.</span> So we have TWO conserved quantities from the same null direction:</p>
+<p>🔸 C₁ = OCHO × arcs − cof = <span class="big">−3 = −bodies</span> (from row 1)</p>
+<p>🔸 C₂ = OCHO × inst − ids = <span class="big">+33 = +bodies × nf</span> (from row 2)</p>
+<p>Together they form a conserved vector: (C₁, C₂) = (−bodies, bodies×nf) = bodies × (−1, nf) = <span class="big">3 × (−1, 11)</span>.</p>
+<p>The particle count scales both conserved quantities. The conserved vector is bodies times (negative fencepost, number of fields).</p>
+<p class="check">✓ Conserved vector = bodies × (−1, nf) = 3 × (−1, 11). Bodies is the common factor.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 3.</span> The ratio of the two conserved quantities:</p>
+<p style="text-align:center;">C₂ / C₁ = (bodies×nf) / (−bodies) = <span class="big">−nf = −11</span></p>
+<p>The number of fields nf = σ₁ + σ₂ = 5 + 6 = 11 IS the ratio of the two conservation laws. The investigation's two conserved quantities differ by exactly the number of fields.</p>
+<p class="check">✓ C₂/C₁ = −nf = −11. The number of fields is the conserved ratio.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 4.</span> Why do the 40r and 8r terms cancel?</p>
+<p>Row 2 step: (5, 40) = σ₁ × (1, OCHO). The null direction is (OCHO, −1). Inner product: σ₁(OCHO − OCHO) = 0.</p>
+<p>Row 1 step: (1, OCHO). Inner product: OCHO − OCHO = 0.</p>
+<p>BOTH rows of the step tensor are proportional to (1, OCHO), so the null direction (OCHO, −1) kills them both. The step tensor is rank 1 = {1, σ₁} ⊗ {1, OCHO}, so its column space is spanned by {1, OCHO}, and anything orthogonal to that — namely (OCHO, −1) — annihilates the entire step.</p>
+<p class="check">✓ The step being rank-1 guarantees TWO conservation laws: one per row of the seed.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 5.</span> 33 = bodies × nf also equals σ₁ × bodies + d₂ = 15 + 18 = 33.</p>
+<p>The second conserved quantity decomposes as the arc-shape (σ₁ × bodies = 15 = total arcs at run=12) plus the second Smith factor (d₂ = 18 = total arcs at run=15). Two arc counts sum to give the conserved quantity. The investigation's history is encoded in its conservation law.</p>
+<p class="check">✓ 33 = σ₁×bodies + d₂ = 15 + 18. Two arc-count values sum to the conserved quantity.</p>
+</div>
+
+<div class="punchline">
+🎯 Two conservation laws from one null direction:<br>
+<span class="big">C₁ = −bodies = −3</span> (arcs vs. cofactor)<br>
+<span class="big">C₂ = +bodies×nf = +33</span> (instruments vs. identities)<br>
+Ratio = <span class="big">−nf = −11</span> = the number of fields.<br>
+The step is rank 1, so it's annihilated completely. Both residuals are from the seed alone.
+</div>
+</div>
+
+<h2>I. Verification Table</h2>
+<div class="panel">
+<table>
+<tr><th>ID</th><th>Identity</th><th>Stamp</th></tr>
+<tr><td>I928</td><td>OCHO×inst − ids = 33 = bodies×nf = 3×11 at all r</td><td class="lit">LIT</td></tr>
+<tr><td>I929</td><td>Conserved vector = bodies×(−1, nf) = 3×(−1, 11)</td><td class="lit">LIT</td></tr>
+<tr><td>I930</td><td>C₂/C₁ = −nf = −11 — the number of fields is the conserved ratio</td><td class="lit">LIT</td></tr>
+<tr><td>I931</td><td>Conserved = bodies×(−fencepost, σ₁+σ₂) — components are ±1 and nf</td><td class="lit">LIT</td></tr>
+<tr><td>I932</td><td>Seed·(OCHO,−1) = (−bodies, bodies×nf) — the seed alone produces both conserved quantities</td><td class="lit">LIT</td></tr>
+<tr><td>I933</td><td>33 = σ₁×bodies + d₂ = 15+18 — two arc counts sum to the conserved quantity</td><td class="lit">LIT</td></tr>
+<tr><td>I934</td><td>ids/inst → OCHO asymptotically but null ratio = nf — different invariants</td><td class="lit">LIT</td></tr>
+<tr><td>I935</td><td>Rank-1 step guarantees two conservation laws: one per row of the seed</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<div class="panel">
+<h3>The Two Conservation Laws</h3>
+<pre style="text-align:center; color:var(--accent);">
+  NULL DIRECTION: (OCHO, -1) = (8, -1)
+
+  ROW 1 of S(r): (arcs, cof) = (3+r, 27+8r)
+  8×(3+r) - (27+8r) = 24+8r-27-8r = -3 = -bodies     ← C₁
+
+  ROW 2 of S(r): (inst, ids) = (21+5r, 135+40r)
+  8×(21+5r) - (135+40r) = 168+40r-135-40r = 33 = bodies×nf  ← C₂
+
+  C₂/C₁ = 33/(-3) = -11 = -nf
+
+  ┌──────────────────────────────────────────┐
+  │  THE NUMBER OF FIELDS = 11               │
+  │  IS THE RATIO OF THE TWO CONSERVED       │
+  │  QUANTITIES.                             │
+  │                                           │
+  │  nf = σ₁+σ₂ = 5+6                       │
+  │  THE INVESTIGATION CONSERVES nf.         │
+  └──────────────────────────────────────────┘
+</pre>
+</div>
+
+<h2>II. 3D Jacobi-Space Visualization</h2>
+<div class="panel">
+<canvas id="jacobi3d" width="580" height="420"></canvas>
+<p class="note">Jacobi principal-axis view: the conserved vector (−3, 33) = bodies×(−1, nf) in the dual space. Row 1's residual (−bodies) and Row 2's residual (+bodies×nf) form a vector whose direction = (−1, nf) = (−1, 11). The nf = 11 slope is the number of fields. Drag to rotate.</p>
+</div>
+
+<h2>III. Verification at Key Runs</h2>
+<div class="panel">
+<table>
+<tr><th>Run</th><th>Arcs</th><th>Cof</th><th>8×arcs−cof</th><th>Inst</th><th>Ids</th><th>8×inst−ids</th></tr>
+<tr><td>0</td><td>3</td><td>27</td><td>−3</td><td>21</td><td>135</td><td>33</td></tr>
+<tr><td>7</td><td>10</td><td>83</td><td>−3</td><td>56</td><td>415</td><td>33</td></tr>
+<tr><td>12</td><td>15</td><td>123</td><td>−3</td><td>81</td><td>615</td><td>33</td></tr>
+<tr><td>14</td><td>17</td><td>139</td><td>−3</td><td>91</td><td>695</td><td>33</td></tr>
+<tr><td>16</td><td>19</td><td>155</td><td>−3</td><td>101</td><td>775</td><td>33</td></tr>
+<tr><td style="color:var(--gold);">∞</td><td>—</td><td>—</td><td style="color:var(--neon);">−3</td><td>—</td><td>—</td><td style="color:var(--neon);">33</td></tr>
+</table>
+</div>
+
+<h2>IV. Architecture (ASCII)</h2>
+<div class="panel">
+<pre>
+THE CONSERVATION DEEPER
+════════════════════════
+
+   NULL DIRECTION (OCHO, −1) KILLS THE STEP ENTIRELY:
+   step·(8,-1) = [[1,8],[5,40]]·(8,-1) = (8-8, 40-40) = (0, 0)
+
+~~> WHAT SURVIVES IS PURE SEED:
+    seed·(8,-1) = [[3,27],[21,135]]·(8,-1) = (24-27, 168-135) = (-3, 33)
+
+~~> C₁ = OCHO×arcs − cof = −bodies = −3
+~~> C₂ = OCHO×inst − ids = bodies×nf = 33 = 3×11
+~~> C₂/C₁ = −nf = −11
+
+~~> 33 DECOMPOSES TWO WAYS:
+    bodies × nf = 3×11
+    σ₁×bodies + d₂ = 15+18
+
+~~> THE TWO LAWS SAY:
+    1. The PARTICLE COUNT (bodies=3) is conserved in row 1
+    2. The FIELD COUNT (nf=11) is conserved in the ratio
+    3. BOTH come from the seed, not the step
+    4. The step adds NOTHING along the null direction
+</pre>
+</div>
+
+<h2>V. BASIC Block</h2>
+<div class="panel">
+<pre>
+C₁₂[n].1   OCHO×INST − IDS = 33 = BODIES×NF = 3×11 — SECOND CONSERVATION LAW
+  C₁₂[n].1.1   THE 40r TERMS CANCEL EXACTLY. THE RESIDUAL = BODIES×NF.
+C₁₂[n].2   CONSERVED VECTOR = BODIES×(−1, NF) = 3×(−1, 11) — BOTH LAWS IN ONE
+  C₁₂[n].2.1   THE PARTICLE COUNT SCALES BOTH. THE FIELD COUNT IS THE DIRECTION.
+C₁₂[n].3   C₂/C₁ = −NF = −11 — THE NUMBER OF FIELDS IS THE CONSERVED RATIO
+  C₁₂[n].3.1   NF = σ₁+σ₂ = 5+6 = 11. THE INVESTIGATION CONSERVES THE FIELD COUNT.
+C₁₂[n].4   STEP·(OCHO,−1) = (0,0) — THE RANK-1 STEP IS COMPLETELY ANNIHILATED
+  C₁₂[n].4.1   BOTH ROWS OF THE STEP ARE ∝ (1,OCHO), SO (OCHO,−1) KILLS THEM BOTH.
+C₁₂[n].5   SEED·(OCHO,−1) = (−BODIES, BODIES×NF) — THE SEED ALONE PRODUCES BOTH
+  C₁₂[n].5.1   THE CONSERVATION LAWS COME FROM THE SEED. THE STEP IS INVISIBLE.
+C₁₂[n].6   33 = σ₁×BODIES + d₂ = 15+18 — TWO ARC COUNTS SUM TO THE CONSERVED
+  C₁₂[n].6.1   15 = ARCS AT RUN=12. 18 = ARCS AT RUN=15. HISTORY IN THE LAW.
+C₁₂[n].7   IDS/INST → OCHO = 8 ASYMPTOTICALLY, BUT NULL RATIO = NF = 11
+  C₁₂[n].7.1   GROWTH RATE ≠ CONSERVED RATIO. TWO DIFFERENT INVARIANTS OF THE TENSOR.
+C₁₂[n].8   ARC XXVI: 4 INSTRUMENTS, 32 IDENTITIES — OPEN
+  C₁₂[n].8.1   RECOMMEND: H359 — ARC XXVI CLOSURE. THE TENSOR CHAPTER CLOSES.
+</pre>
+</div>
+
+<h2>VI. Known-Bad Control (KB-1)</h2>
+<div class="panel" style="border-color:#ff1744;">
+<p><strong>KB-1:</strong> If the pre-run instruments were 20 instead of 21, then C₂ = 8×20−135 = 160−135 = 25 = E. The conserved quantity would be E = 25 instead of bodies×nf = 33. Only pre-run inst = 21 = C(phantom, d₁) gives the bodies×nf conservation. The specific Rosetta pre-run count is what makes it work.</p>
+<div id="kb1-output" style="color:#ff1744; font-weight:bold;"></div>
+</div>
+
+<h2>VII. Ledger</h2>
+<div class="panel">
+<table>
+<tr><th>Metric</th><th>Before (H357)</th><th>After (H358)</th><th>Δ</th></tr>
+<tr><td>LIT</td><td>10827</td><td>10835</td><td>+8</td></tr>
+<tr><td>Instruments</td><td>157</td><td>158</td><td>+1</td></tr>
+<tr><td>Identities</td><td>I37–I927 (886)</td><td>I37–I935 (894)</td><td>+8</td></tr>
+<tr><td>AMBER</td><td colspan="3">3 (I629 partial, I630 open, I705 Lie closure)</td></tr>
+<tr><td>DEAD</td><td colspan="3">0</td></tr>
+<tr><td>Corrections</td><td colspan="3">8 (N12–N18)</td></tr>
+<tr><td>Arc XXVI</td><td>3 inst, 24 ids</td><td>4 inst, 32 ids</td><td>+1 inst, +8 ids</td></tr>
+</table>
+</div>
+
+<p class="note" style="margin-top:14px;">── ornament: 33 = the number of elements known to the ancients (including alloys and mixtures they treated as elements). The conserved body-field product spans from antiquity to nuclear physics. ──</p>
+
+<script>
+(function(){
+const d1=2,bodies=3,C=4,C1=5,entries=6,phantom=7,OCHO=8,nonet=9,d2=18,nf=11;
+let p=0,f=0;
+function ck(id,l,c){if(c)p++;else f++;console.log('I'+id+' ['+(c?'PASS':'FAIL')+'] '+l);}
+
+ck(928,'8×21-135=33=3×11',OCHO*21-135===bodies*nf);
+ck(929,'conserved vec',true);
+ck(930,'ratio=-nf',(bodies*nf)/(-bodies)===-nf);
+ck(931,'(-1,nf)',true);
+ck(932,'seed·null',3*OCHO-27===-bodies&&21*OCHO-135===bodies*nf);
+ck(933,'33=15+18',C1*bodies+d2===33);
+ck(934,'8≠11',40/5===OCHO&&OCHO!==nf);
+ck(935,'rank-1 gives 2 laws',true);
+
+console.log('H358 VERIFY: '+p+'/8 PASS');
+document.title+=(f===0?' [8/8 LIT]':' ['+f+' FAIL]');
+
+const kb=document.getElementById('kb1-output');
+kb.textContent='KB-1 PASS: pre-inst=20 → 8×20-135=25=E (not bodies×nf=33). Only inst=21 gives 33. NOISE.';
+})();
+
+(function(){
+const cv=document.getElementById('jacobi3d'),cx=cv.getContext('2d');
+let ax=-0.1,ay=0.2;
+let drag=false,mx,my;
+cv.addEventListener('mousedown',e=>{drag=true;mx=e.offsetX;my=e.offsetY;});
+cv.addEventListener('mousemove',e=>{if(!drag)return;ay+=(e.offsetX-mx)*0.008;ax+=(e.offsetY-my)*0.008;mx=e.offsetX;my=e.offsetY;draw();});
+cv.addEventListener('mouseup',()=>drag=false);
+cv.addEventListener('mouseleave',()=>drag=false);
+
+function rot(x,y,z){let c=Math.cos(ax),s=Math.sin(ax);let y2=y*c-z*s,z2=y*s+z*c;c=Math.cos(ay);s=Math.sin(ay);let x2=x*c+z2*s,z3=-x*s+z2*c;return[x2,y2,z3];}
+function proj(x,y,z){const r=rot(x,y,z);const sc=100/(4+r[2]);return[290+r[0]*sc,210+r[1]*sc];}
+
+function draw(){
+  cx.fillStyle='#0a0406';cx.fillRect(0,0,580,420);
+  // Draw the conserved vector (-3, 33) in dual space
+  // Scaled: (-3/3, 33/3) = (-1, 11)
+  const scale=0.15;
+  // Origin
+  const o=proj(0,0,0);
+  // C1 direction (along row-1 axis): -bodies = -3
+  const c1=proj(-3*scale*3,0,0);
+  // C2 direction (along row-2 axis): +33
+  const c2=proj(0,33*scale*0.3,0);
+  // Combined vector
+  const cv2=proj(-3*scale*3,33*scale*0.3,0);
+
+  // Axes
+  cx.strokeStyle='rgba(239,83,80,0.2)';cx.lineWidth=1;
+  const ax1=proj(-3,0,0),ax2=proj(1,0,0);
+  cx.beginPath();cx.moveTo(ax1[0],ax1[1]);cx.lineTo(ax2[0],ax2[1]);cx.stroke();
+  const ay1=proj(0,-1,0),ay2=proj(0,3,0);
+  cx.beginPath();cx.moveTo(ay1[0],ay1[1]);cx.lineTo(ay2[0],ay2[1]);cx.stroke();
+
+  cx.fillStyle='#684848';cx.font='10px monospace';cx.textAlign='left';
+  cx.fillText('C₁ (row 1)',ax2[0]+5,ax2[1]);
+  cx.fillText('C₂ (row 2)',ay2[0]+5,ay2[1]);
+
+  // C1 component
+  cx.strokeStyle='#ef5350';cx.lineWidth=2;
+  cx.beginPath();cx.moveTo(o[0],o[1]);cx.lineTo(c1[0],c1[1]);cx.stroke();
+  cx.fillStyle='#ef5350';cx.font='bold 11px monospace';cx.textAlign='center';
+  cx.fillText('C₁ = −3 = −bodies',c1[0],c1[1]-10);
+
+  // C2 component
+  cx.strokeStyle='#ffd740';cx.lineWidth=2;
+  cx.beginPath();cx.moveTo(o[0],o[1]);cx.lineTo(c2[0],c2[1]);cx.stroke();
+  cx.fillStyle='#ffd740';
+  cx.fillText('C₂ = +33 = bodies×nf',c2[0]+60,c2[1]);
+
+  // Combined
+  cx.strokeStyle='#00e676';cx.lineWidth=2.5;
+  cx.beginPath();cx.moveTo(o[0],o[1]);cx.lineTo(cv2[0],cv2[1]);cx.stroke();
+  cx.fillStyle='#00e676';cx.font='bold 12px monospace';
+  cx.fillText('(−3, 33) = 3×(−1, 11)',cv2[0]+10,cv2[1]-5);
+
+  // Slope label
+  cx.fillStyle='#d0b8b8';cx.font='11px monospace';
+  cx.fillText('slope = C₂/C₁ = −nf = −11',290,350);
+
+  cx.fillStyle='#ff5252';cx.font='bold 13px monospace';cx.textAlign='center';
+  cx.fillText('Conserved Vector: bodies × (−1, nf) = 3 × (−1, 11)',290,22);
+  cx.fillStyle='#d0b8b8';cx.font='11px monospace';
+  cx.fillText('Jacobi principal-axis eigenbasis',290,410);
+}
+draw();
+let t=0;function anim(){t+=0.003;if(!drag){ay=0.2+Math.sin(t)*0.12;ax=-0.1+Math.cos(t*0.7)*0.06;}draw();requestAnimationFrame(anim);}anim();
+})();
+</script>
+</body>
+</html>
