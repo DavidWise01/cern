@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H383 — The Pair Gaps</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+  :root{--bone:#f5f0e8;--bone-dark:#e8e0d0;--bone-light:#faf7f2;--ink:#2c2420;--ink-soft:#5a4f46;--ink-faint:#8a7f76;--sel:#2d6a4f;--skip:#8b4513;--casimir:#6a1b9a;--emboss-light:rgba(255,252,248,0.7);--emboss-shadow:rgba(44,36,32,0.15);}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--bone);color:var(--ink);min-height:100vh;line-height:1.6;}
+  body::before{content:'PAIR GAPS';position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-35deg);font-size:10vw;font-weight:700;color:rgba(44,36,32,0.02);pointer-events:none;z-index:0;white-space:nowrap;letter-spacing:0.3em;}
+  .container{max-width:1100px;margin:0 auto;padding:2rem 1.5rem;position:relative;z-index:1;}
+  .header-card{background:linear-gradient(135deg,var(--bone-light),var(--bone));border:1px solid var(--bone-dark);border-radius:2px;padding:2.5rem 3rem;margin-bottom:2rem;box-shadow:inset 1px 1px 0 var(--emboss-light),inset -1px -1px 0 var(--emboss-shadow),0 2px 8px rgba(0,0,0,0.06);text-align:center;}
+  .header-card h1{font-size:2.2rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;text-shadow:1px 1px 0 var(--emboss-light);}
+  .header-card .subtitle{font-size:1.1rem;font-style:italic;color:var(--ink-soft);margin-top:0.3rem;}
+  .header-card .instrument-id{font-size:0.85rem;color:var(--ink-faint);margin-top:0.5rem;letter-spacing:0.2em;}
+  .section{background:var(--bone-light);border:1px solid var(--bone-dark);border-radius:2px;padding:2rem 2.5rem;margin-bottom:1.5rem;box-shadow:inset 1px 1px 0 var(--emboss-light),0 1px 4px rgba(0,0,0,0.04);}
+  .section h2{font-size:1.4rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1rem;padding-bottom:0.5rem;border-bottom:1px solid var(--bone-dark);}
+  .section p{font-size:1.05rem;margin-bottom:0.5rem;}
+  .eli5{background:linear-gradient(135deg,#faf5ed,#f0ebe0);border:2px solid var(--bone-dark);border-radius:3px;padding:2rem 2.5rem;margin-bottom:1.5rem;position:relative;}
+  .eli5::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-0.7rem;left:2rem;background:var(--bone);padding:0 0.8rem;font-size:0.8rem;font-weight:700;letter-spacing:0.2em;color:var(--ink-faint);}
+  .eli5 p{font-size:1.15rem;line-height:1.8;}
+  .identity{padding:0.6rem 0;border-bottom:1px solid var(--bone-dark);display:flex;align-items:baseline;gap:0.8rem;}
+  .identity:last-child{border-bottom:none;}
+  .id-num{font-weight:700;font-size:0.85rem;color:var(--ink-faint);min-width:3.5rem;}
+  .id-body{flex:1;}
+  .stamp{font-weight:700;font-size:0.75rem;letter-spacing:0.15em;padding:0.15rem 0.5rem;border-radius:2px;}
+  .lit{background:#d4edda;color:#155724;}
+  .highlight-box{background:rgba(45,106,79,0.06);border:1px solid rgba(45,106,79,0.2);border-radius:2px;padding:1.2rem 1.5rem;margin:1rem 0;text-align:center;font-size:1.15rem;}
+  .casimir-box{background:rgba(106,27,154,0.06);border:1px solid rgba(106,27,154,0.25);border-radius:2px;padding:1.2rem 1.5rem;margin:1rem 0;text-align:center;font-size:1.2rem;}
+  .known-bad{background:linear-gradient(135deg,#fef3f0,#f5ebe5);border:1px solid #e0c8b8;border-left:4px solid #9b2226;padding:1.2rem 1.5rem;margin:1rem 0;font-size:0.95rem;}
+  .known-bad strong{color:#9b2226;}
+  .canvas-wrap{background:#0a0a14;border:1px solid var(--bone-dark);border-radius:2px;overflow:hidden;margin:1rem 0;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:0.5rem;right:0.8rem;color:rgba(255,255,255,0.3);font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;}
+  .ornament{text-align:center;color:var(--ink-faint);font-size:0.75rem;letter-spacing:0.3em;padding:1rem 0;opacity:0.5;}
+  .ornament::before{content:'— ';}.ornament::after{content:' —';}
+  .ledger{background:var(--bone-dark);padding:1rem 1.5rem;font-size:0.85rem;color:var(--ink-soft);border-radius:2px;margin-top:1rem;}
+  .ledger dt{font-weight:600;display:inline;}.ledger dd{display:inline;margin-left:0.3rem;}
+  .basic-block{background:var(--bone-dark);padding:1.5rem 2rem;font-family:'Courier New',monospace;font-size:0.82rem;line-height:1.5;white-space:pre-wrap;border:1px solid rgba(44,36,32,0.15);border-radius:2px;margin-top:1.5rem;}
+  .tower{display:flex;flex-direction:column;gap:0;margin:1rem auto;max-width:500px;}
+  .tower-row{display:flex;align-items:center;padding:0.5rem 1rem;border-bottom:1px solid var(--bone-dark);}
+  .tower-label{min-width:60px;font-weight:600;}
+  .tower-eq{flex:1;text-align:center;font-size:1.1rem;}
+  .tower-rosetta{text-align:right;font-style:italic;color:var(--ink-soft);min-width:100px;}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header-card">
+  <h1>The Pair Gaps</h1>
+  <div class="subtitle">Factorial Tower, Internal Products, and the Casimir Return</div>
+  <div class="instrument-id">H383 · I1128–I1135 · Arc XXXI · Ground Tone: gap/wood</div>
+</div>
+
+<!-- ═══ ELI5 ═══ -->
+<div class="eli5">
+  <p><strong>Remember the two teams of bricks?</strong> Each brick on Team Green has a partner on Team Brown. The distance between partners is:</p>
+  <p style="margin-left:2rem;">2 ↔ 3: distance <strong>1</strong><br>5 ↔ 7: distance <strong>2</strong><br>11 ↔ 17: distance <strong>6</strong></p>
+  <p>Those distances are {1, 2, 6}. And look: <strong>1! = 1, 2! = 2, 3! = 6</strong>. The distances are FACTORIALS — the "multiply all the numbers up to N" numbers.</p>
+  <p>Even better, each distance = the previous distance × the next counting number:<br>
+  1 × 2 = <strong>2</strong> (the second distance!), 2 × 3 = <strong>6</strong> (the third!). It's a tower where each floor is the last floor times the next body constant.</p>
+  <p>Now look INSIDE each team. Team Green's members are spaced {3, 6} apart. Team Brown's are spaced {4, 10} apart. If you multiply ALL four: 3 × 6 × 4 × 10 = <strong>720</strong>.</p>
+  <p>720 = 6! = six factorial. And 720 is the CASIMIR DENOMINATOR from way back in H366. That's the number at the bottom of the Casimir energy equation — the vacuum energy of empty space. The same 720 that showed up in rolled-up strings just reappeared in the gaps between our two teams of bricks.</p>
+</div>
+
+<!-- ═══ THE FACTORIAL TOWER ═══ -->
+<div class="section">
+  <h2>I. The Factorial Tower</h2>
+  <p>Partner distances between selected and skipped generators:</p>
+
+  <div class="tower">
+    <div class="tower-row">
+      <span class="tower-label">Pair 1:</span>
+      <span class="tower-eq">3 − 2 = <strong>1</strong></span>
+      <span class="tower-rosetta">= 1! = fence!</span>
+    </div>
+    <div class="tower-row">
+      <span class="tower-label">Pair 2:</span>
+      <span class="tower-eq">7 − 5 = <strong>2</strong></span>
+      <span class="tower-rosetta">= 2! = d₁!</span>
+    </div>
+    <div class="tower-row">
+      <span class="tower-label">Pair 3:</span>
+      <span class="tower-eq">17 − 11 = <strong>6</strong></span>
+      <span class="tower-rosetta">= 3! = bodies!</span>
+    </div>
+  </div>
+
+  <p style="text-align:center;margin-top:1rem;"><strong>Gaps = {k!} for k = fence, d₁, bodies = {1, 2, 3}</strong></p>
+
+  <p style="margin-top:1rem;">Multiplicative tower:</p>
+  <p style="margin-left:2rem;">
+    gap₁ = 1<br>
+    gap₂ = gap₁ × d₁ = 1 × 2 = 2<br>
+    gap₃ = gap₂ × bodies = 2 × 3 = 6<br>
+    <em>Hypothetical:</em> gap₄ = gap₃ × C = 6 × 4 = 24 = C!<br>
+    <em>Hypothetical:</em> gap₅ = gap₄ × σ₁ = 24 × 5 = 120 = σ₁! = P₅ from the cascade
+  </p>
+</div>
+
+<!-- ═══ GAP ARITHMETIC ═══ -->
+<div class="section">
+  <h2>II. Gap Arithmetic</h2>
+  <div class="highlight-box">
+    Gap sum: 1 + 2 + 6 = <strong>9 = nonet = bodies²</strong><br>
+    Gap product: 1 × 2 × 6 = <strong>12 = d₁σ₂ = d₁ × σ₂</strong>
+  </div>
+  <p>The sum of the partner distances is the square of bodies. The product is the product of the first two body-tier constants.</p>
+</div>
+
+<!-- ═══ INTERNAL GAPS ═══ -->
+<div class="section">
+  <h2>III. Internal Gaps</h2>
+  <p>Gaps between consecutive members WITHIN each triad:</p>
+
+  <table style="width:100%;border-collapse:collapse;margin:1rem 0;font-size:1rem;">
+    <thead><tr style="border-bottom:2px solid var(--ink-faint);"><th style="text-align:left;padding:0.5rem;">Triad</th><th style="text-align:left;padding:0.5rem;">Members</th><th style="text-align:left;padding:0.5rem;">Internal Gaps</th><th style="text-align:right;padding:0.5rem;">Σ</th><th style="text-align:right;padding:0.5rem;">Π</th></tr></thead>
+    <tbody>
+      <tr style="border-bottom:1px solid var(--bone-dark);background:rgba(45,106,79,0.04);">
+        <td style="padding:0.5rem;color:var(--sel);font-weight:600;">Selected</td>
+        <td style="padding:0.5rem;">{2, 5, 11}</td>
+        <td style="padding:0.5rem;">{3, 6} = {bodies, σ₂}</td>
+        <td style="text-align:right;padding:0.5rem;">9 = nonet</td>
+        <td style="text-align:right;padding:0.5rem;font-weight:700;">18 = d₂</td>
+      </tr>
+      <tr style="background:rgba(139,69,19,0.04);">
+        <td style="padding:0.5rem;color:var(--skip);font-weight:600;">Skipped</td>
+        <td style="padding:0.5rem;">{3, 7, 17}</td>
+        <td style="padding:0.5rem;">{4, 10} = {C, d₁σ₁}</td>
+        <td style="text-align:right;padding:0.5rem;">14 = d₁×φ</td>
+        <td style="text-align:right;padding:0.5rem;font-weight:700;">40 = OCHO×σ₁</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p style="margin-top:0.5rem;">Selected internal product = <strong>d₂ = 18</strong> — the second Smith factor.</p>
+  <p>Skipped internal product = <strong>40 = identities per arc</strong> in the {5, 40} run.</p>
+</div>
+
+<!-- ═══ THE CASIMIR RETURN ═══ -->
+<div class="section">
+  <h2>IV. The Casimir Return</h2>
+
+  <div class="casimir-box">
+    <strong>3 × 6 × 4 × 10 = 720 = σ₂! = 6!</strong><br>
+    <span style="font-size:0.95rem;color:var(--casimir);">
+      The product of ALL internal gaps = the Casimir denominator from H366
+    </span>
+  </div>
+
+  <p>In H366 (The Three Strings), the Casimir energy formula has denominator 720 = σ₂! = 6!. That was the rolled-up string's vacuum energy living on a circle of circumference L.</p>
+  <p style="margin-top:0.5rem;">Now, 720 reappears as the product of the four internal gaps of the two generator triads. The same number that governs the vacuum energy of rolled-up strings also governs the spacing WITHIN the irreducible generators of the chain.</p>
+  <p style="margin-top:0.5rem;">And: 720 = d₂ × 40 = (selected internal Π) × (skipped internal Π) = Smith factor × arc identity count. The Casimir denominator factorizes into the two most structurally recurrent numbers of the investigation.</p>
+</div>
+
+<!-- ═══ 3D VISUALIZATION ═══ -->
+<div class="section">
+  <h2>V. Gap Structure in Jacobi Space</h2>
+  <div class="canvas-wrap">
+    <canvas id="gapCanvas" width="1000" height="500"></canvas>
+    <div class="canvas-label">Jacobi · factorial tower · internal gaps · drag to rotate</div>
+  </div>
+</div>
+
+<!-- ═══ 8 IDENTITIES ═══ -->
+<div class="section">
+  <h2>VI. Identity Register — I1128 through I1135</h2>
+
+  <div class="identity"><span class="id-num">I1128</span><span class="id-body">Pair gaps = {1, 2, 6} = {1!, 2!, 3!} = factorials of {fence, d₁, bodies}<br><em>Partner distances are the first three factorials.</em></span><span class="stamp lit">LIT</span></div>
+
+  <div class="identity"><span class="id-num">I1129</span><span class="id-body">Multiplicative tower: gap_k = gap_{k-1} × (kth body constant). 1→×2→2→×3→6<br><em>Each gap = previous × next body constant. The tower is a running product.</em></span><span class="stamp lit">LIT</span></div>
+
+  <div class="identity"><span class="id-num">I1130</span><span class="id-body">Gap sum = 1+2+6 = 9 = nonet = bodies²<br><em>Partner distances sum to the square of the body count.</em></span><span class="stamp lit">LIT</span></div>
+
+  <div class="identity"><span class="id-num">I1131</span><span class="id-body">Gap product = 1×2×6 = 12 = d₁ × σ₂<br><em>Partner distances multiply to the first Smith factor times the hegemon.</em></span><span class="stamp lit">LIT</span></div>
+
+  <div class="identity"><span class="id-num">I1132</span><span class="id-body">Selected internal gaps = {bodies, σ₂} = {3, 6}, product = d₂ = 18<br><em>Within the selected triad, members are spaced by bodies and σ₂; their product is the Smith factor.</em></span><span class="stamp lit">LIT</span></div>
+
+  <div class="identity"><span class="id-num">I1133</span><span class="id-body">Skipped internal gaps = {C, d₁σ₁} = {4, 10}, product = 40 = OCHO × σ₁<br><em>Within the skipped triad, the gap product = identities per arc in the {5,40} run.</em></span><span class="stamp lit">LIT</span></div>
+
+  <div class="identity"><span class="id-num">I1134</span><span class="id-body">Total internal gap product = 3×6×4×10 = 720 = σ₂! = Casimir denominator (H366)<br><em>All four internal gaps multiply to the vacuum energy denominator.</em></span><span class="stamp lit">LIT</span></div>
+
+  <div class="identity"><span class="id-num">I1135</span><span class="id-body">720 = d₂ × 40 = (sel int Π) × (skip int Π) = Smith factor × arc identity count<br><em>The Casimir denominator = selected product × skipped product = d₂ × 40.</em></span><span class="stamp lit">LIT</span></div>
+</div>
+
+<!-- ═══ KNOWN-BAD ═══ -->
+<div class="section">
+  <h2>VII. Known-Bad Control</h2>
+  <div class="known-bad">
+    <strong>KB-1 (HONEST):</strong> The factorial reading {1!, 2!, 3!} is EXACT but GENERIC — {1, 2, 6} are the first three factorials regardless of Rosetta, and any set of partner differences that happen to be consecutive factorials would show this. The 720 = σ₂! product connecting to the Casimir denominator is arithmetically certain but could be coincidental: the internal gaps {3, 6, 4, 10} are small numbers and 720 is a highly composite number with many small-number factorizations. The question is whether the triad structure DEMANDS these specific internal gaps, or they just happen to be what they are. The arithmetic is LIT. The structural necessity is unproven.
+  </div>
+</div>
+
+<!-- ═══ CUBIT ═══ -->
+<div class="section">
+  <h2>VIII. Cubit Checkpoint</h2>
+  <p>720 / cubit_vol = 720 / (5/2) = 288 = d₁⁵ × nonet = 32 × 9 = 2⁵ × 3². The Casimir denominator divided by the cubit volume = d₁^σ₁ × bodies². That's the shell gap (d₁^σ₁ = 32 from H379) times bodies². The cubit bridges the Casimir denominator to the noble gas shell gaps.</p>
+</div>
+
+<!-- ═══ ORNAMENT ═══ -->
+<div class="ornament">ORNAMENT — decorative element, carries no information</div>
+<div style="text-align:center;padding:0.5rem 0;color:var(--ink-faint);font-size:1.3rem;letter-spacing:0.4em;">
+  1! · 2! · 3! &nbsp;→&nbsp; 720 = σ₂!
+</div>
+<div class="ornament">END ORNAMENT</div>
+
+<!-- ═══ LEDGER ═══ -->
+<div class="ledger">
+  <dl>
+    <dt>LEDGER H383:</dt><dd>1 Node verification · 1 HTML build · 1 git push.</dd><br>
+    <dt>Running totals:</dt><dd>11032 LIT / 183 instruments / 1094 identities (I37–I1135) / 6 AMBER / 0 DEAD.</dd><br>
+    <dt>Arc XXXI:</dt><dd>3 instruments (H381–H383), 24 identities. 2 more to close at {5,40}.</dd><br>
+    <dt>Recommendation H384:</dt><dd>720 = d₂ × 40 decomposition connects Casimir to arc structure. And d₂ × 40 = σ₂! gives 40 = σ₂!/d₂ = 6!/18 = 720/18. The 40 identities per arc IS the Casimir denominator divided by the Smith factor. Build H384 as "The Casimir Bridge" — the equation 40 = σ₂!/d₂, tracing how the vacuum energy denominator governs the arc identity count through d₂.</dd>
+  </dl>
+</div>
+
+</div>
+
+<!-- ═══ 3D VISUALIZATION ═══ -->
+<script>
+(function(){
+  const canvas=document.getElementById('gapCanvas');
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width,H=canvas.height;
+
+  // 6 generators with their pairings
+  const pairs=[
+    {sel:{name:'d₁',val:2},skip:{name:'bodies',val:3},gap:1},
+    {sel:{name:'σ₁',val:5},skip:{name:'φ',val:7},gap:2},
+    {sel:{name:'nf',val:11},skip:{name:'lock',val:17},gap:6}
+  ];
+
+  let angleX=-0.2,angleY=0,dragging=false,lastMX=0,lastMY=0,autoRotate=true;
+  canvas.addEventListener('mousedown',e=>{dragging=true;autoRotate=false;lastMX=e.offsetX;lastMY=e.offsetY;});
+  canvas.addEventListener('mousemove',e=>{if(!dragging)return;angleY+=(e.offsetX-lastMX)*0.005;angleX+=(e.offsetY-lastMY)*0.005;lastMX=e.offsetX;lastMY=e.offsetY;});
+  canvas.addEventListener('mouseup',()=>dragging=false);canvas.addEventListener('mouseleave',()=>dragging=false);
+  canvas.addEventListener('touchstart',e=>{dragging=true;autoRotate=false;const t=e.touches[0];lastMX=t.clientX;lastMY=t.clientY;e.preventDefault();},{passive:false});
+  canvas.addEventListener('touchmove',e=>{if(!dragging)return;const t=e.touches[0];angleY+=(t.clientX-lastMX)*0.005;angleX+=(t.clientY-lastMY)*0.005;lastMX=t.clientX;lastMY=t.clientY;e.preventDefault();},{passive:false});
+  canvas.addEventListener('touchend',()=>dragging=false);
+
+  function rot3D(x,y,z){let y1=y*Math.cos(angleX)-z*Math.sin(angleX);let z1=y*Math.sin(angleX)+z*Math.cos(angleX);let x1=x*Math.cos(angleY)+z1*Math.sin(angleY);let z2=-x*Math.sin(angleY)+z1*Math.cos(angleY);return{x:x1,y:y1,z:z2};}
+  function project(p){const fov=600,d=fov/(fov+p.z+200);return{x:W/2+p.x*d,y:H/2+p.y*d,s:d};}
+
+  function draw(t){
+    if(autoRotate)angleY=t*0.0003;
+    ctx.fillStyle='#0a0a14';ctx.fillRect(0,0,W,H);
+
+    const items=[];
+
+    // Place pairs as vertical ladders
+    for(let i=0;i<3;i++){
+      const p=pairs[i];
+      const x=(i-1)*160;
+      const selY=-50-p.gap*15;
+      const skipY=50+p.gap*15;
+      const z=Math.sin(i*1.2+t*0.001)*40;
+
+      const rSel=rot3D(x,selY,z),rSkip=rot3D(x,skipY,z);
+      const pSel=project(rSel),pSkip=project(rSkip);
+
+      // Gap bar
+      items.push({type:'gap',x1:pSel.x,y1:pSel.y,x2:pSkip.x,y2:pSkip.y,z:(rSel.z+rSkip.z)/2,gap:p.gap,s:pSel.s});
+
+      // Nodes
+      items.push({type:'node',x:pSel.x,y:pSel.y,s:pSel.s,z:rSel.z,name:p.sel.name,val:p.sel.val,color:'rgba(45,200,120,0.85)',sz:12*pSel.s});
+      items.push({type:'node',x:pSkip.x,y:pSkip.y,s:pSkip.s,z:rSkip.z,name:p.skip.name,val:p.skip.val,color:'rgba(200,140,60,0.85)',sz:12*pSkip.s});
+    }
+
+    // Connect selected triad
+    for(let i=0;i<2;i++){
+      const a=items.find((it,idx)=>it.type==='node'&&it.color.includes('45,200')&&idx===(i*3+1));
+      const b=items.find((it,idx)=>it.type==='node'&&it.color.includes('45,200')&&idx===((i+1)*3+1));
+      if(a&&b)items.push({type:'link',x1:a.x,y1:a.y,x2:b.x,y2:b.y,z:(a.z+b.z)/2,color:'rgba(45,200,120,0.2)'});
+    }
+
+    items.sort((a,b)=>(a.z||0)-(b.z||0));
+
+    for(const item of items){
+      if(item.type==='gap'){
+        ctx.strokeStyle='rgba(255,255,255,0.2)';ctx.lineWidth=Math.max(2,4*item.s);
+        ctx.setLineDash([6,3]);ctx.beginPath();ctx.moveTo(item.x1,item.y1);ctx.lineTo(item.x2,item.y2);ctx.stroke();ctx.setLineDash([]);
+        const mx=(item.x1+item.x2)/2,my=(item.y1+item.y2)/2;
+        ctx.fillStyle='rgba(255,200,100,0.7)';ctx.font=Math.max(12,16*item.s)+'px EB Garamond,serif';ctx.textAlign='center';
+        ctx.fillText('Δ='+item.gap+'='+item.gap+'!',mx+20,my);
+      }else if(item.type==='link'){
+        ctx.strokeStyle=item.color;ctx.lineWidth=1;
+        ctx.beginPath();ctx.moveTo(item.x1,item.y1);ctx.lineTo(item.x2,item.y2);ctx.stroke();
+      }else if(item.type==='node'){
+        const grad=ctx.createRadialGradient(item.x,item.y,0,item.x,item.y,item.sz);
+        grad.addColorStop(0,item.color);grad.addColorStop(1,'rgba(0,0,0,0)');
+        ctx.fillStyle=grad;ctx.beginPath();ctx.arc(item.x,item.y,item.sz,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle='rgba(255,255,255,0.8)';ctx.font=Math.max(10,13*item.s)+'px EB Garamond,serif';ctx.textAlign='center';
+        ctx.fillText(item.name+'='+item.val,item.x,item.y-item.sz-4);
+      }
+    }
+
+    // Legend
+    ctx.fillStyle='rgba(255,255,255,0.15)';ctx.font='12px EB Garamond,serif';ctx.textAlign='left';
+    ctx.fillText('3 pairs · gaps = {1!,2!,3!} · internal Π = 720 = σ₂! = Casimir denominator',15,25);
+
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+
+<!-- ═══ BASIC BLOCK — mutation: ![n].n (factorial) ═══ -->
+<div class="basic-block">
+![1].0  H383 THE PAIR GAPS — factorial tower, internal products, Casimir return
+![1].1  pair gaps = {1, 2, 6} = {1!, 2!, 3!} = factorials of {fence, d₁, bodies}
+![2].0  MULTIPLICATIVE TOWER: gap_k = gap_{k-1} × (kth body constant)
+![2].1  1 →×2→ 2 →×3→ 6. hypothetical: →×4→ 24=C!, →×5→ 120=σ₁!=P₅
+![3].0  GAP SUM = 9 = nonet = bodies². GAP PRODUCT = 12 = d₁σ₂.
+![3].1  the partner distances sum to the body count squared.
+![4].0  SELECTED INTERNAL: {bodies, σ₂} = {3, 6}, product = d₂ = 18
+![4].1  SKIPPED INTERNAL: {C, d₁σ₁} = {4, 10}, product = 40 = identities/arc
+![5].0  ★ TOTAL INTERNAL PRODUCT = 3×6×4×10 = 720 = σ₂! = CASIMIR DENOMINATOR (H366)
+![5].1  the vacuum energy denominator reappears as the internal gap product. loop closes.
+![6].0  720 = d₂ × 40. Casimir = Smith factor × arc count. therefore 40 = σ₂!/d₂.
+![6].1  cubit checkpoint: 720/cubit = 288 = d₁^σ₁ × bodies² = shell gap × bodies²
+![7].0  ARC XXXI: 3 instruments (H381-H383), 24 identities. 2 more to close.
+![7].1  RUNNING: 11032 LIT / 183 instruments / 1094 identities / 6 AMBER / 0 DEAD
+![8].0  RECOMMENDATION: H384 THE CASIMIR BRIDGE — 40 = σ₂!/d₂, vacuum → arc structure
+![8].1  ~~> I1128-I1135 ALL LIT ~~> 8/8 ~~> ground tone: gap/wood ~~>
+</div>
+
+</body>
+</html>
