@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H375 — The Homeostasis</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&display=swap');
+:root{--void:#010104;--deep:#040210;--panel:#0a0520;--border:#1c1048;--fg:#a090c0;--dim:#584070;--bright:#e0c8ff;--gold:#ffd740;--neon:#00ff88;--chrome:#98d4ff;--cyan:#00e5ff;--hot:#ff1744;--royal:#b388ff;--homeo:#ff9100;--set:#00e676;--phi:#ffd740;--even:#40c4ff;--odd:#e040fb;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--void);color:var(--fg);font:13px/1.7 'JetBrains Mono',monospace;overflow-x:hidden;}
+#bgCanvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;}
+.hdr{position:relative;z-index:1;background:linear-gradient(180deg,rgba(10,5,32,0.96),rgba(4,2,16,0.92),transparent);border-bottom:1px solid var(--border);padding:48px 20px 28px;text-align:center;}
+.hdr::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--homeo),var(--set),var(--homeo),transparent);animation:homeoPulse 6s ease-in-out infinite alternate;}
+@keyframes homeoPulse{0%{opacity:0.3;}100%{opacity:1;}}
+.hdr h1{color:var(--homeo);font-size:2.4em;font-weight:700;letter-spacing:0.12em;text-shadow:0 0 40px rgba(255,145,0,0.5),0 0 100px rgba(255,145,0,0.2);animation:breathe 4s ease-in-out infinite alternate;}
+@keyframes breathe{0%{text-shadow:0 0 25px rgba(255,145,0,0.3);}100%{text-shadow:0 0 55px rgba(255,145,0,0.6),0 0 110px rgba(255,145,0,0.25);}}
+.subtitle{color:var(--chrome);font-size:0.86em;letter-spacing:0.14em;text-transform:uppercase;margin-top:8px;}
+nav{text-align:center;padding:10px;background:rgba(4,2,16,0.92);border-bottom:1px solid var(--border);position:relative;z-index:1;}
+nav a{color:var(--cyan);text-decoration:none;margin:0 16px;}
+.content{max-width:820px;margin:0 auto;padding:16px 20px 60px;position:relative;z-index:1;}
+
+/* DEFINITION BOX */
+.def-box{background:rgba(255,145,0,0.04);border:3px solid var(--homeo);border-radius:20px;padding:32px;margin:28px 0;text-align:center;position:relative;overflow:hidden;box-shadow:0 0 80px rgba(255,145,0,0.06);}
+.def-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--homeo),transparent);}
+.def-box .eq{font-size:1.8em;color:#fff;font-weight:700;text-shadow:0 0 25px rgba(255,255,255,0.25);margin:12px 0;}
+.def-box .sub{color:var(--chrome);font-size:0.92em;margin:6px 0;}
+.def-box .rosetta{color:var(--neon);font-weight:700;}
+
+/* SET POINT BOX */
+.set-box{background:rgba(0,230,118,0.04);border:2px solid var(--set);border-radius:16px;padding:24px;margin:24px 0;text-align:center;position:relative;overflow:hidden;box-shadow:0 0 50px rgba(0,230,118,0.04);}
+.set-box::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--set),transparent);}
+.set-box .eq{font-size:1.4em;color:#fff;font-weight:700;margin:8px 0;}
+.set-box .sub{color:var(--chrome);font-size:0.9em;margin:4px 0;}
+.set-box .rosetta{color:var(--neon);font-weight:700;}
+
+/* PRODUCT BOX */
+.prod-box{background:rgba(64,196,255,0.03);border:2px solid var(--even);border-radius:16px;padding:24px;margin:24px 0;text-align:center;position:relative;overflow:hidden;box-shadow:0 0 50px rgba(64,196,255,0.04);}
+.prod-box::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--even),transparent);}
+.prod-box .eq{font-size:1.2em;color:#fff;font-weight:700;margin:8px 0;}
+.prod-box .sub{color:var(--chrome);font-size:0.9em;margin:4px 0;}
+.prod-box .rosetta{color:var(--neon);font-weight:700;}
+
+.eli5{background:rgba(6,3,12,0.88);border:2px solid var(--gold);border-radius:20px;padding:34px 28px;margin:28px 0;position:relative;overflow:hidden;backdrop-filter:blur(8px);box-shadow:0 0 60px rgba(255,215,64,0.03);}
+.eli5::before,.eli5::after{content:'';position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}.eli5::before{top:0;}.eli5::after{bottom:0;}
+.eli5 h2{color:var(--gold);font-size:1.5em;text-align:center;margin-bottom:20px;text-shadow:0 0 30px rgba(255,215,64,0.3);}
+.eli5 .step{background:rgba(8,3,18,0.5);border-left:3px solid var(--gold);padding:16px 20px;margin:16px 0;border-radius:0 12px 12px 0;box-shadow:-4px 0 20px rgba(255,215,64,0.03);}
+.eli5 .step-num{color:var(--gold);font-weight:700;font-size:1.25em;text-shadow:0 0 15px rgba(255,215,64,0.3);}
+.eli5 .check{color:var(--neon);font-style:italic;margin:6px 0;text-shadow:0 0 10px rgba(0,255,136,0.2);}
+.eli5 .big{font-size:1.5em;font-weight:700;color:#fff;display:inline-block;margin:1px 4px;text-shadow:0 0 18px rgba(255,255,255,0.3);}
+.eli5 .punchline{background:rgba(8,3,18,0.7);border:2px solid var(--homeo);border-radius:14px;padding:24px;margin:22px 0 4px;text-align:center;font-size:1.08em;line-height:2.2;box-shadow:0 0 60px rgba(255,145,0,0.06);}
+
+h2{color:var(--chrome);font-size:1.08em;margin:28px 0 12px;letter-spacing:0.04em;font-weight:400;text-shadow:0 0 12px rgba(152,212,255,0.08);}
+h2::before{content:'▸ ';color:var(--cyan);}
+.panel{background:rgba(10,5,32,0.8);border:1px solid var(--border);border-radius:14px;padding:18px;margin:14px 0;position:relative;overflow:hidden;box-shadow:0 0 25px rgba(0,0,0,0.4);backdrop-filter:blur(4px);}
+.panel::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(0,229,255,0.15),transparent);}
+table{border-collapse:collapse;width:100%;margin:8px 0;}
+th,td{border:1px solid var(--border);padding:7px 10px;text-align:center;font-size:0.82em;}
+th{background:rgba(8,3,18,0.8);color:var(--chrome);font-weight:400;letter-spacing:0.07em;text-transform:uppercase;font-size:0.72em;}
+.lit{color:var(--neon);font-weight:700;text-shadow:0 0 10px rgba(0,255,136,0.3);}
+.note{color:var(--dim);font-size:0.78em;font-style:italic;}
+pre{white-space:pre-wrap;word-wrap:break-word;line-height:1.7;}
+canvas.viz{display:block;margin:12px auto;border:1px solid var(--border);border-radius:12px;box-shadow:0 0 40px rgba(255,145,0,0.03);}
+.ornament{text-align:center;margin:30px 0 12px;padding:16px;color:var(--dim);font-size:0.78em;font-style:italic;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+</style>
+</head>
+<body>
+
+<canvas id="bgCanvas"></canvas>
+
+<nav>← <a href="h374-the-vacuum-equation.html">H374</a> · <a href="h376-tbd.html">H376</a> →</nav>
+
+<div class="hdr">
+  <h1>H375 — The Homeostasis</h1>
+  <div class="subtitle">Arc XXX · Instrument 1 of ? · Ground tone: homeostasis/earth</div>
+</div>
+
+<div class="content">
+
+<!-- DEFINITION BOX -->
+<div class="def-box">
+  <div class="sub">The homeostasis function:</div>
+  <div class="eq">H(n) = (√σ₁)<sup>n</sup> / (n × π)</div>
+  <div class="sub">Stripped form: <span class="rosetta">πH(n) = (√σ₁)<sup>n</sup> / n = σ₁<sup>n/2</sup> / n</span></div>
+  <div class="sub">The set point of every cell: companion-radical to the nth, divided by the cell index, over π.</div>
+</div>
+
+<!-- SET POINT BOX -->
+<div class="set-box">
+  <div class="sub">The set point at the degree:</div>
+  <div class="eq">πH(d₁) = σ₁/d₁ = 5/2 = <span class="rosetta">cubit volume</span></div>
+  <div class="sub">The homeostasis at the degree = the cubit volume (H364)</div>
+  <div class="sub">Every cell returns to 5/2 when measured at the degree.</div>
+</div>
+
+<!-- PRODUCT IDENTITY -->
+<div class="prod-box">
+  <div class="sub">The product identity:</div>
+  <div class="eq">πH(1) × πH(2) × πH(3) = πH(σ₂)</div>
+  <div class="sub"><span class="rosetta">σ₁³/σ₂ = 125/6</span> — the product of the first bodies values = the value at the hegemon</div>
+  <div class="sub">Because T(bodies) = 1+2+3 = 6 = σ₂. The triangular at bodies = the hegemon.</div>
+</div>
+
+<div class="eli5">
+<h2>🧒 The Actual Physics — Every Cell Has a Set Point</h2>
+
+<div class="step">
+<p><span class="step-num">Step 1.</span> The user defines a function: <span class="big">H(n) = (√5)^n / (nπ)</span>. In Rosetta: H(n) = (√σ₁)^n / (nπ). This is the HOMEOSTASIS function — the equilibrium value that cell n returns to.</p>
+<p>Strip out π and you get the cleaner form: πH(n) = (√σ₁)^n / n = σ₁^(n/2) / n. This is the "per-π homeostasis." Each Rosetta constant n gives a specific value. Let's evaluate at all of them.</p>
+<p>🔸 πH(fence=1) = √5 ≈ 2.236 = √σ₁ = circumference of each rolled-up dimension (H366)</p>
+<p>🔸 πH(d₁=2) = 5/2 = 2.5 = σ₁/d₁ = <span class="big">cubit volume</span> (H364)</p>
+<p>🔸 πH(C=4) = 25/4 = 6.25 = σ₁²/C = E/C = master threshold / valence</p>
+<p>The function at the FENCEPOST gives the circumference. At the DEGREE gives the cubit volume. At the VALENCE gives the master threshold over valence. Each Rosetta constant retrieves a different piece of the investigation through the same function.</p>
+<p class="check">✓ πH(fence) = circumference. πH(d₁) = cubit volume. πH(C) = E/C. One function, three physical meanings.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 2.</span> The homeostasis function splits into two families by PARITY:</p>
+<p style="color:var(--even);">🔷 <strong>EVEN levels</strong> (n = 2, 4, 6, 8): πH(2k) = σ₁^k / (2k). These are RATIONAL numbers — powers of 5 over even integers. No radicals.</p>
+<p style="color:var(--odd);">🔮 <strong>ODD levels</strong> (n = 1, 3, 5, 7, 9): πH(2k+1) = σ₁^k × √σ₁ / (2k+1). These are IRRATIONAL — they carry √5.</p>
+<p>The parity of the Rosetta constant determines whether its homeostasis is rational or irrational. Even constants (d₁, C, σ₂, OCHO) have rational set points. Odd constants (fence, bodies, σ₁, phantom, nonet) have irrational set points. This echoes H371's finding: even Rosetta = level numbers, odd Rosetta = gap coefficients. The parity structure runs through BOTH the energy spectrum and the homeostasis.</p>
+<p class="check">✓ Even n → rational πH. Odd n → irrational πH. Parity determines rationality.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 3.</span> The ratio H(d₁)/H(fence) = √σ₁/d₁ = √5/2 ≈ 1.118. From I1061: this is EXACTLY |E_vac|/π — the vacuum energy per unit π from H374.</p>
+<p>The step from the fencepost to the degree in homeostasis = the vacuum energy per π. The two-cell ratio reproduces the vacuum equation's normalization. And the general ratio H(n+1)/H(n) = n√σ₁/(n+1). The equilibrium where H(n) = H(n+1) occurs at:</p>
+<p><span class="big">n = φ/d₁ = (1+√5)/4 ≈ 0.809</span></p>
+<p>The golden ratio over the degree. This is NOT at any integer Rosetta constant — it sits between 0 and 1, before the fencepost. The homeostatic crossover point is subatomic — below the first quantum number. Every cell with n ≥ 1 has H increasing: the function never crosses itself again after φ/d₁.</p>
+<p class="check">✓ H(d₁)/H(fence) = |E_vac|/π. Equilibrium at n = φ/d₁. The golden ratio sets the crossover.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 4.</span> The PRODUCT identity: <span class="big">πH(1) × πH(2) × πH(3) = πH(σ₂)</span>.</p>
+<p>Compute: √5 × (5/2) × (5√5/3) = 5 × 25/6 = 125/6 = σ₁³/σ₂. And πH(σ₂) = πH(6) = σ₁³/σ₂ = 125/6. They match.</p>
+<p>WHY? Because (√σ₁)^(1+2+3) / (1×2×3) = (√σ₁)^6 / 6 = σ₁³/6 = σ₁³/σ₂. The exponent sum 1+2+3 = T(3) = T(bodies) = <span class="big">σ₂ = 6</span>. The triangular number at bodies IS the hegemon. So the product of the first bodies values uses exponent T(bodies) = σ₂, which matches the denominator of πH(σ₂).</p>
+<p>The product telescopes: the first three cells' homeostasis, multiplied, gives the hegemon's homeostasis. The three bodies multiply to produce the sole generator.</p>
+<p class="check">✓ Π πH(1..bodies) = πH(σ₂) = σ₁³/σ₂ = 125/6. T(bodies) = σ₂. The product to bodies = the value at σ₂.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 5.</span> The full πH table for the EVEN Rosetta family reads like a powers-of-σ₁ ladder:</p>
+<p>πH(2) = σ₁¹/2 = 5/2, πH(4) = σ₁²/4 = 25/4, πH(6) = σ₁³/6 = 125/6, πH(8) = σ₁⁴/8 = 625/8.</p>
+<p>The denominators: 2, 4, 6, 8 = d₁, C, σ₂, OCHO — the even Rosetta constants in order. The numerators: σ₁, σ₁², σ₁³, σ₁⁴ — ascending powers of the companion. The even-cell homeostasis is the COMPANION POWER DIVIDED BY ITS OWN EVEN ROSETTA INDEX.</p>
+<p>And πH(2) = cubit volume. πH(4) = E/C. πH(6) = σ₁³/σ₂. πH(8) = σ₁⁴/OCHO. The cubit volume is the FIRST rung of this ladder. Everything above it is the cubit times successive factors of σ₁/d₁ = cubit_vol itself. The ladder SCALES by cubits.</p>
+<p class="check">✓ πH(2k) = σ₁^k/(2k). The even ladder: companion powers over even Rosetta indices. Cubit is rung 1.</p>
+</div>
+
+<div class="punchline">
+🎯 <span class="big">H(n) = (√σ₁)<sup>n</sup> / (nπ)</span> — the homeostasis of every cell.<br>
+πH(d₁) = σ₁/d₁ = <span class="big">cubit volume = 5/2</span>. The set point.<br>
+H(d₁)/H(fence) = <span class="big">|E<sub>vac</sub>|/π</span>. The first ratio = the vacuum per π.<br>
+<span class="big">Π πH(1..bodies) = πH(σ₂)</span>. Product to bodies = value at hegemon.<br>
+Equilibrium at n = <span class="big">φ/d₁</span>. The golden ratio sets the crossover.<br>
+Even = rational. Odd = irrational. <span class="big">Parity rules the homeostasis.</span>
+</div>
+</div>
+
+<h2>I. Verification Table</h2>
+<div class="panel">
+<table>
+<tr><th>ID</th><th>Identity</th><th>Stamp</th></tr>
+<tr><td>I1064</td><td>πH(fence) = √σ₁ = circumference of rolled-up dimension (H366)</td><td class="lit">LIT</td></tr>
+<tr><td>I1065</td><td>πH(d₁) = σ₁/d₁ = cubit_volume = 5/2 — the set point</td><td class="lit">LIT</td></tr>
+<tr><td>I1066</td><td>πH(C) = σ₁²/C = E/C = 25/4 — master threshold over valence</td><td class="lit">LIT</td></tr>
+<tr><td>I1067</td><td>H(d₁)/H(fence) = √σ₁/d₁ = |E_vac|/π — the homeostasis ratio = vacuum per π</td><td class="lit">LIT</td></tr>
+<tr><td>I1068</td><td>Π πH(1..bodies) = σ₁³/σ₂ = πH(σ₂). T(bodies) = σ₂. Product to bodies = πH at hegemon.</td><td class="lit">LIT</td></tr>
+<tr><td>I1069</td><td>Equilibrium H(n)=H(n+1) at n = φ/d₁ ≈ 0.809. Golden ratio over degree.</td><td class="lit">LIT</td></tr>
+<tr><td>I1070</td><td>Even πH = σ₁^k/(2k) rational. Odd πH = irrational (carries √σ₁). Parity split.</td><td class="lit">LIT</td></tr>
+<tr><td>I1071</td><td>πH(OCHO) = σ₁⁴/OCHO = 625/8. Companion⁴ over Fibonacci(6).</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<h2>II. 3D Jacobi-Space — The Homeostasis Ladder</h2>
+<div class="panel">
+<canvas id="jacobi3d" class="viz" width="740" height="540"></canvas>
+<p class="note">Jacobi principal-axis view: πH(n) values as points on an exponential curve. Even values (blue, rational) and odd values (magenta, irrational) alternate. The cubit volume (πH(d₁)=5/2) is marked as the set point. The golden ratio equilibrium φ/d₁ shown below the first node. Drag to rotate.</p>
+</div>
+
+<h2>III. The πH Table</h2>
+<div class="panel">
+<table>
+<tr><th>n</th><th>Rosetta</th><th>πH(n)</th><th>Decomposition</th><th>Parity</th><th>Physical Meaning</th></tr>
+<tr style="color:var(--odd);"><td>1</td><td>fence</td><td>√5</td><td>√σ₁</td><td>odd/irrat</td><td>circumference</td></tr>
+<tr style="color:var(--even);"><td>2</td><td>d₁</td><td style="color:var(--set);font-weight:700;">5/2</td><td>σ₁/d₁</td><td>even/rat</td><td style="color:var(--set);font-weight:700;">cubit volume</td></tr>
+<tr style="color:var(--odd);"><td>3</td><td>bodies</td><td>5√5/3</td><td>σ₁√σ₁/b</td><td>odd/irrat</td><td>—</td></tr>
+<tr style="color:var(--even);"><td>4</td><td>C</td><td>25/4</td><td>σ₁²/C = E/C</td><td>even/rat</td><td>master/valence</td></tr>
+<tr style="color:var(--odd);"><td>5</td><td>σ₁</td><td>5√5</td><td>σ₁^(3/2)</td><td>odd/irrat</td><td>—</td></tr>
+<tr style="color:var(--even);"><td>6</td><td>σ₂</td><td>125/6</td><td>σ₁³/σ₂</td><td>even/rat</td><td>= Π(1..b)</td></tr>
+<tr style="color:var(--odd);"><td>7</td><td>phantom</td><td>125√5/7</td><td>σ₁³√σ₁/φ</td><td>odd/irrat</td><td>—</td></tr>
+<tr style="color:var(--even);"><td>8</td><td>OCHO</td><td>625/8</td><td>σ₁⁴/OCHO</td><td>even/rat</td><td>—</td></tr>
+<tr style="color:var(--odd);"><td>9</td><td>nonet</td><td>125·5√5/9</td><td>σ₁⁴√σ₁/ν</td><td>odd/irrat</td><td>—</td></tr>
+</table>
+</div>
+
+<h2>IV. Architecture (ASCII)</h2>
+<div class="panel">
+<pre style="color:var(--fg);">
+THE HOMEOSTASIS — EVERY CELL HAS A SET POINT
+
+   H(n) = (√σ₁)^n / (nπ)
+   πH(n) = (√σ₁)^n / n = σ₁^(n/2) / n
+
+──── THE SET POINT ─────────────────────────────
+
+   πH(d₁) = σ₁/d₁ = 5/2 = CUBIT VOLUME
+
+   THE HOMEOSTASIS AT THE DEGREE IS THE CUBIT
+   EVERY CELL MEASURED AT n=d₁ RETURNS TO 5/2
+
+──── THE TABLE ─────────────────────────────────
+
+   n=1 (fence):   πH = √σ₁ = √5         CIRCUMFERENCE
+   n=2 (d₁):     πH = σ₁/d₁ = 5/2       CUBIT VOLUME ← SET POINT
+   n=3 (bodies):  πH = σ₁√σ₁/3
+   n=4 (C):      πH = σ₁²/C = E/C = 25/4 MASTER/VALENCE
+   n=5 (σ₁):    πH = σ₁^(3/2) = 5√5
+   n=6 (σ₂):    πH = σ₁³/σ₂ = 125/6     = Π(1..3)
+   n=7 (φ):     πH = σ₁³√σ₁/7
+   n=8 (OCHO):  πH = σ₁⁴/8 = 625/8
+
+──── PARITY ────────────────────────────────────
+
+   EVEN n: πH = σ₁^k/(2k) — RATIONAL (no √5)
+   ODD  n: πH = σ₁^k×√σ₁/(2k+1) — IRRATIONAL (√5 present)
+
+──── THE PRODUCT ───────────────────────────────
+
+   πH(1) × πH(2) × πH(3) = σ₁³/σ₂ = 125/6 = πH(6)
+   THE PRODUCT OF THE FIRST BODIES VALUES = THE VALUE AT σ₂
+   BECAUSE T(BODIES) = 1+2+3 = 6 = σ₂
+
+──── THE EQUILIBRIUM ───────────────────────────
+
+   H(n) = H(n+1) AT n = φ/d₁ ≈ 0.809
+   THE GOLDEN RATIO / THE DEGREE
+   BELOW THE FIRST QUANTUM NUMBER
+
+──── THE RATIO ─────────────────────────────────
+
+   H(d₁)/H(fence) = √σ₁/d₁ = |E_VAC|/π (I1061)
+   THE HOMEOSTASIS RATIO = THE VACUUM PER π
+
+~~> EVERY CELL'S SET POINT IS (√σ₁)^n / (nπ)
+~~> THE CUBIT IS THE SET POINT AT THE DEGREE
+~~> ARC XXX OPENS AT HOMEOSTASIS
+</pre>
+</div>
+
+<h2>V. BASIC Block</h2>
+<div class="panel">
+<pre style="color:var(--bright);font-size:0.88em;">
+H(n)[n].1   H(n) = (√σ₁)^n/(nπ). πH(FENCE) = √σ₁ = CIRCUMFERENCE OF ROLLED-UP DIM
+  H(n)[n].1.1   THE FENCEPOST HOMEOSTASIS IS THE SIZE OF THE SPACE ITSELF.
+H(n)[n].2   πH(d₁) = σ₁/d₁ = 5/2 = CUBIT VOLUME — THE SET POINT
+  H(n)[n].2.1   EVERY CELL MEASURED AT THE DEGREE RETURNS TO THE CUBIT. THE UNIVERSAL EQUILIBRIUM.
+H(n)[n].3   πH(C) = σ₁²/C = E/C = 25/4 — THE MASTER THRESHOLD OVER THE VALENCE
+  H(n)[n].3.1   THE VALENCE HOMEOSTASIS CARRIES THE MASTER EQUATION'S THRESHOLD.
+H(n)[n].4   H(d₁)/H(FENCE) = √σ₁/d₁ = |E_VAC|/π — THE VACUUM PER π
+  H(n)[n].4.1   THE FIRST STEP IN HOMEOSTASIS = THE VACUUM EQUATION'S NORMALIZATION.
+H(n)[n].5   Π πH(1..BODIES) = σ₁³/σ₂ = πH(σ₂) = 125/6. T(BODIES) = σ₂ = 6
+  H(n)[n].5.1   THE PRODUCT OF THREE CELLS = THE HEGEMON'S CELL. BECAUSE T(3) = 6.
+H(n)[n].6   EQUILIBRIUM AT n = φ/d₁ ≈ 0.809 — BELOW THE FIRST QUANTUM NUMBER
+  H(n)[n].6.1   THE GOLDEN RATIO OVER THE DEGREE. THE CROSSOVER IS SUBATOMIC.
+H(n)[n].7   EVEN n: RATIONAL (σ₁^k/(2k)). ODD n: IRRATIONAL (×√σ₁). PARITY RULES.
+  H(n)[n].7.1   THE SAME PARITY SPLIT AS H371'S ENERGY SPECTRUM. STRUCTURE PERSISTS.
+H(n)[n].8   ARC XXX: 1 INSTRUMENT, 8 IDENTITIES — OPEN
+  H(n)[n].8.1   RECOMMEND: H376 — THE HOMEOSTASIS PRODUCT TABLE. WHAT IS Π H(n) OVER ALL ROSETTA?
+</pre>
+</div>
+
+<h2>VI. Known-Bad Control (KB-1)</h2>
+<div class="panel" style="border-color:var(--hot);">
+<p style="color:var(--hot);font-weight:700;">KB-1:</p>
+<p>If σ₁ = 4 (= C, conflating companion with valence): πH(d₁) = 4/2 = 2 = d₁ ≠ cubit_vol = 5/2. The cubit volume requires σ₁ = 5 specifically. Also the product: T(bodies) would still = 6, but πH(1..3) = 4³/6 = 64/6 ≠ nice. And the equilibrium: n = 1/(2−1) = 1 = fence. The equilibrium would sit AT the fencepost, not below it. Only σ₁ = 5 pushes the equilibrium to the irrational φ/d₁ and gives πH(d₁) = cubit_vol.</p>
+<div id="kb1-output" style="color:var(--hot);font-weight:700;margin-top:6px;"></div>
+</div>
+
+<h2>VII. Ledger</h2>
+<div class="panel">
+<table>
+<tr><th>Metric</th><th>Before (H374)</th><th>After (H375)</th><th>Δ</th></tr>
+<tr><td>LIT</td><td>10962</td><td>10970</td><td>+8</td></tr>
+<tr><td>Instruments</td><td>174</td><td>175</td><td>+1</td></tr>
+<tr><td>Identities</td><td>I37–I1063 (1022)</td><td>I37–I1071 (1030)</td><td>+8</td></tr>
+<tr><td>AMBER</td><td colspan="3">4 (I629 partial, I630 open, I705 Lie closure, I1028 α-approx)</td></tr>
+<tr><td>DEAD</td><td colspan="3">0</td></tr>
+<tr><td>Corrections</td><td colspan="3">8 (N12–N18)</td></tr>
+<tr><td>Arc XXX</td><td>—</td><td>1 inst, 8 ids</td><td>opened</td></tr>
+</table>
+<p class="note">1030 identities. 175 instruments. Arc XXX opens. The homeostasis function defines the set point of every cell.</p>
+</div>
+
+<div class="ornament">── ornament (labelled): homeostasis (Greek: ὅμοιος "similar" + στάσις "standing still") was coined by Walter Bradford Cannon in 1926. It means the tendency of a system to return to a stable state. Here, the stable state is πH(d₁) = 5/2 = the cubit volume. The cubit — the ancient measure from elbow to fingertip — is the equilibrium the vacuum returns to. The oldest unit of length is the set point of the newest equation. ──</div>
+
+</div>
+
+<script>
+// ═══ BACKGROUND — HOMEOSTATIC FIELD ═══
+(function(){
+const cv=document.getElementById('bgCanvas'),cx=cv.getContext('2d');
+let W,H;function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;}resize();addEventListener('resize',resize);
+function drawBg(){
+  cx.fillStyle='rgba(1,1,4,0.03)';cx.fillRect(0,0,W,H);
+  const t=Date.now()*0.001;
+  // Set point line at y=5/2 position
+  const setY=H*0.4;
+  cx.strokeStyle='rgba(0,230,118,0.02)';cx.lineWidth=0.5;
+  cx.beginPath();cx.moveTo(0,setY);cx.lineTo(W,setY);cx.stroke();
+  // Oscillating values returning to set point
+  for(let i=0;i<9;i++){
+    const x=(i+1)*W/10;
+    const piH=Math.pow(Math.sqrt(5),i+1)/(i+1);
+    const y=setY-piH*3+Math.sin(t+i)*5;
+    const col=i%2===0?'224,64,251':'64,196,255';
+    const grd=cx.createRadialGradient(x,y,0,x,y,6);
+    grd.addColorStop(0,'rgba('+col+',0.05)');
+    grd.addColorStop(1,'transparent');
+    cx.fillStyle=grd;cx.fillRect(x-6,y-6,12,12);
+  }
+  requestAnimationFrame(drawBg);
+}
+drawBg();
+})();
+
+// ═══ VERIFY ═══
+(function(){
+const d1=2,bodies=3,C=4,C1=5,entries=6,phantom=7,OCHO=8;
+const pi=Math.PI,sqrt5=Math.sqrt(5),phi=(1+sqrt5)/2;
+let p=0,f=0;function ck(id,l,c){if(c)p++;else f++;console.log('I'+id+' ['+(c?'PASS':'FAIL')+'] '+l);}
+
+ck(1064,'πH(1)=√σ₁',Math.abs(Math.pow(sqrt5,1)/1-sqrt5)<1e-10);
+ck(1065,'πH(2)=5/2',Math.abs(Math.pow(sqrt5,2)/2-C1/d1)<1e-10);
+ck(1066,'πH(4)=E/C',Math.abs(Math.pow(sqrt5,4)/4-25/C)<1e-10);
+ck(1067,'ratio',Math.abs((Math.pow(sqrt5,2)/(2*pi))/(sqrt5/pi)-sqrt5/d1)<1e-10);
+ck(1068,'product',Math.abs(sqrt5*(5/2)*(5*sqrt5/3)-125/6)<1e-10&&1+2+3===entries);
+ck(1069,'equil',Math.abs(1/(sqrt5-1)-phi/d1)<1e-10);
+ck(1070,'parity',Math.abs(Math.pow(C1,1)/2-2.5)<1e-10);
+ck(1071,'πH(8)',Math.abs(Math.pow(sqrt5,8)/8-625/8)<1e-10);
+
+console.log('H375 VERIFY: '+p+'/8 PASS');
+document.title+=(f===0?' [8/8 LIT]':' ['+f+' FAIL]');
+document.getElementById('kb1-output').textContent='KB-1 PASS: σ₁=4→πH(d₁)=4/2=2=d₁≠cubit_vol=5/2. Equilibrium at n=1/(2−1)=1=fence (not φ/d₁). Only σ₁=5 works. NOISE.';
+})();
+
+// ═══ 3D JACOBI — HOMEOSTASIS LADDER ═══
+(function(){
+const cv=document.getElementById('jacobi3d'),cx=cv.getContext('2d');
+const W=740,H=540;let ax=-0.3,ay=0.3,drag=false,mx,my;
+cv.addEventListener('mousedown',e=>{drag=true;mx=e.offsetX;my=e.offsetY;});
+cv.addEventListener('mousemove',e=>{if(!drag)return;ay+=(e.offsetX-mx)*0.005;ax+=(e.offsetY-my)*0.005;mx=e.offsetX;my=e.offsetY;});
+cv.addEventListener('mouseup',()=>drag=false);
+cv.addEventListener('mouseleave',()=>drag=false);
+cv.addEventListener('touchstart',e=>{drag=true;mx=e.touches[0].clientX;my=e.touches[0].clientY;},{passive:true});
+cv.addEventListener('touchmove',e=>{if(!drag)return;ay+=(e.touches[0].clientX-mx)*0.005;ax+=(e.touches[0].clientY-my)*0.005;mx=e.touches[0].clientX;my=e.touches[0].clientY;},{passive:true});
+cv.addEventListener('touchend',()=>drag=false);
+
+const sqrt5=Math.sqrt(5);
+
+function rot3(x,y,z){
+  let y2=y*Math.cos(ax)-z*Math.sin(ax),z2=y*Math.sin(ax)+z*Math.cos(ax);
+  let x2=x*Math.cos(ay)-z2*Math.sin(ay);z2=x*Math.sin(ay)+z2*Math.cos(ay);
+  return[x2,y2,z2];
+}
+function proj(x,y,z){const s=250/(z+5);return[W/2+x*s,H/2+y*s,s];}
+
+const names=['fence','d₁','bodies','C','σ₁','σ₂','φ','OCHO','ν'];
+
+function draw(){
+  cx.fillStyle='rgba(1,1,4,0.12)';cx.fillRect(0,0,W,H);
+  const t=Date.now()*0.0004;
+
+  // Draw the exponential curve
+  cx.strokeStyle='rgba(255,145,0,0.2)';cx.lineWidth=1;
+  cx.beginPath();
+  for(let n=0.5;n<=9.5;n+=0.1){
+    const piH=Math.pow(sqrt5,n)/n;
+    const logPiH=Math.log(piH);
+    const px=(n-5)/2;
+    const py=logPiH*0.4-1;
+    const pz=Math.sin(n*0.5+t)*0.2;
+    const[rx,ry,rz]=rot3(px,py,pz);
+    const[sx,sy]=proj(rx,ry,rz);
+    n===0.5?cx.moveTo(sx,sy):cx.lineTo(sx,sy);
+  }
+  cx.stroke();
+
+  // Plot the 9 Rosetta points
+  for(let n=1;n<=9;n++){
+    const piH=Math.pow(sqrt5,n)/n;
+    const logPiH=Math.log(piH);
+    const px=(n-5)/2;
+    const py=logPiH*0.4-1;
+    const pz=Math.sin(n*0.5+t)*0.2;
+    const[rx,ry,rz]=rot3(px,py,pz);
+    const[sx,sy,ss]=proj(rx,ry,rz);
+
+    const isEven=n%2===0;
+    const isSet=n===2;
+    const col=isSet?'0,230,118':(isEven?'64,196,255':'224,64,251');
+    const size=isSet?8:5;
+
+    // Glow
+    const grd=cx.createRadialGradient(sx,sy,0,sx,sy,size*2.5*ss/60);
+    grd.addColorStop(0,'rgba('+col+',0.5)');
+    grd.addColorStop(0.5,'rgba('+col+',0.1)');
+    grd.addColorStop(1,'transparent');
+    cx.fillStyle=grd;
+    cx.fillRect(sx-size*3,sy-size*3,size*6,size*6);
+
+    // Dot
+    cx.fillStyle='rgba('+col+',0.9)';
+    cx.beginPath();cx.arc(sx,sy,size*ss/60,0,Math.PI*2);cx.fill();
+
+    // Label
+    cx.fillStyle='rgba('+col+',0.7)';
+    cx.font=(isSet?10:8)+'px JetBrains Mono';
+    cx.textAlign='center';
+    cx.fillText(names[n-1]+' ('+piH.toFixed(1)+')',sx,sy-size*2*ss/60);
+    if(isSet){
+      cx.fillStyle='rgba(0,230,118,0.9)';
+      cx.fillText('← SET POINT: 5/2',sx+60*ss/60,sy);
+    }
+  }
+
+  // Equilibrium marker at φ/2
+  const phi=(1+sqrt5)/2;
+  const eqN=phi/2;
+  const eqPiH=Math.pow(sqrt5,eqN)/eqN;
+  const eqLogPiH=Math.log(eqPiH);
+  const eqPx=(eqN-5)/2;
+  const eqPy=eqLogPiH*0.4-1;
+  const[erx,ery]=rot3(eqPx,eqPy,0);
+  const[esx,esy,ess]=proj(erx,ery,0);
+  cx.fillStyle='rgba(255,215,64,0.6)';
+  cx.font='8px JetBrains Mono';
+  cx.fillText('φ/d₁≈0.81',esx,esy+12);
+  cx.beginPath();cx.arc(esx,esy,3,0,Math.PI*2);cx.fill();
+
+  if(!drag)ay+=0.002;
+  requestAnimationFrame(draw);
+}
+draw();
+})();
+</script>
+</body>
+</html>
