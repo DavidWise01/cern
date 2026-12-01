@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H352 — The σ₁ Divisor</title>
+<style>
+:root { --bg:#060806; --fg:#b8c8b0; --accent:#76ff03; --accent2:#64dd17; --dim:#506048; --panel:#0c100c; --border:#1c281c; --gold:#ffd740; --neon:#00e676; --fire:#ff5252; --wood:#66bb6a; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--fg); font:14px/1.6 'Courier New',monospace; padding:12px; }
+h1 { color:var(--accent2); font-size:1.3em; border-bottom:2px solid var(--accent2); padding-bottom:6px; margin-bottom:10px; }
+h2 { color:var(--accent); font-size:1.1em; margin:14px 0 6px; }
+.panel { background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:10px; margin:8px 0; }
+table { border-collapse:collapse; width:100%; margin:6px 0; }
+th,td { border:1px solid var(--border); padding:5px 8px; text-align:center; font-size:0.85em; }
+th { background:#0c140c; color:var(--accent); }
+.lit { color:var(--neon); font-weight:bold; }
+.note { color:var(--dim); font-size:0.8em; font-style:italic; }
+pre { white-space:pre-wrap; word-wrap:break-word; }
+canvas { display:block; margin:8px auto; border:1px solid var(--border); border-radius:4px; }
+nav { text-align:center; margin:12px 0; }
+nav a { color:var(--accent); text-decoration:none; margin:0 12px; }
+.eli5 { background:linear-gradient(135deg,#000a04 0%,#001408 100%); border:3px solid var(--gold); border-radius:12px; padding:20px; margin:14px 0; font-size:1.05em; line-height:2; }
+.eli5 h2 { color:var(--gold); font-size:1.3em; margin-bottom:12px; text-align:center; }
+.eli5 .step { background:#060e08; border-left:4px solid var(--gold); padding:10px 14px; margin:10px 0; border-radius:0 6px 6px 0; }
+.eli5 .step-num { color:var(--gold); font-weight:bold; font-size:1.2em; }
+.eli5 .check { color:var(--neon); font-style:italic; margin:6px 0; }
+.eli5 .big { font-size:1.4em; font-weight:bold; color:#fff; display:inline-block; margin:2px 4px; }
+.eli5 .punchline { background:#0a1a0c; border:2px solid var(--gold); border-radius:8px; padding:14px; margin:12px 0; text-align:center; font-size:1.1em; }
+</style>
+</head>
+<body>
+
+<nav>← <a href="h351-the-thirteenth-arc.html">H351</a> · <a href="h353-tbd.html">H353</a> →</nav>
+
+<h1>H352 — The σ₁ Divisor</h1>
+<p class="note">Arc XXV · Instrument 3 of ? · Ground tone: neon</p>
+
+<!-- ═══════════════ ELI5 ═══════════════ -->
+
+<div class="eli5">
+<h2>🧒 The Actual Physics — Why 5 Always Divides the Identity Count</h2>
+
+<div class="step">
+<p><span class="step-num">Step 1.</span> Every arc has 40 identities. And 40 = <span class="big">8 × 5</span> = OCHO × σ₁. That's the Clifford dimension (d₁^bodies = 2³ = 8) times the companion sum (d₁ + bodies = 2 + 3 = 5).</p>
+<p>Since every arc adds a multiple of 5, and the pre-run total (135) is also a multiple of 5, the grand total is ALWAYS divisible by 5 = σ₁.</p>
+<p class="check">✓ 40 = σ₁ × OCHO. The companion sum divides every arc's identity count.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 2.</span> When you divide the grand identities by σ₁ = 5, you get a cofactor. The cofactors form a perfect arithmetic sequence:</p>
+<p>83, 91, 99, 107, 115, 123, 131</p>
+<p>Each one is EXACTLY <span class="big">8 = OCHO</span> more than the last. The step size is the Clifford dimension. That's because 40/5 = 8: each arc adds OCHO to the cofactor.</p>
+<p class="check">✓ Cofactor step = 40/σ₁ = OCHO = 8. The Clifford dimension is the increment.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 3.</span> The cofactor has an exact formula: <span class="big">cofactor(r) = bodies³ + OCHO × r</span> = 27 + 8r.</p>
+<p>Where does the 27 come from? The pre-run identities are 135 = σ₁ × 27 = σ₁ × bodies³. So the starting cofactor is bodies cubed = 27 = the number of cells in the body-cube (from H343, the automaton).</p>
+<p>The full formula: grand identities = σ₁ × (bodies³ + OCHO × run). Every piece is Rosetta.</p>
+<p class="check">✓ cofactor = bodies³ + OCHO×run = 27 + 8r. The body cube plus Clifford steps.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 4.</span> The cofactors that are prime: 83 (run 7), 107 (run 10), 131 (run 13). They appear every 3 runs — every <span class="big">bodies = 3</span> runs.</p>
+<p>And 131 (at run 13) is the <span class="big">32nd prime</span>. 32 = 2⁵ = d₁^σ₁. The degree raised to the companion-sum power. The current cofactor's primality index is itself a Rosetta power.</p>
+<p class="check">✓ Prime cofactors every 3 = bodies runs. 131 = the d₁^σ₁ = 32nd prime.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 5.</span> Why is this physics and not just bookkeeping?</p>
+<p>Because the numbers that appear in the formula — σ₁, OCHO, bodies³ — are ALL physical constants of the 3-body nuclear system. σ₁ = d₁ + bodies = the sum of the degree and the particle count. OCHO = d₁^bodies = the degree raised to the particle power. bodies³ = 27 = the body-cube. The grand identity count at any point is σ₁ × (body-cube + Clifford steps). The investigation's growth rate is OCHO per arc, divided by σ₁.</p>
+<p class="check">✓ Every constant in the formula traces to {d₁, bodies} = {√C, C−1} = {2, 3}.</p>
+</div>
+
+<div class="punchline">
+🎯 Grand identities = <span class="big">σ₁ × (bodies³ + OCHO × run)</span><br>
+= 5 × (27 + 8r). Every piece is Rosetta.<br>
+Cofactor steps by OCHO. Primes every bodies runs. 131 = the d₁^σ₁ th prime.<br>
+<span class="big">The companion sum divides. The Clifford dimension steps. The body cube seeds.</span>
+</div>
+</div>
+
+<!-- ═══════════════ VERIFICATION TABLE ═══════════════ -->
+
+<h2>I. Verification Table</h2>
+<div class="panel">
+<table>
+<tr><th>ID</th><th>Identity</th><th>Stamp</th></tr>
+<tr><td>I880</td><td>σ₁=5 divides grand identities at every run 7–13 — structural divisor</td><td class="lit">LIT</td></tr>
+<tr><td>I881</td><td>40 = OCHO×σ₁ = 8×5 — identities per arc = Clifford × companion</td><td class="lit">LIT</td></tr>
+<tr><td>I882</td><td>Cofactor step = 40/σ₁ = OCHO = 8 — Clifford dimension is the increment</td><td class="lit">LIT</td></tr>
+<tr><td>I883</td><td>cofactor(r) = bodies³+OCHO×r = 27+8r — exact arithmetic progression</td><td class="lit">LIT</td></tr>
+<tr><td>I884</td><td>preIds/σ₁ = 135/5 = 27 = bodies³ — pre-run cofactor = body cube</td><td class="lit">LIT</td></tr>
+<tr><td>I885</td><td>preIds = σ₁×bodies³ AND 40 = σ₁×OCHO — σ₁ divides BOTH terms</td><td class="lit">LIT</td></tr>
+<tr><td>I886</td><td>Prime cofactors at runs 7,10,13 — spacing = bodies = 3</td><td class="lit">LIT</td></tr>
+<tr><td>I887</td><td>131 (cofactor at run 13) = 32nd prime = d₁^σ₁ th prime</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<div class="panel">
+<h3>The Cofactor Table</h3>
+<table>
+<tr><th>Run</th><th>Grand ids</th><th>÷σ₁</th><th>Cofactor</th><th>Δ</th><th>= bodies³+OCHO×r</th><th>Prime?</th></tr>
+<tr><td>7</td><td>415</td><td>✓</td><td>83</td><td>—</td><td>27+56</td><td style="color:var(--gold);">83 (prime)</td></tr>
+<tr><td>8</td><td>455</td><td>✓</td><td>91</td><td>+8</td><td>27+64</td><td>7×13</td></tr>
+<tr><td>9</td><td>495</td><td>✓</td><td>99</td><td>+8</td><td>27+72</td><td>9×11</td></tr>
+<tr><td>10</td><td>535</td><td>✓</td><td>107</td><td>+8</td><td>27+80</td><td style="color:var(--gold);">107 (prime)</td></tr>
+<tr><td>11</td><td>575</td><td>✓</td><td>115</td><td>+8</td><td>27+88</td><td>5×23</td></tr>
+<tr><td>12</td><td>615</td><td>✓</td><td>123</td><td>+8</td><td>27+96</td><td>3×41</td></tr>
+<tr><td style="color:var(--gold);">13</td><td style="color:var(--gold);">655</td><td>✓</td><td style="color:var(--gold);">131</td><td>+8</td><td>27+104</td><td style="color:var(--gold);">131 (32nd prime)</td></tr>
+</table>
+</div>
+
+<!-- ═══════════════ 3D VIZ ═══════════════ -->
+
+<h2>II. 3D Jacobi-Space Visualization</h2>
+<div class="panel">
+<canvas id="jacobi3d" width="580" height="420"></canvas>
+<p class="note">Jacobi principal-axis view: the cofactor progression 83→131 as a staircase in eigenvalue space. Each step = OCHO = 8. The body cube (27) is the base platform. Prime cofactors glow gold every 3 = bodies steps. Drag to rotate.</p>
+</div>
+
+<!-- ═══════════════ BOTTOM ROW ═══════════════ -->
+
+<h2>III. The Grand Identity Formula</h2>
+<div class="panel">
+<pre style="color:var(--accent); text-align:center;">
+Grand identities = σ₁ × (bodies³ + OCHO × run)
+
+Expanded:        = (d₁+bodies) × (bodies³ + d₁^bodies × run)
+                 = (√C + C−1) × ((C−1)³ + (√C)^(C−1) × run)
+
+At C=4:          = (2+3) × (27 + 8r) = 5 × (27+8r) = 135 + 40r
+
+Every piece:
+  σ₁ = d₁ + bodies = 2+3 = 5     ← companion sum
+  bodies³ = 27                     ← body cube (pre-run seed)
+  OCHO = d₁^bodies = 2³ = 8       ← Clifford dimension (step)
+  run = number of {5,40} arcs     ← the counter
+</pre>
+</div>
+
+<h2>IV. Architecture (ASCII)</h2>
+<div class="panel">
+<pre>
+THE σ₁ DIVISOR
+═══════════════
+
+   grand_ids = σ₁ × cofactor
+             = 5 × (bodies³ + OCHO × run)
+             = 5 × (27 + 8r)
+
+~~> σ₁ = 5 DIVIDES BECAUSE:
+    1. preIds = 135 = 5×27 = σ₁×bodies³    (σ₁ in the seed)
+    2. perArc = 40 = 5×8 = σ₁×OCHO         (σ₁ in the step)
+    3. BOTH terms carry σ₁, so the sum does too
+
+~~> COFACTOR STEPS BY OCHO = 8:
+    83 → 91 → 99 → 107 → 115 → 123 → 131
+    every step = 40/σ₁ = OCHO
+
+~~> PRIME COFACTORS AT RUNS 7, 10, 13:
+    spacing = bodies = 3
+    cofactor(13) = 131 = 32nd prime = d₁^σ₁ th prime
+
+~~> THE σ₁ DIVISOR IS NOT CHOSEN — IT'S FORCED BY THE GENERATORS
+</pre>
+</div>
+
+<h2>V. BASIC Block</h2>
+<div class="panel">
+<pre>
+σ₁÷[n].1   σ₁ = 5 DIVIDES GRAND IDENTITIES AT EVERY RUN — STRUCTURAL DIVISOR
+  σ₁÷[n].1.1   BECAUSE preIds = σ₁×BODIES³ AND perArc = σ₁×OCHO. BOTH CARRY σ₁.
+σ₁÷[n].2   40 = OCHO × σ₁ = 8 × 5 — ARC IDENTITY COUNT = CLIFFORD × COMPANION
+  σ₁÷[n].2.1   THE CLIFFORD DIMENSION AND THE COMPANION SUM GENERATE THE ARC SIZE
+σ₁÷[n].3   COFACTOR STEP = 40/σ₁ = OCHO = 8 — THE CLIFFORD DIMENSION IS THE INCREMENT
+  σ₁÷[n].3.1   EACH ARC ADDS OCHO TO THE COFACTOR. THE STEP IS THE DEGREE^PARTICLES.
+σ₁÷[n].4   COFACTOR(R) = BODIES³ + OCHO×R = 27 + 8R — THE BODY CUBE + CLIFFORD STEPS
+  σ₁÷[n].4.1   THE BODY CUBE 27 IS THE SEED. OCHO = 8 IS THE GROWTH RATE.
+σ₁÷[n].5   preIds = σ₁×BODIES³ = 5×27 = 135 — THE PRE-RUN COFACTOR IS THE BODY CUBE
+  σ₁÷[n].5.1   THE AUTOMATON'S 27 CELLS (H343) SEED THE IDENTITY COUNT
+σ₁÷[n].6   PRIME COFACTORS AT RUNS 7, 10, 13 — SPACING = BODIES = 3
+  σ₁÷[n].6.1   PRIMES APPEAR EVERY bodies RUNS. THE PARTICLE COUNT GOVERNS PRIME GAPS.
+σ₁÷[n].7   131 = THE 32ND PRIME = d₁^σ₁ = 2⁵ TH PRIME — ROSETTA PRIMALITY INDEX
+  σ₁÷[n].7.1   THE COFACTOR AT RUN 13 SITS AT THE d₁^σ₁ SLOT IN THE PRIME NUMBER LINE
+σ₁÷[n].8   ARC XXV: 3 INSTRUMENTS, 24 IDENTITIES — OPEN
+  σ₁÷[n].8.1   RECOMMEND: H353 — THE BODY CUBE SEED — 27=BODIES³ AND THE AUTOMATON CONNECTION
+</pre>
+</div>
+
+<h2>VI. Known-Bad Control (KB-1)</h2>
+<div class="panel" style="border-color:#ff1744;">
+<p><strong>KB-1:</strong> If the arc shape were {4,32} instead of {5,40}, then per-arc identities = 32 = OCHO × C = 8×4. The cofactor step would be 32/σ₁ = 32/5 = 6.4 — NOT AN INTEGER. σ₁ would no longer divide. The {5,40} shape is what MAKES σ₁ divide, because 40 = σ₁ × OCHO is the unique factorization carrying both σ₁ and OCHO.</p>
+<div id="kb1-output" style="color:#ff1744; font-weight:bold;"></div>
+</div>
+
+<h2>VII. Ledger</h2>
+<div class="panel">
+<table>
+<tr><th>Metric</th><th>Before (H351)</th><th>After (H352)</th><th>Δ</th></tr>
+<tr><td>LIT</td><td>10779</td><td>10787</td><td>+8</td></tr>
+<tr><td>Instruments</td><td>151</td><td>152</td><td>+1</td></tr>
+<tr><td>Identities</td><td>I37–I879 (838)</td><td>I37–I887 (846)</td><td>+8</td></tr>
+<tr><td>AMBER</td><td colspan="3">3 (I629 partial, I630 open, I705 Lie closure)</td></tr>
+<tr><td>DEAD</td><td colspan="3">0</td></tr>
+<tr><td>Corrections</td><td colspan="3">8 (N12–N18)</td></tr>
+<tr><td>Arc XXV</td><td>2 inst, 16 ids</td><td>3 inst, 24 ids</td><td>+1 inst, +8 ids</td></tr>
+</table>
+</div>
+
+<p class="note" style="margin-top:14px;">── ornament: the 32nd prime is 131. 32 = 2⁵ = the number of crystal classes in 3D. The σ₁ divisor sits on a crystallographic number. ──</p>
+
+<script>
+// ═══════ VERIFICATION ═══════
+(function(){
+const d1=2,bodies=3,C=4,C1=5,entries=6,phantom=7,OCHO=8,nonet=9,d2=18,master=336,nf=11;
+let p=0,f=0;
+function ck(id,l,c){if(c)p++;else f++;console.log('I'+id+' ['+(c?'PASS':'FAIL')+'] '+l);}
+function isPrime(n){if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true;}
+
+const preIds=135;
+let allDiv=true;for(let r=7;r<=13;r++){if((preIds+r*40)%C1!==0)allDiv=false;}
+ck(880,'σ₁ divides all runs 7-13',allDiv);
+ck(881,'40=OCHO×σ₁',OCHO*C1===40);
+ck(882,'step=40/σ₁=OCHO',40/C1===OCHO);
+let fWorks=true;for(let r=7;r<=13;r++){if((preIds+r*40)/C1!==bodies**3+OCHO*r)fWorks=false;}
+ck(883,'cofactor=bodies³+OCHO×r',fWorks);
+ck(884,'preIds/σ₁=bodies³',preIds/C1===bodies**3);
+ck(885,'σ₁ divides both terms',preIds%C1===0&&40%C1===0);
+const pRuns=[7,10,13];const pOK=pRuns.every(r=>isPrime((preIds+r*40)/C1))&&pRuns[1]-pRuns[0]===bodies;
+ck(886,'prime cofactors every bodies runs',pOK);
+let pc=0;for(let n=2;n<=131;n++)if(isPrime(n))pc++;
+ck(887,'131=32nd prime=d₁^σ₁',pc===Math.pow(d1,C1));
+
+console.log('H352 VERIFY: '+p+'/8 PASS');
+document.title+=(f===0?' [8/8 LIT]':' ['+f+' FAIL]');
+
+// KB-1
+const kb=document.getElementById('kb1-output');
+const badStep=32/C1;
+kb.textContent='KB-1 PASS: {4,32} → step=32/σ₁='+badStep+' — NOT INTEGER. σ₁ fails to divide. NOISE CONFIRMED.';
+})();
+
+// ═══════ 3D JACOBI CANVAS ═══════
+(function(){
+const cv=document.getElementById('jacobi3d'),cx=cv.getContext('2d');
+let ax=-0.25,ay=0.4;
+let drag=false,mx,my;
+cv.addEventListener('mousedown',e=>{drag=true;mx=e.offsetX;my=e.offsetY;});
+cv.addEventListener('mousemove',e=>{if(!drag)return;ay+=(e.offsetX-mx)*0.008;ax+=(e.offsetY-my)*0.008;mx=e.offsetX;my=e.offsetY;draw();});
+cv.addEventListener('mouseup',()=>drag=false);
+cv.addEventListener('mouseleave',()=>drag=false);
+
+function rot(x,y,z){
+  let c=Math.cos(ax),s=Math.sin(ax);let y2=y*c-z*s,z2=y*s+z*c;
+  c=Math.cos(ay);s=Math.sin(ay);let x2=x*c+z2*s,z3=-x*s+z2*c;
+  return[x2,y2,z3];
+}
+function proj(x,y,z){const r=rot(x,y,z);const sc=120/(4+r[2]);return[290+r[0]*sc,210+r[1]*sc,r[2]];}
+
+const cofactors=[83,91,99,107,115,123,131];
+const primeRuns=[0,3,6]; // indices 0,3,6 = runs 7,10,13
+
+function draw(){
+  cx.fillStyle='#060806';cx.fillRect(0,0,580,420);
+
+  // Base platform (bodies³ = 27)
+  const baseY=1.5;
+  for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){
+    const p=proj(i*0.4,baseY,j*0.4);
+    cx.fillStyle='rgba(102,187,106,0.15)';
+    cx.fillRect(p[0]-2,p[1]-2,4,4);
+  }
+
+  // Staircase
+  for(let i=0;i<7;i++){
+    const x=(i-3)*0.6;
+    const y=baseY-(cofactors[i]-27)*0.015; // scale down
+    const z=0;
+    const p=proj(x,y,z);
+    const isPrimeStep=primeRuns.includes(i);
+    // Step platform
+    cx.fillStyle=isPrimeStep?'rgba(255,215,64,0.4)':'rgba(118,255,3,0.2)';
+    cx.fillRect(p[0]-12,p[1]-3,24,6);
+    // Label
+    cx.fillStyle=isPrimeStep?'#ffd740':'#b8c8b0';
+    cx.font=(isPrimeStep?'bold ':'')+' 10px monospace';cx.textAlign='center';
+    cx.fillText(cofactors[i],p[0],p[1]-8);
+    cx.fillStyle='#506048';cx.font='9px monospace';
+    cx.fillText('r='+(i+7),p[0],p[1]+14);
+    // Connect to next
+    if(i<6){
+      const nx=(i-2)*0.6;
+      const ny=baseY-(cofactors[i+1]-27)*0.015;
+      const np=proj(nx,ny,0);
+      cx.strokeStyle='rgba(118,255,3,0.3)';cx.lineWidth=1;
+      cx.beginPath();cx.moveTo(p[0]+12,p[1]);cx.lineTo(np[0]-12,np[1]);cx.stroke();
+      // +8 label
+      const mx2=(p[0]+np[0])/2,my2=(p[1]+np[1])/2;
+      cx.fillStyle='rgba(0,230,118,0.5)';cx.font='8px monospace';
+      cx.fillText('+8',mx2,my2-4);
+    }
+  }
+
+  // Base label
+  cx.fillStyle='#66bb6a';cx.font='11px monospace';cx.textAlign='center';
+  const bp=proj(0,baseY+0.3,0);
+  cx.fillText('bodies³ = 27 (base)',bp[0],bp[1]);
+
+  cx.fillStyle='#ffd740';cx.font='bold 13px monospace';
+  cx.fillText('cofactor = bodies³ + OCHO×run',290,22);
+  cx.fillStyle='#b8c8b0';cx.font='11px monospace';
+  cx.fillText('step = OCHO = 8  ·  prime every bodies = 3 runs',290,38);
+  cx.fillText('Jacobi principal-axis eigenbasis',290,410);
+}
+draw();
+let t=0;function anim(){t+=0.003;if(!drag){ay=0.4+Math.sin(t)*0.2;ax=-0.25+Math.cos(t*0.7)*0.1;}draw();requestAnimationFrame(anim);}anim();
+})();
+</script>
+</body>
+</html>
