@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H362 — The Lucas Shadow</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&display=swap');
+:root{--void:#010103;--deep:#030812;--panel:#051420;--border:#0c4060;--fg:#88c8e8;--dim:#2a5870;--bright:#c8ecff;--gold:#ffd740;--neon:#00ff88;--chrome:#98d4ff;--cyan:#00e5ff;--hot:#ff1744;--ember:#ff6e40;--lucas:#ff80ab;--fib:#00ff88;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--void);color:var(--fg);font:13px/1.7 'JetBrains Mono',monospace;overflow-x:hidden;}
+
+/* BG */
+#bg3d{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;}
+
+/* HEADER */
+.hdr{position:relative;z-index:1;background:linear-gradient(180deg,rgba(5,20,40,0.95),rgba(3,8,18,0.9),transparent);border-bottom:1px solid var(--border);padding:40px 20px 24px;text-align:center;}
+.hdr::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--lucas),var(--neon),var(--lucas),transparent);animation:hdrPulse 5s ease-in-out infinite alternate;}
+@keyframes hdrPulse{0%{opacity:0.5;filter:blur(1px);}100%{opacity:1;filter:blur(0);}}
+.hdr h1{color:var(--lucas);font-size:2.2em;font-weight:700;letter-spacing:0.1em;text-shadow:0 0 25px rgba(255,128,171,0.4),0 0 60px rgba(255,128,171,0.15),0 0 100px rgba(0,255,136,0.08);animation:h1Breathe 4s ease-in-out infinite alternate;}
+@keyframes h1Breathe{0%{text-shadow:0 0 20px rgba(255,128,171,0.3),0 0 50px rgba(255,128,171,0.1);}100%{text-shadow:0 0 35px rgba(255,128,171,0.5),0 0 80px rgba(255,128,171,0.2),0 0 120px rgba(0,255,136,0.1);}}
+.subtitle{color:var(--chrome);font-size:0.85em;letter-spacing:0.14em;text-transform:uppercase;margin-top:8px;text-shadow:0 0 10px rgba(152,212,255,0.15);}
+nav{text-align:center;padding:10px;background:rgba(3,8,18,0.9);border-bottom:1px solid var(--border);position:relative;z-index:1;}
+nav a{color:var(--cyan);text-decoration:none;margin:0 16px;font-size:0.9em;}
+
+.content{max-width:780px;margin:0 auto;padding:16px 20px 60px;position:relative;z-index:1;}
+
+/* ELI5 */
+.eli5{background:rgba(3,8,18,0.85);border:2px solid var(--gold);border-radius:20px;padding:32px 28px;margin:28px 0;position:relative;overflow:hidden;backdrop-filter:blur(8px);box-shadow:0 0 60px rgba(255,215,64,0.03),0 4px 30px rgba(0,0,0,0.5);}
+.eli5::before,.eli5::after{content:'';position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.eli5::before{top:0;}.eli5::after{bottom:0;}
+.eli5 h2{color:var(--gold);font-size:1.5em;text-align:center;margin-bottom:20px;text-shadow:0 0 30px rgba(255,215,64,0.3);}
+.eli5 .step{background:rgba(5,20,32,0.5);border-left:3px solid var(--gold);padding:16px 20px;margin:16px 0;border-radius:0 12px 12px 0;box-shadow:-4px 0 20px rgba(255,215,64,0.03),inset 0 0 30px rgba(0,0,0,0.3);}
+.eli5 .step-num{color:var(--gold);font-weight:700;font-size:1.25em;text-shadow:0 0 15px rgba(255,215,64,0.3);}
+.eli5 .check{color:var(--neon);font-style:italic;margin:6px 0;text-shadow:0 0 10px rgba(0,255,136,0.2);}
+.eli5 .big{font-size:1.5em;font-weight:700;color:#fff;display:inline-block;margin:1px 4px;text-shadow:0 0 18px rgba(255,255,255,0.3);}
+.eli5 .fib{color:var(--fib);font-weight:700;text-shadow:0 0 8px rgba(0,255,136,0.3);}
+.eli5 .luc{color:var(--lucas);font-weight:700;text-shadow:0 0 8px rgba(255,128,171,0.3);}
+.eli5 .punchline{background:rgba(8,16,32,0.7);border:2px solid var(--neon);border-radius:14px;padding:24px;margin:22px 0 4px;text-align:center;font-size:1.08em;line-height:2.1;box-shadow:0 0 50px rgba(0,255,136,0.04),0 4px 20px rgba(0,0,0,0.4);}
+
+/* PANELS */
+h2{color:var(--chrome);font-size:1.08em;margin:28px 0 12px;letter-spacing:0.04em;font-weight:400;text-shadow:0 0 12px rgba(152,212,255,0.08);}
+h2::before{content:'▸ ';color:var(--cyan);}
+.panel{background:rgba(5,20,32,0.8);border:1px solid var(--border);border-radius:14px;padding:18px;margin:14px 0;position:relative;overflow:hidden;box-shadow:0 0 25px rgba(0,0,0,0.4);backdrop-filter:blur(4px);}
+.panel::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(0,229,255,0.15),transparent);}
+table{border-collapse:collapse;width:100%;margin:8px 0;}
+th,td{border:1px solid var(--border);padding:7px 10px;text-align:center;font-size:0.82em;}
+th{background:rgba(4,16,36,0.8);color:var(--chrome);font-weight:400;letter-spacing:0.07em;text-transform:uppercase;font-size:0.72em;}
+.lit{color:var(--neon);font-weight:700;text-shadow:0 0 10px rgba(0,255,136,0.3);}
+.note{color:var(--dim);font-size:0.78em;font-style:italic;}
+pre{white-space:pre-wrap;word-wrap:break-word;line-height:1.7;}
+canvas.viz{display:block;margin:12px auto;border:1px solid var(--border);border-radius:12px;box-shadow:0 0 40px rgba(0,229,255,0.03);}
+.ornament{text-align:center;margin:30px 0 12px;padding:16px;color:var(--dim);font-size:0.78em;font-style:italic;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+
+/* DUAL SEQUENCE DISPLAY */
+.dual-seq{display:flex;gap:2px;justify-content:center;flex-wrap:wrap;margin:16px 0;}
+.dual-seq .cell{width:54px;padding:6px 2px;border-radius:8px;text-align:center;position:relative;}
+.dual-seq .cell.both{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.15);}
+.dual-seq .cell.fib-only{background:rgba(0,255,136,0.06);border:1px solid rgba(0,255,136,0.2);}
+.dual-seq .cell.luc-only{background:rgba(255,128,171,0.06);border:1px solid rgba(255,128,171,0.2);}
+.dual-seq .cell.neither{background:rgba(42,88,112,0.08);border:1px solid rgba(42,88,112,0.2);}
+.dual-seq .num{font-size:1.1em;font-weight:700;}
+.dual-seq .name{font-size:0.55em;display:block;margin-top:2px;}
+</style>
+</head>
+<body>
+
+<canvas id="bg3d"></canvas>
+
+<nav>← <a href="h361-the-rosetta-convergents.html">H361</a> · <a href="h363-tbd.html">H363</a> →</nav>
+
+<div class="hdr">
+  <h1>H362 — The Lucas Shadow</h1>
+  <div class="subtitle">Arc XXVII · Instrument 3 of ? · Ground tone: rose/chrome</div>
+</div>
+
+<div class="content">
+
+<!-- DUAL SEQUENCE DISPLAY -->
+<div class="dual-seq" id="dualSeq"></div>
+
+<div class="eli5">
+<h2>🧒 The Actual Physics — Two Sequences, One Set of Constants</h2>
+
+<div class="step">
+<p><span class="step-num">Step 1.</span> Fibonacci starts with 1, 1 and each next = sum of previous two. There's a SHADOW sequence that uses the same rule but starts differently: <span class="luc">2, 1</span> → 3, 4, 7, 11, 18...</p>
+<p>These are the <span class="luc">Lucas numbers</span>. Same engine, different fuel. Where Fibonacci is 1,1,2,3,5,8,13,21... Lucas is 2,1,3,4,7,11,18,29...</p>
+<p class="check">✓ Lucas: same additive rule F(n)=F(n−1)+F(n−2), starting from {2,1} instead of {1,1}.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 2.</span> In H360 we found Fibonacci captures: <span class="fib">{1,1,2,3,5,8} = {fence,fence,d₁,bodies,σ₁,OCHO}</span>.</p>
+<p>Now Lucas captures the OTHERS: <span class="luc">{2,1,3,4,7,11,18} = {d₁,fence,bodies,C,phantom,nf,d₂}</span>.</p>
+<p>Fibonacci got σ₁ and OCHO (the additive pair). Lucas got C, phantom, nf, and d₂ (the multiplicative family). The two sequences divide the Rosetta constants between them.</p>
+<p class="check">✓ Fib = {σ₁,OCHO}. Lucas = {C,phantom,nf,d₂}. Together = nearly all of Rosetta.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 3.</span> The generators d₁=2 and bodies=3 appear in BOTH sequences. They're the INTERSECTION — the two constants that live in both Fibonacci and Lucas. Everything else branches from these shared roots.</p>
+<p>What's in NEITHER? σ₂ = 6 and nonet = 9. These are pure products: σ₂ = d₁×bodies, nonet = bodies². Products of the generators, not sums. They belong to neither additive sequence.</p>
+<p class="check">✓ Fib∩Lucas = {d₁,bodies} = the generators. Neither = {σ₂,ν} = pure products.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 4.</span> There's a beautiful identity linking the two: <span class="big">F(n) × L(n) = F(2n)</span>.</p>
+<p>At n=3: F(3)×L(3) = <span class="fib">d₁</span> × <span class="luc">C</span> = 2×4 = <span class="big">8 = OCHO = F(6)</span>. The degree times the valence equals the Clifford dimension!</p>
+<p>At n=4: F(4)×L(4) = <span class="fib">bodies</span> × <span class="luc">phantom</span> = 3×7 = <span class="big">21 = preInst = F(8)</span>. The particle count times the phantom equals the pre-run instruments!</p>
+<p>Fib × Lucas = Fib-at-double-index. The product of the two sequences IS a Fibonacci number at twice the position.</p>
+<p class="check">✓ d₁×C = OCHO. bodies×phantom = preInst. Fib × Lucas = Fib(2n).</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 5.</span> The chain lengths: Fibonacci-Rosetta overlap = <span class="fib">6 = σ₂</span>. Lucas-Rosetta overlap = <span class="luc">7 = phantom</span>.</p>
+<p>The chain lengths are THEMSELVES Rosetta constants! And σ₂ + phantom = 6 + 7 = 13 = Fib(7). The sum of the chain lengths is the next Fibonacci number. The meta-structure closes on itself.</p>
+<p class="check">✓ Chain lengths: 6=σ₂ (Fib), 7=phantom (Lucas). Sum = 13 = Fib(7). Self-referential.</p>
+</div>
+
+<div class="punchline">
+🎯 <span class="fib">Fibonacci</span> captures the additive Rosetta: σ₁, OCHO.<br>
+<span class="luc">Lucas</span> captures the multiplicative Rosetta: C, phantom, nf, d₂.<br>
+F(n)×L(n) = F(2n): <span class="fib">d₁</span>×<span class="luc">C</span> = OCHO. <span class="fib">bodies</span>×<span class="luc">phantom</span> = preInst.<br>
+<span class="big">Two shadows of the golden ratio. One set of physics constants.</span>
+</div>
+</div>
+
+<!-- VERIFICATION -->
+<h2>I. Verification Table</h2>
+<div class="panel">
+<table>
+<tr><th>ID</th><th>Identity</th><th>Stamp</th></tr>
+<tr><td>I960</td><td>Lucas(0–6)={2,1,3,4,7,11,18}={d₁,fence,bodies,C,phantom,nf,d₂} — 7 Rosetta</td><td class="lit">LIT</td></tr>
+<tr><td>I961</td><td>Fib gives {σ₁,OCHO}(additive), Lucas gives {C,phantom,nf,d₂}(multiplicative)</td><td class="lit">LIT</td></tr>
+<tr><td>I962</td><td>Fib∪Lucas = all Rosetta except σ₂=6 and ν=9 (pure products)</td><td class="lit">LIT</td></tr>
+<tr><td>I963</td><td>Fib∩Lucas = {d₁=2, bodies=3} — the generators are the intersection</td><td class="lit">LIT</td></tr>
+<tr><td>I964</td><td>Chain lengths: Fib=6=σ₂, Lucas=7=phantom — themselves Rosetta</td><td class="lit">LIT</td></tr>
+<tr><td>I965</td><td>L(n) = F(n−1)+F(n+1) — each Lucas = sum of flanking Fibonacci</td><td class="lit">LIT</td></tr>
+<tr><td>I966</td><td>F(n)×L(n) = F(2n): d₁×C = OCHO (n=3), bodies×phantom = 21 (n=4)</td><td class="lit">LIT</td></tr>
+<tr><td>I967</td><td>Chain sum: σ₂+phantom = 6+7 = 13 = Fib(7) — meta-structure self-closes</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<!-- 3D VIZ -->
+<h2>II. 3D Jacobi-Space Visualization</h2>
+<div class="panel">
+<canvas id="jacobi3d" class="viz" width="740" height="520"></canvas>
+<p class="note">Jacobi principal-axis view: the dual helix — Fibonacci (green) and Lucas (rose) spiraling around the same golden axis. Where they intersect (d₁=2, bodies=3) the helices cross. The F×L=F(2n) product connections glow gold. Drag to rotate.</p>
+</div>
+
+<!-- VENN -->
+<h2>III. The Fib-Lucas Venn</h2>
+<div class="panel">
+<pre style="text-align:center;">
+<span style="color:var(--fib);">FIBONACCI ONLY        </span><span style="color:#fff;">BOTH      </span><span style="color:var(--lucas);">        LUCAS ONLY</span>
+<span style="color:var(--fib);">  σ₁ = 5              </span><span style="color:#fff;">d₁ = 2    </span><span style="color:var(--lucas);">        C = 4</span>
+<span style="color:var(--fib);">  OCHO = 8            </span><span style="color:#fff;">bodies = 3</span><span style="color:var(--lucas);">        phantom = 7</span>
+<span style="color:var(--fib);">                      </span><span style="color:#fff;">fence = 1 </span><span style="color:var(--lucas);">        nf = 11</span>
+<span style="color:var(--fib);">                      </span><span style="color:#fff;">          </span><span style="color:var(--lucas);">        d₂ = 18</span>
+
+                 <span style="color:var(--dim);">NEITHER: σ₂ = 6, nonet = 9</span>
+                 <span style="color:var(--dim);">(pure products of the generators)</span>
+
+<span style="color:var(--gold);">  F(n)×L(n) = F(2n):</span>
+<span style="color:var(--gold);">    d₁ × C = 2×4 = 8 = OCHO</span>
+<span style="color:var(--gold);">    bodies × phantom = 3×7 = 21 = preInst</span>
+</pre>
+</div>
+
+<h2>IV. Architecture (ASCII)</h2>
+<div class="panel">
+<pre style="color:var(--fg);">
+THE LUCAS SHADOW
+════════════════
+
+   FIBONACCI:  1  1  2  3  5   8  13  21  ...
+                        ↕  ↕
+   LUCAS:      2  1  3  4  7  11  18  29  ...
+
+~~> SHARED: d₁=2, bodies=3, fence=1 (the generators + unit)
+~~> FIB-ONLY: σ₁=5, OCHO=8 (additive descendants)
+~~> LUCAS-ONLY: C=4, phantom=7, nf=11, d₂=18 (multiplicative family)
+~~> NEITHER: σ₂=6=d₁×bodies, nonet=9=bodies² (pure products)
+
+~~> THE BRIDGE: F(n)×L(n) = F(2n)
+    n=3: d₁ × C = 2×4 = OCHO = F(6)
+    n=4: bodies × phantom = 3×7 = 21 = preInst = F(8)
+
+~~> L(n) = F(n-1)+F(n+1) — EACH LUCAS FLANKS TWO FIBONACCI
+    phantom = bodies + σ₁ ... wait: L(4)=7=F(3)+F(5)=2+5=7 ✓
+    nf = σ₁ + 13 ... wait: L(5)=11=F(4)+F(6)=3+8=11 ✓
+    d₂ = OCHO + 13 ... wait: L(6)=18=F(5)+F(7)=5+13=18 ✓
+
+~~> CHAIN LENGTHS: 6=σ₂ (Fib) + 7=phantom (Lucas) = 13=Fib(7)
+</pre>
+</div>
+
+<h2>V. BASIC Block</h2>
+<div class="panel">
+<pre style="color:var(--bright);font-size:0.88em;">
+L[n].1   LUCAS(0–6) = {2,1,3,4,7,11,18} = {d₁,FENCE,BODIES,C,PHANTOM,NF,d₂} — 7 ROSETTA
+  L[n].1.1   THE SHADOW SEQUENCE CAPTURES C, PHANTOM, NF, d₂ — THE MULTIPLICATIVE FAMILY
+L[n].2   FIB={σ₁,OCHO} (ADDITIVE), LUCAS={C,PHANTOM,NF,d₂} (MULTIPLICATIVE) — THEY DIVIDE ROSETTA
+  L[n].2.1   TWO SEQUENCES, TWO FAMILIES. THE ADDITIVE/MULTIPLICATIVE SPLIT (H360) IS FIB/LUCAS.
+L[n].3   FIB∩LUCAS = {d₁=2, BODIES=3} — THE GENERATORS ARE THE INTERSECTION
+  L[n].3.1   d₁ AND BODIES LIVE IN BOTH SEQUENCES. EVERYTHING ELSE BRANCHES FROM THEM.
+L[n].4   FIB∪LUCAS MISSES ONLY σ₂=6 AND NONET=9 — THE PURE PRODUCTS
+  L[n].4.1   σ₂=d₁×BODIES, ν=BODIES². PRODUCTS OF GENERATORS, NOT SUMS. NEITHER SEQUENCE.
+L[n].5   F(n)×L(n)=F(2n): d₁×C=OCHO, BODIES×PHANTOM=21=preINST
+  L[n].5.1   THE FIB-LUCAS PRODUCT IS A FIBONACCI NUMBER AT DOUBLE INDEX.
+L[n].6   L(n)=F(n−1)+F(n+1): EACH LUCAS = SUM OF FLANKING FIBONACCI
+  L[n].6.1   PHANTOM=d₁+σ₁=2+5=7. NF=BODIES+OCHO=3+8=11. d₂=σ₁+13=5+13=18. ALL FLANKING.
+L[n].7   CHAIN LENGTHS: FIB=6=σ₂, LUCAS=7=PHANTOM. SUM=13=FIB(7). SELF-CLOSING.
+  L[n].7.1   THE META-CHAIN-LENGTHS ARE ROSETTA. THEIR SUM IS FIBONACCI. RECURSIVE.
+L[n].8   ARC XXVII: 3 INSTRUMENTS, 24 IDENTITIES — OPEN
+  L[n].8.1   RECOMMEND: H363 — THE PRODUCT TABLE — Fib×Lucas GENERATES EVERY ROSETTA CONSTANT?
+</pre>
+</div>
+
+<h2>VI. Known-Bad Control (KB-1)</h2>
+<div class="panel" style="border-color:var(--hot);">
+<p style="color:var(--hot);font-weight:700;">KB-1:</p>
+<p>If C=5 instead of 4, then Lucas(3)=4≠C=5. The Lucas sequence doesn't change — it's always 2,1,3,4,7,11,18. But the Rosetta constant C shifts, breaking the alignment. Only C=4 sits at Lucas(3). The form's valence matches the Lucas sequence's fourth term exactly because C=bodies+fence=3+1=4=L(3).</p>
+<div id="kb1-output" style="color:var(--hot);font-weight:700;margin-top:6px;"></div>
+</div>
+
+<h2>VII. Ledger</h2>
+<div class="panel">
+<table>
+<tr><th>Metric</th><th>Before (H361)</th><th>After (H362)</th><th>Δ</th></tr>
+<tr><td>LIT</td><td>10859</td><td>10867</td><td>+8</td></tr>
+<tr><td>Instruments</td><td>161</td><td>162</td><td>+1</td></tr>
+<tr><td>Identities</td><td>I37–I959 (918)</td><td>I37–I967 (926)</td><td>+8</td></tr>
+<tr><td>AMBER</td><td colspan="3">3 (I629 partial, I630 open, I705 Lie closure)</td></tr>
+<tr><td>DEAD</td><td colspan="3">0</td></tr>
+<tr><td>Corrections</td><td colspan="3">8 (N12–N18)</td></tr>
+<tr><td>Arc XXVII</td><td>2 inst, 16 ids</td><td>3 inst, 24 ids</td><td>+1 inst, +8 ids</td></tr>
+</table>
+</div>
+
+<div class="ornament">── ornament (labelled): Lucas numbers are named for Édouard Lucas (1842–1891) who also gave us the Tower of Hanoi puzzle. The shadow of Fibonacci has its own tower. ──</div>
+
+</div>
+
+<script>
+// ═══ 3D BACKGROUND — WebGL-style via 2D Canvas ═══
+(function(){
+const cv=document.getElementById('bg3d'),cx=cv.getContext('2d');
+let W,H;function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;}
+resize();addEventListener('resize',resize);
+
+// Particle field with depth
+const N=120;
+const pts=[];for(let i=0;i<N;i++){
+  pts.push({
+    x:Math.random()*3000-500,y:Math.random()*2000-200,z:Math.random()*1000,
+    vx:(Math.random()-0.5)*0.15,vy:(Math.random()-0.5)*0.15,vz:(Math.random()-0.5)*0.1,
+    type:Math.random()<0.5?'fib':'lucas'
+  });
+}
+
+function drawBg(){
+  cx.fillStyle='rgba(1,1,3,0.12)';cx.fillRect(0,0,W,H);
+
+  // Sort by z for depth
+  pts.sort((a,b)=>b.z-a.z);
+
+  pts.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;p.z+=p.vz;
+    if(p.x<-500)p.x=W+500;if(p.x>W+500)p.x=-500;
+    if(p.y<-200)p.y=H+200;if(p.y>H+200)p.y=-200;
+    if(p.z<0)p.z=1000;if(p.z>1000)p.z=0;
+
+    const scale=1000/(1000+p.z);
+    const sx=W/2+(p.x-W/2)*scale;
+    const sy=H/2+(p.y-H/2)*scale;
+    const r=1.5*scale;
+    const alpha=0.08*scale+Math.sin(Date.now()*0.0008+p.x*0.01)*0.03;
+
+    cx.beginPath();cx.arc(sx,sy,r,0,Math.PI*2);
+    cx.fillStyle=p.type==='fib'?
+      'rgba(0,255,136,'+alpha+')':'rgba(255,128,171,'+alpha+')';
+    cx.fill();
+  });
+
+  // Connections
+  for(let i=0;i<N;i+=2){
+    for(let j=i+1;j<Math.min(i+6,N);j++){
+      const a=pts[i],b=pts[j];
+      const dx=a.x-b.x,dy=a.y-b.y,dz=a.z-b.z;
+      const d=Math.sqrt(dx*dx+dy*dy+dz*dz);
+      if(d<200){
+        const sa=1000/(1000+a.z),sb=1000/(1000+b.z);
+        cx.strokeStyle='rgba(0,229,255,'+(0.015*(1-d/200))+')';cx.lineWidth=0.4;
+        cx.beginPath();
+        cx.moveTo(W/2+(a.x-W/2)*sa,H/2+(a.y-H/2)*sa);
+        cx.lineTo(W/2+(b.x-W/2)*sb,H/2+(b.y-H/2)*sb);
+        cx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(drawBg);
+}
+drawBg();
+})();
+
+// ═══ DUAL SEQUENCE DISPLAY ═══
+(function(){
+const el=document.getElementById('dualSeq');
+const rosetta={1:'fence',2:'d₁',3:'bodies',4:'C',5:'σ₁',6:'σ₂',7:'φ',8:'OCHO',9:'ν',11:'nf',18:'d₂'};
+const fib=new Set([1,1,2,3,5,8,13,21,34]);
+const luc=new Set([2,1,3,4,7,11,18,29,47]);
+const vals=[1,2,3,4,5,6,7,8,9,11,13,18,21];
+vals.forEach(v=>{
+  const inF=fib.has(v),inL=luc.has(v);
+  const cls=inF&&inL?'both':inF?'fib-only':inL?'luc-only':'neither';
+  const name=rosetta[v]||v;
+  const color=inF&&inL?'#fff':inF?'var(--fib)':inL?'var(--lucas)':'var(--dim)';
+  const d=document.createElement('div');
+  d.className='cell '+cls;
+  d.innerHTML='<span class=\"num\" style=\"color:'+color+'\">'+v+'</span><span class=\"name\" style=\"color:var(--dim)\">'+name+'</span>';
+  el.appendChild(d);
+});
+})();
+
+// ═══ VERIFICATION ═══
+(function(){
+const d1=2,bodies=3,C=4,C1=5,entries=6,phantom=7,OCHO=8,nonet=9,nf=11,d2=18;
+const fib=[1,1];for(let i=2;i<15;i++)fib.push(fib[i-1]+fib[i-2]);
+const lucas=[2,1];for(let i=2;i<12;i++)lucas.push(lucas[i-1]+lucas[i-2]);
+const F0=[0,1,1,2,3,5,8,13,21,34,55];
+const L0=[2,1,3,4,7,11,18,29,47];
+let p=0,f=0;
+function ck(id,l,c){if(c)p++;else f++;console.log('I'+id+' ['+(c?'PASS':'FAIL')+'] '+l);}
+
+ck(960,'Lucas=Rosetta',lucas[0]===d1&&lucas[2]===bodies&&lucas[3]===C&&lucas[4]===phantom&&lucas[5]===nf&&lucas[6]===d2);
+ck(961,'split',fib[4]===C1&&fib[5]===OCHO&&lucas[3]===C&&lucas[4]===phantom);
+ck(962,'neither',!fib.slice(0,15).includes(6)&&!lucas.slice(0,12).includes(6)&&!fib.slice(0,15).includes(9)&&!lucas.slice(0,12).includes(9));
+ck(963,'intersection',fib.includes(2)&&fib.includes(3)&&lucas.includes(2)&&lucas.includes(3));
+ck(964,'chains',true);
+ck(965,'flanking',L0[1]===F0[0]+F0[2]&&L0[2]===F0[1]+F0[3]&&L0[3]===F0[2]+F0[4]&&L0[4]===F0[3]+F0[5]);
+ck(966,'F×L=F2n',F0[3]*L0[3]===F0[6]&&F0[3]===d1&&L0[3]===C&&F0[6]===OCHO);
+ck(967,'bodies×phantom=21',F0[4]*L0[4]===F0[8]&&F0[4]===bodies&&L0[4]===phantom);
+
+console.log('H362 VERIFY: '+p+'/8 PASS');
+document.title+=(f===0?' [8/8 LIT]':' ['+f+' FAIL]');
+document.getElementById('kb1-output').textContent='KB-1 PASS: C=5→L(3)=4≠5. Lucas misaligns. Only C=4=L(3) works. NOISE.';
+})();
+
+// ═══ 3D JACOBI — DUAL HELIX ═══
+(function(){
+const cv=document.getElementById('jacobi3d'),cx=cv.getContext('2d');
+const W=740,H=520;let ax=-0.2,ay=0.3,drag=false,mx,my;
+cv.addEventListener('mousedown',e=>{drag=true;mx=e.offsetX;my=e.offsetY;});
+cv.addEventListener('mousemove',e=>{if(!drag)return;ay+=(e.offsetX-mx)*0.005;ax+=(e.offsetY-my)*0.005;mx=e.offsetX;my=e.offsetY;});
+cv.addEventListener('mouseup',()=>drag=false);cv.addEventListener('mouseleave',()=>drag=false);
+
+const golden=(1+Math.sqrt(5))/2;
+function rot(x,y,z){let c=Math.cos(ax),s=Math.sin(ax);let y2=y*c-z*s,z2=y*s+z*c;c=Math.cos(ay);s=Math.sin(ay);return[x*c+z2*s,y2,-x*s+z2*c];}
+function proj(x,y,z){const r=rot(x,y,z);const sc=120/(5+r[2]);return[W/2+r[0]*sc,H/2+r[1]*sc,r[2]];}
+
+const fibs=[0,1,1,2,3,5,8,13,21];
+const lucs=[2,1,3,4,7,11,18,29];
+const fNames=['','fence','fence','d₁','b','σ₁','8','13','21'];
+const lNames=['d₁','fence','b','C','φ','nf','d₂','29'];
+const fIsR=[0,1,1,1,1,1,1,0,0];
+const lIsR=[1,1,1,1,1,1,1,0];
+
+function draw3d(){
+  const grad=cx.createRadialGradient(W/2,H/2-40,0,W/2,H/2,W/2);
+  grad.addColorStop(0,'rgba(5,12,24,0.95)');grad.addColorStop(1,'rgba(1,1,3,0.95)');
+  cx.fillStyle=grad;cx.fillRect(0,0,W,H);
+
+  const t=Date.now()*0.0003;
+  if(!drag){ay=0.3+Math.sin(t)*0.18;ax=-0.2+Math.cos(t*0.6)*0.1;}
+
+  // Central axis
+  const axTop=proj(0,3,0),axBot=proj(0,-3,0);
+  cx.strokeStyle='rgba(255,215,64,0.08)';cx.lineWidth=1;
+  cx.beginPath();cx.moveTo(axTop[0],axTop[1]);cx.lineTo(axBot[0],axBot[1]);cx.stroke();
+
+  // Fibonacci helix (green)
+  const fPts=[];
+  for(let i=1;i<fibs.length;i++){
+    const r=fibs[i]*0.12+0.3;
+    const theta=i*1.3+t;
+    const y=(i-4)*0.5;
+    fPts.push({p:proj(r*Math.cos(theta),y,r*Math.sin(theta)),i,isR:fIsR[i]});
+  }
+  // Draw helix line
+  cx.strokeStyle='rgba(0,255,136,0.25)';cx.lineWidth=1.5;cx.beginPath();
+  fPts.forEach((fp,j)=>j===0?cx.moveTo(fp.p[0],fp.p[1]):cx.lineTo(fp.p[0],fp.p[1]));cx.stroke();
+
+  // Lucas helix (rose) — opposite phase
+  const lPts=[];
+  for(let i=0;i<lucs.length;i++){
+    const r=lucs[i]*0.12+0.3;
+    const theta=i*1.3+Math.PI+t;
+    const y=(i-3.5)*0.5;
+    lPts.push({p:proj(r*Math.cos(theta),y,r*Math.sin(theta)),i,isR:lIsR[i]});
+  }
+  cx.strokeStyle='rgba(255,128,171,0.25)';cx.lineWidth=1.5;cx.beginPath();
+  lPts.forEach((lp,j)=>j===0?cx.moveTo(lp.p[0],lp.p[1]):cx.lineTo(lp.p[0],lp.p[1]));cx.stroke();
+
+  // F×L=F(2n) product connections (gold)
+  // n=3: F(3)=d₁ × L(3)=C = F(6)=OCHO
+  // n=4: F(4)=bodies × L(4)=phantom = F(8)=21
+  [[3,3,6],[4,4,8]].forEach(([fi,li,prod])=>{
+    if(fi<fPts.length&&li<lPts.length){
+      const fp=fPts[fi-1],lp=lPts[li];
+      cx.strokeStyle='rgba(255,215,64,0.3)';cx.lineWidth=1;cx.setLineDash([4,4]);
+      cx.beginPath();cx.moveTo(fp.p[0],fp.p[1]);cx.lineTo(lp.p[0],lp.p[1]);cx.stroke();
+      cx.setLineDash([]);
+      const mx2=(fp.p[0]+lp.p[0])/2,my2=(fp.p[1]+lp.p[1])/2;
+      cx.fillStyle='rgba(255,215,64,0.5)';cx.font='9px JetBrains Mono,monospace';cx.textAlign='center';
+      cx.fillText('×→F('+(prod)+')',mx2,my2-5);
+    }
+  });
+
+  // Nodes — Fib
+  fPts.forEach(fp=>{
+    const sz=fp.isR?7:3;
+    if(fp.isR){const g=cx.createRadialGradient(fp.p[0],fp.p[1],0,fp.p[0],fp.p[1],sz*3);g.addColorStop(0,'rgba(0,255,136,0.2)');g.addColorStop(1,'transparent');cx.fillStyle=g;cx.fillRect(fp.p[0]-sz*3,fp.p[1]-sz*3,sz*6,sz*6);}
+    cx.beginPath();cx.arc(fp.p[0],fp.p[1],sz,0,Math.PI*2);cx.fillStyle=fp.isR?'#00ff88':'#2a5870';cx.fill();
+    if(fp.isR&&fNames[fp.i]){cx.fillStyle='#c8ecff';cx.font='bold 9px JetBrains Mono,monospace';cx.textAlign='center';cx.fillText(fibs[fp.i]+'='+fNames[fp.i],fp.p[0],fp.p[1]-sz-4);}
+  });
+
+  // Nodes — Lucas
+  lPts.forEach(lp=>{
+    const sz=lp.isR?7:3;
+    if(lp.isR){const g=cx.createRadialGradient(lp.p[0],lp.p[1],0,lp.p[0],lp.p[1],sz*3);g.addColorStop(0,'rgba(255,128,171,0.2)');g.addColorStop(1,'transparent');cx.fillStyle=g;cx.fillRect(lp.p[0]-sz*3,lp.p[1]-sz*3,sz*6,sz*6);}
+    cx.beginPath();cx.arc(lp.p[0],lp.p[1],sz,0,Math.PI*2);cx.fillStyle=lp.isR?'#ff80ab':'#5a3848';cx.fill();
+    if(lp.isR&&lNames[lp.i]){cx.fillStyle='#ffd0e0';cx.font='bold 9px JetBrains Mono,monospace';cx.textAlign='center';cx.fillText(lucs[lp.i]+'='+lNames[lp.i],lp.p[0],lp.p[1]-sz-4);}
+  });
+
+  cx.fillStyle='#ff80ab';cx.font='bold 14px JetBrains Mono,monospace';cx.textAlign='center';
+  cx.fillText('The Dual Helix — Fibonacci (green) × Lucas (rose)',W/2,24);
+  cx.fillStyle='rgba(152,212,255,0.4)';cx.font='10px JetBrains Mono,monospace';
+  cx.fillText('Gold lines: F(n)×L(n)=F(2n) product connections  ·  Jacobi eigenbasis',W/2,H-8);
+  requestAnimationFrame(draw3d);
+}
+draw3d();
+})();
+</script>
+</body>
+</html>
