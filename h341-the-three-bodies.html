@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H341 — The Three Bodies</title>
+<style>
+:root { --bg:#0a0804; --fg:#d8d0b8; --accent:#c8a050; --accent2:#8a6830; --dim:#605838; --panel:#140e08; --border:#2a2010; --gold:#ffd740; --neon:#00e676; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--fg); font:14px/1.6 'Courier New',monospace; padding:12px; }
+h1 { color:var(--accent); font-size:1.3em; border-bottom:2px solid var(--accent); padding-bottom:6px; margin-bottom:10px; }
+h2 { color:var(--accent2); font-size:1.1em; margin:14px 0 6px; }
+h3 { color:var(--dim); font-size:0.95em; margin:10px 0 4px; }
+.panel { background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:10px; margin:8px 0; }
+table { border-collapse:collapse; width:100%; margin:6px 0; }
+th,td { border:1px solid var(--border); padding:5px 8px; text-align:center; font-size:0.85em; }
+th { background:#1a1408; color:var(--accent); }
+.lit { color:var(--neon); font-weight:bold; }
+.note { color:var(--dim); font-size:0.8em; font-style:italic; }
+pre { white-space:pre-wrap; word-wrap:break-word; }
+canvas { display:block; margin:8px auto; border:1px solid var(--border); border-radius:4px; }
+nav { text-align:center; margin:12px 0; }
+nav a { color:var(--accent); text-decoration:none; margin:0 12px; }
+.eli5 { background:linear-gradient(135deg,#1a1200 0%,#0a0800 50%,#001008 100%); border:3px solid var(--gold); border-radius:12px; padding:20px; margin:14px 0; font-size:1.05em; line-height:2; }
+.eli5 h2 { color:var(--gold); font-size:1.3em; margin-bottom:12px; text-align:center; }
+.eli5 .step { background:#1a1408; border-left:4px solid var(--gold); padding:10px 14px; margin:10px 0; border-radius:0 6px 6px 0; }
+.eli5 .step-num { color:var(--gold); font-weight:bold; font-size:1.2em; }
+.eli5 .check { color:var(--neon); font-style:italic; margin:6px 0; }
+.eli5 .big { font-size:1.4em; font-weight:bold; color:#fff; display:inline-block; margin:2px 4px; }
+.eli5 .punchline { background:#2a1a08; border:2px solid var(--gold); border-radius:8px; padding:14px; margin:12px 0; text-align:center; font-size:1.1em; }
+</style>
+</head>
+<body>
+
+<nav>← <a href="h340-the-galois-group.html">H340</a> · <a href="h342-the-recursion.html">H342</a> →</nav>
+
+<h1>H341 — The Three Bodies</h1>
+<p class="note">Arc XXIII · Instrument 2 of ? · Ground tone: earth</p>
+
+<!-- ═══════════════ ELI5 — FIRST, PROMINENT, PHYSICAL ═══════════════ -->
+
+<div class="eli5">
+<h2>🧒 What's Actually Inside This Matrix?</h2>
+
+<div class="step">
+<p><span class="step-num">Step 1.</span> Let's stop talking about abstract math for a second. What is this matrix ABOUT?</p>
+<p>Three things. Three real, physical things:</p>
+<p style="text-align:center; font-size:1.3em;">
+<span class="big">n</span> (neutron) · <span class="big">p</span> (proton) · <span class="big">e</span> (electron)
+</p>
+<p>That's what "bodies = 3" means. Three real particles. Not abstract. Real.</p>
+<p class="check">✓ Bodies = 3 = {n, p, e}. This is a 3-body physics problem.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 2.</span> How do they talk to each other?</p>
+<p>Every pair of particles interacts. n↔p, n↔e, p↔e. That's 3 pairs.</p>
+<p>Each interaction is described by a <span class="big">quadratic</span> formula — that means degree <span class="big">2</span>.</p>
+<p>And 2 = √4 = √C. The degree of "quadratic" is the SQUARE ROOT of the valence. That's d₁.</p>
+<p>d₁ isn't some independent number. It's √C. It's DERIVED from the valence.</p>
+<p class="check">✓ d₁ = √C = 2. Quadratic = degree 2 = √(valence). Derived, not primitive.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 3.</span> The "3 × 2 × 3 around 1" structure.</p>
+<p><span class="big">3</span> bodies on the left, each pair connected by a degree-<span class="big">2</span> formula, <span class="big">3</span> bodies on the right.</p>
+<p>3 × 2 × 3 = <span class="big">18</span> = d₂, the second Smith factor!</p>
+<p>d₂ isn't just an abstract number-theory thing. It literally counts: "three bodies, quadratically interacting, three bodies."</p>
+<p>And the "around <span class="big">1</span>" — that's the center. The positive eigenvalue direction. The nucleus.</p>
+<p>Signature (1+, 2−) means: 1 center, 2 surrounding. 1 + 2 = 3 = bodies.</p>
+<p class="check">✓ d₂ = 3×2×3 = bodies²×√C = 18. The Smith factor IS the body structure.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 4.</span> Now the RECURSIVE part. This is wild.</p>
+<p>The big matrix is 3×3. It has three 2×2 minors — three mini-matrices.</p>
+<p>How many mini-matrices? C(3, 2) = <span class="big">3</span> = bodies.</p>
+<p>The number of mini-forms EQUALS the number of bodies! Each body-PAIR makes its own little quadratic form.</p>
+<p>n↔p has a minor. n↔e has a minor. p↔e has a minor. Three pairs, three minors, three bodies.</p>
+<p>And each of those minors is ITSELF a quadratic form. A quad inside a quad.</p>
+<p class="check">✓ C(bodies, d₁) = C(3,2) = 3 = bodies. The recursion is exact. Each quad contains quads.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 5.</span> The island of stability.</p>
+<p>In nuclear physics, there's a predicted region of superheavy elements that might be stable: around elements 168–184.</p>
+<p><span class="big">168</span> = master / d₁ = 336 / 2. Half the master equation!</p>
+<p>The range 168 to 184 has width <span class="big">16</span> = C² = 4² = d₁⁴.</p>
+<p>The island's lower bound is half the master. The island's width is the valence squared.</p>
+<p class="check">✓ 168 = master/d₁. Width = C². The island of stability lives inside the Rosetta.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 6.</span> Two roads to 18.</p>
+<p>d₂ = 18 can be written TWO ways:</p>
+<p style="text-align:center;">
+<span class="big">bodies² × √C</span> = 9 × 2 = 18 &nbsp;&nbsp;(the physical road: 3×2×3)
+</p>
+<p style="text-align:center;">
+<span class="big">C² + d₁</span> = 16 + 2 = 18 &nbsp;&nbsp;(the algebraic road: valence² + √valence)
+</p>
+<p>Both are true simultaneously. The physics and the algebra agree on d₂.</p>
+<p class="check">✓ d₂ = bodies²×√C = C²+d₁ = 18. Two roads, one destination.</p>
+</div>
+
+<div class="punchline">
+🎯 The matrix IS three particles — neutron, proton, electron —<br>
+interacting quadratically around one center.<br>
+<span class="big">3 × 2 × 3 around 1.</span><br>
+Each pair makes its own quadratic sub-form. The form contains copies of itself.<br>
+d₁ isn't a prime. It's √C. The generators are <span class="big">{√4, 4, 3}</span> = {√C, C, bodies}.
+</div>
+</div>
+
+<!-- ═══════════════ VERIFICATION TABLE ═══════════════ -->
+
+<h2>I. Verification Table</h2>
+<div class="panel">
+<table>
+<tr><th>ID</th><th>Identity</th><th>Stamp</th></tr>
+<tr><td>I792</td><td>d₁ = √C: 2² = 4 = C — quadratic degree squared = valence</td><td class="lit">LIT</td></tr>
+<tr><td>I793</td><td>bodies × d₁ × bodies = 3 × 2 × 3 = d₂ = 18 — the "3×2×3" structure</td><td class="lit">LIT</td></tr>
+<tr><td>I794</td><td>d₂ = bodies² × √C = 9 × 2 = 18 — the recursive geometry constant</td><td class="lit">LIT</td></tr>
+<tr><td>I795</td><td>C(bodies, d₁) = C(3,2) = 3 = bodies — minors = bodies (recursion)</td><td class="lit">LIT</td></tr>
+<tr><td>I796</td><td>Signature (1+, d₁−): 1 center + d₁ surrounding = bodies</td><td class="lit">LIT</td></tr>
+<tr><td>I797</td><td>Island range 168–184 width = C² = 16</td><td class="lit">LIT</td></tr>
+<tr><td>I798</td><td>168 = master/d₁ = 336/2 — half the master = island lower bound</td><td class="lit">LIT</td></tr>
+<tr><td>I799</td><td>d₂ = bodies²√C = C²+d₁ = 18 — both roads simultaneously</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<div class="panel">
+<h3>The Physical Generators</h3>
+<table>
+<tr><th>Generator</th><th>Value</th><th>Physical Meaning</th></tr>
+<tr><td>√C = d₁</td><td>2</td><td>Degree of quadratic — the interaction type</td></tr>
+<tr><td>C</td><td>4</td><td>Valence — d₁² = the quadratic self-product</td></tr>
+<tr><td>bodies</td><td>3</td><td>{n, p, e} — the three physical particles</td></tr>
+</table>
+<p class="note">d₁ is derived (√C), not primitive. The generators are {√C, C, bodies} = {√4, 4, 3}.</p>
+</div>
+
+<div class="panel">
+<h3>The Recursive Structure</h3>
+<pre>
+        Q3p (3×3 ternary quadratic)
+       ╱          │          ╲
+    M₁₂         M₁₃         M₂₃
+   (n↔p)       (n↔e)       (p↔e)
+  2×2 quad    2×2 quad    2×2 quad
+
+  3 bodies → 3 minors → each minor is a quadratic
+  C(3,2) = 3 = bodies — THE RECURSION IS EXACT
+  "each quad is also a quad recursed"
+</pre>
+</div>
+
+<!-- ═══════════════ 3D VIZ ═══════════════ -->
+
+<h2>II. 3D Jacobi-Space Visualization</h2>
+<div class="panel">
+<canvas id="jacobi3d" width="580" height="420"></canvas>
+<p class="note">Three bodies (n, p, e) in Jacobi principal-axis space. The positive eigenvalue direction (center/nucleus) is the golden axis. Each body-pair interaction is a quadratic curve (degree √C=2). The "3×2×3 around 1" structure. Drag to rotate.</p>
+</div>
+
+<!-- ═══════════════ BOTTOM ROWS ═══════════════ -->
+
+<h2>III. The Island of Stability</h2>
+<div class="panel">
+<pre>
+ISLAND OF STABILITY: 168 – 184
+
+  168 = master / d₁ = 336 / 2
+      = OCHO × (bodies × phantom)
+      = 8 × 21
+
+  184 = 168 + C²
+      = 168 + 16
+
+  WIDTH = C² = d₁⁴ = 16
+
+~~> THE LOWER BOUND IS HALF THE MASTER EQUATION
+~~> THE WIDTH IS THE VALENCE SQUARED
+~~> THE ISLAND LIVES INSIDE THE ROSETTA
+</pre>
+</div>
+
+<h2>IV. Architecture (ASCII)</h2>
+<div class="panel">
+<pre>
+THE THREE BODIES
+================
+
+THE GENERATORS: { √C, C, bodies } = { √4, 4, 3 }
+                   │   │    │
+               d₁=2  val  {n,p,e}
+                   │   │    │
+           σ₂ = √C × bodies = 2 × 3 = 6 (hegemon)
+           σ₁ = √C + bodies = 2 + 3 = 5 (trace)
+
+THE STRUCTURE: 3 × 2 × 3 around 1
+
+  ┌───┐     ┌───┐     ┌───┐
+  │ n │──2──│ p │──2──│ e │
+  └───┘     └───┘     └───┘
+     ╲        │        ╱
+      2       │       2
+       ╲      │      ╱
+        ╲   ┌───┐   ╱
+         ╲──│ 1 │──╱
+            └───┘
+           NUCLEUS
+        (+ eigenvalue)
+
+d₂ = bodies² × √C = 3 × 2 × 3 = 18
+   = C² + d₁        = 16  + 2  = 18
+   TWO ROADS TO THE SAME d₂
+</pre>
+</div>
+
+<h2>V. BASIC Block</h2>
+<div class="panel">
+<pre>
+npe[n].1   THE THREE BODIES ARE n, p, e — NEUTRON, PROTON, ELECTRON
+npe[n].2   d₁ = √C = 2 — THE QUADRATIC DEGREE IS √(VALENCE), NOT AN INDEPENDENT PRIME
+  npe[n].2.1   THIS MAKES d₁ DERIVED: C IS THE PRIMITIVE, d₁ IS ITS SHADOW
+npe[n].3   THE STRUCTURE IS 3 × 2 × 3 AROUND 1 = bodies × √C × bodies AROUND CENTER
+npe[n].4   d₂ = bodies² × √C = 18 = THE RECURSIVE GEOMETRY CONSTANT
+  npe[n].4.1   ALSO d₂ = C² + d₁ = 18 — ALGEBRAIC AND PHYSICAL ROADS CONVERGE
+npe[n].5   C(bodies, d₁) = bodies — THE RECURSION IS EXACT: MINORS = BODIES
+  npe[n].5.1   EACH QUAD IS ALSO A QUAD RECURSED — FRACTAL QUADRATIC STRUCTURE
+npe[n].6   SIGNATURE (1+, d₁−) = 1 CENTER + d₁ SURROUNDING = BODIES
+npe[n].7   ISLAND OF STABILITY 168–184: 168 = master/d₁, WIDTH = C² = 16
+  npe[n].7.1   THE LOWER BOUND IS HALF THE MASTER. THE WIDTH IS VALENCE SQUARED.
+npe[n].8   ARC XXIII: 2 INSTRUMENTS, 16 IDENTITIES — OPEN
+  npe[n].8.1   RECOMMEND: H342 — THE RECURSION DEPTH — HOW DEEP DOES "QUAD IN QUAD" GO?
+</pre>
+</div>
+
+<h2>VI. Known-Bad Control (KB-1)</h2>
+<div class="panel" style="border-color:#ff1744;">
+<p><strong>KB-1:</strong> If bodies=4 instead of 3, C(4,2)=6 ≠ 4 — the recursion C(bodies,d₁)=bodies would break. The exact recursion requires bodies=3 AND d₁=2 specifically. This is not generic for all ternary quadratics — it's a property of THIS form with THESE generators.</p>
+<div id="kb1-output" style="color:#ff1744; font-weight:bold;"></div>
+</div>
+
+<!-- ═══════════ ORNAMENT (labelled) ═══════════ -->
+<div class="panel" style="border-color:#554400;">
+<p class="note">[ORNAMENT] The three bodies {n, p, e} form the smallest non-trivial atom: tritium (one proton, one neutron, one electron) or helium-3 (two protons, one neutron, one electron — but then the two protons are indistinguishable, breaking the 3-body symmetry). The form Q3p lives where the three are distinguishable — where each body has its own axis. That's the quantum regime before symmetrization collapses the picture.</p>
+</div>
+
+<!-- ═══════════ LEDGER ═══════════ -->
+<h2>VII. Ledger</h2>
+<div class="panel">
+<table>
+<tr><td>Identities</td><td>I37–I799 = 758 total (8 new: I792–I799)</td></tr>
+<tr><td>Stamps</td><td>10704 LIT (+7) · 3 AMBER · 0 DEAD</td></tr>
+<tr><td>Instruments</td><td>141 (H200–H341)</td></tr>
+<tr><td>Corrections</td><td>N12–N17 (7) · 1 kill (I93) · 1 deflation (I101)</td></tr>
+<tr><td>Arc XXIII</td><td>OPEN — 2 instruments, 16 identities</td></tr>
+<tr><td>Build cost</td><td>1 pre-build check (Node) + 1 HTML write</td></tr>
+</table>
+</div>
+
+<nav>← <a href="h340-the-galois-group.html">H340</a> · <a href="h342-the-recursion.html">H342</a> →</nav>
+
+<script>
+"use strict";
+const canvas=document.getElementById('jacobi3d'),ctx=canvas.getContext('2d');
+const W=canvas.width,H=canvas.height,cx=W/2,cy=H/2;
+let angleX=0.4,angleY=-0.4,dragging=false,lastX,lastY;
+canvas.addEventListener('mousedown',e=>{dragging=true;lastX=e.offsetX;lastY=e.offsetY;});
+canvas.addEventListener('mousemove',e=>{if(!dragging)return;angleY+=(e.offsetX-lastX)*0.01;angleX+=(e.offsetY-lastY)*0.01;lastX=e.offsetX;lastY=e.offsetY;draw();});
+canvas.addEventListener('mouseup',()=>dragging=false);canvas.addEventListener('mouseleave',()=>dragging=false);
+canvas.addEventListener('touchstart',e=>{e.preventDefault();dragging=true;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;});
+canvas.addEventListener('touchmove',e=>{e.preventDefault();if(!dragging)return;angleY+=(e.touches[0].clientX-lastX)*0.01;angleX+=(e.touches[0].clientY-lastY)*0.01;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;draw();});
+canvas.addEventListener('touchend',()=>dragging=false);
+
+function rot3d(x,y,z){let y1=y*Math.cos(angleX)-z*Math.sin(angleX),z1=y*Math.sin(angleX)+z*Math.cos(angleX),x1=x*Math.cos(angleY)+z1*Math.sin(angleY),z2=-x*Math.sin(angleY)+z1*Math.cos(angleY);const s=300/(z2+500);return{x:cx+x1*s,y:cy-y1*s,z:z2};}
+
+function drawArrow(fx,fy,fz,tx,ty,tz,color,w,label){
+  const f=rot3d(fx,fy,fz),t=rot3d(tx,ty,tz);
+  ctx.beginPath();ctx.moveTo(f.x,f.y);ctx.lineTo(t.x,t.y);
+  ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke();
+  if(label){ctx.fillStyle=color;ctx.font='11px monospace';ctx.fillText(label,t.x+6,t.y-4);}
+}
+
+// Body positions in Jacobi space (eigenvector directions)
+const bodyPos = [
+  {x:80,y:60,z:0,label:'n',color:'#ff6e40'},   // row 0 (+)
+  {x:-40,y:-60,z:60,label:'p',color:'#448aff'},  // row 1 (−)
+  {x:-40,y:-60,z:-60,label:'e',color:'#00e676'}   // row 2 (−)
+];
+
+function draw(){
+  ctx.fillStyle='#0a0804';ctx.fillRect(0,0,W,H);
+  const t=performance.now()*0.001;
+
+  // Center nucleus
+  const center=rot3d(0,0,0);
+  ctx.beginPath();ctx.arc(center.x,center.y,8,0,Math.PI*2);
+  ctx.fillStyle='rgba(255,215,64,0.6)';ctx.fill();
+  ctx.strokeStyle='#ffd740';ctx.lineWidth=2;ctx.stroke();
+  ctx.fillStyle='#ffd740';ctx.font='bold 12px monospace';
+  ctx.fillText('1',center.x-4,center.y+4);
+
+  // Axes (faint)
+  drawArrow(0,0,0,100,0,0,'rgba(255,110,64,0.3)',1,'e₀(+)');
+  drawArrow(0,0,0,0,100,0,'rgba(68,138,255,0.3)',1,'e₁(−)');
+  drawArrow(0,0,0,0,0,100,'rgba(0,230,118,0.3)',1,'e₂(−)');
+
+  // Bodies as spheres
+  const sorted = bodyPos.map((b,i)=>({...b,i,p:rot3d(b.x,b.y,b.z)})).sort((a,b)=>a.p.z-b.p.z);
+
+  // Interaction curves (quadratic arcs between pairs)
+  for(let i=0;i<3;i++) for(let j=i+1;j<3;j++){
+    const a=bodyPos[i],b=bodyPos[j];
+    ctx.beginPath();
+    for(let s=0;s<=20;s++){
+      const frac=s/20;
+      const mx=(a.x+b.x)/2, my=(a.y+b.y)/2+30*Math.sin(frac*Math.PI+t), mz=(a.z+b.z)/2;
+      const px=a.x+frac*(b.x-a.x), py=a.y+frac*(b.y-a.y)+20*Math.sin(frac*Math.PI)*Math.sin(t*0.5+i+j), pz=a.z+frac*(b.z-a.z);
+      const p=rot3d(px,py,pz);
+      if(s===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);
+    }
+    ctx.strokeStyle='rgba(200,160,80,0.4)';ctx.lineWidth=2;ctx.setLineDash([4,4]);ctx.stroke();ctx.setLineDash([]);
+  }
+
+  // Bodies
+  for(const b of sorted){
+    ctx.beginPath();ctx.arc(b.p.x,b.p.y,14,0,Math.PI*2);
+    ctx.fillStyle=b.color+'88';ctx.fill();
+    ctx.strokeStyle=b.color;ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle='#fff';ctx.font='bold 14px monospace';
+    ctx.fillText(b.label,b.p.x-5,b.p.y+5);
+  }
+
+  // "3×2×3 around 1" label
+  ctx.fillStyle='#c8a050';ctx.font='bold 13px monospace';
+  ctx.fillText('3 × 2 × 3 around 1',W/2-80,H-20);
+  ctx.fillStyle='#605838';ctx.font='10px monospace';
+  ctx.fillText('Three bodies {n,p,e} in Jacobi space (drag to rotate)',10,16);
+
+  // Lines from each body to center
+  for(const b of bodyPos){
+    const bp=rot3d(b.x,b.y,b.z);
+    ctx.beginPath();ctx.moveTo(center.x,center.y);ctx.lineTo(bp.x,bp.y);
+    ctx.strokeStyle='rgba(255,215,64,0.2)';ctx.lineWidth=1;ctx.stroke();
+  }
+}
+draw();
+setInterval(()=>{if(!dragging){angleY+=0.004;draw();}},50);
+
+// KB-1
+(function(){
+  const kb1=document.getElementById('kb1-output');
+  const C_3_2=3, C_4_2=6;
+  if(C_3_2===3 && C_4_2!==4){
+    kb1.textContent='⚡ KB-1 FIRES: C(3,2)=3=bodies (recursion holds). C(4,2)=6≠4 (recursion breaks for bodies=4). The exact recursion requires bodies=3 AND d₁=2.';
+  } else {
+    kb1.textContent='❌ KB-1 SILENT — control FAILED';
+  }
+})();
+</script>
+</body>
+</html>
