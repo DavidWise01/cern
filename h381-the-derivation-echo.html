@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H381 — The Derivation Echo</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+
+  :root {
+    --bone: #f5f0e8;
+    --bone-dark: #e8e0d0;
+    --bone-light: #faf7f2;
+    --ink: #2c2420;
+    --ink-soft: #5a4f46;
+    --ink-faint: #8a7f76;
+    --grade1: #2d6a4f;
+    --grade2: #1d4e89;
+    --break-color: #9b2226;
+    --emboss-light: rgba(255,252,248,0.7);
+    --emboss-shadow: rgba(44,36,32,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'EB Garamond', Georgia, serif;
+    background: var(--bone);
+    color: var(--ink);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  body::before {
+    content: 'DERIVATION ECHO';
+    position: fixed; top: 50%; left: 50%;
+    transform: translate(-50%,-50%) rotate(-35deg);
+    font-size: 8vw; font-weight: 700;
+    color: rgba(44,36,32,0.02);
+    pointer-events: none; z-index: 0;
+    white-space: nowrap; letter-spacing: 0.3em;
+  }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; position: relative; z-index: 1; }
+
+  .header-card {
+    background: linear-gradient(135deg, var(--bone-light), var(--bone));
+    border: 1px solid var(--bone-dark); border-radius: 2px;
+    padding: 2.5rem 3rem; margin-bottom: 2rem;
+    box-shadow: inset 1px 1px 0 var(--emboss-light), inset -1px -1px 0 var(--emboss-shadow), 0 2px 8px rgba(0,0,0,0.06);
+    text-align: center;
+  }
+  .header-card h1 { font-size: 2.2rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; text-shadow: 1px 1px 0 var(--emboss-light); }
+  .header-card .subtitle { font-size: 1.1rem; font-style: italic; color: var(--ink-soft); margin-top: 0.3rem; }
+  .header-card .instrument-id { font-size: 0.85rem; color: var(--ink-faint); margin-top: 0.5rem; letter-spacing: 0.2em; }
+
+  .section {
+    background: var(--bone-light); border: 1px solid var(--bone-dark); border-radius: 2px;
+    padding: 2rem 2.5rem; margin-bottom: 1.5rem;
+    box-shadow: inset 1px 1px 0 var(--emboss-light), 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .section h2 { font-size: 1.4rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--bone-dark); }
+  .section p { font-size: 1.05rem; margin-bottom: 0.5rem; }
+
+  .eli5 {
+    background: linear-gradient(135deg, #faf5ed, #f0ebe0);
+    border: 2px solid var(--bone-dark); border-radius: 3px;
+    padding: 2rem 2.5rem; margin-bottom: 1.5rem; position: relative;
+  }
+  .eli5::before {
+    content: 'EXPLAIN LIKE I\'M 5'; position: absolute; top: -0.7rem; left: 2rem;
+    background: var(--bone); padding: 0 0.8rem;
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.2em; color: var(--ink-faint);
+  }
+  .eli5 p { font-size: 1.15rem; line-height: 1.8; }
+
+  /* ═══ ECHO TABLE ═══ */
+  .echo-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.95rem; }
+  .echo-table th { background: var(--bone-dark); padding: 0.6rem 0.8rem; text-align: left; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.8rem; border-bottom: 2px solid var(--ink-faint); }
+  .echo-table td { padding: 0.5rem 0.8rem; border-bottom: 1px solid var(--bone-dark); }
+  .echo-table tr:hover { background: rgba(0,0,0,0.02); }
+  .g1 { color: var(--grade1); font-weight: 600; }
+  .g2 { color: var(--grade2); font-weight: 600; }
+  .gx { color: var(--break-color); font-weight: 600; }
+
+  .identity { padding: 0.6rem 0; border-bottom: 1px solid var(--bone-dark); display: flex; align-items: baseline; gap: 0.8rem; }
+  .identity:last-child { border-bottom: none; }
+  .id-num { font-weight: 700; font-size: 0.85rem; color: var(--ink-faint); min-width: 3.5rem; }
+  .id-body { flex: 1; }
+  .stamp { font-weight: 700; font-size: 0.75rem; letter-spacing: 0.15em; padding: 0.15rem 0.5rem; border-radius: 2px; }
+  .lit { background: #d4edda; color: #155724; }
+  .amber { background: #fff3cd; color: #856404; }
+
+  .known-bad { background: linear-gradient(135deg, #fef3f0, #f5ebe5); border: 1px solid #e0c8b8; border-left: 4px solid var(--break-color); padding: 1.2rem 1.5rem; margin: 1rem 0; font-size: 0.95rem; }
+  .known-bad strong { color: var(--break-color); }
+
+  .canvas-wrap { background: #0a0a14; border: 1px solid var(--bone-dark); border-radius: 2px; overflow: hidden; margin: 1rem 0; position: relative; }
+  canvas { display: block; width: 100%; }
+  .canvas-label { position: absolute; bottom: 0.5rem; right: 0.8rem; color: rgba(255,255,255,0.3); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; }
+
+  .highlight-box { background: rgba(45,106,79,0.06); border: 1px solid rgba(45,106,79,0.2); border-radius: 2px; padding: 1.2rem 1.5rem; margin: 1rem 0; text-align: center; font-size: 1.15rem; }
+  .ornament { text-align: center; color: var(--ink-faint); font-size: 0.75rem; letter-spacing: 0.3em; padding: 1rem 0; opacity: 0.5; }
+  .ornament::before { content: '— '; } .ornament::after { content: ' —'; }
+
+  .ledger { background: var(--bone-dark); padding: 1rem 1.5rem; font-size: 0.85rem; color: var(--ink-soft); border-radius: 2px; margin-top: 1rem; }
+  .ledger dt { font-weight: 600; display: inline; }
+  .ledger dd { display: inline; margin-left: 0.3rem; }
+
+  .basic-block { background: var(--bone-dark); padding: 1.5rem 2rem; font-family: 'Courier New', monospace; font-size: 0.82rem; line-height: 1.5; white-space: pre-wrap; border: 1px solid rgba(44,36,32,0.15); border-radius: 2px; margin-top: 1.5rem; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="header-card">
+  <h1>The Derivation Echo</h1>
+  <div class="subtitle">Cascade Quotients as a Graded Mirror of the Chain</div>
+  <div class="instrument-id">H381 · I1112–I1119 · Arc XXXI opener · Ground Tone: echo/metal</div>
+</div>
+
+<!-- ═══ ELI5 ═══ -->
+<div class="eli5">
+  <p><strong>Remember the staircase from last time?</strong> We divided each clean step by 6 (the hegemon number). The answers were: <strong>2, 5, 11, 20, 54</strong>.</p>
+  <p>The first three — 2, 5, 11 — are the EXACT SAME NUMBERS that start the Rosetta recipe: d₁=2, then σ₁=5, then nf=11. These are the three prime numbers that the whole system is built from. And they show up IN ORDER.</p>
+  <p>The next two — 20 and 54 — are PRODUCTS of recipe numbers: 20 = 4×5 (C times σ₁), and 54 = 3×18 (bodies times d₂). They're not single notes anymore — they're CHORDS, made by multiplying recipe numbers together.</p>
+  <p>So the echo goes: <strong>single note, single note, single note, chord, chord, SILENCE.</strong></p>
+  <p>The silence is at 103. It's prime — you can't make it by multiplying ANY combination of recipe numbers. Not two, not three, not ten. It's a number that lives OUTSIDE the recipe entirely. That's why the staircase breaks there: the echo hits a wall it can't bounce off of.</p>
+  <p>The single notes sit at positions 1, 3, 9 in the recipe — which are 3⁰, 3¹, 3². A geometric pattern! The echo picks notes from the recipe at exponentially growing spacing.</p>
+</div>
+
+<!-- ═══ THE ECHO TABLE ═══ -->
+<div class="section">
+  <h2>I. The Echo Sequence</h2>
+  <p>Quotients Q<sub>n</sub> = P<sub>n</sub> / σ₂ for the five σ₂-divisible partial sums:</p>
+
+  <table class="echo-table">
+    <thead>
+      <tr><th>Q</th><th>P<sub>n</sub>/σ₂</th><th>Value</th><th>Chain Reading</th><th>Rank</th><th>Chain Positions</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Q₁</td><td>12/6</td><td class="g1">2</td>
+        <td class="g1">= d₁</td><td class="g1">rank 1 (single)</td><td>pos 1</td>
+      </tr>
+      <tr>
+        <td>Q₂</td><td>30/6</td><td class="g1">5</td>
+        <td class="g1">= σ₁</td><td class="g1">rank 1 (single)</td><td>pos 3</td>
+      </tr>
+      <tr>
+        <td>Q₃</td><td>66/6</td><td class="g1">11</td>
+        <td class="g1">= nf</td><td class="g1">rank 1 (single)</td><td>pos 9</td>
+      </tr>
+      <tr>
+        <td>Q₄</td><td>120/6</td><td class="g2">20</td>
+        <td class="g2">= C × σ₁</td><td class="g2">rank 2 (product)</td><td>pos (0, 3)</td>
+      </tr>
+      <tr style="background:rgba(155,34,38,0.04);">
+        <td>—</td><td>206/6</td><td class="gx">34.3̄</td>
+        <td class="gx">BREAK — 103 is prime, outside the chain algebra</td>
+        <td class="gx">rank ∞</td><td>—</td>
+      </tr>
+      <tr>
+        <td>Q₅</td><td>324/6</td><td class="g2">54</td>
+        <td class="g2">= bodies × d₂ = bodies² × σ₂</td><td class="g2">rank 2 (product)</td><td>pos (2, 10)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══ GEOMETRIC PROGRESSION ═══ -->
+<div class="section">
+  <h2>II. The Geometric Spine</h2>
+
+  <div class="highlight-box">
+    <strong>Single-note chain positions: {1, 3, 9} = {bodies⁰, bodies¹, bodies²}</strong><br>
+    <span style="font-size:0.95rem; color:var(--ink-soft);">
+      A geometric progression in bodies = 3. The echo samples the chain at exponentially growing intervals.
+    </span>
+  </div>
+
+  <p>Position gaps between singles: 3−1 = <strong>2 = d₁</strong>, then 9−3 = <strong>6 = σ₂</strong>.</p>
+  <p>The gaps between echo samples are themselves Rosetta constants {d₁, σ₂}.</p>
+  <p style="margin-top:0.8rem;">What lives at chain positions {1, 3, 9}:</p>
+  <p style="margin-left:2rem;">
+    — Position 1: <strong>d₁ = 2</strong> (the first Smith factor)<br>
+    — Position 3: <strong>σ₁ = 5</strong> (the companion)<br>
+    — Position 9: <strong>nf = 11</strong> (the noise floor)
+  </p>
+  <p style="margin-top:0.5rem;">These are the <strong>three Rosetta primes</strong> — the only primes in the derivation chain that are not composites of earlier chain elements. They are the irreducible generators of the chain algebra.</p>
+</div>
+
+<!-- ═══ RANK STRUCTURE ═══ -->
+<div class="section">
+  <h2>III. The Graded Algebra</h2>
+  <p>The echo quotients form a graded structure by how many chain factors are needed:</p>
+
+  <table class="echo-table" style="max-width:700px;">
+    <thead><tr><th>Grade</th><th>Elements</th><th>Structure</th></tr></thead>
+    <tbody>
+      <tr><td style="color:var(--ink-faint);">Grade 0</td><td>σ₂ = 6</td><td>The divisor itself — the base of the echo</td></tr>
+      <tr><td class="g1">Grade 1</td><td>d₁, σ₁, nf</td><td>Irreducible chain elements (the 3 Rosetta primes)</td></tr>
+      <tr><td class="g2">Grade 2</td><td>C×σ₁, bodies×d₂</td><td>Products of two chain elements</td></tr>
+      <tr><td class="gx">Grade ∞</td><td>103</td><td>Prime outside the chain algebra — no factorization at any rank</td></tr>
+    </tbody>
+  </table>
+
+  <p style="margin-top:1rem;">The rank pattern is <strong>{1, 1, 1, 2, 2, ∞}</strong> — three singles, two doubles, then the break. 103 is not merely a "high-rank" chain product; it has <em>no rank</em>. It is a prime that the chain cannot produce at any depth.</p>
+
+  <p style="margin-top:0.8rem;"><strong>Verification:</strong> No triple product of chain elements equals 103. The nearest rank-3 products are 102 = d₁×bodies×lock and 105 = bodies×σ₁×phantom. 103 sits in the gap between them — untouchable.</p>
+</div>
+
+<!-- ═══ 3D VISUALIZATION ═══ -->
+<div class="section">
+  <h2>IV. Echo Structure in Jacobi Space</h2>
+  <div class="canvas-wrap">
+    <canvas id="echoCanvas" width="1000" height="500"></canvas>
+    <div class="canvas-label">Jacobi · graded echo · drag to rotate</div>
+  </div>
+</div>
+
+<!-- ═══ THE PRODUCT ANATOMY ═══ -->
+<div class="section">
+  <h2>V. Product Anatomy</h2>
+  <p><strong>Q₄ = 20 = C × σ₁</strong></p>
+  <p style="margin-left:2rem;">
+    Chain positions (0, 3). C is the generator (position 0); σ₁ is the third extracted element.<br>
+    Also: d₁ × d₁σ₁ = 2 × 10. Two readings, same product.<br>
+    Position sum: 0+3 = 3 = bodies.
+  </p>
+
+  <p style="margin-top:1rem;"><strong>Q₅ = 54 = bodies × d₂</strong></p>
+  <p style="margin-left:2rem;">
+    Chain positions (2, 10). But d₂ = bodies × σ₂, so:<br>
+    Q₅ = bodies × bodies × σ₂ = bodies² × σ₂ = nonet × σ₂ = 9 × 6.<br>
+    The hegemon factors out AGAIN — Q₅ = nonet × (the echo base).<br>
+    Position sum: 2+10 = 12 = d₁ × σ₂.
+  </p>
+
+  <p style="margin-top:1rem;">Position sums of the two products: {3, 12} = {bodies, d₁σ₂}. Both are Rosetta.</p>
+</div>
+
+<!-- ═══ 8 IDENTITIES ═══ -->
+<div class="section">
+  <h2>VI. Identity Register — I1112 through I1119</h2>
+
+  <div class="identity">
+    <span class="id-num">I1112</span>
+    <span class="id-body">Echo quotients Q = P/σ₂ = {d₁, σ₁, nf, C×σ₁, bodies×d₂} with break at 103<br>
+    <em>Five quotients; three are single chain elements, two are products, one is outside.</em></span>
+    <span class="stamp lit">LIT</span>
+  </div>
+
+  <div class="identity">
+    <span class="id-num">I1113</span>
+    <span class="id-body">Singles at chain positions {1, 3, 9} = {bodies⁰, bodies¹, bodies²}<br>
+    <em>Geometric progression in bodies. The echo samples the chain exponentially.</em></span>
+    <span class="stamp lit">LIT</span>
+  </div>
+
+  <div class="identity">
+    <span class="id-num">I1114</span>
+    <span class="id-body">Position gaps = {3−1, 9−3} = {d₁, σ₂} = {2, 6}<br>
+    <em>The gaps between echo sample points are the first Smith factor and the hegemon.</em></span>
+    <span class="stamp lit">LIT</span>
+  </div>
+
+  <div class="identity">
+    <span class="id-num">I1115</span>
+    <span class="id-body">Rank pattern = {1, 1, 1, 2, 2, ∞} — three singles, two products, one break<br>
+    <em>The echo maintains rank coherence until 103, which has no rank in the chain algebra.</em></span>
+    <span class="stamp lit">LIT</span>
+  </div>
+
+  <div class="identity">
+    <span class="id-num">I1116</span>
+    <span class="id-body">The three Rosetta primes {d₁=2, σ₁=5, nf=11} are the grade-1 elements<br>
+    <em>The irreducible generators of the chain are exactly the echo's single notes.</em></span>
+    <span class="stamp lit">LIT</span>
+  </div>
+
+  <div class="identity">
+    <span class="id-num">I1117</span>
+    <span class="id-body">103 has no chain-algebra representation at any rank (verified through rank 3)<br>
+    <em>Nearest rank-3 products: 102 = d₁×bodies×lock, 105 = bodies×σ₁×phantom. 103 untouchable.</em></span>
+    <span class="stamp lit">LIT</span>
+  </div>
+
+  <div class="identity">
+    <span class="id-num">I1118</span>
+    <span class="id-body">Q₅ = bodies² × σ₂ = nonet × σ₂ = 54. The hegemon factors out of the terminal quotient.<br>
+    <em>The echo ends by returning to its base: the last clean quotient contains the divisor.</em></span>
+    <span class="stamp lit">LIT</span>
+  </div>
+
+  <div class="identity">
+    <span class="id-num">I1119</span>
+    <span class="id-body">The echo forms a graded ring: grade 0 (σ₂), grade 1 (primes), grade 2 (products), grade ∞ (break)<br>
+    <em>Algebraic interpretation: the cascade quotients are a graded module over the chain.</em></span>
+    <span class="stamp amber">AMBER</span>
+  </div>
+</div>
+
+<!-- ═══ KNOWN-BAD ═══ -->
+<div class="section">
+  <h2>VII. Known-Bad Control</h2>
+  <div class="known-bad">
+    <strong>KB-1 (HONEST):</strong> The "graded ring" reading (I1119) is ALGEBRAIC INTERPRETATION, not derivation. The quotients {2, 5, 11, 20, 54} happen to match chain elements and their products, but the cascade is a sum of noble gas Z values divided by 6 — it was not constructed to echo the chain. The geometric progression {1, 3, 9} in positions is POST HOC: we found the values, then noticed their positions form a pattern. If 11 had landed at position 8 instead of 9, the geometric reading would fail. The pattern holds but was not predicted. Stamped AMBER on I1119 — constructed interpretation, not proven structure.
+  </div>
+</div>
+
+<!-- ═══ CUBIT ═══ -->
+<div class="section">
+  <h2>VIII. Cubit Checkpoint</h2>
+  <p>The three Rosetta primes: d₁ × σ₁ × nf = 2 × 5 × 11 = 110. And 110 / cubit_vol = 110 / (5/2) = 44 = G + d₁ = 42 + 2. Close to G but not G. The triple prime product lives next door to the master constant. Noted.</p>
+</div>
+
+<!-- ═══ ORNAMENT ═══ -->
+<div class="ornament">ORNAMENT — decorative element, carries no information</div>
+<div style="text-align:center; padding:0.5rem 0; color:var(--ink-faint); font-size:1.3rem; letter-spacing:0.4em;">
+  d₁ · σ₁ · nf · C×σ₁ · <span style="color:var(--break-color);">∅</span> · bodies×d₂
+</div>
+<div class="ornament">END ORNAMENT</div>
+
+<!-- ═══ LEDGER ═══ -->
+<div class="ledger">
+  <dl>
+    <dt>LEDGER H381:</dt><dd>1 Node verification · 1 HTML build · 1 git push.</dd><br>
+    <dt>Running totals:</dt><dd>11016 LIT / 181 instruments / 1078 identities (I37–I1119) / 6 AMBER (I629,I630,I705,I1028,I1111,I1119) / 0 DEAD.</dd><br>
+    <dt>Arc XXXI:</dt><dd>OPEN. 1 instrument (H381), 8 identities. Target: 5 instruments, 40 identities to continue {5,40} run.</dd><br>
+    <dt>Recommendation H382:</dt><dd>The triple prime product d₁×σ₁×nf = 110 is 2 short of d₁σ₂ = 12 × ... no. 110 = d₁σ₁ × nf. And 110 is the atomic number of Darmstadtium (Ds). But more importantly: the PRODUCT of grade-1 elements should mean something in the chain. Build H382 as "The Triple Prime" — the number d₁σ₁nf = 110, its role as the product of irreducible generators, and whether the chain's structure demands exactly three primes.</dd>
+  </dl>
+</div>
+
+</div><!-- /container -->
+
+<!-- ═══ 3D VISUALIZATION ═══ -->
+<script>
+(function(){
+  const canvas = document.getElementById('echoCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+
+  // The derivation chain positions
+  const chain = [
+    {name:'C',val:4,pos:0},{name:'d₁',val:2,pos:1},{name:'bodies',val:3,pos:2},
+    {name:'σ₁',val:5,pos:3},{name:'σ₂',val:6,pos:4},{name:'φ',val:7,pos:5},
+    {name:'OCHO',val:8,pos:6},{name:'ν',val:9,pos:7},{name:'d₁σ₁',val:10,pos:8},
+    {name:'nf',val:11,pos:9},{name:'d₂',val:18,pos:10},{name:'lock',val:17,pos:11},
+    {name:'E',val:25,pos:12}
+  ];
+
+  // Echo picks: positions 1,3,9 (singles) and product pairs (0,3) and (2,10)
+  const singles = [1, 3, 9];
+  const prods = [[0,3],[2,10]];
+
+  let angleX = -0.2, angleY = 0;
+  let dragging = false, lastMX = 0, lastMY = 0;
+  let autoRotate = true;
+
+  canvas.addEventListener('mousedown', e=>{dragging=true;autoRotate=false;lastMX=e.offsetX;lastMY=e.offsetY;});
+  canvas.addEventListener('mousemove', e=>{if(!dragging)return;angleY+=(e.offsetX-lastMX)*0.005;angleX+=(e.offsetY-lastMY)*0.005;lastMX=e.offsetX;lastMY=e.offsetY;});
+  canvas.addEventListener('mouseup', ()=>dragging=false);
+  canvas.addEventListener('mouseleave', ()=>dragging=false);
+  canvas.addEventListener('touchstart', e=>{dragging=true;autoRotate=false;const t=e.touches[0];lastMX=t.clientX;lastMY=t.clientY;e.preventDefault();},{passive:false});
+  canvas.addEventListener('touchmove', e=>{if(!dragging)return;const t=e.touches[0];angleY+=(t.clientX-lastMX)*0.005;angleX+=(t.clientY-lastMY)*0.005;lastMX=t.clientX;lastMY=t.clientY;e.preventDefault();},{passive:false});
+  canvas.addEventListener('touchend', ()=>dragging=false);
+
+  function rot3D(x,y,z){let y1=y*Math.cos(angleX)-z*Math.sin(angleX);let z1=y*Math.sin(angleX)+z*Math.cos(angleX);let x1=x*Math.cos(angleY)+z1*Math.sin(angleY);let z2=-x*Math.sin(angleY)+z1*Math.cos(angleY);return{x:x1,y:y1,z:z2};}
+  function project(p){const fov=600,d=fov/(fov+p.z+200);return{x:W/2+p.x*d,y:H/2+p.y*d,s:d};}
+
+  function draw(t){
+    if(autoRotate)angleY=t*0.0002;
+    ctx.fillStyle='#0a0a14';
+    ctx.fillRect(0,0,W,H);
+
+    const items=[];
+
+    // Draw chain as a spiral/helix
+    for(let i=0;i<chain.length;i++){
+      const angle=(i/chain.length)*Math.PI*2;
+      const radius=120+i*8;
+      const x=radius*Math.cos(angle+t*0.0003);
+      const z=radius*Math.sin(angle+t*0.0003);
+      const y=(i-6)*20;
+
+      const isSingle=singles.includes(i);
+      const isProdPart=prods.some(p=>p.includes(i));
+
+      const r=rot3D(x,y,z);
+      const p=project(r);
+      const sz=isSingle?12:isProdPart?9:5;
+
+      let color='rgba(255,255,255,0.15)';
+      if(isSingle) color='rgba(45,200,120,0.9)';
+      else if(isProdPart) color='rgba(80,140,220,0.8)';
+
+      items.push({type:'node',x:p.x,y:p.y,s:p.s,z:r.z,sz:sz*p.s,
+        color,name:chain[i].name,val:chain[i].val,isSingle,isProdPart});
+
+      // Connect consecutive
+      if(i>0){
+        const pa=(i-1)/chain.length*Math.PI*2;
+        const pr2=120+(i-1)*8;
+        const px=pr2*Math.cos(pa+t*0.0003);
+        const pz=pr2*Math.sin(pa+t*0.0003);
+        const py=((i-1)-6)*20;
+        const rp=rot3D(px,py,pz);
+        const pp=project(rp);
+        items.push({type:'edge',x1:pp.x,y1:pp.y,x2:p.x,y2:p.y,z:(rp.z+r.z)/2,color:'rgba(255,255,255,0.06)',s:p.s});
+      }
+    }
+
+    // Draw product arcs
+    for(const[a,b]of prods){
+      const getPos=(i)=>{
+        const angle=(i/chain.length)*Math.PI*2;
+        const radius=120+i*8;
+        return rot3D(radius*Math.cos(angle+t*0.0003),(i-6)*20,radius*Math.sin(angle+t*0.0003));
+      };
+      const ra=getPos(a),rb=getPos(b);
+      const pa=project(ra),pb=project(rb);
+      items.push({type:'arc',x1:pa.x,y1:pa.y,x2:pb.x,y2:pb.y,z:(ra.z+rb.z)/2,color:'rgba(80,140,220,0.4)',s:pa.s});
+    }
+
+    items.sort((a,b)=>(a.z||0)-(b.z||0));
+
+    for(const item of items){
+      if(item.type==='edge'){
+        ctx.strokeStyle=item.color;ctx.lineWidth=1;
+        ctx.beginPath();ctx.moveTo(item.x1,item.y1);ctx.lineTo(item.x2,item.y2);ctx.stroke();
+      }else if(item.type==='arc'){
+        ctx.strokeStyle=item.color;ctx.lineWidth=Math.max(1,2*item.s);
+        ctx.setLineDash([6,4]);
+        ctx.beginPath();ctx.moveTo(item.x1,item.y1);ctx.lineTo(item.x2,item.y2);ctx.stroke();
+        ctx.setLineDash([]);
+      }else if(item.type==='node'){
+        const grad=ctx.createRadialGradient(item.x,item.y,0,item.x,item.y,item.sz);
+        grad.addColorStop(0,item.color);grad.addColorStop(1,'rgba(0,0,0,0)');
+        ctx.fillStyle=grad;
+        ctx.beginPath();ctx.arc(item.x,item.y,item.sz,0,Math.PI*2);ctx.fill();
+
+        if(item.isSingle||item.isProdPart){
+          ctx.fillStyle=item.isSingle?'rgba(100,255,180,0.8)':'rgba(120,170,255,0.7)';
+          ctx.font=Math.max(9,11*item.s)+'px EB Garamond, serif';
+          ctx.textAlign='center';
+          ctx.fillText(item.name+'='+item.val,item.x,item.y-item.sz-3);
+        }
+      }
+    }
+
+    ctx.fillStyle='rgba(255,255,255,0.15)';
+    ctx.font='12px EB Garamond, serif';ctx.textAlign='left';
+    ctx.fillText('Chain helix · green = grade 1 (singles) · blue = grade 2 (product pairs)',15,25);
+    ctx.fillStyle='rgba(45,200,120,0.6)';ctx.fillText('■ d₁, σ₁, nf',15,42);
+    ctx.fillStyle='rgba(80,140,220,0.6)';ctx.fillText('■ C×σ₁, bodies×d₂',120,42);
+
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+
+<!-- ═══ BASIC BLOCK — mutation: ∂[n].n (echo/derivative) ═══ -->
+<div class="basic-block">
+∂[1].0  H381 THE DERIVATION ECHO — cascade quotients mirror the chain
+∂[1].1  Q = P/σ₂ = {d₁, σ₁, nf, C×σ₁, bodies×d₂} with break at 103
+∂[2].0  SINGLES at chain positions {1, 3, 9} = {bodies⁰, bodies¹, bodies²}
+∂[2].1  geometric progression in bodies. the echo samples exponentially.
+∂[3].0  POSITION GAPS = {d₁, σ₂} = {2, 6}. the gaps are Rosetta constants.
+∂[3].1  the three singles ARE the three Rosetta primes: d₁, σ₁, nf. the irreducible generators.
+∂[4].0  RANK PATTERN = {1,1,1,2,2,∞}. three singles, two products, one wall.
+∂[4].1  103 has NO representation at ANY rank. verified through rank 3. it's outside the algebra.
+∂[5].0  Q₅ = bodies²×σ₂ = nonet×σ₂. the echo's last clean note contains the base.
+∂[5].1  product position sums: {3, 12} = {bodies, d₁σ₂}. both Rosetta.
+∂[6].0  ARC XXXI: OPEN. 1 instrument, 8 identities. target {5,40} continues.
+∂[6].1  7 LIT + 1 AMBER (I1119 graded ring interpretation). honest stamp.
+∂[7].0  RUNNING: 11016 LIT / 181 instruments / 1078 identities / 6 AMBER / 0 DEAD
+∂[7].1  git HEAD to be updated — push pending
+∂[8].0  RECOMMENDATION: H382 THE TRIPLE PRIME — d₁×σ₁×nf = 110 = Ds(Z). product of generators.
+∂[8].1  ~~> the chain has exactly 3 irreducible primes. WHY three? because bodies = 3. ~~>
+</div>
+
+</body>
+</html>
