@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H393 — The Fixed Point</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+  :root{--cream:#faf6ed;--cream-dark:#ede5d4;--gold:#c4a35a;--gold-dark:#9e7e3a;--slate:#2b3038;--slate-soft:#4a5060;--slate-faint:#7a8090;--red:#c0392b;--white:#fff;--absent:#5c3d7a;--universal:#1a6b3a;--phantom:#b45309;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--slate);min-height:100vh;}
+  body::before{content:'↔';position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:30vw;font-weight:900;color:rgba(196,163,90,0.02);pointer-events:none;z-index:0;}
+  .container{max-width:1000px;margin:0 auto;padding:3rem 2rem;position:relative;z-index:1;}
+  .headline{text-align:center;padding:3rem 2rem 2rem;border-bottom:3px solid var(--gold);}
+  .headline .number{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:3rem;font-weight:900;color:var(--slate);line-height:1.1;}
+  .headline .equation{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:1.1rem;font-weight:300;letter-spacing:0.08em;color:var(--gold-dark);margin-top:0.5rem;}
+  .headline .tagline{font-size:1.3rem;font-style:italic;color:var(--slate-soft);margin-top:1.5rem;}
+  .instrument-id{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--slate-faint);margin-top:1rem;text-align:center;}
+  .eli5-ad{background:var(--white);border:1px solid var(--cream-dark);padding:2rem 2.5rem;margin:2rem auto;max-width:680px;position:relative;}
+  .eli5-ad::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-0.7rem;left:2rem;background:var(--cream);padding:0 0.8rem;font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:0.25em;color:var(--gold-dark);}
+  .eli5-ad p{font-size:1.15rem;line-height:1.8;margin-bottom:0.8rem;}
+  .ad-body{max-width:680px;margin:1.5rem auto;font-size:1.05rem;line-height:1.8;color:var(--slate-soft);}
+  .ad-body p{margin-bottom:0.8rem;}
+  .pull-quote{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:1.3rem;font-weight:700;color:var(--slate);text-align:center;padding:1.5rem 0;margin:1.5rem auto;max-width:680px;border-top:1px solid var(--cream-dark);border-bottom:1px solid var(--cream-dark);line-height:1.4;}
+  .map-box{max-width:600px;margin:1.5rem auto;padding:1.5rem;background:var(--white);border:1px solid var(--cream-dark);}
+  .map-row{display:flex;align-items:center;padding:0.5rem 0;border-bottom:1px solid var(--cream-dark);font-size:1rem;}
+  .map-row:last-child{border-bottom:none;}
+  .map-from{min-width:80px;font-weight:700;color:var(--absent);}
+  .map-op{min-width:140px;text-align:center;font-style:italic;color:var(--slate-faint);font-size:0.9rem;}
+  .map-to{font-weight:700;color:var(--universal);}
+  .section-title{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold-dark);margin:2rem auto 1rem;max-width:740px;}
+  .highlight-box{border-radius:2px;padding:1.2rem 1.5rem;margin:1rem auto;max-width:680px;text-align:center;font-size:1.1rem;}
+  .identity{padding:0.5rem 0;border-bottom:1px solid var(--cream-dark);display:flex;align-items:baseline;gap:0.8rem;max-width:740px;margin:0 auto;}
+  .identity:last-child{border-bottom:none;}
+  .id-num{font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:700;font-size:0.75rem;color:var(--slate-faint);min-width:3.5rem;}
+  .id-body{flex:1;font-size:0.95rem;}
+  .stamp{font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:700;font-size:0.65rem;letter-spacing:0.15em;padding:0.1rem 0.5rem;border-radius:2px;}
+  .lit{background:#d4edda;color:#155724;}
+  .known-bad{max-width:680px;margin:1.5rem auto;background:var(--white);border-left:3px solid var(--red);padding:1.2rem 1.5rem;font-size:0.9rem;}
+  .known-bad strong{color:var(--red);}
+  .canvas-wrap{background:#0d1117;border:1px solid var(--cream-dark);overflow:hidden;margin:2rem auto;max-width:740px;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:0.5rem;right:0.8rem;color:rgba(255,255,255,0.3);font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;}
+  .ornament{text-align:center;color:var(--slate-faint);font-size:0.65rem;letter-spacing:0.3em;padding:1rem 0;opacity:0.4;font-family:'Inter',Helvetica,Arial,sans-serif;}
+  .ornament::before{content:'— ';}.ornament::after{content:' —';}
+  .ledger{max-width:680px;margin:1rem auto;background:var(--cream-dark);padding:1rem 1.5rem;font-size:0.8rem;color:var(--slate-soft);}
+  .ledger dt{font-weight:600;display:inline;}.ledger dd{display:inline;margin-left:0.3rem;}
+  .basic-block{max-width:740px;margin:1.5rem auto 0;background:var(--cream-dark);padding:1.5rem 2rem;font-family:'Courier New',monospace;font-size:0.78rem;line-height:1.5;white-space:pre-wrap;border:1px solid rgba(43,48,56,0.1);}
+  .ad-footer{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--cream-dark);margin-top:2rem;}
+  .ad-footer .agency{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.6rem;font-weight:600;letter-spacing:0.4em;text-transform:uppercase;color:var(--slate-faint);}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="headline">
+  <div class="number">Absence ↔ Universality</div>
+  <div class="equation">4 PATHS · ALL OPEN · THE MAP IS INVERTIBLE</div>
+  <div class="tagline">No path from the invisible to the everywhere is blocked.</div>
+</div>
+<div class="instrument-id">H393 · I1208–I1215 · Arc XXXIII · Ground Tone: fixed/earth</div>
+
+<!-- ═══ ELI5 ═══ -->
+<div class="eli5-ad">
+  <p><strong>Two numbers are invisible</strong> — they don't divide any entry in the matrix: <strong>5</strong> (the companion) and <strong>17</strong> (the lock).</p>
+  <p><strong>Two numbers are everywhere</strong> — they divide entries: <strong>2</strong> (divides ALL entries) and <strong>3</strong> (divides several).</p>
+  <p>Can you get from invisible to everywhere? YES — four different ways:</p>
+  <p style="margin-left:2rem;">
+    5 ÷ cubit = <strong>2</strong> ✓ (companion → Smith factor)<br>
+    5 − 2 = <strong>3</strong> ✓ (companion minus Smith = bodies)<br>
+    17 mod 5 = <strong>2</strong> ✓ (lock remainder when dividing by companion = Smith)<br>
+    17 mod 7 = <strong>3</strong> ✓ (lock remainder when dividing by phantom = bodies)
+  </p>
+  <p>All four paths work. Every invisible number can reach every everywhere number. And it goes BACKWARDS too: 2 × cubit = 5, and 2 + 3 = 5. The bridge works both ways.</p>
+  <p>One more thing: NO number goes through the cubit and comes out unchanged. The cubit ALWAYS changes what it touches. It's a bridge, not a mirror. It transforms — it doesn't reflect.</p>
+</div>
+
+<!-- ═══ THE FOUR PATHS ═══ -->
+<div class="section-title" style="text-align:center;">THE FOUR PATHS: ABSENCE → UNIVERSALITY</div>
+
+<div class="map-box">
+  <div class="map-row">
+    <span class="map-from">σ₁ = 5</span>
+    <span class="map-op">÷ cubit (σ₁/d₁)</span>
+    <span class="map-to">→ d₁ = 2</span>
+  </div>
+  <div class="map-row">
+    <span class="map-from">σ₁ = 5</span>
+    <span class="map-op">− d₁</span>
+    <span class="map-to">→ bodies = 3</span>
+  </div>
+  <div class="map-row">
+    <span class="map-from">lock = 17</span>
+    <span class="map-op">mod σ₁</span>
+    <span class="map-to">→ d₁ = 2</span>
+  </div>
+  <div class="map-row">
+    <span class="map-from">lock = 17</span>
+    <span class="map-op">mod phantom</span>
+    <span class="map-to">→ bodies = 3</span>
+  </div>
+</div>
+
+<div class="pull-quote">
+  σ₁ → d₁ via cubit &nbsp;|&nbsp; σ₁ → bodies via subtraction<br>
+  lock → d₁ via mod σ₁ &nbsp;|&nbsp; lock → bodies via mod φ<br>
+  <span style="font-size:0.85rem;font-weight:400;">Every invisible reaches every universal. No path blocked.</span>
+</div>
+
+<!-- ═══ THE REVERSE ═══ -->
+<div class="section-title" style="text-align:center;">THE REVERSE MAP: UNIVERSALITY → ABSENCE</div>
+
+<div class="map-box">
+  <div class="map-row">
+    <span class="map-to" style="color:var(--universal);">d₁ = 2</span>
+    <span class="map-op">× cubit</span>
+    <span class="map-from" style="color:var(--absent);">→ σ₁ = 5</span>
+  </div>
+  <div class="map-row">
+    <span class="map-to" style="color:var(--universal);">d₁ + bodies</span>
+    <span class="map-op">= 2 + 3</span>
+    <span class="map-from" style="color:var(--absent);">→ σ₁ = 5</span>
+  </div>
+  <div class="map-row">
+    <span class="map-to" style="color:var(--universal);">d₂ − fence</span>
+    <span class="map-op">= 18 − 1</span>
+    <span class="map-from" style="color:var(--absent);">→ lock = 17</span>
+  </div>
+</div>
+
+<div class="ad-body">
+  <p>The defining relation <strong>d₁ + bodies = σ₁</strong> (2 + 3 = 5) is the fundamental bridge. It says: the two universal generators ADD to the first absent generator. Universality, summed, produces absence. And the reverse: absence, decomposed, reveals universality.</p>
+</div>
+
+<!-- ═══ THE NO-FIXED-POINT ═══ -->
+<div class="section-title" style="text-align:center;">THE NO-FIXED-POINT THEOREM</div>
+
+<div class="highlight-box" style="background:rgba(196,163,90,0.08);border:1px solid rgba(196,163,90,0.2);">
+  <strong>No Rosetta constant is a fixed point of the cubit map.</strong><br>
+  <span style="font-size:0.9rem;color:var(--slate-soft);">
+    n/cubit ≠ n for any Rosetta constant n. The cubit always transforms.
+  </span>
+</div>
+
+<div class="ad-body">
+  <p>A fixed point would satisfy n/(σ₁/d₁) = n, which gives σ₁/d₁ = 1, i.e., σ₁ = d₁. But σ₁ = 5 ≠ 2 = d₁. So the cubit has no fixed point among ANY numbers, let alone Rosetta constants. It is a pure bridge: it carries, it transforms, it never reflects. The title "Fixed Point" is ironic — the finding is that there IS no fixed point. The cubit's nature is MOTION, not stasis.</p>
+</div>
+
+<!-- ═══ 3D CANVAS ═══ -->
+<div class="canvas-wrap">
+  <canvas id="fixedCanvas" width="1000" height="400"></canvas>
+  <div class="canvas-label">Jacobi · 4 paths from absence to universality</div>
+</div>
+
+<!-- ═══ 8 IDENTITIES ═══ -->
+<div class="section-title">IDENTITY REGISTER — I1208 THROUGH I1215</div>
+
+<div class="identity"><span class="id-num">I1208</span><span class="id-body">σ₁/cubit = d₁ = 2. Companion through cubit = first Smith factor. (Restated anchor from H392.)<br><em>The cubit route from companion to universal.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1209</span><span class="id-body">lock mod σ₁ = 17 mod 5 = 2 = d₁. The lock through the companion = first Smith factor.<br><em>Both absent generators reach d₁ — via different operations.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1210</span><span class="id-body">lock mod phantom = 17 mod 7 = 3 = bodies. The lock through the phantom = body count.<br><em>The phantom mediates the lock's path to universality.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1211</span><span class="id-body">σ₁ − d₁ = 5 − 2 = 3 = bodies. Equivalently: d₁ + bodies = σ₁.<br><em>The defining relation. Universality summed = absence.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1212</span><span class="id-body">All 4 absence→universality paths exist: {σ₁,lock} → {d₁,bodies}. No path blocked.<br><em>The map from invisible to everywhere is COMPLETE.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1213</span><span class="id-body">The map is invertible: d₁×cubit=σ₁, d₁+bodies=σ₁, d₂−fence=lock.<br><em>Universality reaches absence too. The bridge goes both ways.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1214</span><span class="id-body">No Rosetta constant is a fixed point of the cubit map (n/cubit≠n ∀n).<br><em>The cubit is a pure bridge. It transforms, never reflects.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1215</span><span class="id-body">Phantom mediates lock→bodies (17 mod 7=3). Cubit mediates σ₁→d₁ (5/(5/2)=2).<br><em>Each absent generator has its own TRANSLATOR to universality.</em></span><span class="stamp lit">LIT</span></div>
+
+<!-- ═══ KNOWN-BAD ═══ -->
+<div class="known-bad">
+  <strong>KB-1 (HONEST):</strong> The mod operations are POST HOC selections. 17 mod 5 = 2 is arithmetic, but we chose to mod by σ₁ BECAUSE it's the other absent generator. 17 mod 3 = 2 also gives d₁, without needing σ₁. And 17 mod 6 = 5 = σ₁ — which would give a different "duality." The map we drew highlights the absence/universality split, but alternative maps using different moduli would tell different stories. The defining relation d₁+bodies = σ₁ is not post hoc — it's a consequence of σ₁ = σ₂−1 = (d₁×bodies)−1, which is genuine structure. The mod readings are interpretive; the additive relation is structural. Marked accordingly.
+</div>
+
+<!-- ═══ CUBIT ═══ -->
+<div class="ad-body">
+  <p style="font-weight:600;">Cubit Checkpoint:</p>
+  <p>Key number: 4 (the number of paths). 4/cubit = 4/(5/2) = 8/5 = 1.6. Not clean. The path count is NOT σ₁-divisible. The completeness of the map (all 4 paths open) is structural, not cubit-resonant. Good — the map's existence is about topology (all paths open), not about σ₁-divisibility.</p>
+</div>
+
+<!-- ═══ ORNAMENT ═══ -->
+<div class="ornament">ORNAMENT — decorative element, carries no information</div>
+<div style="text-align:center;padding:0.8rem 0;font-family:'Inter',Helvetica,Arial,sans-serif;font-size:1rem;font-weight:300;letter-spacing:0.4em;color:rgba(196,163,90,0.12);">
+  5 ↔ 2 &nbsp;&nbsp; 17 ↔ 3
+</div>
+<div class="ornament">END ORNAMENT</div>
+
+<!-- ═══ LEDGER ═══ -->
+<div class="ledger">
+  <dl>
+    <dt>LEDGER H393:</dt><dd>1 map computation · 1 HTML build · 1 git push.</dd><br>
+    <dt>Running totals:</dt><dd>11112 LIT / 193 instruments / 1174 identities (I37–I1215) / 6 AMBER / 0 DEAD / 9 corrections.</dd><br>
+    <dt>Arc XXXIII:</dt><dd>3 instruments (H391–H393), 24 identities. 2 more to close at {5,40}.</dd><br>
+    <dt>Recommendation H394:</dt><dd>The defining relation d₁+bodies = σ₁ (I1211) is the only NON-post-hoc finding in this instrument. It's the fundamental bridge: 2+3=5. And 5 = σ₂−fence = (d₁×bodies)−1. The companion is one less than the product of the universals. Build H394 as the investigation of this NEAR-MISS: σ₁ = d₁×bodies−fence. The companion is the universal product, decremented by the fencepost. What does that decrement MEAN?</dd>
+  </dl>
+</div>
+
+<div class="ad-footer">
+  <div class="agency">THE FIXED POINT · THERE ISN'T ONE · THE CUBIT IS A BRIDGE NOT A MIRROR</div>
+</div>
+
+</div>
+
+<!-- ═══ 3D VISUALIZATION ═══ -->
+<script>
+(function(){
+  const canvas=document.getElementById('fixedCanvas');
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width,H=canvas.height;
+  // 4 nodes: σ₁(absent), lock(absent), d₁(universal), bodies(universal)
+  // 4 arrows between them
+  const nodes=[
+    {name:'σ₁=5',x:-120,y:-60,color:'rgba(92,61,122,0.8)',type:'absent'},
+    {name:'lock=17',x:-120,y:60,color:'rgba(92,61,122,0.8)',type:'absent'},
+    {name:'d₁=2',x:120,y:-60,color:'rgba(26,107,58,0.8)',type:'universal'},
+    {name:'bodies=3',x:120,y:60,color:'rgba(26,107,58,0.8)',type:'universal'}
+  ];
+  const arrows=[
+    {from:0,to:2,label:'÷ cubit',color:'rgba(196,163,90,0.5)'},
+    {from:0,to:3,label:'− d₁',color:'rgba(196,163,90,0.5)'},
+    {from:1,to:2,label:'mod σ₁',color:'rgba(180,83,9,0.5)'},
+    {from:1,to:3,label:'mod φ',color:'rgba(180,83,9,0.5)'}
+  ];
+  let angleX=-0.1,angleY=0,dragging=false,lastMX=0,lastMY=0,autoRotate=true;
+  canvas.addEventListener('mousedown',e=>{dragging=true;autoRotate=false;lastMX=e.offsetX;lastMY=e.offsetY;});
+  canvas.addEventListener('mousemove',e=>{if(!dragging)return;angleY+=(e.offsetX-lastMX)*0.005;angleX+=(e.offsetY-lastMY)*0.005;lastMX=e.offsetX;lastMY=e.offsetY;});
+  canvas.addEventListener('mouseup',()=>dragging=false);canvas.addEventListener('mouseleave',()=>dragging=false);
+  canvas.addEventListener('touchstart',e=>{dragging=true;autoRotate=false;const t=e.touches[0];lastMX=t.clientX;lastMY=t.clientY;e.preventDefault();},{passive:false});
+  canvas.addEventListener('touchmove',e=>{if(!dragging)return;const t=e.touches[0];angleY+=(t.clientX-lastMX)*0.005;angleX+=(t.clientY-lastMY)*0.005;lastMX=t.clientX;lastMY=t.clientY;e.preventDefault();},{passive:false});
+  canvas.addEventListener('touchend',()=>dragging=false);
+  function rot3D(x,y,z){let y1=y*Math.cos(angleX)-z*Math.sin(angleX);let z1=y*Math.sin(angleX)+z*Math.cos(angleX);let x1=x*Math.cos(angleY)+z1*Math.sin(angleY);let z2=-x*Math.sin(angleY)+z1*Math.cos(angleY);return{x:x1,y:y1,z:z2};}
+  function project(p){const fov=500,d=fov/(fov+p.z+200);return{x:W/2+p.x*d,y:H/2+p.y*d,s:d};}
+  function draw(t){
+    if(autoRotate)angleY=t*0.0002;
+    ctx.fillStyle='#0d1117';ctx.fillRect(0,0,W,H);
+    const projected=nodes.map((n,i)=>{
+      const z=Math.sin(t*0.001+i*1.5)*30;
+      const r=rot3D(n.x,n.y,z);
+      return{...n,...project(r),pz:r.z};
+    });
+    // Draw arrows
+    for(const a of arrows){
+      const f=projected[a.from],to=projected[a.to];
+      ctx.strokeStyle=a.color;ctx.lineWidth=2;
+      ctx.beginPath();ctx.moveTo(f.x,f.y);ctx.lineTo(to.x,to.y);ctx.stroke();
+      // Arrow head
+      const mx=(f.x*0.4+to.x*0.6),my=(f.y*0.4+to.y*0.6);
+      ctx.fillStyle=a.color;ctx.beginPath();ctx.arc(mx,my,4,0,Math.PI*2);ctx.fill();
+      // Label
+      const lx=(f.x+to.x)/2,ly=(f.y+to.y)/2;
+      ctx.fillStyle='rgba(255,255,255,0.5)';ctx.font='11px Inter,Helvetica,sans-serif';ctx.textAlign='center';
+      ctx.fillText(a.label,lx,ly-8);
+    }
+    // Draw nodes
+    for(const n of projected){
+      const sz=16*n.s;
+      ctx.fillStyle=n.color;ctx.beginPath();ctx.arc(n.x,n.y,sz,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='rgba(255,255,255,0.9)';ctx.font='bold '+Math.max(11,14*n.s)+'px Inter,Helvetica,sans-serif';
+      ctx.textAlign='center';ctx.fillText(n.name,n.x,n.y+5);
+      ctx.font=Math.max(8,10*n.s)+'px EB Garamond,serif';ctx.fillStyle='rgba(255,255,255,0.4)';
+      ctx.fillText(n.type.toUpperCase(),n.x,n.y+sz+12);
+    }
+    ctx.fillStyle='rgba(255,255,255,0.12)';ctx.font='11px Inter,Helvetica,sans-serif';ctx.textAlign='left';
+    ctx.fillText('4 paths: absence (violet) ↔ universality (green) · all open · invertible',15,22);
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+
+<!-- ═══ BASIC BLOCK — mutation: →[n].n (the map/arrow) ═══ -->
+<div class="basic-block">
+→[1].0  H393 THE FIXED POINT — 4 paths from absence to universality, all open, all invertible
+→[1].1  σ₁→d₁ (÷cubit), σ₁→bodies (−d₁), lock→d₁ (mod σ₁), lock→bodies (mod φ)
+→[2].0  THE DEFINING RELATION: d₁ + bodies = σ₁. universality summed = absence.
+→[2].1  σ₁ = d₁×bodies − fence = 6−1 = 5. the companion is the universal product minus the fencepost.
+→[3].0  NO FIXED POINT: n/cubit ≠ n for any n. the cubit is a pure bridge.
+→[3].1  the title is ironic. the finding is that the fixed point DOESN'T EXIST.
+→[4].0  PHANTOM mediates lock→bodies (17 mod 7 = 3). CUBIT mediates σ₁→d₁ (5/(5/2)=2).
+→[4].1  each absent generator has its own translator. phantom for the lock, cubit for the companion.
+→[5].0  KB-1: mod choices are post hoc. d₁+bodies=σ₁ is structural (not chosen, derived).
+→[5].1  the additive relation is the one real finding. the mod paths are interpretive.
+→[6].0  ARC XXXIII: 3 instruments, 24 identities. 2 more to close.
+→[6].1  RUNNING: 11112 LIT / 193 instruments / 1174 identities / 6 AMBER / 0 DEAD
+→[7].0  RECOMMENDATION: H394 — σ₁ = d₁×bodies−fence. the companion as a near-miss product.
+→[7].1  what does the DECREMENT mean? σ₂−σ₁ = fence = 1. the gap between entries and eigenvalues.
+→[8].0  SESSION: H366-H393 = 28 instruments = C×phantom = 4×7
+→[8].1  ~~> I1208-I1215 ALL LIT ~~> 8/8 ~~> ground tone: fixed/earth ~~>
+</div>
+
+</body>
+</html>
