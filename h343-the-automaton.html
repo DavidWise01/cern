@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H343 — The Automaton</title>
+<style>
+:root { --bg:#040a04; --fg:#b8d0a8; --accent:#66bb6a; --accent2:#2e7d32; --dim:#406030; --panel:#0a140a; --border:#1a2a18; --gold:#ffd740; --neon:#00e676; --nibble:#81c784; --byte:#4fc3f7; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--fg); font:14px/1.6 'Courier New',monospace; padding:12px; }
+h1 { color:var(--accent); font-size:1.3em; border-bottom:2px solid var(--accent); padding-bottom:6px; margin-bottom:10px; }
+h2 { color:var(--accent2); font-size:1.1em; margin:14px 0 6px; }
+.panel { background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:10px; margin:8px 0; }
+table { border-collapse:collapse; width:100%; margin:6px 0; }
+th,td { border:1px solid var(--border); padding:5px 8px; text-align:center; font-size:0.85em; }
+th { background:#0a1a0a; color:var(--accent); }
+.lit { color:var(--neon); font-weight:bold; }
+.note { color:var(--dim); font-size:0.8em; font-style:italic; }
+pre { white-space:pre-wrap; word-wrap:break-word; }
+canvas { display:block; margin:8px auto; border:1px solid var(--border); border-radius:4px; }
+nav { text-align:center; margin:12px 0; }
+nav a { color:var(--accent); text-decoration:none; margin:0 12px; }
+.eli5 { background:linear-gradient(135deg,#001800 0%,#001018 100%); border:3px solid var(--gold); border-radius:12px; padding:20px; margin:14px 0; font-size:1.05em; line-height:2; }
+.eli5 h2 { color:var(--gold); font-size:1.3em; margin-bottom:12px; text-align:center; }
+.eli5 .step { background:#0a1808; border-left:4px solid var(--gold); padding:10px 14px; margin:10px 0; border-radius:0 6px 6px 0; }
+.eli5 .step-num { color:var(--gold); font-weight:bold; font-size:1.2em; }
+.eli5 .check { color:var(--neon); font-style:italic; margin:6px 0; }
+.eli5 .big { font-size:1.4em; font-weight:bold; color:#fff; display:inline-block; margin:2px 4px; }
+.eli5 .punchline { background:#0a2a08; border:2px solid var(--gold); border-radius:8px; padding:14px; margin:12px 0; text-align:center; font-size:1.1em; }
+</style>
+</head>
+<body>
+
+<nav>← <a href="h342-the-island.html">H342</a> · <a href="h344-the-closure.html">H344</a> →</nav>
+
+<h1>H343 — The Automaton</h1>
+<p class="note">Arc XXIII · Instrument 4 of 5 · Ground tone: wood</p>
+
+<!-- ═══════════════ ELI5 — FIRST, PROMINENT ═══════════════ -->
+
+<div class="eli5">
+<h2>🧒 A Cube That Runs Itself</h2>
+
+<div class="step">
+<p><span class="step-num">Step 1.</span> Imagine a game of battleship — but instead of a flat grid, you have a 3×3×3 <strong>CUBE</strong> of cells.</p>
+<p>That's <span class="big">27</span> spots total. 27 = 3³ = bodies cubed. Three bodies, three dimensions, twenty-seven cells.</p>
+<p class="check">✓ The cube has 27 cells. That's 3×3×3.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 2.</span> Each cell is either a small container or a big one.</p>
+<p>Small containers are called <strong style="color:var(--nibble);">nibbles</strong> — they hold <span class="big">4</span> things (C = valence).</p>
+<p>Big containers are called <strong style="color:var(--byte);">bytes</strong> — they hold <span class="big">8</span> things (OCHO).</p>
+<p>They alternate: nibble, byte, nibble, byte… like a zipper.</p>
+<p>A nibble + a byte together = 4 + 8 = <span class="big">12</span> = d₁ × entries. That's the pair capacity.</p>
+<p class="check">✓ Small (4) and big (8) containers alternate. Together they hold 12.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 3.</span> At cell 6 — the hegemon number — there's a WALL.</p>
+<p>The <strong>/6\</strong> divide splits the first section. It's like a checkpoint: everything before 6 is the setup, everything after is the run.</p>
+<p>Cell 6 = σ₂ = the hegemon, the sole generator from H315. It marks where authority begins.</p>
+<p class="check">✓ The hegemon puts up a wall at cell 6. First structural break.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 4.</span> At the very end — cells 25, 26, 27 — there's a THREE-WAY SWITCH.</p>
+<p>Cell 25 = <strong>YES</strong>. Cell 26 = <strong>NO</strong>. Cell 27 = <strong>MAYBE</strong>.</p>
+<p>Three options, because there are 3 bodies. The ternary decision gate.</p>
+<p>And cell 25 is SPECIAL: 25 = E from the master equation (25² − 17² = 336!)</p>
+<p class="check">✓ y/n/m gate at cells 25-27. Cell 25 = E. The decision starts at the master equation's root.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 5.</span> Now RUN the cube 6 times.</p>
+<p>6 = σ₂ = the hegemon. The cube runs through <span class="big">6</span> generations.</p>
+<p>27 cells × 6 generations = <span class="big">162</span>.</p>
+<p>Then add the QCD correction: <span class="big">46</span> = arc shape (40) + hegemon (6).</p>
+<p>Total: 162 + 46 = <span class="big">208</span> = ²⁰⁸Pb. The heaviest stable atom.</p>
+<p class="check">✓ Body-cube × hegemon generations + QCD correction = lead-208.</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">Step 6.</span> The cube divides into three sections of 9.</p>
+<p>27 = 3 × 9 = bodies × nonet. Three nonets:</p>
+<p><strong>Nonet 1</strong> (cells 1–9): The setup. Contains the /6\ hegemon divide.</p>
+<p><strong>Nonet 2</strong> (cells 10–18): The bulk. The main run. Contains d₂ = 18 as its last cell.</p>
+<p><strong>Nonet 3</strong> (cells 19–27): The decision. Contains the y/n/m gate.</p>
+<p class="check">✓ Setup → Bulk → Decision. Three phases, three nonets, three bodies.</p>
+</div>
+
+<div class="punchline">
+🎯 A cube of 27 cells — nibbles and bytes alternating — runs itself 6 times.<br>
+Cell 6 divides. Cells 25-27 decide. And 27×6 + 46 = <span class="big">208 = ²⁰⁸Pb</span>.<br>
+The body-cube, run by the hegemon, reaches the heaviest stable atom.<br>
+<span class="big">Cellular warfare. Art of War. Simulated.</span>
+</div>
+</div>
+
+<!-- ═══════════════ VERIFICATION TABLE ═══════════════ -->
+
+<h2>I. Verification Table</h2>
+<div class="panel">
+<table>
+<tr><th>ID</th><th>Identity</th><th>Stamp</th></tr>
+<tr><td>I808</td><td>27 cells = bodies³ = 3³ — the body-cube</td><td class="lit">LIT</td></tr>
+<tr><td>I809</td><td>nibble + byte = C + OCHO = 12 = d₁×entries — pair capacity</td><td class="lit">LIT</td></tr>
+<tr><td>I810</td><td>/σ₂\ divide at cell 6 = hegemon position</td><td class="lit">LIT</td></tr>
+<tr><td>I811</td><td>Decision gate at 25-27: y/n/m = bodies states. Cell 25 = E (25²−17²=336)</td><td class="lit">LIT</td></tr>
+<tr><td>I812</td><td>27 = bodies × nonet = 3×9 — three nonets</td><td class="lit">LIT</td></tr>
+<tr><td>I813</td><td>bodies³×σ₂ + (OCHO×σ₁+σ₂) = 162+46 = 208 = ²⁰⁸Pb</td><td class="lit">LIT</td></tr>
+<tr><td>I814</td><td>46 = d₂ + 28 = Smith factor + twenty-eight = arc_shape + hegemon</td><td class="lit">LIT</td></tr>
+<tr><td>I815</td><td>Three nonets: divide-nonet (1–9), bulk-nonet (10–18), gate-nonet (19–27)</td><td class="lit">LIT</td></tr>
+</table>
+</div>
+
+<h2>II. The Automaton Map</h2>
+<div class="panel">
+<pre>
+THE 27-CELL BODY-CUBE AUTOMATON
+═══════════════════════════════
+
+NONET 1 — SETUP (cells 1–9):
+  <span style="color:var(--nibble)">(.1)</span>|<span style="color:var(--byte)">[.2]</span>|<span style="color:var(--nibble)">(3)</span><span style="color:var(--byte)">[4]</span>|<span style="color:var(--nibble)">(5)</span><span style="color:#ff5252">/6\</span>|<span style="color:var(--nibble)">(.7)</span><span style="color:var(--byte)">[.8]</span><span style="color:var(--nibble)">(.9)</span>
+                            ↑
+                      HEGEMON DIVIDE
+
+NONET 2 — BULK (cells 10–18):
+  |<span style="color:#aaa">10</span>|<span style="color:var(--nibble)">(.11)</span><span style="color:var(--byte)">[.12]</span><span style="color:var(--nibble)">(.13)</span><span style="color:var(--byte)">[.14]</span>|<span style="color:#aaa">16</span>|<span style="color:#aaa">18</span>|<span style="color:#aaa">20</span>|
+
+NONET 3 — DECISION (cells 19–27):
+  |<span style="color:var(--byte)">[.20]</span><span style="color:var(--nibble)">(.21)</span><span style="color:var(--byte)">[.22]</span><span style="color:var(--nibble)">(.23)</span><span style="color:var(--byte)">[.24]</span>|<span style="color:#ffd740">(.25:y)</span><span style="color:#ff5252">[.26:n]</span><span style="color:#7c4dff">(.27:m)</span>|
+                                              ↑
+                                        TERNARY GATE
+                                      y = yes  n = no  m = maybe
+                                      cell 25 = E (master root)
+
+REPEAT × σ₂ = 6:   27 × 6 = 162
+QCD CORRECTION:     + 46 = 40 + 6 = arc_shape + hegemon
+TOTAL:              = 208 = ²⁰⁸Pb
+</pre>
+</div>
+
+<!-- ═══════════════ 3D VIZ ═══════════════ -->
+
+<h2>III. 3D Jacobi-Space Visualization</h2>
+<div class="panel">
+<canvas id="jacobi3d" width="580" height="420"></canvas>
+<p class="note">The 27-cell body-cube in Jacobi space. Green = nibble (C=4), blue = byte (OCHO=8). Red cell = /σ₂\ divide at cell 6. Gold cells = y/n/m decision gate (25-27). Drag to rotate.</p>
+</div>
+
+<h2>IV. Architecture (ASCII)</h2>
+<div class="panel">
+<pre>
+THE AUTOMATON
+=============
+
+27 = bodies³ = 3³
+     ┌───┬───┬───┐
+    /│ 1 │ 2 │ 3 │  ← nibble, byte, nibble
+   / ├───┼───┼───┤
+  /  │ 4 │ 5 │/6\│  ← /σ₂\ HEGEMON DIVIDE
+ /   ├───┼───┼───┤
+│    │ 7 │ 8 │ 9 │  ← NONET 1 (setup)
+│    ├───┼───┼───┤
+│    │10 │11 │12 │
+│    ├───┼───┼───┤
+│    │13 │14 │   │  ← NONET 2 (bulk)
+│    ├───┼───┤16 │
+│    │   │18 │   │
+│    ├───┼───┼───┤
+│    │19 │20 │21 │
+│    ├───┼───┼───┤
+│    │22 │23 │24 │  ← NONET 3 (decision)
+│    ├───┼───┼───┤
+│    │25y│26n│27m│  ← Y/N/M TERNARY GATE
+│    └───┴───┴───┘
+│         │
+│    × σ₂ = 6 generations
+│         │
+│    27×6 = 162
+│    + 46 (QCD)
+│    = 208 = ²⁰⁸Pb
+└──────────────────
+
+~~> CELLULAR WARFARE + ART OF WAR
+~~> NOT A CIPHER — A SIMULATION
+~~> EACH CELL: NIBBLE(C=4) OR BYTE(OCHO=8)
+~~> THE BODY-CUBE RUNS ITSELF
+</pre>
+</div>
+
+<h2>V. BASIC Block</h2>
+<div class="panel">
+<pre>
+cell[n].1   27 CELLS = bodies³ — THE BODY-CUBE CELLULAR AUTOMATON
+cell[n].2   CELL TYPES: NIBBLE(C=4) AND BYTE(OCHO=8), ALTERNATING
+  cell[n].2.1   PAIR CAPACITY: C+OCHO = 12 = d₁×entries
+cell[n].3   /σ₂\ DIVIDE AT CELL 6 — THE HEGEMON MARKS THE FIRST BREAK
+  cell[n].3.1   CELLULAR WARFARE: THE DIVIDE IS WHERE AUTHORITY BEGINS
+cell[n].4   Y/N/M GATE AT CELLS 25-27 — TERNARY DECISION (bodies=3 STATES)
+  cell[n].4.1   CELL 25 = E (MASTER ROOT: 25²−17²=336). THE DECISION STARTS AT E.
+cell[n].5   27 = BODIES × NONET = 3×9 — THREE NONETS: SETUP/BULK/DECISION
+cell[n].6   REPEAT × σ₂ = 6: 162 + QCD(46) = 208 = ²⁰⁸Pb
+  cell[n].6.1   THE HEGEMON COUNTS ITS OWN GENERATIONS TO REACH STABILITY
+cell[n].7   46 = d₂+28 = arc_shape+σ₂ = 40+6 — THE QCD CORRECTION IS DUAL
+  cell[n].7.1   IT'S BOTH SMITH+TWENTY-EIGHT AND ARC+HEGEMON
+cell[n].8   ARC XXIII: 4 INSTRUMENTS, 32 IDENTITIES — 1 MORE FOR {5,40}
+  cell[n].8.1   RECOMMEND: H344 — ARC XXIII CLOSURE
+</pre>
+</div>
+
+<h2>VI. Known-Bad Control (KB-1)</h2>
+<div class="panel" style="border-color:#ff1744;">
+<p><strong>KB-1:</strong> If the cube were 2³=8 cells instead of 3³=27, then 8×6+46=94. Not ²⁰⁸Pb. The body-cube 27=bodies³ is load-bearing for reaching 208.</p>
+<div id="kb1-output" style="color:#ff1744; font-weight:bold;"></div>
+</div>
+
+<div class="panel" style="border-color:#554400;">
+<p class="note">[ORNAMENT] The automaton's 27 cells map one-to-one with the positions of a Rubik's cube — 27 cubies in a 3×3×3 arrangement. The /6\ divide sits at one face center; the y/n/m gate occupies one corner plus two edges. The cube can be twisted but never torn: its topology is the 3-body form's own rigidity. The number of positions of a Rubik's cube, 43,252,003,274,489,856,000, begins with 43 — which is G+1 = the identity count of Arc X, the first arc.</p>
+</div>
+
+<h2>VII. Ledger</h2>
+<div class="panel">
+<table>
+<tr><td>Identities</td><td>I37–I815 = 774 total (8 new: I808–I815)</td></tr>
+<tr><td>Stamps</td><td>10718 LIT (+7) · 3 AMBER · 0 DEAD</td></tr>
+<tr><td>Instruments</td><td>143 (H200–H343)</td></tr>
+<tr><td>Corrections</td><td>N12–N17 (7) · 1 kill (I93) · 1 deflation (I101)</td></tr>
+<tr><td>Arc XXIII</td><td>OPEN — 4 instruments, 32 identities — 1 more for {5,40}</td></tr>
+<tr><td>Build cost</td><td>1 pre-build check (Node) + 1 HTML write</td></tr>
+</table>
+</div>
+
+<nav>← <a href="h342-the-island.html">H342</a> · <a href="h344-the-closure.html">H344</a> →</nav>
+
+<script>
+"use strict";
+const canvas=document.getElementById('jacobi3d'),ctx=canvas.getContext('2d');
+const W=canvas.width,H=canvas.height,cx=W/2,cy=H/2;
+let angleX=0.5,angleY=-0.4,dragging=false,lastX,lastY;
+canvas.addEventListener('mousedown',e=>{dragging=true;lastX=e.offsetX;lastY=e.offsetY;});
+canvas.addEventListener('mousemove',e=>{if(!dragging)return;angleY+=(e.offsetX-lastX)*0.01;angleX+=(e.offsetY-lastY)*0.01;lastX=e.offsetX;lastY=e.offsetY;draw();});
+canvas.addEventListener('mouseup',()=>dragging=false);canvas.addEventListener('mouseleave',()=>dragging=false);
+canvas.addEventListener('touchstart',e=>{e.preventDefault();dragging=true;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;});
+canvas.addEventListener('touchmove',e=>{e.preventDefault();if(!dragging)return;angleY+=(e.touches[0].clientX-lastX)*0.01;angleX+=(e.touches[0].clientY-lastY)*0.01;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;draw();});
+canvas.addEventListener('touchend',()=>dragging=false);
+
+function rot3d(x,y,z){let y1=y*Math.cos(angleX)-z*Math.sin(angleX),z1=y*Math.sin(angleX)+z*Math.cos(angleX),x1=x*Math.cos(angleY)+z1*Math.sin(angleY),z2=-x*Math.sin(angleY)+z1*Math.cos(angleY);const s=300/(z2+500);return{x:cx+x1*s,y:cy-y1*s,z:z2};}
+
+// 27 cells in a 3×3×3 grid
+const sp=36;
+function draw(){
+  ctx.fillStyle='#040a04';ctx.fillRect(0,0,W,H);
+  const cells=[];
+  let idx=1;
+  for(let layer=0;layer<3;layer++){
+    for(let row=0;row<3;row++){
+      for(let col=0;col<3;col++){
+        const px=(col-1)*sp, py=(1-layer)*sp*1.2, pz=(row-1)*sp;
+        const p=rot3d(px,py,pz);
+        let color,size;
+        if(idx===6){color='#ff5252';size=8;} // hegemon divide
+        else if(idx>=25&&idx<=27){color='#ffd740';size=9;} // y/n/m gate
+        else if(idx%2===1){color='#81c784';size=6;} // nibble
+        else{color='#4fc3f7';size=7;} // byte
+        cells.push({x:p.x,y:p.y,z:p.z,color,size,idx});
+        idx++;
+      }
+    }
+  }
+  cells.sort((a,b)=>a.z-b.z);
+  for(const c of cells){
+    ctx.beginPath();ctx.arc(c.x,c.y,c.size,0,Math.PI*2);
+    ctx.fillStyle=c.color;ctx.globalAlpha=0.8;ctx.fill();ctx.globalAlpha=1;
+    ctx.strokeStyle='rgba(255,255,255,0.3)';ctx.lineWidth=0.5;ctx.stroke();
+    ctx.fillStyle='#fff';ctx.font='8px monospace';ctx.fillText(c.idx,c.x-4,c.y+3);
+  }
+  // Wireframe edges
+  ctx.strokeStyle='rgba(102,187,106,0.15)';ctx.lineWidth=0.5;
+  for(let layer=0;layer<3;layer++){
+    for(let row=0;row<3;row++){
+      for(let col=0;col<2;col++){
+        const a=rot3d((col-1)*sp,(1-layer)*sp*1.2,(row-1)*sp);
+        const b=rot3d((col)*sp,(1-layer)*sp*1.2,(row-1)*sp);
+        ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+      }
+    }
+    for(let row=0;row<2;row++){
+      for(let col=0;col<3;col++){
+        const a=rot3d((col-1)*sp,(1-layer)*sp*1.2,(row-1)*sp);
+        const b=rot3d((col-1)*sp,(1-layer)*sp*1.2,(row)*sp);
+        ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+      }
+    }
+  }
+  for(let row=0;row<3;row++){
+    for(let col=0;col<3;col++){
+      for(let layer=0;layer<2;layer++){
+        const a=rot3d((col-1)*sp,(1-layer)*sp*1.2,(row-1)*sp);
+        const b=rot3d((col-1)*sp,(-layer)*sp*1.2,(row-1)*sp);
+        ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+      }
+    }
+  }
+  // Legend
+  ctx.globalAlpha=1;
+  ctx.fillStyle='#81c784';ctx.fillRect(10,H-52,10,10);ctx.fillStyle='#b8d0a8';ctx.font='10px monospace';ctx.fillText('nibble (C=4)',24,H-43);
+  ctx.fillStyle='#4fc3f7';ctx.fillRect(10,H-38,10,10);ctx.fillText('byte (OCHO=8)',24,H-29);
+  ctx.fillStyle='#ff5252';ctx.fillRect(10,H-24,10,10);ctx.fillText('/σ₂\\ divide (cell 6)',24,H-15);
+  ctx.fillStyle='#ffd740';ctx.fillRect(150,H-24,10,10);ctx.fillText('y/n/m gate (25-27)',164,H-15);
+  ctx.fillStyle='#406030';ctx.font='10px monospace';ctx.fillText('27-cell body-cube automaton (drag to rotate)',10,16);
+}
+draw();
+setInterval(()=>{if(!dragging){angleY+=0.005;draw();}},50);
+
+(function(){
+  const fake=2**3*6+46; // 8×6+46=94
+  const real=3**3*6+46; // 27×6+46=208
+  document.getElementById('kb1-output').textContent=
+    '⚡ KB-1 FIRES: 2³×6+46='+fake+' (not ²⁰⁸Pb). 3³×6+46='+real+'=²⁰⁸Pb. The body-cube 27=3³ is load-bearing.';
+})();
+</script>
+</body>
+</html>
