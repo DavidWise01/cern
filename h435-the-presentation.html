@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H435 — The Presentation</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap');
+  :root{--cream:#faf6ed;--cream-dark:#ede5d4;--gold:#c4a35a;--gold-dark:#9e7e3a;--slate:#2b3038;--slate-soft:#4a5060;--slate-faint:#7a8090;--red:#c0392b;--white:#fff;--seal:#7a1f15;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--slate);}
+  .container{max-width:1000px;margin:0 auto;padding:3rem 1rem;position:relative;z-index:1;}
+  .headline{text-align:center;padding:3rem 1rem 2rem;border-bottom:3px solid var(--gold);}
+  .headline .number{font-family:'Inter',sans-serif;font-size:2.4rem;font-weight:900;line-height:1.1;}
+  .headline .equation{font-family:'Inter',sans-serif;font-size:.85rem;font-weight:300;letter-spacing:.08em;color:var(--gold-dark);margin-top:.5rem;}
+  .headline .tagline{font-size:1.2rem;font-style:italic;color:var(--slate-soft);margin-top:1.5rem;line-height:1.6;}
+  .instrument-id{font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--slate-faint);margin-top:1rem;text-align:center;}
+  .eli5-ad{background:var(--white);border:1px solid var(--cream-dark);padding:2rem;margin:2rem auto;max-width:700px;position:relative;}
+  .eli5-ad::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-.7rem;left:2rem;background:var(--cream);padding:0 .8rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.25em;color:var(--gold-dark);}
+  .eli5-ad p{font-size:1.1rem;line-height:1.8;margin-bottom:.8rem;}
+  .seal{max-width:760px;margin:2rem auto;background:var(--white);border:2px solid var(--seal);padding:1.6rem 1.8rem;position:relative;}
+  .seal::before{content:'SEALED v0 — WRITTEN BEFORE ANY COMPUTATION';position:absolute;top:-.75rem;left:1.5rem;background:var(--cream);padding:0 .7rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:800;letter-spacing:.2em;color:var(--seal);}
+  .seal h3{font-family:'Inter',sans-serif;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--seal);margin:1.1rem 0 .4rem;}
+  .seal p,.seal li{font-size:1rem;line-height:1.65;}
+  .seal ul{margin-left:1.2rem;}
+  .seal code{font-family:'JetBrains Mono',monospace;font-size:.85rem;background:#f4efe4;padding:0 .25rem;}
+  .ad-footer{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--cream-dark);margin-top:2rem;font-family:'Inter',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.4em;text-transform:uppercase;color:var(--slate-faint);}
+  .eli5-ad{border:2px solid var(--gold);}
+  .rt{width:100%;border-collapse:collapse;font-family:'Inter',sans-serif;font-size:.82rem;margin:1rem 0;}
+  .rt th{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--slate-faint);text-align:left;padding:.4rem;border-bottom:2px solid var(--gold);}
+  .rt td{padding:.45rem .4rem;border-bottom:1px solid var(--cream-dark);vertical-align:top;}
+  .body{font-size:1.04rem;line-height:1.8;color:var(--slate-soft);margin:.8rem auto;max-width:760px;}
+  .formula{font-family:'JetBrains Mono',monospace;font-size:.92rem;background:#2b3038;color:#f4efe4;padding:1.1rem 1.4rem;margin:1rem auto;max-width:760px;line-height:1.8;}
+  .formula b{color:#e8c77a;}
+  .verdict{background:#2b3038;color:#f4efe4;padding:1.6rem 1.8rem;margin:1.5rem auto;max-width:760px;text-align:center;}
+  .verdict .big{font-family:'Inter',sans-serif;font-size:2.2rem;font-weight:900;color:#e8c77a;letter-spacing:.03em;}
+  .verdict p{margin-top:.6rem;line-height:1.6;}
+  .identity{padding:.55rem 0;border-bottom:1px solid var(--cream-dark);display:flex;align-items:baseline;gap:.8rem;max-width:760px;margin:0 auto;}
+  .id-num{font-family:'Inter',sans-serif;font-weight:700;font-size:.75rem;color:var(--slate-faint);min-width:3.5rem;}
+  .id-body{flex:1;font-size:.95rem;}
+  .stamp{font-family:'Inter',sans-serif;font-weight:700;font-size:.65rem;letter-spacing:.15em;padding:.1rem .5rem;border-radius:2px;}
+  .lit{background:#d4edda;color:#155724;} .amber{background:#fbe8c4;color:#7a4e05;} .dead{background:#f5d0cc;color:#7a1f15;}
+  .canvas-wrap{background:radial-gradient(ellipse at 50% 40%,#1b2230,#0b0e14);margin:1.5rem 0;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:.5rem;right:.8rem;color:rgba(255,255,255,.35);font-family:'Inter',sans-serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;}
+  .known-bad{background:var(--white);border-left:3px solid var(--red);padding:1.1rem 1.4rem;font-size:.92rem;margin:1rem auto;max-width:760px;}
+  .known-bad strong{color:var(--red);}
+  .ledger{background:var(--cream-dark);padding:1rem 1.4rem;font-size:.82rem;color:var(--slate-soft);line-height:1.6;margin:1rem auto;max-width:760px;}
+  .basic-block{background:var(--cream-dark);padding:1.4rem 1rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;line-height:1.55;white-space:pre-wrap;margin:1.2rem auto;max-width:760px;}
+  h2.sec{font-family:'Inter',sans-serif;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-dark);max-width:760px;margin:2.2rem auto .4rem;}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="headline">
+  <div class="number">THE PRESENTATION</div>
+  <div class="equation">⟨ a₁, b₁, …, a₉₅, b₉₅ | [a₁,b₁][a₂,b₂]···[a₉₅,b₉₅] = 1 ⟩ · ALL 190 GENERATORS EXPLICIT IN O · ABELIANIZATION ℤ¹⁹⁰</div>
+  <div class="tagline">From 567 gluings and 378 corner rules down to 95 handles and one sentence.<br>Every step is checked in exact integer arithmetic. No floating point decides anything.</div>
+</div>
+<div class="instrument-id">H435 · Arc XLI · v0 · 2026-12-02</div>
+
+<div class="eli5-ad">
+  <p><strong>Last time we built the shape and counted 95 holes. But we counted with a ruler, and rulers wobble a tiny bit. Today we re-counted with whole numbers only, where nothing can wobble.</strong></p>
+  <p>The shape came with a messy instruction sheet: <strong>567 moves</strong> and <strong>378 rules</strong> that say which moves undo each other. Each rule is a little loop like "do move 12, then move 40, then move 301, and you're back where you started." We checked all 378 rules using exact fractions, by actually multiplying the numbers together. Every one lands exactly back home.</p>
+  <p>Then we tidied the instructions. Any time one rule lets you write a move in terms of other moves, you can throw that move away. We did that 377 times. What's left is <strong>190 moves and just one rule</strong>.</p>
+  <p>Then we rearranged that one rule into the "handle" pattern that every doughnut-with-holes has: <em>go around a hole, go through it, come back around, come back through</em>. Written in symbols that's a·b·a⁻¹·b⁻¹, once per hole. Our rule became exactly 95 of those in a row. <strong>95 handles = 95 holes</strong>, and we checked the final rule by multiplying all 380 pieces exactly. It comes out to precisely 1.</p>
+  <p>Last check, the counting trick. Squash the instructions down to just "how many times did you use each move?" If the shape has 95 holes, you should end up with exactly <strong>190 free counters and no leftover clock-arithmetic</strong>. That's what we got. When we broke the instructions on purpose, the count came out wrong, and one breakage even left a "clock" of size 2. So the check can tell good from bad.</p>
+  <p>We also found a mistake of ours from last time. The "smallest move" we named was the one that moves our chosen starting point least. It isn't the shortest loop on the surface. A different move is shorter: it wraps a loop of length 4.37, where we'd said 5.99. Fixed below.</p>
+</div>
+
+<div class="verdict">
+  <div class="big">⟨567 | 378⟩ → ⟨190 | 1⟩ → ∏₁⁹⁵ [aᵢ, bᵢ]</div>
+  <p>Abelianization ℤ¹⁹⁰, torsion-free · ∏[aᵢ, bᵢ] = ±1 exactly in O · every aᵢ, bᵢ ∈ O with reduced norm 1</p>
+</div>
+
+<div class="canvas-wrap">
+  <canvas id="pCanvas" width="1000" height="560"></canvas>
+  <div class="canvas-label">190 generators by axis direction · drag to orbit</div>
+</div>
+<p class="body" style="font-size:.85rem;text-align:center">Each generator γ = x₀ + x₁i + x₂j + x₃k is drawn at (√11·x₁, √1129·x₂, √12419·x₃), which is the Jacobi frame of the trace-zero norm form, already diagonal in i, j, k. The vector points along the generator's axis, and its length is compressed by asinh (an ornament scale; real coordinates run to 120 digits). The gold lines join each handle pair (aᵢ, bᵢ). The grey wire is the one-sheet hyperboloid where axis directions live. <b>What the picture shows:</b> the canonical generators pile up along nearly one line. Long products of units tend to align with a dominant expanding direction. That is a real property of this basis, and it is also why the basis is correct but ugly.</p>
+
+<h2 class="sec">1 · The Poincaré presentation, checked exactly</h2>
+<p class="body">Generators: one per pair of sides, 567 in all, with γ_e·γ_{pair(e)} = ±1 checked in exact rational arithmetic for all 1,134 sides. Relations: one per vertex cycle, T_{e₂}T_{e₁}T_{e₀}, with each product checked exactly: <b>378 of 378 equal ±1 in O</b>. The floating-point geometry from H434 only <em>proposed</em> these words. Exact quaternion multiplication <em>verified</em> them.</p>
+
+<h2 class="sec">2 · Abelianization, integers only</h2>
+<table class="rt" style="max-width:760px;margin:1rem auto">
+<tr><th>Relation matrix</th><th>Result</th><th>Reading</th></tr>
+<tr><td>True ⟨567 | 378⟩</td><td><b>ℤ¹⁹⁰</b>, no torsion (rank 377, unimodular pivots)</td><td>H₁ of a closed orientable genus-95 surface</td></tr>
+<tr><td>Control: drop 1 relation</td><td>ℤ¹⁹⁰</td><td>silent by design: in a closed surface one vertex relation is redundant in H₁</td></tr>
+<tr><td>Known-bad: drop 2 relations</td><td class="fail" style="color:var(--red);font-weight:700">ℤ¹⁹¹</td><td>wrong rank, as for a missed cycle</td></tr>
+<tr><td>Known-bad: double one letter</td><td style="color:var(--red);font-weight:700">ℤ¹⁸⁹</td><td>wrong rank</td></tr>
+<tr><td>Known-bad: flip one exponent</td><td style="color:var(--red);font-weight:700">ℤ¹⁸⁹ ⊕ ℤ/2</td><td>torsion, as for a wrong pairing orientation</td></tr>
+</table>
+
+<h2 class="sec">3 · Tietze to ⟨190 | 1⟩</h2>
+<p class="body">The 378 relators orient consistently: every generator occurs exactly once as x and once as x⁻¹ across all of them. So the gluing is orientable. Merging relators along a spanning tree of their adjacency graph (if r₁ = xA and r₂ = x⁻¹B, then x = A⁻¹ and the merged relator is AB) eliminates <b>377 generators</b>. One cyclically reduced relator of length <b>380</b> remains, in <b>190</b> generators, each occurring once with each sign. It also evaluates to ±1 exactly.</p>
+
+<h2 class="sec">4 · Cut-and-paste to ∏[aᵢ, bᵢ]</h2>
+<div class="formula">Find a linked pair:  R = a·P·b·Q·a⁻¹·S·b⁻¹·T<br>c = P b Q  (replaces b),  a′ = (P T) a  (replaces a)<br>⟹ R = <b>[c⁻¹, a′]</b> · (P T S Q)   ·   repeat on the remainder<br>95 rounds → R = ∏₁⁹⁵ [aᵢ, bᵢ]. Every new symbol's value is computed as an exact element of O as it is created.</div>
+<p class="body">Each substitution is a Nielsen move: it replaces one generator by itself times words in the others, so the group is unchanged. All 190 final generators have reduced norm 1 and integral coordinates in O's basis. Their sizes run from 4 to 120 digits, median 42, which is the price of a canonical form. The final product of all 95 commutators is <b>±1 exactly</b>.</p>
+
+<h2 class="sec">5 · The systole, and a correction</h2>
+<div class="formula">Shortest closed geodesic: the unit <b>(9 + 975i + 759j − 227k)/2</b>, trace 9, nrd 1<br>systole = 2·arccosh(9/2) ≈ <b>4.3693</b><br>Unit traces that occur (3 ≤ t ≤ 29): 9, 11, 13, 17, 19, 20, 21, 27, 28, 29. The embedding criterion and the enumeration agree on every t.</div>
+<p class="body">The criterion: a unit of trace t exists exactly when some order containing ℤ[(t+√(t²−4))/2] has neither 2 nor 1129 split in it (and neither divides its conductor). For t = 3…8 it fails at 2 or 1129, so no shorter geodesic exists. <b>N27:</b> H434 called 10 + 3i the "shortest unit" with translation length 5.99. It is the unit that moves the chosen centre least (d = 6.045). It is not the shortest loop on the surface. The H434 file stays as written; the correction lives here.</p>
+
+<div class="identity"><span class="id-num">I1544</span><span class="id-body">Exact check of the Poincaré data: γ_e·γ_{pair(e)} = ±1 for all 1,134 sides, and all 378 vertex-cycle products equal ±1 in O.<br><em>Fraction arithmetic. The floating-point geometry proposed the words; exact arithmetic confirms them.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1545</span><span class="id-body">The abelianization of ⟨567 | 378⟩ is ℤ¹⁹⁰ with no torsion.<br><em>Integer elimination; rank 377, all pivots ±1.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1546</span><span class="id-body">Known-bads make noise: drop 2 relations → ℤ¹⁹¹; double a letter → ℤ¹⁸⁹; flip an exponent → ℤ¹⁸⁹ ⊕ ℤ/2. Dropping 1 relation is silent, and that is predicted.<br><em>One relation is redundant in H₁ of a closed surface.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1547</span><span class="id-body">The gluing is orientable. A spanning-tree merge eliminates 377 generators, leaving ⟨190 | one relator of length 380⟩, with each letter appearing once with each sign. The relator equals ±1 exactly.<br><em>Tietze moves.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1548</span><span class="id-body">The canonical presentation is Γ = ⟨a₁, b₁, …, a₉₅, b₉₅ | ∏[aᵢ, bᵢ]⟩, with all 190 generators explicit in O, of reduced norm 1, and integral. The product is ±1 exactly.<br><em>95 cut-and-paste rounds; coordinates 4 to 120 digits.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1549</span><span class="id-body">The systole is 2·arccosh(9/2) ≈ 4.3693, realized by (9 + 975i + 759j − 227k)/2.<br><em>The embedding criterion excludes traces 3 through 8. It matches the enumerated traces for every t ≤ 29.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1550</span><span class="id-body">H434's reading that "10 + 3i is the shortest unit, with translation length 5.99" means shortest loop on the surface.<br><em>N27: it moves the chosen centre least (6.045). The trace-9 unit is shorter (4.369).</em></span><span class="stamp dead">DEAD</span></div>
+<div class="identity"><span class="id-num">I1551</span><span class="id-body">This presentation is Q3p's group.<br><em>Holds only if disc C₀(Q3p) = 2258, which is still open (H433, I1534).</em></span><span class="stamp amber">AMBER</span></div>
+
+<div class="known-bad">
+  <strong>KNOWN-BAD, AND IT MADE NOISE:</strong> three deliberate corruptions of the relation matrix (a missing cycle, a doubled letter, a flipped exponent) each break the ℤ¹⁹⁰ answer. One shifts the rank up, one shifts it down, and one adds ℤ/2 torsion. The one corruption that stays silent, dropping a single relation, is silent for a stated theorem-level reason. It wasn't luck.
+</div>
+<div class="known-bad">
+  <strong>LIMITS:</strong> exact arithmetic certifies that every relation holds and that the abelianization is ℤ¹⁹⁰. That this is a <em>complete</em> presentation of Γ rests on H434's exact-domain gate (2R ≤ T, a double-precision computation) plus Poincaré's theorem. The canonical generators are correct but big. A shorter canonical basis would need a separate optimization pass.
+</div>
+
+<div class="ledger">
+  <b>LEDGER H435:</b> 3 scripts (presentation rebuild + exact relation check, Tietze/abelianization/canonical form, plot points) and 1 systole probe. About 6 s of compute. Reused H434's enumeration file and domain without recomputing. Waste: one crash (a token without a value) fixed in one edit.<br>
+  <b>Register tally (through I1551):</b> LIT 1,051 · ORNAMENT 219 · AMBER 35 · DEAD 23 · 235 instruments · 17 corrections (N27) · 33 arcs.<br>
+  <b>Core candidates:</b> 38 → 44 pending re-run (I1544–I1549).<br>
+  <b>ORNAMENT, labelled:</b> the asinh radial compression, the glow and the pulsing handle highlight. The directions and pairings are data.<br>
+  <b>CUBIT CHECKPOINT:</b> the old ruler (H434's floats) and today's counting stick (exact integers) give the same 95. Two measures, one length.
+</div>
+
+<div class="basic-block">
+1134  THE TILE HAD 1,134 EDGES, GLUED IN PAIRS.
+1134.1  ↳ EVERY PAIR WAS RE-CHECKED BY EXACT MULTIPLICATION, NOT BY RULER.
+567   THAT GAVE 567 MOVES AND 378 THREE-STEP RULES. ALL 378 RULES LAND EXACTLY HOME.
+567.1   ↳ COUNTING MOVES GIVES 190 FREE COUNTERS, NO CLOCKS. BROKEN COPIES GIVE 191, 189, OR A CLOCK OF 2.
+380   THROWING AWAY 377 MOVES LEFT ONE RULE, 380 LETTERS LONG.
+380.1   ↳ EACH OF THE 190 REMAINING MOVES APPEARS ONCE FORWARD, ONCE BACKWARD.
+190   REARRANGED, THE RULE IS 95 HANDLES IN A ROW: a·b·a⁻¹·b⁻¹, NINETY-FIVE TIMES.
+190.1   ↳ ALL 190 MOVES ARE REAL ELEMENTS OF THE ORDER, AND THE PRODUCT IS EXACTLY 1.
+95    THE SHORTEST LOOP IS 4.37 LONG (TRACE 9), NOT 5.99. LAST TURN'S "SHORTEST" WAS WRONG.
+95.1    ↳ NEXT: OWNERSHIP STAYS AMBER. THE SURFACE'S OWN NUMBERS (ITS SPECTRUM) ARE THE NEXT THING TO MEASURE.
+</div>
+<p class="body" style="font-size:.8rem;text-align:center">Line numbers follow the pipeline: 1,134 sides → 567 pairs → 380 letters → 190 generators → 95 handles.</p>
+
+<div class="ad-footer">THE PRESENTATION · NINETY-FIVE HANDLES · ONE SENTENCE · NO FLOATING POINT IN THE VERDICT</div>
+</div>
+<script>
+const PTS=[[-0.6008,-14.0522,14.0394,11.4],[0.4343,6.7063,-6.6938,10.65],[14.8684,-16.687,7.5783,37.73],[56.9049,-65.5119,32.5441,178.0],[84.4414,-100.7548,55.0109,276.71],[93.5726,-113.387,64.0372,304.93],[-73.4039,90.5387,-53.05,248.06],[-97.6958,122.8331,-74.4547,330.3],[18.1379,-23.0361,14.2044,55.76],[-23.2432,29.9791,-18.9351,73.98],[-4.2451,5.5887,-3.6362,6.99],[-90.2298,120.6486,-80.0916,325.58],[42.546,-59.0045,40.9498,159.81],[-107.4355,155.1765,-111.9703,364.06],[108.5996,-163.2879,122.0947,454.77],[-48.0825,75.8277,-58.634,201.68],[105.1654,-172.3515,136.6362,479.78],[-92.0459,167.7723,-140.4942,468.01],[18.3188,-36.223,31.2496,89.62],[21.9899,-43.6604,37.7183,103.92],[82.2261,-163.3524,141.1484,444.82],[-78.1598,158.2953,-137.6641,438.0],[23.6773,-49.0298,42.9339,125.03],[24.1463,-50.258,44.0775,128.14],[48.0745,-100.3661,88.1033,267.4],[-93.4674,195.2676,-171.4447,407.23],[-4.6767,9.8152,-8.6295,15.04],[6.8458,-14.5072,12.7904,28.55],[10.083,-21.567,19.0649,48.07],[-14.3909,30.91,-27.3556,57.35],[4.7615,-10.2573,9.0853,15.38],[-9.0442,19.5489,-17.331,37.58],[9.021,-19.936,17.7797,46.72],[21.024,-47.6635,42.7762,121.08],[15.7484,-35.877,32.2358,86.77],[-17.4946,39.9926,-35.9632,98.09],[-21.9139,50.7667,-45.7944,132.55],[22.6942,-53.2709,48.195,135.08],[13.3128,-32.053,29.1597,80.99],[-24.9999,61.7176,-56.4275,151.58],[11.5047,-28.7204,26.3158,69.9],[-27.7475,70.0573,-64.3281,173.4],[7.4334,-18.7937,17.2612,37.58],[26.6918,-68.3663,62.9414,182.07],[-22.8083,59.2187,-54.6501,152.4],[-29.8214,77.5664,-71.6047,194.05],[-28.7738,74.9479,-69.2044,196.41],[-33.6988,87.9036,-81.1877,225.98],[8.1738,-21.3854,19.7617,46.38],[34.3491,-90.142,83.3409,233.29],[-17.9338,47.807,-44.3158,118.05],[-21.3642,57.4761,-53.3584,150.52],[-15.7463,43.0407,-40.0571,109.34],[-25.2446,70.1243,-65.4231,186.28],[-15.8559,44.6346,-41.7234,112.79],[30.1816,-85.3747,79.8618,223.11],[-6.1469,17.4189,-16.2983,33.5],[-42.2768,120.0019,-112.3082,320.11],[-39.629,112.5271,-105.3181,297.61],[38.1478,-108.4016,101.4675,289.18],[-48.3152,137.7481,-128.997,375.12],[36.4761,-109.9083,103.7003,302.29],[-30.5419,97.6639,-92.7655,261.79],[-33.9641,110.7444,-105.4093,302.07],[14.142,-47.0185,44.8413,118.23],[-32.5324,109.814,-104.8854,298.8],[30.4797,-113.7743,109.6548,313.85],[28.566,-120.6331,117.2045,330.37],[-10.6189,46.3181,-45.0845,117.29],[28.3055,-124.2545,120.9876,328.54],[29.095,-128.2083,124.8634,347.85],[29.8778,-138.6052,135.3549,382.3],[10.9359,-53.4361,52.3051,134.49],[12.0298,-60.276,59.0641,159.13],[9.3969,-48.3617,47.44,121.03],[-20.3118,104.8706,-102.8848,277.46],[-21.322,110.9533,-108.8855,300.05],[24.9146,-130.8964,128.5035,353.99],[6.0585,-31.9504,31.3707,73.51],[-14.1869,75.7587,-74.4187,201.24],[-2.664,14.3879,-14.1391,20.43],[-20.5028,110.8678,-108.9555,295.56],[13.857,-75.2215,73.9341,197.07],[16.9829,-92.8366,91.27,247.5],[13.7608,-75.9607,74.7039,200.45],[-25.6516,142.4198,-140.0907,378.63],[11.9737,-67.012,65.9336,175.77],[11.8895,-68.0432,66.9966,179.83],[-15.8535,92.6696,-91.3035,247.89],[-20.628,121.4407,-119.6759,323.85],[-18.5288,110.1302,-108.5604,297.88],[-20.7466,124.6052,-122.866,334.79],[4.7376,-28.5476,28.1518,64.09],[6.0394,-36.4834,35.98,83.65],[-21.4128,129.6017,-127.8206,349.22],[-20.8019,126.6538,-124.9339,343.15],[-14.4027,88.112,-86.9269,228.43],[15.4995,-95.7172,94.454,257.04],[-6.373,39.9645,-39.4531,98.51],[14.8259,-95.0401,93.8769,256.16],[12.7652,-84.2056,83.2326,224.98],[18.6072,-125.7092,124.3247,342.1],[-3.9866,27.258,-26.9649,57.87],[13.8614,-95.218,94.2037,253.76],[14.985,-103.6725,102.5838,277.14],[20.2896,-141.0136,139.5463,381.23],[19.6613,-139.5529,138.1615,382.28],[-13.9957,105.839,-104.9115,288.41],[-10.5724,83.9883,-83.3203,221.62],[-12.3521,98.7688,-97.9934,262.67],[-2.0282,16.2838,-16.157,28.09],[6.344,-51.2076,50.8132,128.91],[17.4016,-141.099,140.0218,379.26],[13.7393,-113.7312,112.8986,308.98],[-1.7283,14.735,-14.6333,27.29],[-12.9807,113.4137,-112.6686,307.44],[-4.4325,39.5503,-39.3011,96.34],[6.6145,-59.3631,58.9934,147.49],[-5.6369,50.8496,-50.5362,128.01],[10.7486,-98.0102,97.4191,261.92],[-10.9499,100.7444,-100.1476,268.1],[-14.1847,133.6592,-132.9048,365.17],[-10.8152,104.2607,-103.6983,276.45],[11.6039,-112.4609,111.8606,301.81],[-14.012,136.6579,-135.9377,369.15],[13.8556,-136.0097,135.3021,368.48],[-9.5027,93.7426,-93.2597,245.54],[11.0058,-108.6961,108.1375,286.45],[3.9247,-38.8794,38.6808,92.84],[7.1139,-71.4628,71.1079,187.87],[11.4511,-116.4351,115.8706,309.43],[10.4504,-111.3974,110.9073,303.58],[-1.6599,18.5846,-18.5103,30.47],[2.7569,-30.9435,30.8205,69.79],[3.9957,-45.2337,45.0569,112.29],[9.8875,-112.7777,112.3434,299.84],[-7.802,89.1597,-88.8177,232.32],[8.4766,-97.6153,97.2466,260.58],[-7.0924,82.2865,-81.9803,212.04],[8.9029,-103.886,103.5039,277.72],[1.8938,-22.3231,22.2426,46.88],[-5.4143,64.1833,-63.9546,161.52],[6.0645,-72.1196,71.8642,186.29],[6.3503,-76.6439,76.3804,202.34],[7.5082,-91.9286,91.6215,241.69],[-7.2046,93.5095,-93.2325,252.98],[7.2341,-100.0259,99.7639,265.57],[6.9787,-97.7178,97.4683,261.06],[-1.2733,18.0147,-17.9697,31.14],[-3.0814,44.7203,-44.6141,113.06],[-3.3293,49.5843,-49.4724,119.71],[-3.9951,59.7593,-59.6256,151.68],[6.4705,-97.7873,97.573,260.45],[6.1882,-97.3796,97.1831,262.49],[-1.2028,19.6032,-19.5663,31.57],[-2.8831,47.5001,-47.4125,118.98],[5.0834,-84.6894,84.5367,217.58],[5.3259,-93.4666,93.3152,252.07],[-4.4608,82.7317,-82.6113,213.24],[4.5653,-84.8714,84.7485,220.58],[2.4248,-45.151,45.0858,102.21],[3.9984,-74.9895,74.8828,195.66],[0.8265,-15.6305,15.6087,24.22],[-4.4519,84.6692,-84.5521,222.04],[-3.2493,62.1394,-62.0544,155.58],[-3.1764,67.0187,-66.9442,178.21],[2.1614,-50.7902,50.7442,115.59],[-2.6122,65.4033,-65.3513,172.4],[-2.0521,54.9888,-54.9505,131.34],[2.1793,-60.7236,60.6845,157.95],[0.2758,-8.0734,8.0687,5.88],[0.5432,-16.0231,16.0139,26.82],[-1.4514,42.9964,-42.9719,97.29],[2.1651,-67.7965,67.762,178.44],[-1.0651,35.457,-35.441,80.79],[0.6851,-37.3964,37.3927,96.18],[0.3359,-50.8032,50.8021,123.75],[0.2016,-39.557,39.5566,98.12],[0.1342,-37.1521,37.1518,83.9],[-0.017,-43.5665,43.5668,111.47],[-0.0427,-9.7018,9.7017,6.73],[-0.1516,-33.6606,33.6603,75.14],[0.094,20.5401,-20.5399,34.79],[0.154,22.7419,-22.7414,51.38],[0.332,37.0595,-37.058,78.66],[-0.4615,-32.1165,32.1137,79.71],[-0.191,-9.6445,9.6426,5.66],[0.3238,15.4669,-15.4635,29.49],[0.4229,19.1625,-19.1579,28.21],[-0.5413,-16.6977,16.6898,37.39]];
+(function(){
+  const cv=document.getElementById('pCanvas'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  let aX=-0.3,aY=0.5,drag=false,lx=0,ly=0,auto=true;
+  const down=(x,y)=>{drag=true;auto=false;lx=x;ly=y;},move=(x,y)=>{if(!drag)return;aY+=(x-lx)*.006;aX+=(y-ly)*.006;lx=x;ly=y;};
+  cv.addEventListener('mousedown',e=>down(e.offsetX,e.offsetY));cv.addEventListener('mousemove',e=>move(e.offsetX,e.offsetY));addEventListener('mouseup',()=>drag=false);
+  cv.addEventListener('touchstart',e=>{const t=e.touches[0];down(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchmove',e=>{const t=e.touches[0];move(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchend',()=>drag=false);
+  let mx=0;PTS.forEach(p=>{mx=Math.max(mx,Math.hypot(p[0],p[1],p[2]));});
+  const S=210/mx;
+  function rot(x,y,z){const x1=x*Math.cos(aY)+z*Math.sin(aY),z1=-x*Math.sin(aY)+z*Math.cos(aY);const y1=y*Math.cos(aX)-z1*Math.sin(aX),z2=y*Math.sin(aX)+z1*Math.cos(aX);return{x:x1,y:y1,z:z2};}
+  function pr(x,y,z){const r=rot(x*S,-y*S,z*S),d=900/(900+r.z+150);return{x:W/2+r.x*d,y:H/2+20+r.y*d,z:r.z};}
+  const ph=Math.random()*95|0;
+  function draw(t){
+    if(auto)aY=0.5+t*0.00015;
+    const g=ctx.createRadialGradient(W/2,H/2,30,W/2,H/2,W*.7);g.addColorStop(0,'#1c2333');g.addColorStop(1,'#06080c');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    // one-sheet hyperboloid x^2 - y^2 + z^2 = 1 (axis = y, the negative direction), asinh-compressed like the points
+    const comp=(x,y,z)=>{const n=Math.hypot(x,y,z),s=n?Math.asinh(n)/n:0;return[x*s,y*s,z*s];};
+    ctx.strokeStyle='rgba(255,255,255,.08)';ctx.lineWidth=1;
+    for(let v=-3;v<=3;v+=0.5){ctx.beginPath();for(let k=0;k<=64;k++){const th=k/64*6.283,r=Math.cosh(v),q=comp(r*Math.cos(th),Math.sinh(v),r*Math.sin(th)),p=pr(q[0]*mx/6,q[1]*mx/6,q[2]*mx/6);k?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y);}ctx.stroke();}
+    // axes
+    [[[1,0,0],'√11·x₁'],[[0,1,0],'√1129·x₂'],[[0,0,1],'√12419·x₃']].forEach(([v,l])=>{const a=pr(-v[0]*mx,-v[1]*mx,-v[2]*mx),b=pr(v[0]*mx,v[1]*mx,v[2]*mx);ctx.strokeStyle='rgba(140,170,220,.35)';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.fillStyle='rgba(140,170,220,.7)';ctx.font='11px Inter,sans-serif';ctx.fillText(l,b.x+4,b.y);});
+    const hl=(Math.floor(t*0.0008)+ph)%95;
+    for(let i=0;i<95;i++){const A=PTS[2*i],B=PTS[2*i+1],pa=pr(A[0],A[1],A[2]),pb=pr(B[0],B[1],B[2]);
+      ctx.strokeStyle=i===hl?'rgba(255,140,100,.95)':'rgba(232,199,122,.28)';ctx.lineWidth=i===hl?2.5:1;ctx.beginPath();ctx.moveTo(pa.x,pa.y);ctx.lineTo(pb.x,pb.y);ctx.stroke();
+      [[pa,'#e8c77a'],[pb,'#8fb4ef']].forEach(([p,c])=>{ctx.fillStyle=c;ctx.beginPath();ctx.arc(p.x,p.y,i===hl?4:2.2,0,6.283);ctx.fill();});}
+    ctx.fillStyle='rgba(232,199,122,.95)';ctx.font='bold 13px Inter,sans-serif';ctx.fillText('190 generators · 95 handles (aᵢ gold, bᵢ blue)',14,24);
+    ctx.fillStyle='rgba(255,255,255,.6)';ctx.font='12px Inter,sans-serif';ctx.fillText(`handle ${hl+1} of 95 highlighted · [a${hl+1}, b${hl+1}] is one factor of the single relation`,14,44);
+    ctx.fillStyle='rgba(255,255,255,.3)';ctx.font='10px Inter,sans-serif';ctx.fillText('ornament: asinh radial scale, glow, highlight cycle',14,H-14);
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
