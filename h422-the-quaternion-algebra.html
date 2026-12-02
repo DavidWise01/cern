@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H422 — The Quaternion Algebra</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;600;700;900&display=swap');
+  :root{--cream:#faf6ed;--cream-dark:#ede5d4;--gold:#c4a35a;--gold-dark:#9e7e3a;--slate:#2b3038;--slate-soft:#4a5060;--slate-faint:#7a8090;--red:#c0392b;--white:#fff;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--slate);}
+  body::before{content:'ij = −ji';position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:15vw;font-style:italic;color:rgba(196,163,90,0.05);pointer-events:none;z-index:0;}
+  .container{max-width:1000px;margin:0 auto;padding:3rem 1rem;position:relative;z-index:1;}
+  .headline{text-align:center;padding:3rem 1rem 2rem;border-bottom:3px solid var(--gold);}
+  .headline .number{font-family:'Inter',sans-serif;font-size:2.4rem;font-weight:900;line-height:1.1;}
+  .headline .equation{font-family:'Inter',sans-serif;font-size:.85rem;font-weight:300;letter-spacing:.08em;color:var(--gold-dark);margin-top:.5rem;}
+  .headline .tagline{font-size:1.2rem;font-style:italic;color:var(--slate-soft);margin-top:1.5rem;line-height:1.6;}
+  .instrument-id{font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--slate-faint);margin-top:1rem;text-align:center;}
+  .eli5-ad{background:var(--white);border:1px solid var(--cream-dark);padding:2rem;margin:2rem auto;max-width:700px;position:relative;}
+  .eli5-ad::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-.7rem;left:2rem;background:var(--cream);padding:0 .8rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.25em;color:var(--gold-dark);}
+  .eli5-ad p{font-size:1.1rem;line-height:1.8;margin-bottom:.8rem;}
+  .ad-body{max-width:700px;margin:1.5rem auto;font-size:1.05rem;line-height:1.8;color:var(--slate-soft);}
+  .ad-body p{margin-bottom:.8rem;}
+  .pull-quote{font-family:'Inter',sans-serif;font-size:1.05rem;font-weight:700;text-align:center;padding:1.5rem 0;margin:1.5rem auto;max-width:700px;border-top:1px solid var(--cream-dark);border-bottom:1px solid var(--cream-dark);line-height:1.6;}
+  .section-title{font-family:'Inter',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-dark);margin:2rem auto 1rem;max-width:740px;}
+  .tbl-wrap{overflow-x:auto;max-width:740px;margin:1rem auto;}
+  table{width:100%;border-collapse:collapse;font-family:'Inter',sans-serif;font-size:.82rem;}
+  th{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--slate-faint);text-align:left;padding:.4rem .5rem;border-bottom:2px solid var(--gold);}
+  td{padding:.45rem .5rem;border-bottom:1px solid var(--cream-dark);}
+  td.r{color:var(--red);font-weight:700;} td.s{color:#2e7d4f;}
+  .mult{max-width:420px;margin:1rem auto;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:var(--cream-dark);font-family:'Inter',sans-serif;font-size:.85rem;}
+  .mult div{background:var(--white);padding:.55rem;text-align:center;}
+  .mult .h{background:var(--cream-dark);font-weight:700;}
+  .analogy{max-width:700px;margin:1.5rem auto;background:var(--white);border:1px dashed var(--gold-dark);padding:1.2rem 1.5rem;font-size:.95rem;line-height:1.7;}
+  .analogy b{font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.15em;color:var(--gold-dark);}
+  .identity{padding:.5rem 0;border-bottom:1px solid var(--cream-dark);display:flex;align-items:baseline;gap:.8rem;max-width:740px;margin:0 auto;}
+  .id-num{font-family:'Inter',sans-serif;font-weight:700;font-size:.75rem;color:var(--slate-faint);min-width:3.5rem;}
+  .id-body{flex:1;font-size:.95rem;}
+  .stamp{font-family:'Inter',sans-serif;font-weight:700;font-size:.65rem;letter-spacing:.15em;padding:.1rem .5rem;border-radius:2px;}
+  .lit{background:#d4edda;color:#155724;} .dead{background:#f5d0cc;color:#7a1f15;}
+  .canvas-wrap{background:#0d1117;margin:2rem auto;max-width:740px;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:.5rem;right:.8rem;color:rgba(255,255,255,.3);font-family:'Inter',sans-serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;}
+  .known-bad{max-width:700px;margin:1.5rem auto;background:var(--white);border-left:3px solid var(--red);padding:1.2rem 1.5rem;font-size:.9rem;}
+  .known-bad strong{color:var(--red);}
+  .ornament{text-align:center;color:var(--slate-faint);font-size:.65rem;letter-spacing:.3em;padding:1rem 0;opacity:.4;font-family:'Inter',sans-serif;}
+  .ledger{max-width:700px;margin:1rem auto;background:var(--cream-dark);padding:1rem 1.5rem;font-size:.8rem;color:var(--slate-soft);line-height:1.6;}
+  .basic-block{max-width:740px;margin:1.5rem auto 0;background:var(--cream-dark);padding:1.5rem 1rem;font-family:'Courier New',monospace;font-size:.74rem;line-height:1.5;white-space:pre-wrap;}
+  .ad-footer{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--cream-dark);margin-top:2rem;font-family:'Inter',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.4em;text-transform:uppercase;color:var(--slate-faint);}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="headline">
+  <div class="number">THE QUATERNION ALGEBRA</div>
+  <div class="equation">C₀(Q3p) ≅ (−det A, −Q₀₀·det Q)<sub>ℚ</sub> · RAMIFIED AT 2 AND 1129 · SPLIT AT ℝ · A DIVISION ALGEBRA</div>
+  <div class="tagline">Inside Q3p lives a quaternion algebra, its multiplication table checked to the last digit.<br>It shares the prime 2 with Hamilton's. Over the real numbers it's the wrong one for spin-½.</div>
+</div>
+<div class="instrument-id">H422 · I1440–I1447 · Arc XXXIX · Ground Tone: quaternion/gold</div>
+
+<div class="eli5-ad">
+  <p>Quaternions are numbers with three imaginary parts, called i, j and k. Their rules are strange: <strong>i × j = k but j × i = −k</strong>. Order matters. Hamilton found them in 1843, and today they're how computers rotate 3D objects. They're also the math behind <strong>spin-½</strong>, the electron's half-turn spin.</p>
+  <p>Every 3-variable form like Q3p secretly builds its own quaternion system. We built Q3p's exactly, with no rounding, and checked every rule: i² = α, j² = β, i·j = −j·i, k² = −αβ. All true, digit for digit. Here α and β are giant numbers, about 650 and 1,000 digits long.</p>
+  <p>Each quaternion system has <strong>"broken primes"</strong>, places where it can't be untangled into plain 2×2 matrices. Ours breaks at <strong>2 and 1129</strong>, the same primes that stopped Q3p from ever hitting zero (H419). That's a theorem: the two facts are the same fact.</p>
+  <p>Hamilton's own quaternions break at <strong>2</strong> and at the <strong>real numbers</strong>, and breaking at the real numbers is what makes them good for spin. Ours <em>doesn't</em> break at the real numbers. Over the reals, Q3p's algebra becomes ordinary 2×2 matrices, the math of a <strong>2+1-dimensional space-time</strong> (one time, two space), not of spinning in 3D. So the hoped-for spin-½ link is <strong>DEAD</strong>. What survives is a smaller fact: both algebras break at the prime 2.</p>
+</div>
+
+<div class="section-title" style="text-align:center;">THE MULTIPLICATION TABLE (VERIFIED EXACTLY)</div>
+<div class="ad-body"><p>Built inside the full Clifford algebra of Q3p: basis vectors e₀, e₁, e₂ with eᵢeⱼ + eⱼeᵢ = 2Q<sub>ij</sub>, exact rational arithmetic, a Gram–Schmidt basis f₀, f₁, f₂ with Q(f) = (D₁, D₂/D₁, D₃/D₂), then I = f₀f₁, J = f₁f₂, K = IJ.</p></div>
+<div class="mult">
+  <div class="h">×</div><div class="h">1</div><div class="h">I</div><div class="h">J</div><div class="h">K</div>
+  <div class="h">1</div><div>1</div><div>I</div><div>J</div><div>K</div>
+  <div class="h">I</div><div>I</div><div>α</div><div>K</div><div>αJ</div>
+  <div class="h">J</div><div>J</div><div>−K</div><div>β</div><div>−βI</div>
+  <div class="h">K</div><div>K</div><div>−αJ</div><div>βI</div><div>−αβ</div>
+</div>
+<div class="pull-quote">
+  α = −det A = −(Q₀₀Q₁₁ − Q₀₁²) &nbsp;(651 digits, &gt; 0) &nbsp;·&nbsp; β = −det Q / Q₀₀ ≡ −Q₀₀·det Q &nbsp;(mod squares, &gt; 0)<br>
+  <span style="font-size:.85rem;font-weight:400;">Checked exactly: I² = α · J² = β · IJ = −JI · K² = −αβ · I, J, K in the even part.</span>
+</div>
+
+<div class="section-title" style="text-align:center;">WHERE IT BREAKS</div>
+<div class="tbl-wrap"><table>
+  <tr><th>Place</th><th>C₀(Q3p)</th><th>Hamilton (−1,−1)</th><th>matrices (1,1)</th></tr>
+  <tr><td>ℝ</td><td class="s">split → M₂(ℝ)</td><td class="r">ramified → ℍ</td><td class="s">split</td></tr>
+  <tr><td>p = 2</td><td class="r">ramified</td><td class="r">ramified</td><td class="s">split</td></tr>
+  <tr><td>p = 3</td><td class="s">split</td><td class="s">split</td><td class="s">split</td></tr>
+  <tr><td>p = 1129</td><td class="r">ramified</td><td class="s">split</td><td class="s">split</td></tr>
+  <tr><td>5, 7, 11, 13</td><td class="s">split</td><td class="s">split</td><td class="s">split</td></tr>
+  <tr><td>primes of the 1,053-digit factor</td><td>an even number ramify (maybe none)</td><td>—</td><td>—</td></tr>
+</table></div>
+<div class="ad-body"><p>The ramified places of C₀(q) are exactly the places where q is anisotropic. The Hilbert symbols (−ab, −bc) and (−ac, −bc) agree, because their product is (bc, −bc) = 1. So this table and H419's are the same table, read two ways. Reduced discriminant: 2 · 1129 · (an even number of primes from the big factor, possibly none). If none, it is 2258.</p></div>
+
+<div class="canvas-wrap">
+  <canvas id="qCanvas" width="1000" height="460"></canvas>
+  <div class="canvas-label">the I–J–K frame · ramified places glow · drag to orbit</div>
+</div>
+
+<div class="analogy">
+  <b>ANALOGY — LABELLED, NOT STAMPED AS PHYSICS</b><br>
+  Over ℝ the algebra is M₂(ℝ), so the spin group of Q3p's real form is <strong>SL(2, ℝ) ≅ Spin(1, 2)</strong>, the double cover of the Lorentz group of 2+1-dimensional space-time. That matches Q3p's signature (1+, 2−): one direction of one sign, two of the other, like one time and two space directions. Spin-½ in ordinary 3D space needs <strong>SU(2)</strong>, the unit quaternions of Hamilton's ℍ, which requires the algebra to be <em>ramified</em> at ℝ. Q3p's isn't. So read physically, Q3p's spin structure is relativistic 2+1, not rotational 3D. That reading is an analogy. The mathematics above is the result.
+</div>
+
+<div class="section-title">IDENTITY REGISTER — I1440 THROUGH I1447</div>
+<div class="identity"><span class="id-num">I1440</span><span class="id-body">Exact construction: in the Clifford algebra of Q3p, I = f₀f₁ and J = f₁f₂ satisfy I² = α, J² = β, IJ = −JI and K² = −αβ, verified in exact rational arithmetic.<br><em>Not quoted from a textbook formula; built on the actual matrix entries.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1441</span><span class="id-body">C₀(Q3p) ≅ (−det A, −Q₀₀·det Q)<sub>ℚ</sub>, with α = −det A exactly and β = −det Q/Q₀₀. Both are positive.<br><em>α: 651 digits; β's square-class representative: 1,386 digits.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1442</span><span class="id-body">Ramification: ℝ split, 2 ramified, 3 split, 1129 ramified, 5–13 split. This equals H419's set of anisotropic places, as theory requires.<br><em>Same validated Hilbert-symbol code as H419.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1443</span><span class="id-body">C₀(Q3p) is a quaternion division algebra over ℚ. Its reduced discriminant is 2·1129·(an even number of primes of the 1,053-digit factor, possibly none).<br><em>Division because it ramifies somewhere; it is indefinite, since it's split at ℝ.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1444</span><span class="id-body">C₀(Q3p) ⊗ ℝ ≅ M₂(ℝ); the real spin group of Q3p is SL(2, ℝ) ≅ Spin(1, 2).<br><em>A mathematical fact. The 2+1 space-time reading is an analogy (see the box), not a physics claim.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1445</span><span class="id-body">Hamilton's (−1, −1)<sub>ℚ</sub> ramifies at {2, ∞}; C₀(Q3p) ramifies at {2, 1129, …}. The two share exactly one known ramified place, the prime 2.<br><em>Measured fact; no meaning claimed.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1446</span><span class="id-body">Controls: Hamilton → {2, ∞} and (1,1) → none, both correct; 500 random algebras (a, b)<sub>ℚ</sub> with known factorizations show 0 odd-ramification-count violations.<br><em>The code is tested on answers known in advance.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1447</span><span class="id-body">Hypothesis "Q3p's Clifford algebra is the spin-½ (SU(2), Hamilton-type) algebra." It is split at ℝ, so its compact form is not SU(2).<br><em>The spin link survives only as "both ramify at 2."</em></span><span class="stamp dead">DEAD</span></div>
+
+<div class="known-bad">
+  <strong>KNOWN-BAD / CONTROLS (made noise as they should):</strong> Hamilton's quaternions must come back ramified at 2 and ∞, and they did. The matrix algebra (1,1) must come back split everywhere, and it did. Had the real-place test been reversed, Hamilton would have shown "split at ℝ" and the DEAD stamp on I1447 would have been a false kill. It isn't.
+</div>
+<div class="known-bad">
+  <strong>SCOPE:</strong> Whether any prime of the 1,053-digit factor ramifies is unknown, since the count is even and may be zero. The algebra's maximal orders, its unit group (an arithmetic Fuchsian group) and the Shimura curve it defines all exist. None were computed here.
+</div>
+
+<div class="ad-body">
+  <p style="font-weight:600;">Cubit Checkpoint:</p>
+  <p>A quaternion turns a vector by "half its angle twice," a sandwich q·v·q⁻¹. That's the double cover, two turns of the forearm for one of the arm. Our algebra does that sandwich for a 2+1 metric, not for ordinary space. Ornament; I1444 is the fact.</p>
+</div>
+
+<div class="ornament">— ORNAMENT — carries no information —</div>
+<div style="text-align:center;font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.5em;color:rgba(196,163,90,.25);">i² = α · j² = β · ij = −ji</div>
+<div class="ornament">— END ORNAMENT —</div>
+
+<div class="ledger">
+  <b>LEDGER H422:</b> 1 exact Clifford-algebra implementation (rational, word reduction) · Gram–Schmidt over ℚ · 4 table identities checked · 8 Hilbert symbols on Q3p's algebra · 2 known-answer controls · 500-algebra parity control · 1 HTML · 1 git push. No waste.<br>
+  <b>Running totals:</b> 11314 LIT / 222 instruments / 1406 identities (I37–I1447) / 19 AMBER / 14 DEAD / 12 corrections.<br>
+  <b>Arc XXXIX:</b> 2 instruments (H421–H422), 16 identities. OPEN.<br>
+  <b>Recommendation H423:</b> The Ramified Prime. 1129 is the one place where Q3p's arithmetic picks a prime the chain never mentions. Find out where it comes from: which of Q3p's minors carry it (D₁, D₂, or only det), whether it divides d₃ alone, and whether a short integer change of basis exposes it as a single small entry. The chain's 2 is accounted for, and 1129 is the stranger. That's arithmetic, not numerology, and no chain expression for 1129 will be offered.
+</div>
+
+<div class="ad-footer">THE QUATERNION ALGEBRA · ij = −ji · BROKEN AT 2 AND 1129 · WHOLE AT ℝ · NOT THE SPIN-½ ALGEBRA</div>
+</div>
+
+<script>
+(function(){
+  const cv=document.getElementById('qCanvas'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  let aX=-0.4,aY=0.5,drag=false,lx=0,ly=0,auto=true;
+  const down=(x,y)=>{drag=true;auto=false;lx=x;ly=y;},move=(x,y)=>{if(!drag)return;aY+=(x-lx)*.006;aX+=(y-ly)*.006;lx=x;ly=y;};
+  cv.addEventListener('mousedown',e=>down(e.offsetX,e.offsetY));cv.addEventListener('mousemove',e=>move(e.offsetX,e.offsetY));addEventListener('mouseup',()=>drag=false);
+  cv.addEventListener('touchstart',e=>{const t=e.touches[0];down(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchmove',e=>{const t=e.touches[0];move(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchend',()=>drag=false);
+  function rot(x,y,z){const x1=x*Math.cos(aY)+z*Math.sin(aY),z1=-x*Math.sin(aY)+z*Math.cos(aY);const y1=y*Math.cos(aX)-z1*Math.sin(aX),z2=y*Math.sin(aX)+z1*Math.cos(aX);return{x:x1,y:y1,z:z2};}
+  function P(x,y,z){const r=rot(x,y,z),d=800/(800+r.z+300);return{x:W/2-120+r.x*d,y:H/2+r.y*d,d};}
+  function seg(a,b,c,w){ctx.strokeStyle=c;ctx.lineWidth=w||1;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}
+  const places=[{n:'ℝ',ram:0},{n:'2',ram:1},{n:'3',ram:0},{n:'1129',ram:1},{n:'5',ram:0},{n:'7',ram:0},{n:'11',ram:0},{n:'13',ram:0}];
+  function draw(t){
+    if(auto)aY=0.5+t*0.00015;
+    ctx.fillStyle='#0d1117';ctx.fillRect(0,0,W,H);
+    const L=150,O=P(0,0,0);
+    // I, J, K axes (anticommuting frame) + a rotating "sandwich" vector
+    const ax=[[L,0,0,'I',' I² = α'],[0,-L,0,'J',' J² = β'],[0,0,L,'K',' K² = −αβ']];
+    for(const [x,y,z,n,s] of ax){const p=P(x,y,z),m=P(-x,-y,-z);seg(m,p,'rgba(196,163,90,.75)',2);
+      ctx.fillStyle='rgba(230,200,120,.95)';ctx.font='bold 13px Inter,sans-serif';ctx.textAlign='left';ctx.fillText(n+s,p.x+6,p.y);}
+    // circular arrows I→J→K (cyclic, sign-reversing)
+    const ring=[];for(let k=0;k<=60;k++){const a=k/60*Math.PI*1.5+t*0.0008;ring.push(P(Math.cos(a)*L*0.45,-Math.sin(a)*L*0.45,Math.sin(a)*L*0.2));}
+    ctx.strokeStyle='rgba(120,180,230,.6)';ctx.lineWidth=1.5;ctx.beginPath();ring.forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));ctx.stroke();
+    const tip=ring[ring.length-1];ctx.fillStyle='rgba(120,180,230,.9)';ctx.beginPath();ctx.arc(tip.x,tip.y,4,0,7);ctx.fill();
+    ctx.fillStyle='rgba(120,180,230,.85)';ctx.font='11px Inter,sans-serif';ctx.textAlign='center';ctx.fillText('IJ = K,  JI = −K',O.x,O.y+L*0.62);
+    // ramification column (places), on the right
+    places.forEach((p,i)=>{const x=W-230,y=70+i*44;const pulse=0.5+0.5*Math.sin(t*0.004+i);
+      if(p.ram){const g=ctx.createRadialGradient(x,y,0,x,y,22);g.addColorStop(0,`rgba(230,90,70,${0.4+0.4*pulse})`);g.addColorStop(1,'rgba(230,90,70,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,22,0,7);ctx.fill();}
+      ctx.fillStyle=p.ram?'rgba(240,110,90,1)':'rgba(120,210,150,.85)';ctx.beginPath();ctx.arc(x,y,6,0,7);ctx.fill();
+      ctx.fillStyle='rgba(255,255,255,.85)';ctx.font=(p.ram?'bold ':'')+'12px Inter,sans-serif';ctx.textAlign='left';
+      ctx.fillText((p.n==='ℝ'?'ℝ  ':'p = '+p.n+'  ')+(p.ram?'ramified (broken)':'split (2×2 matrices)'),x+16,y+4);});
+    ctx.fillStyle='rgba(255,255,255,.35)';ctx.font='10px Inter,sans-serif';ctx.textAlign='left';
+    ctx.fillText('left: the anticommuting I–J–K frame of C₀(Q3p) · right: where it breaks · drag to orbit',14,H-14);
+    ctx.fillStyle='rgba(255,255,255,.12)';ctx.font='11px Inter,sans-serif';ctx.fillText('the quaternion algebra living inside Q3p',14,20);
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+
+<div class="basic-block">
+q·1  H422 — built the quaternion system hiding inside Q3p, exactly, and checked every rule. all true.
+q·1 ⇝ keep the exact Clifford code; it's the instrument for any later algebra question.
+q·2  it breaks at the primes 2 and 1129, the same primes that stopped Q3p hitting zero.
+q·2 ⇝ log these as one fact seen two ways (a theorem), not two coincidences.
+q·3  Hamilton's spin quaternions break at 2 and at the real numbers.
+q·3 ⇝ ours doesn't break at the real numbers, so it's not the spin-½ algebra: hypothesis DEAD.
+q·4  over the reals ours is 2×2 matrices: the math of one-time, two-space geometry.
+q·4 ⇝ that's labelled as an analogy on the page; don't promote it to physics without new evidence.
+q·5  the one shared trait with spin's algebra: both break at the prime 2.
+q·5 ⇝ recorded as a plain fact with no meaning attached.
+q·6  RUNNING: 11314 LIT / 222 instruments / 1406 ids / 19 AMBER / 14 DEAD / 12 corrections.
+q·6 ⇝ next: H423 traces where the stranger prime 1129 comes from inside Q3p.
+</div>
+</body>
+</html>
