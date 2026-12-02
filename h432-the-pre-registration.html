@@ -78,6 +78,139 @@
 </div>
 
 <div class="ad-footer">THE PRE-REGISTRATION · v0 SEALED · RESULTS FOLLOW ONLY AFTER THIS COMMIT</div>
+
+<!-- ════════════════ v0+1 · RESULTS · appended after seal commit 76ac0c1 · v0 above is unchanged ════════════════ -->
+<style>
+  .v1{max-width:760px;margin:2.5rem auto 0;border-top:4px double var(--seal);padding-top:1.5rem;}
+  .v1-tag{font-family:'Inter',sans-serif;font-size:.7rem;font-weight:800;letter-spacing:.2em;color:var(--seal);text-align:center;margin-bottom:1rem;}
+  .verdict{background:#2b3038;color:#f4efe4;padding:1.6rem 1.8rem;margin:1.2rem 0;text-align:center;}
+  .verdict .big{font-family:'Inter',sans-serif;font-size:1.8rem;font-weight:900;letter-spacing:.04em;color:#f0a090;}
+  .verdict p{font-size:1rem;margin-top:.6rem;line-height:1.6;}
+  .rt{width:100%;border-collapse:collapse;font-family:'Inter',sans-serif;font-size:.82rem;margin:1rem 0;}
+  .rt th{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--slate-faint);text-align:left;padding:.4rem;border-bottom:2px solid var(--gold);}
+  .rt td{padding:.45rem .4rem;border-bottom:1px solid var(--cream-dark);vertical-align:top;}
+  .fail{color:var(--red);font-weight:800;}
+  .v1 p.body{font-size:1.04rem;line-height:1.8;color:var(--slate-soft);margin:.8rem 0;}
+  .identity{padding:.5rem 0;border-bottom:1px solid var(--cream-dark);display:flex;align-items:baseline;gap:.8rem;}
+  .id-num{font-family:'Inter',sans-serif;font-weight:700;font-size:.75rem;color:var(--slate-faint);min-width:3.5rem;}
+  .id-body{flex:1;font-size:.95rem;}
+  .stamp{font-family:'Inter',sans-serif;font-weight:700;font-size:.65rem;letter-spacing:.15em;padding:.1rem .5rem;border-radius:2px;}
+  .lit{background:#d4edda;color:#155724;} .dead{background:#f5d0cc;color:#7a1f15;}
+  .canvas-wrap{background:#0d1117;margin:1.5rem 0;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:.5rem;right:.8rem;color:rgba(255,255,255,.3);font-family:'Inter',sans-serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;}
+  .known-bad{background:var(--white);border-left:3px solid var(--red);padding:1.1rem 1.4rem;font-size:.9rem;margin:1rem 0;}
+  .known-bad strong{color:var(--red);}
+  .ledger{background:var(--cream-dark);padding:1rem 1.4rem;font-size:.8rem;color:var(--slate-soft);line-height:1.6;margin:1rem 0;}
+  .basic-block{background:var(--cream-dark);padding:1.4rem 1rem;font-family:'Courier New',monospace;font-size:.74rem;line-height:1.5;white-space:pre-wrap;margin-top:1.2rem;}
+  .eli5-b{background:var(--white);border:1px solid var(--cream-dark);padding:1.6rem 1.8rem;margin:1.5rem 0;position:relative;}
+  .eli5-b::before{content:'EXPLAIN LIKE I\'M 5 — THE RESULT';position:absolute;top:-.7rem;left:1.5rem;background:var(--cream);padding:0 .7rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.22em;color:var(--gold-dark);}
+  .eli5-b p{font-size:1.08rem;line-height:1.8;margin-bottom:.7rem;}
+</style>
+<div class="v1">
+  <div class="v1-tag">v0+1 · RESULTS · RUN ONLY AFTER SEAL COMMIT 76ac0c1 (2026-12-02 23:13:29 UTC) · v0 FILE SHA-256 7a2cad0e88d9f23f…</div>
+
+  <div class="verdict">
+    <div class="big">BOTH TESTS FAIL · DEAD</div>
+    <p>Under the sealed recipe, "the chain is specially tied to the magic numbers" is retired permanently. No re-run under altered rules.</p>
+  </div>
+
+  <div class="eli5-b">
+    <p>We locked the rules, then looked. The chain from (2, 18) does hit <strong>7 of the 8</strong> magic numbers. It misses 82.</p>
+    <p>But <strong>19 other number pairs</strong> hit 7 too, using exactly the same recipe, pairs like (8, 64), (7, 42) and (5, 200). That's almost 5 in 100 pairs. We said in advance it had to be 1 in 100 or rarer to count as special. It isn't.</p>
+    <p>And the chain from (2, 18) is such a big net that it catches <strong>58% of all even numbers</strong> up to 200. Hand it a <em>random</em> list of 8 even numbers and it catches 7 or 8 of them about 7 times in 100. Again, we needed 1 in 100.</p>
+    <p>So: the pair isn't special, and the magic numbers aren't special to it. We said what failing would mean before we ran it, so that's the answer. The idea that this chain is tied to nuclear magic numbers is <strong>dead</strong>.</p>
+  </div>
+
+  <table class="rt">
+    <tr><th>Sealed test</th><th>Result</th><th>Bar</th><th>Verdict</th></tr>
+    <tr><td>score(2, 18) on M</td><td>7 / 8 (reached 2, 8, 20, 28, 50, 126, 184; missed 82)</td><td>—</td><td>—</td></tr>
+    <tr><td>P1 · pair specificity (406 other pairs)</td><td>19 pairs score ≥ 7 → <b>4.68%</b>; distribution {1:21, 2:59, 3:33, 4:48, 5:119, 6:107, 7:19}; none score 8</td><td>≤ 1%</td><td class="fail">FAIL</td></tr>
+    <tr><td>P2 · target specificity (10,000 random even 8-sets, seed 432)</td><td>734 sets reached ≥ 7 → <b>7.34%</b>; distribution {0:9, 1:75, 2:471, 3:1482, 4:2490, 5:2866, 6:1873, 7:639, 8:95}</td><td>≤ 1%</td><td class="fail">FAIL</td></tr>
+    <tr><td>Noise floor (sealed §8)</td><td>K(2, 18) reaches <b>58.0%</b> of even integers in [2, 200]</td><td>reported</td><td>—</td></tr>
+  </table>
+
+  <div class="canvas-wrap">
+    <canvas id="prCanvas" width="1000" height="440"></canvas>
+    <div class="canvas-label">P1 and P2 null distributions as 3D histograms · (2,18) / M marked · 1% bar · drag to orbit</div>
+  </div>
+
+  <p class="body"><strong>What this does not touch.</strong> The Core's 26 findings (H431) are pure mathematics and stand. The shell-model pattern k(k²+5)/3 is physics that never involved Q3p, and stands as physics. Other proposed mechanisms that don't run through this chain grammar aren't tested here; each would need its own sealed pre-registration. What is retired is the specific claim this investigation made: that its chain singles out the magic numbers.</p>
+  <p class="body"><strong>The investigation had this number early.</strong> H396 estimated P ≈ 4.1% for its magic-number expressions and stamped it AMBER, "suggestive, not conclusive." Today's sealed test measured 4.7% (P1) and 7.3% (P2). The data never changed; what changed is that the bar was set before looking.</p>
+
+  <div class="identity"><span class="id-num">I1520</span><span class="id-body">Pre-registration sealed before any computation: commit 76ac0c1, 2026-12-02 23:13:29 UTC; v0 file SHA-256 7a2cad0e88d9f23fa142df424e887c5d…<br><em>Recipe, grammar, populations, seed, thresholds and decision rule all fixed in v0.</em></span><span class="stamp lit">LIT</span></div>
+  <div class="identity"><span class="id-num">I1521</span><span class="id-body">K(2, 18) = {1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 17, 18, 25, 42, 184, 336}; under the sealed grammar it reaches 7 of 8 magic numbers (misses 82).<br><em>Exact, per sealed §3–4.</em></span><span class="stamp lit">LIT</span></div>
+  <div class="identity"><span class="id-num">I1522</span><span class="id-body">P1 fails: 19 of 406 other pairs score ≥ 7 (4.68% &gt; 1%); none scores 8. Examples: (8, 64), (7, 42), (5, 170)…(5, 200).<br><em>(2, 18) ties the top score; it isn't alone there.</em></span><span class="stamp lit">LIT</span></div>
+  <div class="identity"><span class="id-num">I1523</span><span class="id-body">P2 fails: 734 of 10,000 random even 8-sets are reached at least as well as M (7.34% &gt; 1%).<br><em>The magic numbers aren't special to the (2, 18) chain.</em></span><span class="stamp lit">LIT</span></div>
+  <div class="identity"><span class="id-num">I1524</span><span class="id-body">Noise floor: K(2, 18) under the grammar reaches 58.0% of even integers in [2, 200].<br><em>A net that wide catches most even targets.</em></span><span class="stamp lit">LIT</span></div>
+  <div class="identity"><span class="id-num">I1525</span><span class="id-body">"The chain is specially tied to the nuclear magic numbers," under the sealed recipe.<br><em>Retired permanently by the pre-stated decision rule; no re-run under altered rules.</em></span><span class="stamp dead">DEAD</span></div>
+  <div class="identity"><span class="id-num">I1526</span><span class="id-body">Unaffected: the 26 Core findings (pure mathematics), the shell-model pattern k(k²+5)/3 as physics, and mechanisms outside this grammar, each of which needs its own seal.<br><em>Scope of the kill, stated so it isn't over-read.</em></span><span class="stamp lit">LIT</span></div>
+  <div class="identity"><span class="id-num">I1527</span><span class="id-body">Append-only: this v0+1 block is inserted after the v0 text; the diff from the seal commit 76ac0c1 contains additions only.<br><em>Checked in the commit that ships this block.</em></span><span class="stamp lit">LIT</span></div>
+
+  <div class="known-bad">
+    <strong>WHY THIS TEST COULD HAVE COME OUT THE OTHER WAY:</strong> no pair scored 8, so a world where (2, 18) uniquely reached all 8, or where few pairs reached 7, would have passed P1. Random sets reach ≥ 7 only 7% of the time, so a sparser chain would have passed P2. The test was capable of a YES. It said NO.
+  </div>
+  <div class="known-bad">
+    <strong>LIMITS:</strong> one recipe, one grammar, chosen by me and sealed. A different grammar would give different numbers, and choosing one after seeing these would be exactly the move the seal exists to stop. The 1% bars are conventional, and they were stated in advance.
+  </div>
+
+  <div class="ledger">
+    <b>LEDGER H432:</b> 1 sealed v0 (commit + push before computation) · 1 run of the sealed test (406 pairs, 10,000 random sets) · 1 appended v0+1 · 2 commits. Waste: none.<br>
+    <b>Register tally (through I1527):</b> LIT 1,032 (≈ 62% est. ornament) · ORNAMENT 219 · AMBER 31 · DEAD 22 · 232 instruments · 16 corrections · 33 arcs.<br>
+    <b>Core:</b> unchanged, 26 findings (pure mathematics).<br>
+    <b>Arc XLI:</b> 2 instruments (H431–H432), 16 identities. OPEN.<br>
+    <b>Recommendation H433:</b> The Mathematics. The physics route through the chain is closed; the mathematics is real. Q3p is an anisotropic ternary form with one class in its genus, floor −2, and an indefinite quaternion algebra ramified at 2 and 1129. Next would be the object that algebra defines: its maximal order and the arithmetic Fuchsian group of its units. That needs knowing which, if any, primes of the 1,053-digit factor ramify, and a reduced discriminant of exactly 2258 would mean none do. The honest next question is mathematical: can that be settled without fully factoring C?
+  </div>
+
+  <div class="basic-block">
+⚖·1  H432 — wrote the rules first, sealed them in git (76ac0c1), and only then ran the test.
+⚖·1  ↘ the seal is on GitHub with a timestamp; the result can't have shaped the rules.
+⚖·2  the chain from (2, 18) hits 7 of 8 magic numbers, but 19 other pairs hit 7 too (4.7%, needed ≤ 1%).
+⚖·2  ↘ the pair isn't special: test 1 fails.
+⚖·3  the same chain catches 7+ of a random even list 7.3% of the time (needed ≤ 1%); it nets 58% of even numbers.
+⚖·3  ↘ the magic numbers aren't special to it: test 2 fails.
+⚖·4  rule fixed in advance: either failure means DEAD for good, under this recipe.
+⚖·4  ↘ accepted as it came; the 26 math findings are untouched.
+⚖·5  the old H396 had nearly this number (4.1%) and left it AMBER; today the bar was set first, and it's a clean NO.
+⚖·5  ↘ next: follow the real mathematics, Q3p's quaternion algebra and the group it defines.
+  </div>
+</div>
+<script>
+(function(){
+  const cv=document.getElementById('prCanvas');if(!cv)return;const ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  const P1={1:21,2:59,3:33,4:48,5:119,6:107,7:19}, P2={0:9,1:75,2:471,3:1482,4:2490,5:2866,6:1873,7:639,8:95};
+  let aX=-0.42,aY=0.5,drag=false,lx=0,ly=0,auto=true;
+  const down=(x,y)=>{drag=true;auto=false;lx=x;ly=y;},move=(x,y)=>{if(!drag)return;aY+=(x-lx)*.006;aX+=(y-ly)*.006;lx=x;ly=y;};
+  cv.addEventListener('mousedown',e=>down(e.offsetX,e.offsetY));cv.addEventListener('mousemove',e=>move(e.offsetX,e.offsetY));addEventListener('mouseup',()=>drag=false);
+  cv.addEventListener('touchstart',e=>{const t=e.touches[0];down(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchmove',e=>{const t=e.touches[0];move(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchend',()=>drag=false);
+  function rot(x,y,z){const x1=x*Math.cos(aY)+z*Math.sin(aY),z1=-x*Math.sin(aY)+z*Math.cos(aY);const y1=y*Math.cos(aX)-z1*Math.sin(aX),z2=y*Math.sin(aX)+z1*Math.cos(aX);return{x:x1,y:y1,z:z2};}
+  function P(x,y,z){const r=rot(x,y,z),d=800/(800+r.z+300);return{x:W/2+r.x*d,y:H/2+130+r.y*d,z:r.z};}
+  function box(cx,cz,w,h,col){const q=[[-w,-w],[w,-w],[w,w],[-w,w]].map(([u,v])=>[cx+u,cz+v]);const top=q.map(([x,z])=>P(x,-h,z)),bot=q.map(([x,z])=>P(x,0,z));
+    const f=(a,b,c,d,k)=>{ctx.fillStyle=`rgba(${col},${k})`;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.lineTo(c.x,c.y);ctx.lineTo(d.x,d.y);ctx.closePath();ctx.fill();};
+    f(bot[0],bot[1],top[1],top[0],.55);f(bot[1],bot[2],top[2],top[1],.38);f(top[0],top[1],top[2],top[3],.92);}
+  function draw(t){
+    if(auto)aY=0.5+Math.sin(t*0.00028)*0.5;
+    ctx.fillStyle='#0d1117';ctx.fillRect(0,0,W,H);
+    const items=[];
+    Object.entries(P1).forEach(([k,v])=>items.push({x:(+k-4)*38,z:-70,h:v/119*170,c:+k>=7?'240,120,100':'110,160,215',lab:k}));
+    Object.entries(P2).forEach(([k,v])=>items.push({x:(+k-4)*38,z:70,h:v/2866*170,c:+k>=7?'240,120,100':'150,130,200',lab:k}));
+    items.sort((a,b)=>rot(b.x,0,b.z).z-rot(a.x,0,a.z).z);
+    items.forEach(it=>box(it.x,it.z,13,Math.max(2,it.h),it.c));
+    const l1=P(-230,10,-70),l2=P(-230,10,70);ctx.font='bold 11px Inter,sans-serif';ctx.textAlign='right';
+    ctx.fillStyle='rgba(130,180,230,.95)';ctx.fillText('P1: 406 pairs, score',l1.x,l1.y);ctx.fillStyle='rgba(180,160,230,.95)';ctx.fillText('P2: 10,000 random sets, hits',l2.x,l2.y);
+    for(let k=0;k<=8;k++){const p=P((k-4)*38,18,0);ctx.fillStyle='rgba(255,255,255,.45)';ctx.font='10px Inter,sans-serif';ctx.textAlign='center';ctx.fillText(k,p.x,p.y);}
+    const pulse=.5+.5*Math.sin(t*0.004);const m=P((7-4)*38,-185,0);ctx.fillStyle=`rgba(240,140,120,${.6+.4*pulse})`;ctx.font='bold 12px Inter,sans-serif';ctx.textAlign='center';
+    ctx.fillText('(2,18) / M sit at 7 — tail ≥ 7 is 4.7% and 7.3%, bar was 1%',m.x,m.y);
+    ctx.fillStyle='rgba(255,255,255,.35)';ctx.font='10px Inter,sans-serif';ctx.textAlign='left';
+    ctx.fillText('heights normalized within each row · red = the tail at or above the tested score · drag to orbit',14,H-14);
+    ctx.fillStyle='rgba(255,255,255,.12)';ctx.font='11px Inter,sans-serif';ctx.fillText('the sealed test, both null distributions',14,20);
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
 </div>
 </body>
 </html>
