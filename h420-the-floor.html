@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H420 — The Floor</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;600;700;900&display=swap');
+  :root{--cream:#faf6ed;--cream-dark:#ede5d4;--gold:#c4a35a;--gold-dark:#9e7e3a;--slate:#2b3038;--slate-soft:#4a5060;--slate-faint:#7a8090;--red:#c0392b;--white:#fff;--earth:#8a6a3a;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--slate);}
+  body::before{content:'−2';position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:30vw;font-weight:900;color:rgba(138,106,58,0.03);pointer-events:none;z-index:0;font-family:'Inter',sans-serif;}
+  .container{max-width:1000px;margin:0 auto;padding:3rem 1rem;position:relative;z-index:1;}
+  .headline{text-align:center;padding:3rem 1rem 2rem;border-bottom:3px solid var(--gold);}
+  .headline .number{font-family:'Inter',sans-serif;font-size:2.6rem;font-weight:900;line-height:1.1;}
+  .headline .equation{font-family:'Inter',sans-serif;font-size:.85rem;font-weight:300;letter-spacing:.08em;color:var(--gold-dark);margin-top:.5rem;}
+  .headline .tagline{font-size:1.2rem;font-style:italic;color:var(--slate-soft);margin-top:1.5rem;line-height:1.6;}
+  .instrument-id{font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--slate-faint);margin-top:1rem;text-align:center;}
+  .eli5-ad{background:var(--white);border:1px solid var(--cream-dark);padding:2rem;margin:2rem auto;max-width:700px;position:relative;}
+  .eli5-ad::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-.7rem;left:2rem;background:var(--cream);padding:0 .8rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.25em;color:var(--gold-dark);}
+  .eli5-ad p{font-size:1.1rem;line-height:1.8;margin-bottom:.8rem;}
+  .ad-body{max-width:700px;margin:1.5rem auto;font-size:1.05rem;line-height:1.8;color:var(--slate-soft);}
+  .ad-body p{margin-bottom:.8rem;}
+  .pull-quote{font-family:'Inter',sans-serif;font-size:1.05rem;font-weight:700;text-align:center;padding:1.5rem 0;margin:1.5rem auto;max-width:700px;border-top:1px solid var(--cream-dark);border-bottom:1px solid var(--cream-dark);line-height:1.6;}
+  .section-title{font-family:'Inter',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-dark);margin:2rem auto 1rem;max-width:740px;}
+  .tbl-wrap{overflow-x:auto;max-width:740px;margin:1rem auto;}
+  table{width:100%;border-collapse:collapse;font-family:'Inter',sans-serif;font-size:.8rem;}
+  th{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--slate-faint);text-align:left;padding:.4rem .5rem;border-bottom:2px solid var(--gold);}
+  td{padding:.4rem .5rem;border-bottom:1px solid var(--cream-dark);}
+  td.y{color:#2e7d4f;font-weight:600;} td.n{color:var(--red);font-weight:600;}
+  .identity{padding:.5rem 0;border-bottom:1px solid var(--cream-dark);display:flex;align-items:baseline;gap:.8rem;max-width:740px;margin:0 auto;}
+  .id-num{font-family:'Inter',sans-serif;font-weight:700;font-size:.75rem;color:var(--slate-faint);min-width:3.5rem;}
+  .id-body{flex:1;font-size:.95rem;}
+  .stamp{font-family:'Inter',sans-serif;font-weight:700;font-size:.65rem;letter-spacing:.15em;padding:.1rem .5rem;border-radius:2px;}
+  .lit{background:#d4edda;color:#155724;} .ambr{background:#fff3cd;color:#856404;} .dead{background:#f5d0cc;color:#7a1f15;}
+  .canvas-wrap{background:#0d1117;margin:2rem auto;max-width:740px;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:.5rem;right:.8rem;color:rgba(255,255,255,.3);font-family:'Inter',sans-serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;}
+  .known-bad{max-width:700px;margin:1.5rem auto;background:var(--white);border-left:3px solid var(--red);padding:1.2rem 1.5rem;font-size:.9rem;}
+  .known-bad strong{color:var(--red);}
+  .arc{max-width:700px;margin:.6rem auto;background:var(--white);border-left:3px solid var(--earth);padding:.7rem 1.1rem;font-size:.95rem;}
+  .arc b{font-family:'Inter',sans-serif;font-size:.68rem;letter-spacing:.14em;color:var(--earth);}
+  .ornament{text-align:center;color:var(--slate-faint);font-size:.65rem;letter-spacing:.3em;padding:1rem 0;opacity:.4;font-family:'Inter',sans-serif;}
+  .ledger{max-width:700px;margin:1rem auto;background:var(--cream-dark);padding:1rem 1.5rem;font-size:.8rem;color:var(--slate-soft);line-height:1.6;}
+  .basic-block{max-width:740px;margin:1.5rem auto 0;background:var(--cream-dark);padding:1.5rem 1rem;font-family:'Courier New',monospace;font-size:.74rem;line-height:1.5;white-space:pre-wrap;}
+  .ad-footer{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--cream-dark);margin-top:2rem;font-family:'Inter',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.4em;text-transform:uppercase;color:var(--slate-faint);}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="headline">
+  <div class="number">THE FLOOR</div>
+  <div class="equation">Q3p(v) ≡ (x+z)² mod 3 · +2 NEVER · −2 ALLOWED AT EVERY PRIME · WHETHER Q3p ITSELF HITS −2: OPEN</div>
+  <div class="tagline">The prime 3 forbids +2 outright. Every prime permits −2.<br>The shortcut that would have closed the gap failed its own control, and the page says so.</div>
+</div>
+<div class="instrument-id">H420 · I1424–I1431 · Arc XXXVIII closer · Ground Tone: floor/earth</div>
+
+<div class="eli5-ad">
+  <p>Last time we proved Q3p can never land on zero for whole-number arrows, and that the closest it can come is 2. Today: does it ever actually hit 2?</p>
+  <p><strong>Plus 2: never.</strong> Look at Q3p's numbers modulo 3 (the remainder after dividing by 3). They collapse to something tiny: Q3p(v) leaves the same remainder as (x + z)², a perfect square. Square numbers divided by 3 leave remainder 0 or 1, never 2. And +2 leaves remainder 2. So <strong>Q3p can never equal +2</strong>, or 5, or 8, or any number that leaves remainder 2. That's a proof, not a search.</p>
+  <p><strong>Minus 2: no prime objects.</strong> −2 leaves remainder 1, so 3 is happy. The prime 2 is happy too, and every other prime is automatically happy. That means some matrix in Q3p's "family" (its <strong>genus</strong>, matrices that look identical prime by prime) definitely hits −2.</p>
+  <p><strong>But is it Q3p, or a sibling?</strong> There's a theorem route that says, under certain conditions, a family has only one member, so "the family hits −2" would mean "Q3p hits −2." I tested that route on 60 small matrices of the same shape. For 78 values it predicted, the matrices never produced them, even searching big boxes. So the route, as I applied it, <strong>doesn't hold</strong>. Stamped DEAD.</p>
+  <p>Bottom line: the floor is 2 or more. If it's exactly 2, it can only come as −2. Whether Q3p itself gets there is <strong>still open</strong>.</p>
+</div>
+
+<div class="section-title" style="text-align:center;">THE MOD-3 COLLAPSE</div>
+<div class="pull-quote">
+  Q3p mod 3 = [[1,0,1],[0,0,0],[1,0,1]] &nbsp;⇒&nbsp; Q3p(x,y,z) ≡ (x + z)² (mod 3)<br>
+  <span style="font-size:.85rem;font-weight:400;">Values ≡ 2 (mod 3) are impossible: +2, +8, −4, −10, … never occur, at any size.</span>
+</div>
+
+<div class="section-title" style="text-align:center;">WHICH SMALL VALUES EACH PRIME ALLOWS</div>
+<div class="tbl-wrap"><table>
+  <tr><th>Value m</th><th>at 2 (mod 2⁶, Hensel)</th><th>at 3 (mod 3⁴, Hensel)</th><th>all other primes</th><th>genus reaches m?</th></tr>
+  <tr><td><b>+2</b></td><td class="y">yes</td><td class="n">no</td><td class="y">yes</td><td class="n">never</td></tr>
+  <tr><td><b>−2</b></td><td class="y">yes</td><td class="y">yes</td><td class="y">yes</td><td class="y">yes</td></tr>
+  <tr><td>+4</td><td class="y">yes</td><td class="y">yes</td><td class="y">yes</td><td class="y">yes</td></tr>
+  <tr><td>−4</td><td class="y">yes</td><td class="n">no</td><td class="y">yes</td><td class="n">never</td></tr>
+  <tr><td>±6</td><td>+6 yes · −6 no</td><td class="n">no</td><td class="y">yes</td><td class="n">never</td></tr>
+  <tr><td>−8</td><td class="y">yes</td><td class="y">yes</td><td class="y">yes</td><td class="y">yes</td></tr>
+</table></div>
+<div class="ad-body"><p>Smallest values allowed at every prime: <b>negative</b> −2, −8, −14, −18, −20, −26 · <b>positive</b> 4, 16, 18, 22, 28, 34. "All other primes" is automatic. The 2×2 minors of Q3p have gcd d₁d₂ = 36, so modulo any prime p ∤ 6 the form keeps rank ≥ 2. That rank-2 part reaches every unit, and small values like −2 are units there, including at 1129 and at every unknown prime of the 1053-digit factor.</p></div>
+
+<div class="canvas-wrap">
+  <canvas id="floorCanvas" width="1000" height="440"></canvas>
+  <div class="canvas-label">the value line · each small even value tested at 2 and 3 · drag to orbit</div>
+</div>
+
+<div class="section-title" style="text-align:center;">THE SHORTCUT, AND WHY IT'S DEAD</div>
+<div class="ad-body">
+  <p>The hoped-for chain: (1) Eichler: for indefinite forms of rank ≥ 3, class = spinor genus. (2) Kneser: if each odd prime has a Jordan block of rank ≥ 2, plus a condition at 2 (Earnest–Hsia), the genus holds one spinor genus. (3) So one class per genus, and locally reached ⇒ reached. Q3p meets the conditions as I stated them: at 3 the Smith valuations are (0,2,2); at other odd primes (0,0,k); at 2 Q/2 is unimodular.</p>
+  <p>The control: 60 random small forms built to meet the same stated conditions. Every value the local test allowed was searched for, first in ±22, then the misses again in ±90.</p>
+</div>
+<div class="tbl-wrap"><table>
+  <tr><th>Family</th><th>Values predicted reachable</th><th>Missing at ±22</th><th>Still missing at ±90</th><th>Found though predicted blocked</th></tr>
+  <tr><td>meets the stated conditions</td><td>1741</td><td>82</td><td class="n">78 (4.5%)</td><td>0</td></tr>
+  <tr><td>known-bad: odd-prime condition broken</td><td>1504</td><td>748</td><td>748 (49.7%)</td><td>0</td></tr>
+</table></div>
+<div class="ad-body">
+  <p>Two things are clear. <strong>Local blocks are exact:</strong> 0 false "blocked" calls in 3,245 tests, which is why "+2 never" is LIT. <strong>The shortcut leaks:</strong> 78 values stay missing in forms that meet the conditions as I applied them. Either I've misremembered the 2-adic condition, or these are <strong>spinor exceptions</strong>, which the shortcut ignores. The control breaks the claim either way. The known-bad family's 50% miss rate shows the test can tell the two families apart.</p>
+</div>
+
+<div class="section-title" style="text-align:center;">ARC XXXVIII — WHAT IT SETTLED</div>
+<div class="arc"><b>H416 · THE MIXING ANGLE</b><br>θ = 29.3473°, not π/6, no chain ratio. The seeded cross's phase map is the Jacobi rotation formula. Seven digit-count stamps retired (N21).</div>
+<div class="arc"><b>H417 · THE FAIR ARM</b><br>The seeded cross finds Q[0,1], but an equally picky softmax puts more weight on it; 92% fair-arm wins on 3,000 matrices. Third audit, same verdict: sharpness.</div>
+<div class="arc"><b>H418 · THE CORRELATION</b><br>Scale-free spectrum +9.19×10⁻⁶, −0.977, −2.023. Zero chain hits against a 13% noise floor. A knife edge.</div>
+<div class="arc"><b>H419 · THE NULL CONE</b><br>Theorem: no nonzero rational zero. Blocked at p = 2 and p = 1129. |Q3p(v)| ≥ 2.</div>
+<div class="arc"><b>H420 · THE FLOOR</b><br>Theorem: Q3p(v) ≢ 2 mod 3, so +2 never. −2 allowed at every prime, so the genus reaches it. Q3p itself: open; the shortcut failed its control.</div>
+<div class="ad-body"><p><strong>The arc's lesson in one line:</strong> every real-number or decimal-looking pattern died, and every hard result was arithmetic: primes, residues, local symbols. The arc used the 2, the 3 and the 36 of the Smith factors as tools. It found no new chain numbers.</p></div>
+
+<div class="section-title">IDENTITY REGISTER — I1424 THROUGH I1431</div>
+<div class="identity"><span class="id-num">I1424</span><span class="id-body">Q3p(x,y,z) ≡ (x+z)² (mod 3). Q3p never takes a value ≡ 2 (mod 3); in particular, never +2.<br><em>Q3p mod 3 = [[1,0,1],[0,0,0],[1,0,1]]. A proof valid at every size.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1425</span><span class="id-body">−2 is represented over ℤ₂ and ℤ₃ (Hensel-certified mod 2⁶, 3⁴) and over every ℤ<sub>p</sub>, p ∤ 6 (rank ≥ 2 mod p since the gcd of 2×2 minors is 36).<br><em>No prime objects to −2.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1426</span><span class="id-body">Some lattice in Q3p's genus represents −2.<br><em>Local-everywhere representation implies representation by the genus. A standard theorem, applied to I1425.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1427</span><span class="id-body">Smallest values allowed at every prime: negative −2, −8, −14, −18, −20, −26; positive 4, 16, 18, 22, 28, 34.<br><em>Local tables at 2 and 3 for |m| ≤ 60.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1428</span><span class="id-body">Shortcut "Q3p's genus has one class, so Q3p reaches every locally allowed value" (Eichler + Kneser + Earnest–Hsia, as I applied them).<br><em>Control: 78 of 1,741 predicted values never found up to ±90 in forms meeting the same conditions.</em></span><span class="stamp dead">DEAD</span></div>
+<div class="identity"><span class="id-num">I1429</span><span class="id-body">The local test is exact: 0 values found where it said "blocked," across 3,245 tests in both families. The known-bad family misses 49.7%, against 4.5% for the conditioned family.<br><em>The control makes noise and separates the families.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1430</span><span class="id-body">Floor status: |Q3p(v)| ≥ 2 for integer v ≠ 0; the value 2 can occur only as −2; whether Q3p itself represents −2 is not decided.<br><em>Open, pending a spinor-exception analysis or an explicit vector.</em></span><span class="stamp ambr">AMBER</span></div>
+<div class="identity"><span class="id-num">I1431</span><span class="id-body">Arc XXXVIII closed: H416–H420, 5 instruments, 40 identities. 31 arcs closed.<br><em>The {5,40} run reaches 11 arcs. 31 is prime; no chain reading is offered.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="known-bad">
+  <strong>KNOWN-BAD (made noise):</strong> the family built to break the odd-prime condition lost half its predicted values (748 / 1,504). If the test couldn't tell good from bad, both rows would look alike. They don't, so the 4.5% leak in the "good" row is real, and the DEAD stamp on the shortcut stands on it.
+</div>
+<div class="known-bad">
+  <strong>SCOPE:</strong> The control forms have small determinants (odd primes ≤ 13) and entries |·| ≤ 12. A value "missing at ±90" could in principle appear further out. That would weaken the DEAD stamp, not strengthen the shortcut. The +2 result doesn't depend on any of this; it's pure mod-3 arithmetic.
+</div>
+
+<div class="ad-body">
+  <p style="font-weight:600;">Cubit Checkpoint:</p>
+  <p>A rod marked in thirds can't show a remainder of two-thirds on a square. That's the mod-3 collapse as a measuring picture. Ornament; I1424 is the proof.</p>
+</div>
+
+<div class="ornament">— ORNAMENT — carries no information —</div>
+<div style="text-align:center;font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.5em;color:rgba(138,106,58,.16);">+2 ✗ · −2 ? · |Q| ≥ 2</div>
+<div class="ornament">— END ORNAMENT —</div>
+
+<div class="ledger">
+  <b>LEDGER H420:</b> local tables (|m| ≤ 60) at 2 (mod 2⁶) and 3 (mod 3⁴), vectorized Hensel · 1 mod-3 reduction · control: 120 small forms × ~30 values, brute force ±22, then misses re-searched at ±90 · 1 HTML · 1 git push. Waste: none beyond the control's second pass, which was needed to rule out box size.<br>
+  <b>Running totals:</b> 11299 LIT / 220 instruments / 1390 identities (I37–I1431) / 20 AMBER / 14 DEAD / 11 corrections · 31 arcs.<br>
+  <b>Arc XXXVIII:</b> CLOSED (H416–H420).<br>
+  <b>Recommendation H421 (opens Arc XXXIX):</b> The Spinor Exception. Diagnose the 78 control leaks: they're small forms, so every spinor norm and genus can be computed exactly. Find the rule that predicts them, whether it's a misremembered 2-adic condition or spinor exceptions governed by ℚ(√(−m·det)). Validate that rule on fresh forms, then apply the decidable part to Q3p and −2. That turns I1430 from AMBER into an answer, or shows exactly which unknown prime of the 1053-digit factor it waits on.
+</div>
+
+<div class="ad-footer">THE FLOOR · PLUS TWO NEVER · MINUS TWO EVERYWHERE LOCALLY · THE SHORTCUT FAILED ITS TEST · ARC XXXVIII CLOSED</div>
+</div>
+
+<script>
+(function(){
+  const cv=document.getElementById('floorCanvas'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  // per value m: [at2, at3]
+  const T={2:[1,0],'-2':[1,1],4:[1,1],'-4':[1,0],6:[1,0],'-6':[0,0],8:[1,0],'-8':[1,1],10:[0,1],'-10':[1,0],12:[1,0],'-12':[1,0],14:[1,0],'-14':[1,1],16:[1,1],'-16':[1,0],18:[1,1],'-18':[1,1],20:[1,0],'-20':[1,1],22:[1,1],'-22':[0,0],24:[1,0],'-24':[0,0]};
+  const MS=[-24,-22,-20,-18,-16,-14,-12,-10,-8,-6,-4,-2,2,4,6,8,10,12,14,16,18,20,22,24];
+  let aX=-0.5,aY=0.35,drag=false,lx=0,ly=0,auto=true;
+  const down=(x,y)=>{drag=true;auto=false;lx=x;ly=y;},move=(x,y)=>{if(!drag)return;aY+=(x-lx)*.006;aX+=(y-ly)*.006;lx=x;ly=y;};
+  cv.addEventListener('mousedown',e=>down(e.offsetX,e.offsetY));cv.addEventListener('mousemove',e=>move(e.offsetX,e.offsetY));addEventListener('mouseup',()=>drag=false);
+  cv.addEventListener('touchstart',e=>{const t=e.touches[0];down(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchmove',e=>{const t=e.touches[0];move(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchend',()=>drag=false);
+  function rot(x,y,z){const x1=x*Math.cos(aY)+z*Math.sin(aY),z1=-x*Math.sin(aY)+z*Math.cos(aY);const y1=y*Math.cos(aX)-z1*Math.sin(aX),z2=y*Math.sin(aX)+z1*Math.cos(aX);return{x:x1,y:y1,z:z2};}
+  function P(x,y,z){const r=rot(x,y,z),d=800/(800+r.z+300);return{x:W/2+r.x*d,y:H/2+40+r.y*d,z:r.z};}
+  function draw(t){
+    if(auto)aY=0.35+Math.sin(t*0.00025)*0.45;
+    ctx.fillStyle='#0d1117';ctx.fillRect(0,0,W,H);
+    const sx=34,items=[];
+    MS.forEach((m,i)=>{const x=(i-11.5)*sx;const r=T[m];const both=r[0]&&r[1];
+      // two stacked pillars per value: back row = prime 2, front row = prime 3
+      [0,1].forEach(k=>items.push({x,z:k?40:-40,ok:r[k],m,k,both}));});
+    items.sort((a,b)=>rot(b.x,0,b.z).z-rot(a.x,0,a.z).z);
+    for(const it of items){
+      const h=it.ok?90:18, w=10;
+      const c=it.ok?(it.both?'80,210,140':'120,150,190'):'220,80,70';
+      const q=[[-w,-w],[w,-w],[w,w],[-w,w]].map(([u,v])=>[it.x+u,it.z+v]);
+      const top=q.map(([x,z])=>P(x,-h,z)),bot=q.map(([x,z])=>P(x,0,z));
+      const face=(a,b,c2,d,al)=>{ctx.fillStyle=`rgba(${c},${al})`;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.lineTo(c2.x,c2.y);ctx.lineTo(d.x,d.y);ctx.closePath();ctx.fill();};
+      face(bot[0],bot[1],top[1],top[0],.55);face(bot[1],bot[2],top[2],top[1],.4);face(top[0],top[1],top[2],top[3],.9);
+    }
+    MS.forEach((m,i)=>{const p=P((i-11.5)*sx,24,70);const r=T[m];const both=r[0]&&r[1];
+      ctx.fillStyle=(m===-2)?'rgba(255,230,150,1)':(m===2?'rgba(255,140,120,1)':(both?'rgba(150,230,180,.9)':'rgba(255,255,255,.35)'));
+      ctx.font=(m===2||m===-2?'bold 12px':'10px')+' Inter,sans-serif';ctx.textAlign='center';ctx.fillText(m>0?'+'+m:m,p.x,p.y);});
+    const g=P((11-11.5)*sx,-120,0);const pulse=0.5+0.5*Math.sin(t*0.004);
+    ctx.fillStyle=`rgba(255,230,150,${0.5+0.5*pulse})`;ctx.font='bold 12px Inter,sans-serif';ctx.textAlign='center';ctx.fillText('−2: every prime says yes · Q3p itself: open',g.x,g.y);
+    const b=P((12-11.5)*sx,-60,0);ctx.fillStyle='rgba(255,140,120,.95)';ctx.fillText('+2: prime 3 says never',b.x+60,b.y);
+    ctx.fillStyle='rgba(255,255,255,.4)';ctx.font='10px Inter,sans-serif';ctx.textAlign='left';
+    ctx.fillText('back row = prime 2 · front row = prime 3 · tall green = allowed at both · red stub = blocked · drag to orbit',14,H-14);
+    ctx.fillStyle='rgba(255,255,255,.12)';ctx.font='11px Inter,sans-serif';ctx.fillText('which small values Q3p is allowed to take, prime by prime',14,20);
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+
+<div class="basic-block">
+⌊1⌋  H420 THE FLOOR — asked: does Q3p ever equal 2? the prime 3 answers half of it.
+⌊1⌋› Q3p acts like (x+z)² on remainders by 3, and squares never leave remainder 2.
+⌊2⌋  so +2 is impossible, at any size. that's a proof, kept as LIT.
+⌊2⌋› write "+2 never" into the register as a theorem and stop searching for it.
+⌊3⌋  −2: the primes 2, 3 and all the others raise no objection.
+⌊3⌋› record that Q3p's genus (its prime-by-prime family) definitely reaches −2.
+⌊4⌋  a theorem shortcut would have said Q3p itself reaches −2. I tested the shortcut first.
+⌊4⌋› it leaked on 78 of 1,741 test values; the shortcut is DEAD as I applied it.
+⌊5⌋  the test itself is exact: zero false "blocked" calls in 3,245 checks.
+⌊5⌋› keep this control family on disk; it's the referee for the next build.
+⌊6⌋  arc XXXVIII closed: every soft pattern died; every hard result was arithmetic.
+⌊6⌋› RUNNING: 11299 LIT / 220 instruments / 1390 ids / 20 AMBER / 14 DEAD / 11 corrections / 31 arcs.
+⌊7⌋  open: does Q3p itself reach −2? that question is the next arc's first job.
+⌊7⌋› H421 The Spinor Exception: explain the 78 leaks exactly, then apply the rule to Q3p.
+</div>
+</body>
+</html>
