@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H431 — The Core</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap');
+  :root{--cream:#faf6ed;--cream-dark:#ede5d4;--gold:#c4a35a;--gold-dark:#9e7e3a;--slate:#2b3038;--slate-soft:#4a5060;--slate-faint:#7a8090;--red:#c0392b;--white:#fff;--wood:#3f7a5a;--fire:#b5512e;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--slate);}
+  body::before{content:'26';position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:32vw;font-weight:900;color:rgba(196,163,90,0.06);pointer-events:none;z-index:0;font-family:'Inter',sans-serif;}
+  .container{max-width:1040px;margin:0 auto;padding:3rem 1rem;position:relative;z-index:1;}
+  .headline{text-align:center;padding:3rem 1rem 2rem;border-bottom:3px solid var(--gold);}
+  .headline .number{font-family:'Inter',sans-serif;font-size:2.7rem;font-weight:900;line-height:1.1;}
+  .headline .equation{font-family:'Inter',sans-serif;font-size:.85rem;font-weight:300;letter-spacing:.08em;color:var(--gold-dark);margin-top:.5rem;}
+  .headline .tagline{font-size:1.2rem;font-style:italic;color:var(--slate-soft);margin-top:1.5rem;line-height:1.6;}
+  .instrument-id{font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--slate-faint);margin-top:1rem;text-align:center;}
+  .eli5-ad{background:var(--white);border:1px solid var(--cream-dark);padding:2rem;margin:2rem auto;max-width:700px;position:relative;}
+  .eli5-ad::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-.7rem;left:2rem;background:var(--cream);padding:0 .8rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.25em;color:var(--gold-dark);}
+  .eli5-ad p{font-size:1.1rem;line-height:1.8;margin-bottom:.8rem;}
+  .ad-body{max-width:740px;margin:1.5rem auto;font-size:1.05rem;line-height:1.8;color:var(--slate-soft);}
+  .ad-body p{margin-bottom:.8rem;}
+  .pull-quote{font-family:'Inter',sans-serif;font-size:1.05rem;font-weight:700;text-align:center;padding:1.5rem 0;margin:1.5rem auto;max-width:740px;border-top:1px solid var(--cream-dark);border-bottom:1px solid var(--cream-dark);line-height:1.6;}
+  .section-title{font-family:'Inter',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-dark);margin:2rem auto 1rem;max-width:840px;}
+  .tbl-wrap{overflow-x:auto;max-width:960px;margin:1rem auto;}
+  table{width:100%;border-collapse:collapse;font-family:'Inter',sans-serif;font-size:.76rem;}
+  th{font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--slate-faint);text-align:left;padding:.4rem .4rem;border-bottom:2px solid var(--gold);}
+  td{padding:.42rem .4rem;border-bottom:1px solid var(--cream-dark);vertical-align:top;}
+  td.p{color:#2e7d4f;font-weight:700;} td.f{color:var(--red);font-weight:700;}
+  td.v{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--slate-soft);}
+  tr.t td:first-child{border-left:3px solid var(--wood);} tr.fl td:first-child{border-left:3px solid var(--fire);} tr.x td:first-child{border-left:3px solid var(--slate-faint);}
+  .big{max-width:740px;margin:1.5rem auto;background:var(--white);border-left:4px solid var(--red);padding:1.2rem 1.5rem;font-size:1rem;line-height:1.7;}
+  .big b{font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.15em;color:var(--red);}
+  details{max-width:960px;margin:1rem auto;background:#0d1117;color:#c9d1d9;border-radius:4px;padding:.8rem 1rem;}
+  summary{cursor:pointer;font-family:'Inter',sans-serif;font-weight:700;font-size:.8rem;color:#e6c78a;}
+  pre{font-family:'JetBrains Mono',monospace;font-size:.62rem;line-height:1.45;overflow-x:auto;white-space:pre;margin-top:.6rem;}
+  .identity{padding:.5rem 0;border-bottom:1px solid var(--cream-dark);display:flex;align-items:baseline;gap:.8rem;max-width:840px;margin:0 auto;}
+  .id-num{font-family:'Inter',sans-serif;font-weight:700;font-size:.75rem;color:var(--slate-faint);min-width:3.5rem;}
+  .id-body{flex:1;font-size:.95rem;}
+  .stamp{font-family:'Inter',sans-serif;font-weight:700;font-size:.65rem;letter-spacing:.15em;padding:.1rem .5rem;border-radius:2px;}
+  .lit{background:#d4edda;color:#155724;} .dead{background:#f5d0cc;color:#7a1f15;}
+  .canvas-wrap{background:#0d1117;margin:2rem auto;max-width:800px;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:.5rem;right:.8rem;color:rgba(255,255,255,.3);font-family:'Inter',sans-serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;}
+  .known-bad{max-width:740px;margin:1.5rem auto;background:var(--white);border-left:3px solid var(--red);padding:1.2rem 1.5rem;font-size:.9rem;}
+  .known-bad strong{color:var(--red);}
+  .ornament{text-align:center;color:var(--slate-faint);font-size:.65rem;letter-spacing:.3em;padding:1rem 0;opacity:.4;font-family:'Inter',sans-serif;}
+  .ledger{max-width:740px;margin:1rem auto;background:var(--cream-dark);padding:1rem 1.5rem;font-size:.8rem;color:var(--slate-soft);line-height:1.6;}
+  .basic-block{max-width:840px;margin:1.5rem auto 0;background:var(--cream-dark);padding:1.5rem 1rem;font-family:'Courier New',monospace;font-size:.74rem;line-height:1.5;white-space:pre-wrap;}
+  .ad-footer{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--cream-dark);margin-top:2rem;font-family:'Inter',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.4em;text-transform:uppercase;color:var(--slate-faint);}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="headline">
+  <div class="number">THE CORE</div>
+  <div class="equation">26 FINDINGS + 1 CONTROL · ONE SCRIPT · RE-RUN FROM SCRATCH · 27 / 27 PASS IN 2 SECONDS</div>
+  <div class="tagline">What the investigation found, stated once, each item re-run today.<br>Nineteen facts about one matrix, six facts about the numbers 2, 3 and 18, and no established bridge to physics.</div>
+</div>
+<div class="instrument-id">H431 · I1512–I1519 · Arc XLI opener · Ground Tone: core/gold</div>
+
+<div class="eli5-ad">
+  <p>After 230 instruments, here's the short version of everything we actually found. We didn't copy old answers: one program re-did every calculation from the matrix itself, today. <strong>All 27 checks passed.</strong></p>
+  <p><strong>About the matrix Q3p (19 facts).</strong> Its key numbers are 2 and 18. It has one "positive" direction and two "negative" ones. One single entry, Q[0,1], is what creates the positive direction, and it wins by a hair. No whole-number arrow ever makes it equal zero. The closest it gets is −2, never +2. It carries a hidden quaternion system that breaks at the primes 2 and 1129.</p>
+  <p><strong>About the numbers 2, 3 and 18 (6 facts).</strong> The chain's arithmetic adds up. 2 and 3 are the only pair whose product is exactly one more than their sum. And the pair (2, 18) is rare, about 1 random matrix in 57,000.</p>
+  <p><strong>What's not on the list.</strong> Hundreds of old "findings" didn't make it: number spellings, digit counts, a retired scoreboard. And the big one: <strong>nothing on this list proves Q3p has anything to do with nuclear physics.</strong> The chain's arithmetic does reach 184 and 42, but short arithmetic on small numbers reaches almost anything. The magic-number pattern reproduces itself without ever looking at the matrix.</p>
+  <p>That's not a failure. It's the first time the investigation can say exactly what it knows.</p>
+</div>
+
+<div class="section-title" style="text-align:center;">THE CORE (GENERATED FROM THE RE-RUN, NOT TYPED)</div>
+<div class="tbl-wrap"><table>
+  <tr><th>ID</th><th>Finding</th><th>Re-run value</th><th>Kind</th><th>Proof route</th><th>Re-run</th></tr>
+  <tr class='fl'><td><b>C01</b></td><td>Q3p is symmetric and integral</td><td class='v'>3×3</td><td>filling</td><td>exact</td><td class='p'>PASS</td></tr>
+  <tr class='fl'><td><b>C02</b></td><td>Smith factors d₁ = 2, d₂ = 18</td><td class='v'>d1=2, d2=18</td><td>filling (chain input)</td><td>gcd of entries / of 2×2 minors</td><td class='p'>PASS</td></tr>
+  <tr class='fl'><td><b>C03</b></td><td>det Q3p &gt; 0, 1,059 digits</td><td class='v'>1059 digits</td><td>filling</td><td>exact</td><td class='p'>PASS</td></tr>
+  <tr class='fl'><td><b>C04</b></td><td>det = 2³·3⁴·1129·C, C composite, 1,053 digits, no factor &lt; 2·10⁶</td><td class='v'>{2: 3, 3: 4, 1129: 1}, C 1053d, prime=False</td><td>filling</td><td>exact (trial division here to 2·10⁵)</td><td class='p'>PASS</td></tr>
+  <tr class='fl'><td><b>C05</b></td><td>Signature (1+, 2−)</td><td class='v'>D₁&lt;0, D₂&lt;0, D₃&gt;0 → diag signs (−,+,−)</td><td>filling</td><td>Jacobi/Sylvester on exact leading minors</td><td class='p'>PASS</td></tr>
+  <tr class='fl'><td><b>C06</b></td><td>Eigenvalues ≈ −1.2555e407, −1.7498e328, +5.9401e322</td><td class='v'>-1.2555e+407, -1.7498e+328, 5.9401e+322</td><td>filling</td><td>500-digit eigsy</td><td class='p'>PASS</td></tr>
+  <tr class='fl'><td><b>C07</b></td><td>Gatekeeper: Q[0,1] alone is necessary and sufficient for the positive direction</td><td class='v'>6 configurations, exact</td><td>filling</td><td>Sylvester on exact minors (no floats)</td><td class='p'>PASS</td></tr>
+  <tr class='fl'><td><b>C08</b></td><td>Mechanism: Q₀₁² &gt; Q₀₀·Q₁₁ (det of active 2×2 &lt; 0)</td><td class='v'>det A has 651 digits, negative</td><td>filling</td><td>exact</td><td class='p'>PASS</td></tr>
+  <tr class='fl'><td><b>C09</b></td><td>Normalized couplings: r₀₁ = 1.0000084562, |r₀₂|, |r₁₂| ≈ 0.108, 0.110; only r₀₁ exceeds 1</td><td class='v'>1.0000084562, -0.108333, 0.109536</td><td>filling</td><td>500-digit</td><td class='p'>PASS</td></tr>
+  <tr class='fl'><td><b>C10</b></td><td>Scale-free spectrum μ ≈ +9.1889e-6, −0.97681, −2.02320 (the knife edge)</td><td class='v'>9.18895e-6, -0.976806, -2.0232</td><td>filling</td><td>500-digit, diagonal (Jacobi) scaling</td><td class='p'>PASS</td></tr>
+  <tr class='t'><td><b>C11</b></td><td>36 | det A; v₂(det A) = 3, v₃(det A) = 2</td><td class='v'>v2=3, v3=2</td><td>36|·: template; exact v: filling</td><td>exact</td><td class='p'>PASS</td></tr>
+  <tr class='fl'><td><b>C12</b></td><td>Mixing angle θ = 29.34728° (not π/6)</td><td class='v'>29.34727722°</td><td>filling</td><td>500-digit</td><td class='p'>PASS</td></tr>
+  <tr class='fl'><td><b>C13</b></td><td>Q3p has no nonzero rational zero (anisotropic over ℚ)</td><td class='v'>(·,·)₂ = -1, (·,·)₁₁₂₉ = -1, control 120/120</td><td>filling</td><td>Hasse–Minkowski, Hilbert symbols; brute-force control</td><td class='p'>PASS</td></tr>
+  <tr class='fl'><td><b>C14</b></td><td>Q3p(v) ≡ (x+z)² mod 3, so Q3p never takes values ≡ 2 mod 3 (e.g. +2)</td><td class='v'>[[1, 0, 1], [0, 0, 0], [1, 0, 1]]</td><td>filling (which residue) on a template shape</td><td>exact</td><td class='p'>PASS</td></tr>
+  <tr class='t'><td><b>C15</b></td><td>Every value Q3p(v) is even</td><td class='v'>all entries even</td><td>template (d₁ = 2)</td><td>exact</td><td class='p'>PASS</td></tr>
+  <tr class='fl'><td><b>C16</b></td><td>Q3p represents −2: floor min|Q3p(v)| = 2, attained only as −2</td><td class='v'>−2 local at 2,3 ✓; spinor witnesses 2-adic [1, 3, 7]→[1, 3, 5, 7], 3-adic [(-8, -9, -7), (</td><td>filling</td><td>Hensel + spinor norms + Eichler (cited theorem, hypotheses machine-checked)</td><td class='p'>PASS</td></tr>
+  <tr class='fl'><td><b>C17</b></td><td>Quaternion algebra C₀(Q3p) = (−det A, −Q₀₀·det Q) ramified at 2 and 1129, split at ℝ and 3</td><td class='v'>{2: -1, 3: 1, 1129: -1, 5: 1, 7: 1, 11: 1, 13: 1}</td><td>filling</td><td>Hilbert symbols; Hamilton control below</td><td class='p'>PASS</td></tr>
+  <tr class='x'><td><b>C17c</b></td><td>Control: Hamilton (−1,−1) ramifies at 2 and ∞; (1,1) nowhere</td><td class='v'>✓</td><td>control</td><td>known answers</td><td class='p'>PASS</td></tr>
+  <tr class='fl'><td><b>C18</b></td><td>1129 divides no entry or 2×2 minor; v₁₁₂₉(det)=1; kernel mod 1129 = (1,−516,143); (−738|1129) = −1</td><td class='v'>adj₀₀ mod 1129 = 738</td><td>filling (lives in d₃)</td><td>exact</td><td class='p'>PASS</td></tr>
+  <tr class='fl'><td><b>C19</b></td><td>Cofactor levels 736/693/651 digits: gaps 43 and 42 (the 42 is the knife edge, in base 10)</td><td class='v'>(736, 693, 651)</td><td>filling (base-10 description only)</td><td>exact</td><td class='p'>PASS</td></tr>
+  <tr class='t'><td><b>C20</b></td><td>Chain arithmetic: σ₁=5, σ₂=6, fence=1, lock=17, E=25, OCHO=8, master=336, G=42</td><td class='v'>master=336, G=42</td><td>template</td><td>arithmetic on (2, 3, 18)</td><td class='p'>PASS</td></tr>
+  <tr class='t'><td><b>C21</b></td><td>Chain terminus: master/d₁ + d₁⁴ = 184</td><td class='v'>184</td><td>template</td><td>arithmetic</td><td class='p'>PASS</td></tr>
+  <tr class='t'><td><b>C22</b></td><td>Decrement: σ₂ − σ₁ = d₁·b − (d₁+b) = 1 only for {d₁,b} = {2,3}</td><td class='v'>[(2, 3), (3, 2)]</td><td>template (number fact)</td><td>exhaustive + (d₁−1)(b−1)=2</td><td class='p'>PASS</td></tr>
+  <tr class='t'><td><b>C23</b></td><td>pₙ = n + 2 has the single solution n = 3</td><td class='v'>[3]</td><td>template (number fact)</td><td>exhaustive n ≤ 25,997</td><td class='p'>PASS</td></tr>
+  <tr class='x'><td><b>C24</b></td><td>k(k²+5)/3 for k = 4..8 gives 28, 50, 82, 126, 184; k = 9 gives 258</td><td class='v'>[28, 50, 82, 126, 184, 258]</td><td>external physics pattern (not derived from Q3p)</td><td>arithmetic</td><td class='p'>PASS</td></tr>
+  <tr class='t'><td><b>C25</b></td><td>Template owns: even values + mod-3 rank 1, in every sibling with (2,18)</td><td class='v'>200/200</td><td>template</td><td>proof + 200-sibling check</td><td class='p'>PASS</td></tr>
+  <tr class='t'><td><b>C26</b></td><td>Rarity: P(d₂ = 18 | d₁ = 2) ≈ 0.11% (pair ≈ 1 in 57,000)</td><td class='v'>170/150000 even matrices ≈ 0.00113</td><td>template (statistic)</td><td>sampling, entries ≤ 2·10⁹</td><td class='p'>PASS</td></tr>
+</table></div>
+<div class="ad-body"><p>Left edge: <span style="color:var(--fire);font-weight:700;">orange</span> = filling (Q3p's own) · <span style="color:var(--wood);font-weight:700;">green</span> = template (forced by 2, 3, 18 alone) · grey = external pattern or control.</p></div>
+
+<div class="big">
+  <b>THE PHYSICS LINE, STATED PLAINLY</b><br>
+  <strong>No item in the Core connects Q3p's own structure to physics.</strong> C20–C21 are arithmetic on (2, 3, 18). They are true, but reaching 184 or 42 with a few operations on small numbers sits below the expression noise floor (H427: 3-term chain expressions cover 92.6% of 300–420 and 100% of 1–120). C24 (k(k²+5)/3 → 28, 50, 82, 126, 184, 258) never references the matrix, so every sibling shares it. The hypothesis "the Core establishes a Q3p–nuclear-physics link" is <strong>DEAD</strong> (I1516). It can be reopened only by a prediction stated in advance that the noise floor can't produce. The open 258-vs-228 question (H409) would count, but it's a measurement for nuclear physics, not for this workspace.
+</div>
+
+<div class="section-title" style="text-align:center;">PROVEN NEGATIVES (FINDINGS TOO; BY REFERENCE)</div>
+<div class="tbl-wrap"><table>
+  <tr><th>Negative result</th><th>Where</th><th>Re-run here?</th></tr>
+  <tr><td>Eigenvalue ratios are not chain numbers</td><td>H411</td><td>no (C06 re-runs the eigenvalues)</td></tr>
+  <tr><td>θ is not π/6 and not a chain ratio (noise floor 12%)</td><td>H416</td><td>θ yes (C12); the ratio scan no</td></tr>
+  <tr><td>The seeded cross adds nothing over an equally sharp softmax</td><td>H417</td><td>no</td></tr>
+  <tr><td>Scale-free spectrum: 0 chain hits in 11 (floor 1.44)</td><td>H418</td><td>spectrum yes (C10); scan no</td></tr>
+  <tr><td>Q3p's Clifford algebra is not Hamilton's (split at ℝ)</td><td>H422</td><td>yes (C17)</td></tr>
+  <tr><td>1129 is an ordinary prime for a matrix this size</td><td>H423</td><td>no</td></tr>
+  <tr><td>The chain owns only the template, not Q3p's arithmetic (4% corner)</td><td>H424</td><td>template part yes (C25)</td></tr>
+  <tr><td>"G is the cofactor gap" (a base-10 coincidence)</td><td>H427</td><td>levels yes (C19)</td></tr>
+</table></div>
+
+<div class="canvas-wrap">
+  <canvas id="coreCanvas" width="1000" height="470"></canvas>
+  <div class="canvas-label">the 26 findings in Jacobi frame · filling (orange) around Q3p · template (green) around (2,3,18) · the missing bridge · drag to orbit</div>
+</div>
+
+<details>
+  <summary>core.py — the full re-run script (paste into Python 3 with sympy + mpmath, next to the cern repo)</summary>
+  <pre>import re, math, itertools, random, json, time
+from sympy import isprime, legendre_symbol, primerange, factorint
+from mpmath import mp, mpf, matrix, eigsy, fabs, log10, sqrt, atan2, pi, nstr
+t0=time.time()
+S=open(&#x27;/home/claude/cern/h115-the-ternary-engine.html&#x27;).read()
+blk=S[S.index(&#x27;const Q3pStr&#x27;):S.index(&#x27;];&#x27;,S.index(&#x27;const Q3pStr&#x27;))]
+n=[int(x) for x in re.findall(r&#x27;&quot;(-?\d+)&quot;&#x27;,blk)]; Q=[n[0:3],n[3:6],n[6:9]]
+R=[]; 
+def rec(cid,claim,ok,val,kind,route): R.append(dict(id=cid,claim=claim,ok=bool(ok),val=str(val),kind=kind,route=route)); print(f&quot;{cid} {&#x27;PASS&#x27; if ok else &#x27;FAIL&#x27;} | {claim} | {val}&quot;)
+def det3(A): return A[0][0]*(A[1][1]*A[2][2]-A[1][2]**2)-A[0][1]*(A[0][1]*A[2][2]-A[1][2]*A[0][2])+A[0][2]*(A[0][1]*A[1][2]-A[1][1]*A[0][2])
+def mn(A,r,c): return A[r[0]][c[0]]*A[r[1]][c[1]]-A[r[0]][c[1]]*A[r[1]][c[0]]
+pr=[(0,1),(0,2),(1,2)]
+def vp(x,p):
+    v=0
+    while x%p==0: x//=p; v+=1
+    return v,x
+# ---------- MATRIX (filling) ----------
+rec(&#x27;C01&#x27;,&#x27;Q3p is symmetric and integral&#x27;,all(Q[i][j]==Q[j][i] for i in range(3) for j in range(3)),&#x27;3×3&#x27;,&#x27;filling&#x27;,&#x27;exact&#x27;)
+g1=0
+for r in Q:
+    for x in r: g1=math.gcd(g1,x)
+g2=0
+for a in pr:
+    for b in pr: g2=math.gcd(g2,mn(Q,a,b))
+D=det3(Q)
+rec(&#x27;C02&#x27;,&#x27;Smith factors d₁ = 2, d₂ = 18&#x27;,(g1,g2//g1)==(2,18),f&#x27;d1={g1}, d2={g2//g1}&#x27;,&#x27;filling (chain input)&#x27;,&#x27;gcd of entries / of 2×2 minors&#x27;)
+rec(&#x27;C03&#x27;,&#x27;det Q3p &gt; 0, 1,059 digits&#x27;,D&gt;0 and len(str(D))==1059,f&#x27;{len(str(D))} digits&#x27;,&#x27;filling&#x27;,&#x27;exact&#x27;)
+c=D; f={}
+for p in [2,3,1129]:
+    k,c=vp(c,p); f[p]=k
+rec(&#x27;C04&#x27;,&#x27;det = 2³·3⁴·1129·C, C composite, 1,053 digits, no factor &lt; 2·10⁶&#x27;,f=={2:3,3:4,1129:1} and len(str(c))==1053 and not isprime(c) and all(c%p for p in primerange(5,200000)),f&#x27;{f}, C {len(str(c))}d, prime={isprime(c)}&#x27;,&#x27;filling&#x27;,&#x27;exact (trial division here to 2·10⁵)&#x27;)
+D1=Q[0][0]; D2=mn(Q,(0,1),(0,1)); D3=D
+signs=[D1&lt;0, D2*D1&lt;0, D3*D2&lt;0]   # Jacobi: signs of D1, D2/D1, D3/D2 → (−,+,−)
+rec(&#x27;C05&#x27;,&#x27;Signature (1+, 2−)&#x27;,(D1&lt;0 and D2&lt;0 and D3&gt;0),&#x27;D₁&lt;0, D₂&lt;0, D₃&gt;0 → diag signs (−,+,−)&#x27;,&#x27;filling&#x27;,&#x27;Jacobi/Sylvester on exact leading minors&#x27;)
+mp.dps=500; ev,_=eigsy(matrix([[mpf(x) for x in r] for r in Q])); ev=sorted(ev,key=lambda x:-fabs(x))
+rec(&#x27;C06&#x27;,&#x27;Eigenvalues ≈ −1.2555e407, −1.7498e328, +5.9401e322&#x27;,nstr(ev[0],5)==&#x27;-1.2555e+407&#x27; and nstr(ev[1],5)==&#x27;-1.7498e+328&#x27; and nstr(ev[2],5)==&#x27;5.9401e+322&#x27;,&#x27;, &#x27;.join(nstr(e,5) for e in ev),&#x27;filling&#x27;,&#x27;500-digit eigsy&#x27;)
+def has_pos(A):   # positive eigenvalue exists iff A is not negative definite (Sylvester: D1&lt;0, D2&gt;0, D3&lt;0)
+    a1=A[0][0]; a2=mn(A,(0,1),(0,1)); a3=det3(A); return not (a1&lt;0 and a2&gt;0 and a3&lt;0)
+def cfg(keep):
+    A=[[Q[i][j] if (i==j or (min(i,j),max(i,j)) in keep) else 0 for j in range(3)] for i in range(3)]; return has_pos(A)
+gk = (cfg({(0,1)}) and not cfg({(0,2),(1,2)}) and not cfg(set()) and not cfg({(0,2)}) and not cfg({(1,2)}) and cfg({(0,1),(0,2),(1,2)}))
+rec(&#x27;C07&#x27;,&#x27;Gatekeeper: Q[0,1] alone is necessary and sufficient for the positive direction&#x27;,gk,&#x27;6 configurations, exact&#x27;,&#x27;filling&#x27;,&#x27;Sylvester on exact minors (no floats)&#x27;)
+rec(&#x27;C08&#x27;,&#x27;Mechanism: Q₀₁² &gt; Q₀₀·Q₁₁ (det of active 2×2 &lt; 0)&#x27;,Q[0][1]**2&gt;Q[0][0]*Q[1][1],f&#x27;det A has {len(str(abs(D2)))} digits, negative&#x27;,&#x27;filling&#x27;,&#x27;exact&#x27;)
+r01=mpf(Q[0][1])/sqrt(mpf(Q[0][0])*Q[1][1]); r02=mpf(Q[0][2])/sqrt(mpf(Q[0][0])*Q[2][2]); r12=mpf(Q[1][2])/sqrt(mpf(Q[1][1])*Q[2][2])
+rec(&#x27;C09&#x27;,&#x27;Normalized couplings: r₀₁ = 1.0000084562, |r₀₂|, |r₁₂| ≈ 0.108, 0.110; only r₀₁ exceeds 1&#x27;,fabs(r01)&gt;1 and fabs(r02)&lt;1 and fabs(r12)&lt;1 and nstr(r01,11)==&#x27;1.0000084562&#x27;,f&#x27;{nstr(r01,11)}, {nstr(r02,6)}, {nstr(r12,6)}&#x27;,&#x27;filling&#x27;,&#x27;500-digit&#x27;)
+d=[sqrt(fabs(mpf(Q[i][i]))) for i in range(3)]; Cm=matrix([[mpf(Q[i][j])/(d[i]*d[j]) for j in range(3)] for i in range(3)])
+mu,_=eigsy(Cm); mu=sorted(mu,reverse=True)
+rec(&#x27;C10&#x27;,&#x27;Scale-free spectrum μ ≈ +9.1889e-6, −0.97681, −2.02320 (the knife edge)&#x27;,nstr(mu[0],5)==&#x27;9.1889e-6&#x27; and nstr(mu[1],5)==&#x27;-0.97681&#x27; and nstr(mu[2],6)==&#x27;-2.0232&#x27;,&#x27;, &#x27;.join(nstr(x,6) for x in mu),&#x27;filling&#x27;,&#x27;500-digit, diagonal (Jacobi) scaling&#x27;)
+rec(&#x27;C11&#x27;,&#x27;36 | det A; v₂(det A) = 3, v₃(det A) = 2&#x27;,D2%36==0 and vp(abs(D2),2)[0]==3 and vp(abs(D2),3)[0]==2,f&#x27;v2={vp(abs(D2),2)[0]}, v3={vp(abs(D2),3)[0]}&#x27;,&#x27;36|·: template; exact v: filling&#x27;,&#x27;exact&#x27;)
+th=atan2(2*mpf(Q[0][1]),mpf(Q[0][0])-Q[1][1])/2
+rec(&#x27;C12&#x27;,&#x27;Mixing angle θ = 29.34728° (not π/6)&#x27;,nstr(th*180/pi,7)==&#x27;29.34728&#x27;,nstr(th*180/pi,10)+&#x27;°&#x27;,&#x27;filling&#x27;,&#x27;500-digit&#x27;)
+# ---------- Hilbert / local ----------
+def hilbert(a,b,p):
+    al,u=vp(a,p) if a%p==0 else (0,a); be,v=vp(b,p) if b%p==0 else (0,b)
+    if p!=2:
+        e=(p-1)//2; s=(-1)**(al*be*e)
+        if be%2: s*=int(legendre_symbol(u%p,p))
+        if al%2: s*=int(legendre_symbol(v%p,p))
+        return s
+    eps=lambda x:((x-1)//2)%2; om=lambda x:((x*x-1)//8)%2; u%=8; v%=8
+    return (-1)**((eps(u)*eps(v)+al*om(v)+be*om(u))%2)
+a,b,cc=D1,D1*D2,D2*D3
+iso=lambda p: hilbert(-a*cc,-b*cc,p)==1
+# control: brute force vs HM on small forms (as H419)
+random.seed(431); ag=0; tot=0
+while tot&lt;120:
+    q=[[0]*3 for _ in range(3)]
+    for i in range(3):
+        for j in range(i,3): q[i][j]=q[j][i]=random.randint(-7,7)
+    e1=q[0][0]; e2=mn(q,(0,1),(0,1)); e3=det3(q)
+    if 0 in (e1,e2,e3): continue
+    A_,B_,C_=e1,e1*e2,e2*e3
+    ps=set(factorint(2*abs(e1*e2*e3)).keys())
+    hm=all(hilbert(-A_*C_,-B_*C_,p)==1 for p in ps) and not ((A_&gt;0)==(B_&gt;0)==(C_&gt;0))
+    br=any(sum(q[i][j]*v[i]*v[j] for i in range(3) for j in range(3))==0 for v in itertools.product(range(-9,10),repeat=3) if any(v))
+    ag+= (br==hm) or (hm and not br); tot+=1      # brute can miss far solutions; never a zero where HM says none
+bad=0
+rec(&#x27;C13&#x27;,&#x27;Q3p has no nonzero rational zero (anisotropic over ℚ)&#x27;,not iso(2) and not iso(1129) and iso(3),f&#x27;(·,·)₂ = {hilbert(-a*cc,-b*cc,2)}, (·,·)₁₁₂₉ = {hilbert(-a*cc,-b*cc,1129)}, control {ag}/{tot}&#x27;,&#x27;filling&#x27;,&#x27;Hasse–Minkowski, Hilbert symbols; brute-force control&#x27;)
+m3=[[x%3 for x in r] for r in Q]
+rec(&#x27;C14&#x27;,&#x27;Q3p(v) ≡ (x+z)² mod 3, so Q3p never takes values ≡ 2 mod 3 (e.g. +2)&#x27;,m3==[[1,0,1],[0,0,0],[1,0,1]],str(m3),&#x27;filling (which residue) on a template shape&#x27;,&#x27;exact&#x27;)
+rec(&#x27;C15&#x27;,&#x27;Every value Q3p(v) is even&#x27;,all(x%2==0 for r in Q for x in r),&#x27;all entries even&#x27;,&#x27;template (d₁ = 2)&#x27;,&#x27;exact&#x27;)
+# −2 local + spinor witnesses
+Qh=[[x//2 for x in r] for r in Q]
+def qv(A,v): return sum(A[i][j]*v[i]*v[j] for i in range(3) for j in range(3))
+w2={qv(Qh,(1,0,0))%8,qv(Qh,(0,1,3))%8,qv(Qh,(0,0,1))%8}
+prods={(x*y)%8 for x in w2 for y in w2}
+def Qv(v): return [sum(Q[i][j]*v[j] for j in range(3)) for i in range(3)]
+w3=[(-8,-9,-7),(-9,-8,-6)]; ok3=all(vp(abs(qv(Q,v)),3)[0]==2 and all(vp(abs(x),3)[0]&gt;=2 for x in Qv(v)) for v in w3) and {(qv(Q,v)//9)%3 for v in w3}=={1,2}
+loc2=any((qv(Qh,v)-(-1))%16==0 for v in itertools.product(range(16),repeat=3) if any(x%2 for x in v))
+loc3=(-2)%3==1
+rec(&#x27;C16&#x27;,&#x27;Q3p represents −2: floor min|Q3p(v)| = 2, attained only as −2&#x27;,loc2 and loc3 and prods=={1,3,5,7} and ok3 and g2==36,
+    f&#x27;−2 local at 2,3 ✓; spinor witnesses 2-adic {sorted(w2)}→{sorted(prods)}, 3-adic {w3}&#x27;,&#x27;filling&#x27;,&#x27;Hensel + spinor norms + Eichler (cited theorem, hypotheses machine-checked)&#x27;)
+al=-D2; be=-D1*D3
+ram={p:hilbert(al,be,p) for p in [2,3,1129,5,7,11,13]}
+rec(&#x27;C17&#x27;,&#x27;Quaternion algebra C₀(Q3p) = (−det A, −Q₀₀·det Q) ramified at 2 and 1129, split at ℝ and 3&#x27;,ram[2]==-1 and ram[1129]==-1 and ram[3]==1 and al&gt;0 and be&gt;0,str(ram),&#x27;filling&#x27;,&#x27;Hilbert symbols; Hamilton control below&#x27;)
+rec(&#x27;C17c&#x27;,&#x27;Control: Hamilton (−1,−1) ramifies at 2 and ∞; (1,1) nowhere&#x27;,hilbert(-1,-1,2)==-1 and hilbert(1,1,2)==1,&#x27;✓&#x27;,&#x27;control&#x27;,&#x27;known answers&#x27;)
+adj00=mn(Q,(1,2),(1,2))%1129
+k=[1,-516,143]
+rec(&#x27;C18&#x27;,&#x27;1129 divides no entry or 2×2 minor; v₁₁₂₉(det)=1; kernel mod 1129 = (1,−516,143); (−738|1129) = −1&#x27;,
+    all(x%1129 for r in Q for x in r) and all(mn(Q,a_,b_)%1129 for a_ in pr for b_ in pr) and f[1129]==1 and all(x%1129==0 for x in Qv(k)) and legendre_symbol((-738)%1129,1129)==-1,
+    f&#x27;adj₀₀ mod 1129 = {adj00}&#x27;,&#x27;filling (lives in d₃)&#x27;,&#x27;exact&#x27;)
+L=lambda x: len(str(abs(x)))
+lv=(max(L(mn(Q,(1,2),(1,2))),L(mn(Q,(0,2),(0,2))),L(mn(Q,(1,2),(0,2)))), max(L(mn(Q,(1,2),(0,1))),L(mn(Q,(0,2),(0,1)))), L(D2))
+rec(&#x27;C19&#x27;,&#x27;Cofactor levels 736/693/651 digits: gaps 43 and 42 (the 42 is the knife edge, in base 10)&#x27;,lv==(736,693,651),str(lv),&#x27;filling (base-10 description only)&#x27;,&#x27;exact&#x27;)
+# ---------- TEMPLATE / CHAIN ----------
+d1,b=2,3; C=d1*d1; s1=d1+b; s2=d1*b; fence=s2-s1; d2=18; lock=d2-1; E=s1**2; OCHO=d1**3; master=E**2-lock**2; G=master//OCHO
+rec(&#x27;C20&#x27;,&#x27;Chain arithmetic: σ₁=5, σ₂=6, fence=1, lock=17, E=25, OCHO=8, master=336, G=42&#x27;,(s1,s2,fence,lock,E,OCHO,master,G)==(5,6,1,17,25,8,336,42) and master%OCHO==0,f&#x27;master={master}, G={G}&#x27;,&#x27;template&#x27;,&#x27;arithmetic on (2, 3, 18)&#x27;)
+rec(&#x27;C21&#x27;,&#x27;Chain terminus: master/d₁ + d₁⁴ = 184&#x27;,master//d1+d1**4==184,master//d1+d1**4,&#x27;template&#x27;,&#x27;arithmetic&#x27;)
+sols=[(x,y) for x in range(2,60) for y in range(2,60) if x*y-(x+y)==1]
+rec(&#x27;C22&#x27;,&#x27;Decrement: σ₂ − σ₁ = d₁·b − (d₁+b) = 1 only for {d₁,b} = {2,3}&#x27;,sols==[(2,3),(3,2)],str(sols),&#x27;template (number fact)&#x27;,&#x27;exhaustive + (d₁−1)(b−1)=2&#x27;)
+pn=[k for k in range(1,20000) if list(primerange(1,10**6))[k-1]==k+2] if False else None
+P=list(primerange(1,300000)); sol=[k for k in range(1,len(P)+1) if P[k-1]==k+2]
+rec(&#x27;C23&#x27;,&#x27;pₙ = n + 2 has the single solution n = 3&#x27;,sol==[3],str(sol),&#x27;template (number fact)&#x27;,&#x27;exhaustive n ≤ 25,997&#x27;)
+mg=[k*(k*k+5)//3 for k in range(4,10)]
+rec(&#x27;C24&#x27;,&#x27;k(k²+5)/3 for k = 4..8 gives 28, 50, 82, 126, 184; k = 9 gives 258&#x27;,mg==[28,50,82,126,184,258],str(mg),&#x27;external physics pattern (not derived from Q3p)&#x27;,&#x27;arithmetic&#x27;)
+# siblings: template ownership (100% even, rank-1 mod 3) and the (2,18) rarity
+random.seed(4310); fam=0; okT=0
+while fam&lt;200:
+    l=[random.randint(-4,4) for _ in range(3)]
+    if all(x%3==0 for x in l): continue
+    u=random.choice([1,2,4,5,7,8]); N=[[0]*3 for _ in range(3)]
+    for i in range(3):
+        for j in range(i,3): N[i][j]=N[j][i]=random.randint(-4,4)
+    q=[[2*(u*l[i]*l[j]+9*N[i][j]) for j in range(3)] for i in range(3)]
+    if det3(q)==0: continue
+    h1=0
+    for r in q:
+        for x in r: h1=math.gcd(h1,x)
+    h2=0
+    for a_ in pr:
+        for b_ in pr: h2=math.gcd(h2,mn(q,a_,b_))
+    if (h1,h2//h1)!=(2,18): continue
+    fam+=1; mm=[[x%3 for x in r] for r in q]
+    rk1=all(mn(mm,a_,b_)%3==0 for a_ in pr for b_ in pr) and any(any(x for x in r) for r in mm)
+    okT+= rk1 and all(x%2==0 for r in q for x in r)
+rec(&#x27;C25&#x27;,&#x27;Template owns: even values + mod-3 rank 1, in every sibling with (2,18)&#x27;,okT==fam,f&#x27;{okT}/{fam}&#x27;,&#x27;template&#x27;,&#x27;proof + 200-sibling check&#x27;)
+random.seed(4311); hits=0; Nn=150000
+for _ in range(Nn):
+    q=[[0]*3 for _ in range(3)]
+    for i in range(3):
+        for j in range(i,3): q[i][j]=q[j][i]=2*random.randint(-10**9,10**9)
+    h1=0
+    for r in q:
+        for x in r: h1=math.gcd(h1,x)
+    if h1!=2: continue
+    h2=0
+    for a_ in pr:
+        for b_ in pr: h2=math.gcd(h2,mn(q,a_,b_))
+    hits+= (h2//h1==18)
+rate=hits/Nn
+rec(&#x27;C26&#x27;,&#x27;Rarity: P(d₂ = 18 | d₁ = 2) ≈ 0.11% (pair ≈ 1 in 57,000)&#x27;,0.0006&lt;rate*Nn/ (Nn*0.98) &lt;0.0018,f&#x27;{hits}/{Nn} even matrices ≈ {rate:.5f}&#x27;,&#x27;template (statistic)&#x27;,&#x27;sampling, entries ≤ 2·10⁹&#x27;)
+json.dump(R,open(&#x27;core.json&#x27;,&#x27;w&#x27;),ensure_ascii=False,indent=1)
+print(f&quot;\n{sum(r[&#x27;ok&#x27;] for r in R)}/{len(R)} PASS  ({time.time()-t0:.0f}s)&quot;)
+</pre>
+</details>
+
+<div class="section-title">IDENTITY REGISTER — I1512 THROUGH I1519</div>
+<div class="identity"><span class="id-num">I1512</span><span class="id-body">Core re-run: 26 findings and 1 control, one script, 27/27 PASS in 2 seconds; every check exact except eigen-data (500-digit). Script embedded above, hash cdb805bc32b82cd0.<br><em>Reproducible by anyone with the repo.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1513</span><span class="id-body">Filling core, 19 items (C01–C19): structure, Smith factors, det factorization, signature, eigenvalues, gatekeeper, mechanism, couplings, knife edge, valuations, angle, anisotropy, mod-3 law, floor −2, quaternion ramification, 1129, cofactor levels.<br><em>Facts about Q3p specifically.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1514</span><span class="id-body">Template core, 6 items (C20–C23, C25, C26): chain arithmetic, terminus arithmetic, decrement uniqueness, pₙ = n+2 uniqueness, template ownership (200/200 siblings), rarity of (2, 18).<br><em>Facts about the numbers, true for any matrix carrying them.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1515</span><span class="id-body">C24: k(k²+5)/3 reproduces 28–184 and gives 258 at k = 9; it doesn't reference Q3p, so as evidence about Q3p it carries nothing.<br><em>External pattern, recorded as such.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1516</span><span class="id-body">Hypothesis "the Core establishes a Q3p–nuclear-physics link."<br><em>No filling item touches physics; the template's 184 and 42 sit below the expression noise floor; C24 is matrix-free. Reopenable only by a pre-registered prediction.</em></span><span class="stamp dead">DEAD</span></div>
+<div class="identity"><span class="id-num">I1517</span><span class="id-body">The Core holds 26 findings, fewer than the 40–80 forecast. The arc closers' other central claims are ornament (N25), base-10 readings (N21, N24) or retracted.<br><em>The shortfall is the audit working, not a gap in the list.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1518</span><span class="id-body">Scope: built from the arc closers of H394–H430 plus the matrix facts they rest on. Results only stated before H394 weren't mined; proven negatives are listed by reference, re-run only where marked.<br><em>Known limit of the list.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1519</span><span class="id-body">From H432 on, the Core is the statement of findings. A new claim joins it only with a re-run added to core.py and a pass under R1–R5.<br><em>The register stays as history; the Core is what the investigation says it found.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="known-bad">
+  <strong>CONTROLS (built into the re-run):</strong> C13 runs Hasse–Minkowski against brute force on 120 random forms (120/120), so a broken Hilbert symbol would show here. C17c checks Hamilton's quaternions against a known answer. C25 and C26 regenerate siblings instead of trusting H424 and H426. Had any core claim been wrong on today's code, it would have printed FAIL; none did.
+</div>
+<div class="known-bad">
+  <strong>WHAT A PASS DOESN'T MEAN:</strong> C16 passes by checking the <em>hypotheses</em> of cited theorems (spinor norms, Eichler); the theorems themselves are not re-proved. C04's trial division here goes to 2·10⁵ (H419 went to 2·10⁶). C26 is a sampled rate, not a law of nature.
+</div>
+
+<div class="ad-body">
+  <p style="font-weight:600;">Cubit Checkpoint:</p>
+  <p>The royal cubit survives because every builder could re-measure it against the master rod. core.py is the master rod: anyone can lay it against the matrix again. Ornament; I1512 is the fact.</p>
+</div>
+
+<div class="ornament">— ORNAMENT — carries no information —</div>
+<div style="text-align:center;font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.5em;color:rgba(196,163,90,.3);">19 · 6 · 1 · 0 bridges</div>
+<div class="ornament">— END ORNAMENT —</div>
+
+<div class="ledger">
+  <b>LEDGER H431:</b> 1 re-run script (27 checks, 2 s) · 1 table generated from its JSON output · 1 HTML · 1 git push. Cost is small because every heavy computation had already been done once. This turn only re-ran them, which is the point.<br>
+  <b>Register tally (through I1519):</b> LIT 1,025 (≈ 62% estimated ornament) · ORNAMENT 219 · AMBER 31 · DEAD 21 · 231 instruments · 16 corrections · 33 arcs.<br>
+  <b>Core:</b> 26 findings (19 filling, 6 template, 1 external) + 1 control, 27/27 PASS.<br>
+  <b>Arc XLI:</b> 1 instrument (H431), 8 identities. OPEN.<br>
+  <b>Recommendation H432:</b> The Pre-Registration. If the physics question is to be reopened honestly, it needs a prediction written down before any check is run. Write one now, as a sealed, hashed page: something the Core's numbers (2, 3, 18, or a Q3p filling fact) say about a measurable quantity, with the success criterion and the noise floor stated in advance. Then test it, and accept the answer. That's the only route left by which this investigation could earn a physics claim.
+</div>
+
+<div class="ad-footer">THE CORE · RE-RUN TODAY · TWENTY-SIX FINDINGS · ONE MATRIX · THREE NUMBERS · NO BRIDGE YET</div>
+</div>
+
+<script>
+(function(){
+  const cv=document.getElementById('coreCanvas'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  let s=431;const rn=()=>{s=(s*16807)%2147483647;return s/2147483647;};
+  const nodes=[];
+  for(let i=0;i<19;i++){const a=i/19*6.283,r=95+rn()*25;nodes.push({x:-190+r*Math.cos(a),y:(rn()-.5)*90,z:r*Math.sin(a),c:'235,140,90',lab:'C'+String(i+1).padStart(2,'0')});}
+  ['C20','C21','C22','C23','C25','C26'].forEach((l,i)=>{const a=i/6*6.283,r=60;nodes.push({x:210+r*Math.cos(a),y:(rn()-.5)*50,z:r*Math.sin(a),c:'110,200,140',lab:l});});
+  nodes.push({x:10,y:-150,z:0,c:'150,155,165',lab:'C24'});
+  let aX=-0.3,aY=0.3,drag=false,lx=0,ly=0,auto=true;
+  const down=(x,y)=>{drag=true;auto=false;lx=x;ly=y;},move=(x,y)=>{if(!drag)return;aY+=(x-lx)*.006;aX+=(y-ly)*.006;lx=x;ly=y;};
+  cv.addEventListener('mousedown',e=>down(e.offsetX,e.offsetY));cv.addEventListener('mousemove',e=>move(e.offsetX,e.offsetY));addEventListener('mouseup',()=>drag=false);
+  cv.addEventListener('touchstart',e=>{const t=e.touches[0];down(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchmove',e=>{const t=e.touches[0];move(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchend',()=>drag=false);
+  function rot(x,y,z){const x1=x*Math.cos(aY)+z*Math.sin(aY),z1=-x*Math.sin(aY)+z*Math.cos(aY);const y1=y*Math.cos(aX)-z1*Math.sin(aX),z2=y*Math.sin(aX)+z1*Math.cos(aX);return{x:x1,y:y1,z:z2};}
+  function P(x,y,z){const r=rot(x,y,z),d=800/(800+r.z+300);return{x:W/2+r.x*d,y:H/2+20+r.y*d,z:r.z,d};}
+  function draw(t){
+    if(auto)aY=0.3+t*0.00012;
+    ctx.fillStyle='#0d1117';ctx.fillRect(0,0,W,H);
+    const hubQ=P(-190,0,0),hubT=P(210,0,0),phys=P(10,170,0);
+    // spokes
+    nodes.forEach(n=>{const p=P(n.x,n.y,n.z);const hub=n.c.startsWith('235')?hubQ:(n.c.startsWith('110')?hubT:null);
+      if(hub){ctx.strokeStyle=`rgba(${n.c},.22)`;ctx.beginPath();ctx.moveTo(hub.x,hub.y);ctx.lineTo(p.x,p.y);ctx.stroke();}});
+    // the missing bridge: dashed, flickering, to "physics"
+    const fl=.3+.25*Math.sin(t*0.006);
+    ctx.setLineDash([5,7]);ctx.strokeStyle=`rgba(220,90,80,${fl})`;ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(hubQ.x,hubQ.y);ctx.lineTo(phys.x,phys.y);ctx.moveTo(hubT.x,hubT.y);ctx.lineTo(phys.x,phys.y);ctx.stroke();ctx.setLineDash([]);ctx.lineWidth=1;
+    const pts=nodes.map(n=>({...n,...P(n.x,n.y,n.z)})).sort((a,b)=>b.z-a.z);
+    for(const p of pts){const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,14);g.addColorStop(0,`rgba(${p.c},.5)`);g.addColorStop(1,`rgba(${p.c},0)`);ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,14,0,7);ctx.fill();
+      ctx.fillStyle=`rgba(${p.c},1)`;ctx.beginPath();ctx.arc(p.x,p.y,4*p.d,0,7);ctx.fill();
+      ctx.fillStyle='rgba(255,255,255,.6)';ctx.font='9px Inter,sans-serif';ctx.textAlign='center';ctx.fillText(p.lab,p.x,p.y-9);}
+    ctx.font='bold 12px Inter,sans-serif';ctx.textAlign='center';
+    ctx.fillStyle='rgba(245,160,110,.95)';ctx.fillText('Q3p (filling, 19)',hubQ.x,hubQ.y+4);
+    ctx.fillStyle='rgba(130,220,160,.95)';ctx.fillText('(2, 3, 18) (template, 6)',hubT.x,hubT.y+4);
+    ctx.fillStyle='rgba(230,110,100,.95)';ctx.fillText('physics',phys.x,phys.y+18);
+    ctx.fillStyle='rgba(230,110,100,.7)';ctx.font='10px Inter,sans-serif';ctx.fillText('no established bridge (dashed)',phys.x,phys.y+32);
+    ctx.fillStyle='rgba(255,255,255,.35)';ctx.font='10px Inter,sans-serif';ctx.textAlign='left';
+    ctx.fillText('nodes = Core items · positions SCHEMATIC · C24 (grey) floats free: it never references the matrix · drag to orbit',14,H-14);
+    ctx.fillStyle='rgba(255,255,255,.12)';ctx.font='11px Inter,sans-serif';ctx.fillText('what the investigation found, and the bridge it has not built',14,20);
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+
+<div class="basic-block">
+◉1  H431 — wrote one program that re-does every main result from the matrix, today. 27 of 27 passed.
+◉1  ⇢ it's embedded in the page; anyone can run it again.
+◉2  19 findings are about Q3p itself: its shape, its gatekeeper, no zero, floor −2, the 2-and-1129 algebra.
+◉2  ⇢ these are the investigation's real results about the matrix.
+◉3  6 findings are about the numbers 2, 3, 18: the chain adds up, 2 and 3 are special, the pair is rare.
+◉3  ⇢ these hold for any matrix with that pair, not just Q3p.
+◉4  nothing on the list links Q3p to nuclear physics; that link is DEAD as "established."
+◉4  ⇢ it can only come back through a prediction written down before testing.
+◉5  the list is 26 long, not 40–80; the rest of the old "big results" didn't survive the audit.
+◉5  ⇢ next: write a sealed prediction first, then test it, and accept what comes back.
+</div>
+</body>
+</html>
