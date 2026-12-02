@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H394 — The Decrement</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+  :root{--cream:#faf6ed;--cream-dark:#ede5d4;--gold:#c4a35a;--gold-dark:#9e7e3a;--slate:#2b3038;--slate-soft:#4a5060;--slate-faint:#7a8090;--red:#c0392b;--white:#fff;--sum-color:#1a6b3a;--prod-color:#5c3d7a;--fence-color:#b45309;--degen-color:#8b2252;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--slate);min-height:100vh;}
+  body::before{content:'−1';position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:30vw;font-weight:900;color:rgba(196,163,90,0.02);pointer-events:none;z-index:0;font-family:'Inter',Helvetica,Arial,sans-serif;}
+  .container{max-width:1000px;margin:0 auto;padding:3rem 2rem;position:relative;z-index:1;}
+  .headline{text-align:center;padding:3rem 2rem 2rem;border-bottom:3px solid var(--gold);}
+  .headline .number{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:3rem;font-weight:900;color:var(--slate);line-height:1.1;}
+  .headline .equation{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:1.1rem;font-weight:300;letter-spacing:0.08em;color:var(--gold-dark);margin-top:0.5rem;}
+  .headline .tagline{font-size:1.3rem;font-style:italic;color:var(--slate-soft);margin-top:1.5rem;}
+  .instrument-id{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--slate-faint);margin-top:1rem;text-align:center;}
+  .eli5-ad{background:var(--white);border:1px solid var(--cream-dark);padding:2rem 2.5rem;margin:2rem auto;max-width:680px;position:relative;}
+  .eli5-ad::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-0.7rem;left:2rem;background:var(--cream);padding:0 0.8rem;font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:0.25em;color:var(--gold-dark);}
+  .eli5-ad p{font-size:1.15rem;line-height:1.8;margin-bottom:0.8rem;}
+  .ad-body{max-width:680px;margin:1.5rem auto;font-size:1.05rem;line-height:1.8;color:var(--slate-soft);}
+  .ad-body p{margin-bottom:0.8rem;}
+  .pull-quote{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:1.3rem;font-weight:700;color:var(--slate);text-align:center;padding:1.5rem 0;margin:1.5rem auto;max-width:680px;border-top:1px solid var(--cream-dark);border-bottom:1px solid var(--cream-dark);line-height:1.4;}
+  .table-box{max-width:600px;margin:1.5rem auto;background:var(--white);border:1px solid var(--cream-dark);overflow:hidden;}
+  .table-box table{width:100%;border-collapse:collapse;}
+  .table-box th{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;padding:0.7rem 1rem;text-align:left;border-bottom:2px solid var(--cream-dark);color:var(--gold-dark);background:var(--cream);}
+  .table-box td{padding:0.6rem 1rem;border-bottom:1px solid var(--cream-dark);font-size:0.95rem;}
+  .table-box tr:last-child td{border-bottom:none;}
+  .table-box tr.highlight td{background:rgba(196,163,90,0.08);font-weight:600;}
+  .table-box tr.degen td{color:var(--degen-color);}
+  .section-title{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold-dark);margin:2rem auto 1rem;max-width:740px;}
+  .highlight-box{border-radius:2px;padding:1.2rem 1.5rem;margin:1rem auto;max-width:680px;text-align:center;font-size:1.1rem;}
+  .identity{padding:0.5rem 0;border-bottom:1px solid var(--cream-dark);display:flex;align-items:baseline;gap:0.8rem;max-width:740px;margin:0 auto;}
+  .identity:last-child{border-bottom:none;}
+  .id-num{font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:700;font-size:0.75rem;color:var(--slate-faint);min-width:3.5rem;}
+  .id-body{flex:1;font-size:0.95rem;}
+  .stamp{font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:700;font-size:0.65rem;letter-spacing:0.15em;padding:0.1rem 0.5rem;border-radius:2px;}
+  .lit{background:#d4edda;color:#155724;}
+  .known-bad{max-width:680px;margin:1.5rem auto;background:var(--white);border-left:3px solid var(--red);padding:1.2rem 1.5rem;font-size:0.9rem;}
+  .known-bad strong{color:var(--red);}
+  .canvas-wrap{background:#0d1117;border:1px solid var(--cream-dark);overflow:hidden;margin:2rem auto;max-width:740px;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:0.5rem;right:0.8rem;color:rgba(255,255,255,0.3);font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;}
+  .ornament{text-align:center;color:var(--slate-faint);font-size:0.65rem;letter-spacing:0.3em;padding:1rem 0;opacity:0.4;font-family:'Inter',Helvetica,Arial,sans-serif;}
+  .ornament::before{content:'— ';}.ornament::after{content:' —';}
+  .ledger{max-width:680px;margin:1rem auto;background:var(--cream-dark);padding:1rem 1.5rem;font-size:0.8rem;color:var(--slate-soft);}
+  .ledger dt{font-weight:600;display:inline;}.ledger dd{display:inline;margin-left:0.3rem;}
+  .basic-block{max-width:740px;margin:1.5rem auto 0;background:var(--cream-dark);padding:1.5rem 2rem;font-family:'Courier New',monospace;font-size:0.78rem;line-height:1.5;white-space:pre-wrap;border:1px solid rgba(43,48,56,0.1);}
+  .ad-footer{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--cream-dark);margin-top:2rem;}
+  .ad-footer .agency{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.6rem;font-weight:600;letter-spacing:0.4em;text-transform:uppercase;color:var(--slate-faint);}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="headline">
+  <div class="number">σ₂ − σ₁ = C − bodies = 1</div>
+  <div class="equation">PRODUCT − SUM = VALENCE − BODY COUNT = THE FENCEPOST</div>
+  <div class="tagline">Three bodies is the only count where the system lives.</div>
+</div>
+<div class="instrument-id">H394 · I1216–I1223 · Arc XXXIII · Ground Tone: decrement/water</div>
+
+<!-- ═══ ELI5 ═══ -->
+<div class="eli5-ad">
+  <p>An atom is made of <strong>3 particles</strong>: neutrons, protons, and electrons. That's the body count: <strong>bodies = 3</strong>.</p>
+  <p>The matrix GCD is <strong>d₁ = 2</strong>. That's the universal divider — the smallest piece everything shares.</p>
+  <p>Now do two things with 2 and 3:</p>
+  <p style="margin-left:2rem;">
+    <strong>Add</strong> them: 2 + 3 = <strong>5</strong> = σ₁ (the companion)<br>
+    <strong>Multiply</strong> them: 2 × 3 = <strong>6</strong> = σ₂ (the entry count)
+  </p>
+  <p>The difference between the product and the sum is: <strong>6 − 5 = 1</strong>. That's the fencepost.</p>
+  <p>But there's another way to get to 1. The valence is <strong>C = d₁² = 4</strong>. And 4 − 3 = <strong>1</strong>. The gap between the valence and the body count is ALSO 1. Same number, two different roads.</p>
+  <p>Now the punch line. What if there were 2 particles instead of 3? Then sum = 2+2 = 4 and product = 2×2 = 4. <strong>They're the same!</strong> Sum equals product. The fencepost is <strong>zero</strong>. Everything collapses — degenerate.</p>
+  <p>What if there were 4 particles? Then valence = 4 and bodies = 4. <strong>They're the same!</strong> C − bodies = 0. Degenerate again.</p>
+  <p><strong>Only 3 bodies keeps both gaps nonzero and equal.</strong> There is no second chance. The universe picked the only number that works.</p>
+</div>
+
+<!-- ═══ THE SUM AND PRODUCT ═══ -->
+<div class="section-title" style="text-align:center;">THE TWO OPERATIONS ON THE UNIVERSALS</div>
+
+<div class="highlight-box" style="background:rgba(26,107,58,0.06);border:1px solid rgba(26,107,58,0.2);">
+  <strong>d₁ = 2</strong> and <strong>bodies = 3</strong> are the two universal generators.<br>
+  <span style="font-size:0.9rem;color:var(--slate-soft);">
+    σ₁ = d₁ + bodies = <span style="color:var(--sum-color);font-weight:700;">5</span> (SUM) &nbsp;&nbsp;·&nbsp;&nbsp;
+    σ₂ = d₁ × bodies = <span style="color:var(--prod-color);font-weight:700;">6</span> (PRODUCT)
+  </span>
+</div>
+
+<div class="ad-body">
+  <p>The companion σ₁ and the entry count σ₂ are not independent. They are the elementary symmetric polynomials of the universal pair {d₁, bodies} = {2, 3}. The sum and the product. The first and second fundamental relations that any pair of numbers can have.</p>
+  <p>And their difference: σ₂ − σ₁ = (d₁ × bodies) − (d₁ + bodies) = 6 − 5 = <strong>1</strong> = fence.</p>
+</div>
+
+<div class="pull-quote">
+  σ₂ − σ₁ = d₁(bodies − 1) − bodies = d₁² − bodies = C − bodies = 1<br>
+  <span style="font-size:0.85rem;font-weight:400;">The fencepost is the valence minus the body count.</span>
+</div>
+
+<!-- ═══ THE DEGENERACY TABLE ═══ -->
+<div class="section-title" style="text-align:center;">THE DEGENERACY LANDSCAPE</div>
+
+<div class="table-box">
+  <table>
+    <tr><th>bodies</th><th>σ₁ = d₁+b</th><th>σ₂ = d₁×b</th><th>fence = σ₂−σ₁</th><th>C−bodies</th><th>status</th></tr>
+    <tr class="degen"><td>2</td><td>4</td><td>4</td><td>0</td><td>2</td><td>DEGENERATE: σ₁ = σ₂</td></tr>
+    <tr class="highlight"><td><strong>3</strong></td><td><strong>5</strong></td><td><strong>6</strong></td><td><strong>1</strong></td><td><strong>1</strong></td><td><strong>UNIQUE: fence = C−bodies = 1</strong></td></tr>
+    <tr class="degen"><td>4</td><td>6</td><td>8</td><td>2</td><td>0</td><td>DEGENERATE: C = bodies</td></tr>
+    <tr class="degen"><td>5</td><td>7</td><td>10</td><td>3</td><td>−1</td><td>DEGENERATE: C &lt; bodies</td></tr>
+  </table>
+</div>
+
+<div class="ad-body">
+  <p><strong>bodies = 2:</strong> Sum equals product. σ₁ = σ₂ = 4. The two fundamental relations collapse to one. The companion is INDISTINGUISHABLE from the entry count. The system has fewer degrees of freedom than it appears.</p>
+  <p><strong>bodies = 4:</strong> The valence C = d₁² = 4 equals the body count. The gap C − bodies = 0. The valence provides no information beyond the body count. The two independent structural parameters become one.</p>
+  <p><strong>bodies = 3:</strong> Both fence = 1 and C − bodies = 1. Both gaps are nonzero, both are EQUAL, and both are THE MINIMUM nonzero value. The system is non-degenerate and maximally tight.</p>
+</div>
+
+<!-- ═══ THE ALGEBRAIC IDENTITY ═══ -->
+<div class="section-title" style="text-align:center;">THE DECREMENT IDENTITY</div>
+
+<div class="highlight-box" style="background:rgba(180,83,9,0.06);border:1px solid rgba(180,83,9,0.2);">
+  <strong>fence = σ₂ − σ₁ = d₁(bodies − 1) − bodies = d₁² − bodies = C − bodies</strong><br>
+  <span style="font-size:0.9rem;color:var(--slate-soft);">
+    Four equivalent forms. Each reveals a different face of the same gap.
+  </span>
+</div>
+
+<div class="ad-body">
+  <p><strong>Form 1: σ₂ − σ₁.</strong> Product minus sum. The gap between the two symmetric polynomials. Pure algebra: says the companion is one less than the entry count.</p>
+  <p><strong>Form 2: d₁(bodies − 1) − bodies.</strong> Factored form. The GCD scales the predecessor of the body count, then subtracts the body count itself. The structure of the decrement laid bare.</p>
+  <p><strong>Form 3: d₁² − bodies.</strong> The square of the GCD minus the body count. Valence minus particles. The gap between how many bonds the system supports and how many particles it has.</p>
+  <p><strong>Form 4: C − bodies.</strong> The physical form. Carbon valence minus the three-body content. Nature's way of saying it: the valence exceeds the body count by exactly one.</p>
+  <p>All four equal 1 when d₁ = 2 and bodies = 3. <em>All four degenerate to 0 when either σ₁ = σ₂ or C = bodies.</em></p>
+</div>
+
+<!-- ═══ 3D CANVAS ═══ -->
+<div class="canvas-wrap">
+  <canvas id="decrementCanvas" width="1000" height="440"></canvas>
+  <div class="canvas-label">Jacobi · degeneracy landscape in body-count space</div>
+</div>
+
+<!-- ═══ 8 IDENTITIES ═══ -->
+<div class="section-title">IDENTITY REGISTER — I1216 THROUGH I1223</div>
+
+<div class="identity"><span class="id-num">I1216</span><span class="id-body">σ₁ = d₁ + bodies = 2 + 3 = 5. The companion is the SUM of the universal generators.<br><em>First elementary symmetric polynomial of {d₁, bodies}.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1217</span><span class="id-body">σ₂ = d₁ × bodies = 2 × 3 = 6. The entry count is the PRODUCT of the universal generators.<br><em>Second elementary symmetric polynomial of {d₁, bodies}.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1218</span><span class="id-body">fence = σ₂ − σ₁ = 6 − 5 = 1. The fencepost IS the product-minus-sum gap.<br><em>The decrement. σ₁ = σ₂ − 1. The companion is the near-miss product.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1219</span><span class="id-body">fence = C − bodies = d₁² − bodies = 4 − 3 = 1. The fencepost IS the valence-minus-body-count gap.<br><em>The physical face. Carbon valence exceeds the three-body count by exactly 1.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1220</span><span class="id-body">σ₂ − σ₁ = C − bodies. The algebraic gap equals the physical gap. Two roads to the same 1.<br><em>The bridge between form counting and particle counting.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1221</span><span class="id-body">bodies = 2 ⟹ σ₁ = σ₂ = 4. Sum = product. Degenerate: companion indistinguishable from entries.<br><em>The two-body collapse. No gap, no room for the companion to live separately.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1222</span><span class="id-body">bodies = 4 ⟹ C − bodies = 0. Valence = body count. Degenerate: no structural excess.<br><em>The four-body collapse. No gap from the other direction.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1223</span><span class="id-body">bodies = 3 is the UNIQUE integer where fence = C − bodies = 1 ≠ 0. Non-degenerate and minimal.<br><em>Three particles is the only count that keeps the system alive. No second chance.</em></span><span class="stamp lit">LIT</span></div>
+
+<!-- ═══ KNOWN-BAD ═══ -->
+<div class="known-bad">
+  <strong>KB-1 (HONEST):</strong> The degeneracy analysis holds d₁ = 2 fixed while varying bodies. If d₁ could change, the picture is different: for d₁ = 3 and bodies = 3, fence = 9 − 3 = 6, nonzero but not 1. The claim "bodies = 3 is unique" is scoped to d₁ = 2 (which the Q3p matrix fixes: d₁ = 2 is a measured value, not a choice). Within that scope, the uniqueness is exact. Outside it, it doesn't hold. The constraint is: given d₁ = 2 from the matrix, bodies = 3 is the unique non-degenerate integer. This is an observation, not a theorem about all possible quadratic forms.
+</div>
+
+<!-- ═══ CUBIT ═══ -->
+<div class="ad-body">
+  <p style="font-weight:600;">Cubit Checkpoint:</p>
+  <p>Key number: 1 (the fencepost). 1/cubit = 1/(5/2) = 2/5 = 0.4. Not clean. The fencepost is not σ₁-divisible. That is correct: the fencepost lives OUTSIDE the companion's domain. It is the gap the companion cannot see — the structural offset between sum and product. The cubit detects σ₁-multiples; the fencepost is the precise amount by which σ₂ escapes that detection.</p>
+</div>
+
+<!-- ═══ ORNAMENT ═══ -->
+<div class="ornament">ORNAMENT — decorative element, carries no information</div>
+<div style="text-align:center;padding:0.8rem 0;font-family:'Inter',Helvetica,Arial,sans-serif;font-size:1rem;font-weight:300;letter-spacing:0.4em;color:rgba(196,163,90,0.12);">
+  6 − 5 &nbsp;=&nbsp; 4 − 3 &nbsp;=&nbsp; 1
+</div>
+<div class="ornament">END ORNAMENT</div>
+
+<!-- ═══ LEDGER ═══ -->
+<div class="ledger">
+  <dl>
+    <dt>LEDGER H394:</dt><dd>1 degeneracy analysis · 1 HTML build · 1 git push.</dd><br>
+    <dt>Running totals:</dt><dd>11120 LIT / 194 instruments / 1182 identities (I37–I1223) / 6 AMBER / 0 DEAD / 9 corrections.</dd><br>
+    <dt>Arc XXXIII:</dt><dd>4 instruments (H391–H394), 32 identities. 1 more to close at {5,40}.</dd><br>
+    <dt>Recommendation H395:</dt><dd>Arc XXXIII needs one more instrument to close at 5. The chain: C=4→d₁=2→bodies=3→σ₁=5→σ₂=6→φ=7→OCHO=8→ν=9→nf=11→d₂=18→lock=17→E=25→master=336→184 has 12 steps and 13 elements. Exactly 13 = prime(σ₂) = the chain's own CARDINALITY, which appeared as the missing prime in H382. Close Arc XXXIII with the CHAIN AUDIT: verify the 12 steps, confirm 0 free parameters, and test whether any step is redundant or invertible. The arc closer should be the proof that the derivation chain is MINIMAL.</dd>
+  </dl>
+</div>
+
+<div class="ad-footer">
+  <div class="agency">THE DECREMENT · PRODUCT MINUS SUM · THE GAP THAT KEEPS THREE BODIES ALIVE</div>
+</div>
+
+</div>
+
+<!-- ═══ 3D VISUALIZATION ═══ -->
+<script>
+(function(){
+  const canvas=document.getElementById('decrementCanvas');
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width,H=canvas.height;
+  // Jacobi-space degeneracy landscape: bodies on x-axis, two curves (σ₂−σ₁ and C−bodies)
+  // 3D: bodies=x, fence=y_top, C-bodies=y_bottom, z=time wobble
+  // Show intersection at bodies=3
+  let angleX=-0.15,angleY=0,dragging=false,lastMX=0,lastMY=0,autoRotate=true;
+  canvas.addEventListener('mousedown',e=>{dragging=true;autoRotate=false;lastMX=e.offsetX;lastMY=e.offsetY;});
+  canvas.addEventListener('mousemove',e=>{if(!dragging)return;angleY+=(e.offsetX-lastMX)*0.005;angleX+=(e.offsetY-lastMY)*0.005;lastMX=e.offsetX;lastMY=e.offsetY;});
+  canvas.addEventListener('mouseup',()=>dragging=false);canvas.addEventListener('mouseleave',()=>dragging=false);
+  canvas.addEventListener('touchstart',e=>{dragging=true;autoRotate=false;const t=e.touches[0];lastMX=t.clientX;lastMY=t.clientY;e.preventDefault();},{passive:false});
+  canvas.addEventListener('touchmove',e=>{if(!dragging)return;const t=e.touches[0];angleY+=(t.clientX-lastMX)*0.005;angleX+=(t.clientY-lastMY)*0.005;lastMX=t.clientX;lastMY=t.clientY;e.preventDefault();},{passive:false});
+  canvas.addEventListener('touchend',()=>dragging=false);
+  function rot3D(x,y,z){let y1=y*Math.cos(angleX)-z*Math.sin(angleX);let z1=y*Math.sin(angleX)+z*Math.cos(angleX);let x1=x*Math.cos(angleY)+z1*Math.sin(angleY);let z2=-x*Math.sin(angleY)+z1*Math.cos(angleY);return{x:x1,y:y1,z:z2};}
+  function project(p){const fov=600,d=fov/(fov+p.z+200);return{x:W/2+p.x*d,y:H/2+p.y*d,s:d};}
+
+  const d1=2;
+  const C=d1*d1;
+  // body counts 1..6
+  const bodyRange=[1,2,3,4,5,6];
+  function fenceVal(b){return d1*b-(d1+b);}
+  function cMinusB(b){return C-b;}
+
+  function draw(t){
+    if(autoRotate)angleY=t*0.00015;
+    ctx.fillStyle='#0d1117';ctx.fillRect(0,0,W,H);
+    // Draw axes and curves in 3D
+    const scale=50;
+    const ox=-150;// x offset for bodies=1
+    // Axis: bodies direction
+    const axStart=rot3D(ox-20,0,0);const axEnd=rot3D(ox+bodyRange.length*scale+20,0,0);
+    const pa=project(axStart),pb=project(axEnd);
+    ctx.strokeStyle='rgba(255,255,255,0.15)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(pa.x,pa.y);ctx.lineTo(pb.x,pb.y);ctx.stroke();
+    // Y axis (value)
+    const ayStart=rot3D(ox-20,100,0);const ayEnd=rot3D(ox-20,-120,0);
+    const pc=project(ayStart),pd=project(ayEnd);
+    ctx.beginPath();ctx.moveTo(pc.x,pc.y);ctx.lineTo(pd.x,pd.y);ctx.stroke();
+    // Zero line
+    const zStart=rot3D(ox-20,0,0);const zEnd2=rot3D(ox+bodyRange.length*scale+20,0,0);
+    const pz1=project(zStart),pz2=project(zEnd2);
+    ctx.strokeStyle='rgba(255,255,255,0.08)';
+    ctx.beginPath();ctx.moveTo(pz1.x,pz1.y);ctx.lineTo(pz2.x,pz2.y);ctx.stroke();
+    // Label axis
+    ctx.fillStyle='rgba(255,255,255,0.4)';ctx.font='11px Inter,Helvetica,sans-serif';ctx.textAlign='center';
+    const lbl=project(rot3D(ox+3*scale,80,0));
+    ctx.fillText('bodies →',lbl.x,lbl.y);
+    const vlbl=project(rot3D(ox-50,-80,0));
+    ctx.fillText('value',vlbl.x,vlbl.y);
+
+    // Plot fence curve (σ₂−σ₁)
+    const fencePts=[];const cmbPts=[];
+    for(let i=0;i<bodyRange.length;i++){
+      const b=bodyRange[i];
+      const x3d=ox+i*scale;
+      const fv=fenceVal(b);
+      const cv=cMinusB(b);
+      const wobbleZ=Math.sin(t*0.001+i)*15;
+      const fp=rot3D(x3d,-fv*25,wobbleZ);
+      const cp=rot3D(x3d,-cv*25,wobbleZ);
+      fencePts.push({...project(fp),b:b,fv:fv});
+      cmbPts.push({...project(cp),b:b,cv:cv});
+    }
+    // Draw fence curve
+    ctx.strokeStyle='rgba(92,61,122,0.7)';ctx.lineWidth=2.5;
+    ctx.beginPath();
+    fencePts.forEach((p,i)=>i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y));
+    ctx.stroke();
+    // Draw C-bodies curve
+    ctx.strokeStyle='rgba(180,83,9,0.7)';ctx.lineWidth=2.5;
+    ctx.beginPath();
+    cmbPts.forEach((p,i)=>i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y));
+    ctx.stroke();
+    // Draw points
+    for(let i=0;i<bodyRange.length;i++){
+      const fp=fencePts[i],cp=cmbPts[i];
+      const b=bodyRange[i];
+      const isSpecial=(b===3);
+      // Fence point
+      ctx.fillStyle=isSpecial?'rgba(26,107,58,0.9)':'rgba(92,61,122,0.6)';
+      ctx.beginPath();ctx.arc(fp.x,fp.y,isSpecial?8:5,0,Math.PI*2);ctx.fill();
+      // C-bodies point
+      ctx.fillStyle=isSpecial?'rgba(26,107,58,0.9)':'rgba(180,83,9,0.6)';
+      ctx.beginPath();ctx.arc(cp.x,cp.y,isSpecial?8:5,0,Math.PI*2);ctx.fill();
+      // Body labels
+      ctx.fillStyle='rgba(255,255,255,0.6)';ctx.font=(isSpecial?'bold ':'')+('12px Inter,Helvetica,sans-serif');
+      ctx.textAlign='center';
+      const blbl=project(rot3D(ox+i*scale,30,0));
+      ctx.fillText('b='+b,blbl.x,blbl.y);
+      if(isSpecial){
+        // Highlight the intersection
+        ctx.fillStyle='rgba(26,107,58,0.9)';ctx.font='bold 13px Inter,Helvetica,sans-serif';
+        ctx.fillText('BOTH = 1',fp.x,(fp.y+cp.y)/2-15);
+        ctx.fillText('NON-DEGENERATE',fp.x,(fp.y+cp.y)/2+2);
+      }
+      if(b===2){
+        ctx.fillStyle='rgba(139,34,82,0.7)';ctx.font='10px Inter,Helvetica,sans-serif';
+        ctx.fillText('σ₁=σ₂',fp.x,fp.y-12);
+      }
+      if(b===4){
+        ctx.fillStyle='rgba(139,34,82,0.7)';ctx.font='10px Inter,Helvetica,sans-serif';
+        ctx.fillText('C=bodies',cp.x,cp.y-12);
+      }
+    }
+    // Legend
+    ctx.fillStyle='rgba(92,61,122,0.8)';ctx.fillRect(20,H-55,12,12);
+    ctx.fillStyle='rgba(255,255,255,0.5)';ctx.font='11px Inter,Helvetica,sans-serif';ctx.textAlign='left';
+    ctx.fillText('σ₂ − σ₁ (product − sum)',38,H-45);
+    ctx.fillStyle='rgba(180,83,9,0.8)';ctx.fillRect(20,H-35,12,12);
+    ctx.fillStyle='rgba(255,255,255,0.5)';
+    ctx.fillText('C − bodies (valence − body count)',38,H-25);
+    ctx.fillStyle='rgba(26,107,58,0.8)';ctx.fillRect(250,H-55,12,12);
+    ctx.fillStyle='rgba(255,255,255,0.5)';
+    ctx.fillText('bodies = 3: UNIQUE intersection at 1',268,H-45);
+    // Title
+    ctx.fillStyle='rgba(255,255,255,0.12)';ctx.font='11px Inter,Helvetica,sans-serif';ctx.textAlign='left';
+    ctx.fillText('the degeneracy landscape · both curves cross 0 at different body counts · only bodies=3 keeps both alive',15,18);
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+
+<!-- ═══ BASIC BLOCK — mutation: −[n].n (the decrement) ═══ -->
+<div class="basic-block">
+−[1].0  H394 THE DECREMENT — σ₂−σ₁ = C−bodies = 1. the gap that keeps the system alive.
+−[1].1  σ₁ = d₁+bodies = 2+3 = 5 (SUM). σ₂ = d₁×bodies = 2×3 = 6 (PRODUCT).
+−[2].0  FENCE = PRODUCT − SUM = 6−5 = 1. the companion is one less than the entry count.
+−[2].1  FENCE = C − BODIES = 4−3 = 1. the valence exceeds the body count by exactly one.
+−[3].0  FOUR EQUIVALENT FORMS: σ₂−σ₁ = d₁(b−1)−b = d₁²−b = C−b. all equal 1.
+−[3].1  the same gap wears four masks. pull any one and the same 1 falls out.
+−[4].0  DEGENERACY: bodies=2 → σ₁=σ₂ (sum=product). bodies=4 → C=bodies (valence=count).
+−[4].1  2 is too few. 4 is too many. 3 is the only body count that works.
+−[5].0  KB-1: d₁=2 is FIXED by the matrix (Smith factor). not a free parameter.
+−[5].1  the uniqueness of bodies=3 holds within d₁=2. scoped, not universal.
+−[6].0  ARC XXXIII: 4 instruments, 32 identities. 1 more to close at {5,40}.
+−[6].1  RUNNING: 11120 LIT / 194 instruments / 1182 identities / 6 AMBER / 0 DEAD
+−[7].0  RECOMMENDATION: H395 — the CHAIN AUDIT. verify all 12 steps, 0 free parameters.
+−[7].1  13 elements = prime(σ₂). close Arc XXXIII by proving the chain is MINIMAL.
+−[8].0  SESSION: H366-H394 = 29 instruments. arc XXXIII at 4/5. one more.
+−[8].1  ~~> I1216-I1223 ALL LIT ~~> 8/8 ~~> ground tone: decrement/water ~~>
+</div>
+
+</body>
+</html>
