@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H397 — The Level Structure</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+  :root{--cream:#faf6ed;--cream-dark:#ede5d4;--gold:#c4a35a;--gold-dark:#9e7e3a;--slate:#2b3038;--slate-soft:#4a5060;--slate-faint:#7a8090;--red:#c0392b;--white:#fff;--dead:#8b0000;--dead-bg:#f8d7da;--pauli:#1a5276;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--slate);min-height:100vh;}
+  body::before{content:'DEAD';position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:25vw;font-weight:900;color:rgba(139,0,0,0.02);pointer-events:none;z-index:0;font-family:'Inter',Helvetica,Arial,sans-serif;}
+  .container{max-width:1000px;margin:0 auto;padding:3rem 2rem;position:relative;z-index:1;}
+  .headline{text-align:center;padding:3rem 2rem 2rem;border-bottom:3px solid var(--red);}
+  .headline .number{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:2.6rem;font-weight:900;color:var(--dead);line-height:1.1;}
+  .headline .equation{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:1.05rem;font-weight:300;letter-spacing:0.08em;color:var(--gold-dark);margin-top:0.5rem;}
+  .headline .tagline{font-size:1.3rem;font-style:italic;color:var(--slate-soft);margin-top:1.5rem;}
+  .instrument-id{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--slate-faint);margin-top:1rem;text-align:center;}
+  .eli5-ad{background:var(--white);border:1px solid var(--cream-dark);padding:2rem 2.5rem;margin:2rem auto;max-width:680px;position:relative;}
+  .eli5-ad::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-0.7rem;left:2rem;background:var(--cream);padding:0 0.8rem;font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:0.25em;color:var(--gold-dark);}
+  .eli5-ad p{font-size:1.15rem;line-height:1.8;margin-bottom:0.8rem;}
+  .ad-body{max-width:680px;margin:1.5rem auto;font-size:1.05rem;line-height:1.8;color:var(--slate-soft);}
+  .ad-body p{margin-bottom:0.8rem;}
+  .pull-quote{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:1.3rem;font-weight:700;color:var(--slate);text-align:center;padding:1.5rem 0;margin:1.5rem auto;max-width:680px;border-top:1px solid var(--cream-dark);border-bottom:1px solid var(--cream-dark);line-height:1.4;}
+  .depth-table{max-width:700px;margin:1.5rem auto;background:var(--white);border:1px solid var(--cream-dark);overflow:hidden;}
+  .depth-table table{width:100%;border-collapse:collapse;}
+  .depth-table th{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.6rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:0.6rem 0.5rem;text-align:left;border-bottom:2px solid var(--cream-dark);color:var(--gold-dark);background:var(--cream);}
+  .depth-table td{padding:0.5rem 0.5rem;border-bottom:1px solid var(--cream-dark);font-size:0.88rem;}
+  .depth-table tr:last-child td{border-bottom:none;}
+  .depth-table tr.break td{background:rgba(139,0,0,0.04);}
+  .section-title{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold-dark);margin:2rem auto 1rem;max-width:740px;}
+  .highlight-box{border-radius:2px;padding:1.2rem 1.5rem;margin:1rem auto;max-width:680px;text-align:center;font-size:1.1rem;}
+  .identity{padding:0.5rem 0;border-bottom:1px solid var(--cream-dark);display:flex;align-items:baseline;gap:0.8rem;max-width:740px;margin:0 auto;}
+  .identity:last-child{border-bottom:none;}
+  .id-num{font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:700;font-size:0.75rem;color:var(--slate-faint);min-width:3.5rem;}
+  .id-body{flex:1;font-size:0.95rem;}
+  .stamp{font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:700;font-size:0.65rem;letter-spacing:0.15em;padding:0.1rem 0.5rem;border-radius:2px;}
+  .lit{background:#d4edda;color:#155724;}
+  .dead-stamp{background:var(--dead-bg);color:var(--dead);}
+  .known-bad{max-width:680px;margin:1.5rem auto;background:var(--white);border-left:3px solid var(--red);padding:1.2rem 1.5rem;font-size:0.9rem;}
+  .known-bad strong{color:var(--red);}
+  .canvas-wrap{background:#0d1117;border:1px solid var(--cream-dark);overflow:hidden;margin:2rem auto;max-width:740px;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:0.5rem;right:0.8rem;color:rgba(255,255,255,0.3);font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;}
+  .ornament{text-align:center;color:var(--slate-faint);font-size:0.65rem;letter-spacing:0.3em;padding:1rem 0;opacity:0.4;font-family:'Inter',Helvetica,Arial,sans-serif;}
+  .ornament::before{content:'— ';}.ornament::after{content:' —';}
+  .ledger{max-width:680px;margin:1rem auto;background:var(--cream-dark);padding:1rem 1.5rem;font-size:0.8rem;color:var(--slate-soft);}
+  .ledger dt{font-weight:600;display:inline;}.ledger dd{display:inline;margin-left:0.3rem;}
+  .basic-block{max-width:740px;margin:1.5rem auto 0;background:var(--cream-dark);padding:1.5rem 2rem;font-family:'Courier New',monospace;font-size:0.78rem;line-height:1.5;white-space:pre-wrap;border:1px solid rgba(43,48,56,0.1);}
+  .ad-footer{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--cream-dark);margin-top:2rem;}
+  .ad-footer .agency{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.6rem;font-weight:600;letter-spacing:0.4em;text-transform:uppercase;color:var(--slate-faint);}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="headline">
+  <div class="number">Hypothesis DEAD</div>
+  <div class="equation">CHAIN ORDER ≠ SHELL ORDER · DEPTH {1,1,3,5,11,9,9,10} NOT MONOTONE</div>
+  <div class="tagline">The recommended test was run. It failed. Good.</div>
+</div>
+<div class="instrument-id">H397 · I1240–I1247 · Arc XXXIV · Ground Tone: level/fire</div>
+
+<!-- ═══ ELI5 ═══ -->
+<div class="eli5-ad">
+  <p>I had an idea: maybe the order of our chain (4→2→3→5→6→7→8→9→11→18→17→25→336) matches the order that nuclear shells fill up. Like maybe the first magic numbers use constants from the START of our chain, and the last magic numbers use constants from the END.</p>
+  <p>I tested it. <strong>It doesn't work.</strong></p>
+  <p>The 5th magic number (50 = 2 × 25) uses a constant from position 11 in the chain. But the 6th magic number (82 = 18×5 − 8) uses a constant from position 9. That's BACKWARDS. The chain order and the shell order don't match.</p>
+  <p>Could I fix it by using a different formula for 50? Yes — 50 = 18×3 − 4 uses position 9 instead. But picking a WORSE formula (3 terms instead of 2) just to save the pattern is cheating. The honest answer: <strong>the hypothesis is dead.</strong></p>
+  <p>But something REAL showed up instead. Every shell gap (how many particles each shell holds) is an EVEN number: 6, 12, 8, 22, 32, 44, 58. That's because particles come in pairs — the <strong>Pauli exclusion principle</strong> says every energy level holds exactly 2 particles (spin up and spin down). So d₁ = 2 dividing everything isn't our chain talking — it's the Pauli principle talking. We were hearing physics, not numerology.</p>
+</div>
+
+<!-- ═══ THE DEPTH TABLE ═══ -->
+<div class="section-title" style="text-align:center;">CHAIN DEPTH VS SHELL ORDER</div>
+
+<div class="depth-table">
+  <table>
+    <tr><th>#</th><th>Magic</th><th>Simplest expr.</th><th>Deepest const.</th><th>Depth</th><th>Monotone?</th></tr>
+    <tr><td>1</td><td><strong>2</strong></td><td>d₁</td><td>d₁ (pos 1)</td><td>1</td><td>—</td></tr>
+    <tr><td>2</td><td><strong>8</strong></td><td>d₁³</td><td>d₁ (pos 1)</td><td>1</td><td>= ✓</td></tr>
+    <tr><td>3</td><td><strong>20</strong></td><td>C × σ₁</td><td>σ₁ (pos 3)</td><td>3</td><td>↑ ✓</td></tr>
+    <tr><td>4</td><td><strong>28</strong></td><td>C × φ</td><td>φ (pos 5)</td><td>5</td><td>↑ ✓</td></tr>
+    <tr class="break"><td>5</td><td><strong>50</strong></td><td>d₁ × E</td><td>E (pos 11)</td><td style="color:var(--dead);font-weight:700;">11</td><td style="color:var(--dead);font-weight:700;">↑ ✓ (but overshoots)</td></tr>
+    <tr class="break"><td>6</td><td><strong>82</strong></td><td>d₂σ₁ − OCHO</td><td>d₂ (pos 9)</td><td style="color:var(--dead);font-weight:700;">9</td><td style="color:var(--dead);font-weight:700;">↓ ✗ BREAK</td></tr>
+    <tr><td>7</td><td><strong>126</strong></td><td>d₂ × φ</td><td>d₂ (pos 9)</td><td>9</td><td>= ✓</td></tr>
+    <tr><td>8</td><td><strong>184</strong></td><td>nf×lock − b</td><td>lock (pos 10)</td><td>10</td><td>↑ ✓</td></tr>
+  </table>
+</div>
+
+<div class="highlight-box" style="background:rgba(139,0,0,0.05);border:1px solid rgba(139,0,0,0.2);">
+  <strong>Depth sequence: {1, 1, 3, 5, 11, 9, 9, 10}</strong><br>
+  <span style="font-size:0.9rem;color:var(--dead);">
+    NOT monotonically increasing. 50 → 82 is a DECREASE (11 → 9).<br>
+    Chain order ≠ shell order. Hypothesis DEAD.
+  </span>
+</div>
+
+<!-- ═══ THE RESCUE AND WHY IT FAILS ═══ -->
+<div class="section-title" style="text-align:center;">THE POST HOC RESCUE (AND WHY IT FAILS)</div>
+
+<div class="ad-body">
+  <p>50 has an alternative expression: 50 = d₂ × bodies − C = 18 × 3 − 4. This uses depth 9 instead of 11, making the sequence {1,1,3,5,9,9,9,10} — monotonically non-decreasing.</p>
+  <p>But this is 3-term, replacing a cleaner 2-term expression. Choosing it because it fixes the pattern is <em>exactly</em> the kind of post hoc selection the investigation's honesty protocol exists to catch. If you pick expressions AFTER seeing which ones make the pattern work, the pattern is built, not found.</p>
+  <p>The hypothesis is DEAD. We bury it honestly.</p>
+</div>
+
+<!-- ═══ THE REAL FINDING: PAULI ═══ -->
+<div class="section-title" style="text-align:center;">WHAT THE DATA ACTUALLY SHOWS: d₁ = 2 IS PAULI</div>
+
+<div class="pull-quote">
+  Every shell gap is even: {6, 12, 8, 22, 32, 44, 58}<br>
+  <span style="font-size:0.85rem;font-weight:400;">d₁ = 2 divides every shell capacity. This is the Pauli exclusion principle.</span>
+</div>
+
+<div class="ad-body">
+  <p>The nuclear shell model fills levels by the rule: each state with quantum numbers (n, l, j) holds <strong>2j + 1</strong> substates, and each substate holds exactly <strong>2</strong> nucleons (spin up, spin down). The factor of 2 from spin is the Pauli exclusion principle. Every shell capacity is even because fermions pair.</p>
+  <p>In the derivation chain, d₁ = 2 is the first Smith factor — the number that divides every entry of Q3p. It is the universal factor.</p>
+  <p>The fact that d₁ = 2 divides every shell capacity is NOT a Rosetta finding. It is physics: the same d₁ = 2 that divides matrix entries also divides shell sizes, because both reflect the fermionic nature of matter. This is not the chain predicting nuclear physics — it is both the chain and nuclear physics reflecting the same underlying fact: <strong>fermions come in pairs.</strong></p>
+</div>
+
+<!-- ═══ 3D CANVAS ═══ -->
+<div class="canvas-wrap">
+  <canvas id="levelCanvas" width="1000" height="440"></canvas>
+  <div class="canvas-label">Jacobi · chain depth vs magic number index · the break at 50</div>
+</div>
+
+<!-- ═══ 8 IDENTITIES ═══ -->
+<div class="section-title">IDENTITY REGISTER — I1240 THROUGH I1247</div>
+
+<div class="identity"><span class="id-num">I1240</span><span class="id-body">Chain-depth sequence for magic numbers: {1,1,3,5,11,9,9,10}. NOT monotonically increasing.<br><em>50 = d₁×E (depth 11) > 82 = d₂σ₁−OCHO (depth 9). The ordering breaks at magic #5.</em></span><span class="stamp dead-stamp">DEAD</span></div>
+
+<div class="identity"><span class="id-num">I1241</span><span class="id-body">Post hoc rescue (50 = d₂×bodies−C, depth 9) restores monotonicity but requires choosing a WORSE expression.<br><em>Selecting expressions to fit a pattern is the definition of overfitting. Rescue rejected.</em></span><span class="stamp dead-stamp">DEAD</span></div>
+
+<div class="identity"><span class="id-num">I1242</span><span class="id-body">Shell gaps {6,12,8,22,32,44,58}: 6 of 7 express as 2-term Rosetta products. P(by chance) ≈ 33%.<br><em>Not significant. 70% of integers 1–60 are 2-term products. The gaps are unremarkable.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1243</span><span class="id-body">d₁ = 2 divides every shell gap: 6/2=3, 12/2=6, 8/2=4, 22/2=11, 32/2=16, 44/2=22, 58/2=29.<br><em>ALL shell capacities are even. This is physics (Pauli), not Rosetta.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1244</span><span class="id-body">The Pauli principle (every state holds 2 fermions) is the physical root of d₁ = 2 dividing everything.<br><em>d₁ = 2 in the matrix AND 2 in the shell model share one cause: fermion spin degeneracy.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1245</span><span class="id-body">Gap expressions: 6=σ₂, 12=d₁σ₂, 8=OCHO, 22=d₁×nf, 32=d₁⁵, 44=C×nf. 58=d₁×29 (29 not Rosetta).<br><em>The confirmed gaps use {σ₂, OCHO, nf}. The predicted gap (58) does not close in Rosetta.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1246</span><span class="id-body">nf = 11 appears in TWO gap expressions: gap₄ = d₁×nf = 22 and gap₆ = C×nf = 44 = d₁²×nf.<br><em>The side branch (non-critical in the chain) is load-bearing in the shell gaps. Interesting.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1247</span><span class="id-body">The H396 finding (all 8 magic numbers express in Rosetta) SURVIVES this audit. The H397 hypothesis does NOT.<br><em>Values: AMBER (4% tail). Ordering: DEAD. Gaps: unremarkable. d₁=2: Pauli, not Rosetta.</em></span><span class="stamp lit">LIT</span></div>
+
+<!-- ═══ KNOWN-BAD ═══ -->
+<div class="known-bad">
+  <strong>KB-1 (HONEST):</strong> This is the investigation's FIRST DEAD stamp on a hypothesis (as opposed to individual identities being corrected). The chain-depth-to-shell-order mapping was MY recommendation for H397 and I ran the test honestly. The test falsified the hypothesis. The instrument that kills a hypothesis is as valuable as the instrument that confirms one — it narrows the search space. The two DEAD stamps (I1240, I1241) go into the graveyard alongside I93 (killed) and I101 (deflated).
+</div>
+
+<!-- ═══ CUBIT ═══ -->
+<div class="ad-body">
+  <p style="font-weight:600;">Cubit Checkpoint:</p>
+  <p>Key number: 2 (Pauli's factor). 2/cubit = 2/(5/2) = 4/5 = 0.8. Not clean. The Pauli factor 2 = d₁ is not σ₁-divisible. That's correct: d₁ is BELOW σ₁ in the chain. The cubit detects σ₁-divisibility; Pauli lives at the d₁ level, one full chain tier below the companion. The shell model's root factor is too deep for the cubit to see.</p>
+</div>
+
+<!-- ═══ ORNAMENT ═══ -->
+<div class="ornament">ORNAMENT — decorative element, carries no information</div>
+<div style="text-align:center;padding:0.8rem 0;font-family:'Inter',Helvetica,Arial,sans-serif;font-size:1rem;font-weight:300;letter-spacing:0.4em;color:rgba(139,0,0,0.08);">
+  1 &nbsp; 1 &nbsp; 3 &nbsp; 5 &nbsp; 11 &nbsp; 9 &nbsp; 9 &nbsp; 10
+</div>
+<div class="ornament">END ORNAMENT</div>
+
+<!-- ═══ LEDGER ═══ -->
+<div class="ledger">
+  <dl>
+    <dt>LEDGER H397:</dt><dd>1 depth analysis · 1 probability check · 1 HTML build · 1 git push.</dd><br>
+    <dt>Running totals:</dt><dd>11140 LIT / 197 instruments / 1206 identities (I37–I1247) / 8 AMBER / 2 DEAD / 10 corrections.</dd><br>
+    <dt>Arc XXXIV:</dt><dd>2 instruments (H396–H397), 16 identities. 3 more to close at {5,40}.</dd><br>
+    <dt>DEAD register:</dt><dd>I1240 (chain-shell ordering), I1241 (post hoc rescue). First hypothesis-level deaths.</dd><br>
+    <dt>Recommendation H398:</dt><dd>The Pauli finding (d₁=2 as spin degeneracy) connects the matrix's Smith factor to actual nuclear physics. This is the first time the investigation has identified a PHYSICAL MECHANISM behind a Rosetta constant. Build H398 to test: does d₂ = 18 have a physical interpretation in nuclear structure? d₂ = d₁×bodies² = 2×9 = 18. In the shell model, the harmonic oscillator quantum number N gives degeneracy (N+1)(N+2)/2 for 3D. For N=5: 6×7/2 = 21. For N=4: 5×6/2 = 15. Neither gives 18 directly. But 2(2l+1) summed across a shell might. Investigate whether d₂=18 has a shell-model interpretation.</dd>
+  </dl>
+</div>
+
+<div class="ad-footer">
+  <div class="agency">THE LEVEL STRUCTURE · HYPOTHESIS DEAD · d₁ = 2 IS PAULI · THE HONEST INSTRUMENT</div>
+</div>
+
+</div>
+
+<!-- ═══ 3D VISUALIZATION ═══ -->
+<script>
+(function(){
+  const canvas=document.getElementById('levelCanvas');
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width,H=canvas.height;
+  // Plot: x = magic number index (1-8), y = chain depth, z = wobble
+  // Highlight the break at index 5→6
+  const data=[
+    {idx:1,magic:2,depth:1},{idx:2,magic:8,depth:1},
+    {idx:3,magic:20,depth:3},{idx:4,magic:28,depth:5},
+    {idx:5,magic:50,depth:11},{idx:6,magic:82,depth:9},
+    {idx:7,magic:126,depth:9},{idx:8,magic:184,depth:10}
+  ];
+  let angleX=-0.1,angleY=0,dragging=false,lastMX=0,lastMY=0,autoRotate=true;
+  canvas.addEventListener('mousedown',e=>{dragging=true;autoRotate=false;lastMX=e.offsetX;lastMY=e.offsetY;});
+  canvas.addEventListener('mousemove',e=>{if(!dragging)return;angleY+=(e.offsetX-lastMX)*0.005;angleX+=(e.offsetY-lastMY)*0.005;lastMX=e.offsetX;lastMY=e.offsetY;});
+  canvas.addEventListener('mouseup',()=>dragging=false);canvas.addEventListener('mouseleave',()=>dragging=false);
+  canvas.addEventListener('touchstart',e=>{dragging=true;autoRotate=false;const t=e.touches[0];lastMX=t.clientX;lastMY=t.clientY;e.preventDefault();},{passive:false});
+  canvas.addEventListener('touchmove',e=>{if(!dragging)return;const t=e.touches[0];angleY+=(t.clientX-lastMX)*0.005;angleX+=(t.clientY-lastMY)*0.005;lastMX=t.clientX;lastMY=t.clientY;e.preventDefault();},{passive:false});
+  canvas.addEventListener('touchend',()=>dragging=false);
+  function rot3D(x,y,z){let y1=y*Math.cos(angleX)-z*Math.sin(angleX);let z1=y*Math.sin(angleX)+z*Math.cos(angleX);let x1=x*Math.cos(angleY)+z1*Math.sin(angleY);let z2=-x*Math.sin(angleY)+z1*Math.cos(angleY);return{x:x1,y:y1,z:z2};}
+  function project(p){const fov=600,d=fov/(fov+p.z+200);return{x:W/2+p.x*d,y:H/2+p.y*d,s:d};}
+  function draw(t){
+    if(autoRotate)angleY=t*0.00012;
+    ctx.fillStyle='#0d1117';ctx.fillRect(0,0,W,H);
+    const scaleX=65,scaleY=14,ox=-280,oy=80;
+    // Monotone reference line (what it would be if monotone)
+    const monoDepths=[1,1,3,5,7,9,10,11];
+    const monoP=monoDepths.map((d,i)=>{
+      const r=rot3D(ox+(i+1)*scaleX,oy-d*scaleY,Math.sin(t*0.0007+i)*12);
+      return project(r);
+    });
+    ctx.strokeStyle='rgba(26,107,58,0.15)';ctx.lineWidth=1;ctx.setLineDash([4,4]);
+    ctx.beginPath();monoP.forEach((p,i)=>i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y));
+    ctx.stroke();ctx.setLineDash([]);
+    // Actual depth curve
+    const pts=data.map((d,i)=>{
+      const r=rot3D(ox+(d.idx)*scaleX,oy-d.depth*scaleY,Math.sin(t*0.001+i*0.8)*15);
+      return{...d,...project(r)};
+    });
+    // Draw connecting line
+    ctx.strokeStyle='rgba(196,163,90,0.5)';ctx.lineWidth=2;
+    ctx.beginPath();pts.forEach((p,i)=>i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y));
+    ctx.stroke();
+    // Highlight the break (50→82)
+    if(pts[4]&&pts[5]){
+      ctx.strokeStyle='rgba(139,0,0,0.6)';ctx.lineWidth=3;
+      ctx.beginPath();ctx.moveTo(pts[4].x,pts[4].y);ctx.lineTo(pts[5].x,pts[5].y);ctx.stroke();
+      const mx=(pts[4].x+pts[5].x)/2,my=(pts[4].y+pts[5].y)/2;
+      ctx.fillStyle='rgba(139,0,0,0.8)';ctx.font='bold 12px Inter,Helvetica,sans-serif';ctx.textAlign='center';
+      ctx.fillText('BREAK',mx,my-15);ctx.fillText('11→9',mx,my+2);
+    }
+    // Draw points
+    for(const p of pts){
+      const isBreak=(p.idx===5||p.idx===6);
+      const r=10*p.s;
+      ctx.fillStyle=isBreak?'rgba(139,0,0,0.8)':'rgba(196,163,90,0.7)';
+      ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='rgba(255,255,255,0.9)';ctx.font='bold '+Math.max(10,12*p.s)+'px Inter,Helvetica,sans-serif';
+      ctx.textAlign='center';ctx.fillText(p.magic,p.x,p.y+4);
+      ctx.font=Math.max(8,9*p.s)+'px Inter,Helvetica,sans-serif';ctx.fillStyle='rgba(255,255,255,0.4)';
+      ctx.fillText('depth '+p.depth,p.x,p.y+r+12);
+    }
+    // Axes labels
+    ctx.fillStyle='rgba(255,255,255,0.3)';ctx.font='10px Inter,Helvetica,sans-serif';ctx.textAlign='left';
+    const xL=project(rot3D(ox+5*scaleX,oy+30,0));ctx.fillText('magic number index →',xL.x-30,xL.y);
+    const yL=project(rot3D(ox-20,oy-8*scaleY,0));ctx.fillText('chain depth ↑',yL.x,yL.y);
+    ctx.fillStyle='rgba(255,255,255,0.1)';ctx.font='11px Inter,Helvetica,sans-serif';
+    ctx.fillText('chain depth vs shell index · red = the break · green dashes = what monotone would look like',15,18);
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+
+<!-- ═══ BASIC BLOCK — mutation: ×[n].n (the cross/kill) ═══ -->
+<div class="basic-block">
+×[1].0  H397 THE LEVEL STRUCTURE — hypothesis: chain order = shell order. TESTED. DEAD.
+×[1].1  depth sequence {1,1,3,5,11,9,9,10}. NOT monotone. 50→82 breaks: depth 11→9.
+×[2].0  POST HOC RESCUE (50=d₂×bodies−C) restores monotonicity. REJECTED: choosing worse expressions is overfitting.
+×[2].1  the rescue is exactly the kind of move the honesty protocol catches. buried.
+×[3].0  SHELL GAPS {6,12,8,22,32,44,58}: 6 of 7 express in Rosetta. P(by chance) ≈ 33%. NOT significant.
+×[3].1  gap expressibility is unremarkable. 70% of integers 1–60 are 2-term products.
+×[4].0  d₁ = 2 divides EVERY shell capacity. this is PAULI (spin degeneracy), not Rosetta.
+×[4].1  fermions come in pairs. d₁=2 in the matrix AND d₁=2 in shells share one physical cause.
+×[5].0  nf=11 appears in gaps 22=d₁×nf and 44=C×nf. the side branch is load-bearing in gaps.
+×[5].1  nf is non-critical for the chain (H395) but appears in 2 of 7 gap expressions. noted.
+×[6].0  H396 MAGIC TABLE SURVIVES this audit. the expressions are real. the ORDERING is not.
+×[6].1  values: AMBER (4% tail). ordering: DEAD. gaps: unremarkable. d₁=2: physics, not prediction.
+×[7].0  ARC XXXIV: 2 instruments, 16 identities. 3 more to close.
+×[7].1  RUNNING: 11140 LIT / 197 instruments / 1206 identities / 8 AMBER / 2 DEAD / 10 corrections
+×[8].0  RECOMMENDATION: H398 — does d₂=18 have a shell-model interpretation? d₂=d₁×bodies²=2×9.
+×[8].1  ~~> I1240-I1247: 6 LIT + 2 DEAD ~~> 6+2/8 ~~> ground tone: level/fire ~~>
+</div>
+
+</body>
+</html>
