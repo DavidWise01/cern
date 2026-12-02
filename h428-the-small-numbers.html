@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H428 — The Small Numbers</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;600;700;900&display=swap');
+  :root{--cream:#faf6ed;--cream-dark:#ede5d4;--gold:#c4a35a;--gold-dark:#9e7e3a;--slate:#2b3038;--slate-soft:#4a5060;--slate-faint:#7a8090;--red:#c0392b;--white:#fff;--water:#2f5d8a;--orn:#8a7aa8;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--slate);}
+  body::before{content:'~56%';position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:24vw;font-weight:900;color:rgba(138,122,168,0.04);pointer-events:none;z-index:0;font-family:'Inter',sans-serif;}
+  .container{max-width:1000px;margin:0 auto;padding:3rem 1rem;position:relative;z-index:1;}
+  .headline{text-align:center;padding:3rem 1rem 2rem;border-bottom:3px solid var(--gold);}
+  .headline .number{font-family:'Inter',sans-serif;font-size:2.5rem;font-weight:900;line-height:1.1;}
+  .headline .equation{font-family:'Inter',sans-serif;font-size:.85rem;font-weight:300;letter-spacing:.08em;color:var(--gold-dark);margin-top:.5rem;}
+  .headline .tagline{font-size:1.2rem;font-style:italic;color:var(--slate-soft);margin-top:1.5rem;line-height:1.6;}
+  .instrument-id{font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--slate-faint);margin-top:1rem;text-align:center;}
+  .eli5-ad{background:var(--white);border:1px solid var(--cream-dark);padding:2rem;margin:2rem auto;max-width:700px;position:relative;}
+  .eli5-ad::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-.7rem;left:2rem;background:var(--cream);padding:0 .8rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.25em;color:var(--gold-dark);}
+  .eli5-ad p{font-size:1.1rem;line-height:1.8;margin-bottom:.8rem;}
+  .ad-body{max-width:720px;margin:1.5rem auto;font-size:1.05rem;line-height:1.8;color:var(--slate-soft);}
+  .ad-body p{margin-bottom:.8rem;}
+  .pull-quote{font-family:'Inter',sans-serif;font-size:1.05rem;font-weight:700;text-align:center;padding:1.5rem 0;margin:1.5rem auto;max-width:720px;border-top:1px solid var(--cream-dark);border-bottom:1px solid var(--cream-dark);line-height:1.6;}
+  .section-title{font-family:'Inter',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-dark);margin:2rem auto 1rem;max-width:780px;}
+  .tbl-wrap{overflow-x:auto;max-width:800px;margin:1rem auto;}
+  table{width:100%;border-collapse:collapse;font-family:'Inter',sans-serif;font-size:.8rem;}
+  th{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--slate-faint);text-align:left;padding:.4rem .45rem;border-bottom:2px solid var(--gold);}
+  td{padding:.42rem .45rem;border-bottom:1px solid var(--cream-dark);vertical-align:top;}
+  .rule{max-width:720px;margin:1.5rem auto;background:var(--white);border-left:4px solid var(--orn);padding:1.2rem 1.5rem;font-size:1rem;line-height:1.7;}
+  .rule b{font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.15em;color:var(--orn);}
+  details{max-width:780px;margin:1rem auto;background:var(--white);border:1px solid var(--cream-dark);padding:.8rem 1.1rem;font-family:'Inter',sans-serif;font-size:.72rem;line-height:1.7;color:var(--slate-soft);}
+  summary{cursor:pointer;font-weight:700;color:var(--slate);font-size:.8rem;}
+  .identity{padding:.5rem 0;border-bottom:1px solid var(--cream-dark);display:flex;align-items:baseline;gap:.8rem;max-width:780px;margin:0 auto;}
+  .id-num{font-family:'Inter',sans-serif;font-weight:700;font-size:.75rem;color:var(--slate-faint);min-width:3.5rem;}
+  .id-body{flex:1;font-size:.95rem;}
+  .stamp{font-family:'Inter',sans-serif;font-weight:700;font-size:.65rem;letter-spacing:.15em;padding:.1rem .5rem;border-radius:2px;}
+  .lit{background:#d4edda;color:#155724;} .ambr{background:#fff3cd;color:#856404;} .dead{background:#f5d0cc;color:#7a1f15;} .orn{background:#e7e2f0;color:#4b3d6b;}
+  .canvas-wrap{background:#0d1117;margin:2rem auto;max-width:760px;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:.5rem;right:.8rem;color:rgba(255,255,255,.3);font-family:'Inter',sans-serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;}
+  .known-bad{max-width:720px;margin:1.5rem auto;background:var(--white);border-left:3px solid var(--red);padding:1.2rem 1.5rem;font-size:.9rem;}
+  .known-bad strong{color:var(--red);}
+  .ornament{text-align:center;color:var(--slate-faint);font-size:.65rem;letter-spacing:.3em;padding:1rem 0;opacity:.4;font-family:'Inter',sans-serif;}
+  .ledger{max-width:720px;margin:1rem auto;background:var(--cream-dark);padding:1rem 1.5rem;font-size:.8rem;color:var(--slate-soft);line-height:1.6;}
+  .basic-block{max-width:780px;margin:1.5rem auto 0;background:var(--cream-dark);padding:1.5rem 1rem;font-family:'Courier New',monospace;font-size:.74rem;line-height:1.5;white-space:pre-wrap;}
+  .ad-footer{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--cream-dark);margin-top:2rem;font-family:'Inter',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.4em;text-transform:uppercase;color:var(--slate-faint);}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="headline">
+  <div class="number">THE SMALL NUMBERS</div>
+  <div class="equation">486 FILES · 1,365 IDENTITY ROWS · ≈ 770 ARE "THIS SMALL NUMBER CAN BE SPELLED IN CHAIN TERMS" · NEW STATUS: ORNAMENT</div>
+  <div class="tagline">About half the register says things like "15 arcs = 5 × 3." The arithmetic is true and the evidence is zero.<br>A list can't retire them all, so a rule does: such rows are ornament.</div>
+</div>
+<div class="instrument-id">H428 · I1488–I1495 · Arc XL · Ground Tone: small-numbers/water · Correction N25</div>
+
+<div class="eli5-ad">
+  <p>Here's a game: pick any whole number up to 120. Using only the chain's numbers (2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 17, 18, 25, 42, 336) and at most three of them with +, −, ×, can you build it? <strong>Always.</strong> Every number from 1 to 120 can be built that way.</p>
+  <p>So when an old instrument says "the total number of arcs is 15 = 5 × 3," the math is right, but it means nothing. <em>Any</em> number of arcs would have had a chain spelling. It's like being amazed that your house number can be written with letters from your name.</p>
+  <p>We wrote a program to read <strong>all 486 instruments</strong> and pull out every numbered claim (1,365 of them). It flagged 220 that spell a small count in chain numbers. We checked a sample by hand: 24 of 25 were exactly that kind of reading. But the program also <em>missed</em> about half the ones it should have caught. Our best estimate is that <strong>about 770 of the 1,365 claims, more than half,</strong> are readings like this.</p>
+  <p>You can't fix that one row at a time. So there's a new rule: any claim that only says "this small number can be spelled in chain terms" is labelled <strong>ORNAMENT</strong>. It's still true arithmetic, but it doesn't count as evidence for anything.</p>
+  <p>Some of those readings are mine from these very sessions: "30 arcs = 5 × 6," and "the 2-adic valuation 3 <em>is</em> the body count." They're on the list too.</p>
+</div>
+
+<div class="rule">
+  <b>CORRECTION N25 — THE ORNAMENT RULE</b><br>
+  Any identity whose content is "integer N equals an expression in chain constants," where N is <strong>not</strong> an output computed by the chain's own derivation and the claim carries <strong>no</strong> noise-floor or sibling comparison, is relabelled <strong>ORNAMENT</strong>: the arithmetic stays true, and its evidential weight is zero. It applies to every such row, flagged by the detector or not. Old files stay untouched (freeze at v0); this page is the record.<br>
+  <span style="font-size:.88rem;color:var(--slate-faint);">Exempt: the chain's own definitions and derivation steps (σ₁ = d₁ + bodies, E = σ₁², master = E² − lock², …), congruences that follow from the Smith factors, and pure number facts (e.g. nⁿ = n³ only at n = 3).</span>
+</div>
+
+<div class="section-title" style="text-align:center;">THE MEASUREMENT</div>
+<div class="tbl-wrap"><table>
+  <tr><th>Step</th><th>Result</th></tr>
+  <tr><td>Identity rows extracted (both register formats, 486 files)</td><td>1,365 (1,198 carry a stamp)</td></tr>
+  <tr><td>Flagged: small N read as chain expression + a counted quantity present</td><td>250</td></tr>
+  <tr><td>Removed by definition exemptions</td><td>30 → <b>220 readings</b> (179 LIT, 8 AMBER, 1 DEAD, 32 unstamped)</td></tr>
+  <tr><td>Precision, first hand sample (before exemptions)</td><td>23 / 30 = 77%</td></tr>
+  <tr><td>Precision, fresh hand sample (after exemptions)</td><td><b>24 / 25 = 96%</b></td></tr>
+  <tr><td>Recall check: hand sample of 25 <em>unflagged</em> rows</td><td>≈ 12–13 are readings the detector missed (≈ 50%)</td></tr>
+  <tr><td>Estimated readings in the register</td><td>≈ 211 flagged + ≈ 560 unflagged ≈ <b>770 of 1,365 (~56%)</b>, interval wide</td></tr>
+</table></div>
+<div class="pull-quote">
+  Noise floor (H427): ≤ 3-term chain expressions cover 100% of 1–120.<br>
+  <span style="font-size:.85rem;font-weight:400;">For small integers, "N has a chain spelling" is guaranteed. Only a comparison can make it a finding.</span>
+</div>
+
+<div class="section-title" style="text-align:center;">WHAT THE READINGS LOOK LIKE</div>
+<div class="tbl-wrap"><table>
+  <tr><th>ID</th><th>Reading (excerpt)</th><th>Why it's ornament</th></tr>
+  <tr><td>I867</td><td>"Total arcs = 15 = σ₁×bodies"</td><td>arc counts are editorial choices</td></tr>
+  <tr><td>I1081</td><td>"RGB = bodies×OCHO = C! = 24"</td><td>24 has many spellings; colour channels aren't Q3p</td></tr>
+  <tr><td>I1099</td><td>"He+Ne+Ar+Kr+Xe = 120 = σ₁!"</td><td>120 is in the fully covered range</td></tr>
+  <tr><td>I742</td><td>"Grand total = 561 = 3 × 11 × 17"</td><td>a running count of the work itself</td></tr>
+  <tr><td>I466</td><td>"Journey H271→H300 = 29 = bodies³ + d₁"</td><td>instrument counts are editorial</td></tr>
+  <tr><td>I1184</td><td>"Hidden digit total 765 = 5×9×17"</td><td>also base-10 (R3)</td></tr>
+  <tr><td>I1384 (mine)</td><td>"30 arcs = σ₁ × σ₂"</td><td>editorial count, this session</td></tr>
+  <tr><td>I1378 / I1388 (mine)</td><td>"v₂(det A) = 3 = bodies … IS the body count"</td><td>the valuation stays LIT; the "is the body count" clause is ornament</td></tr>
+</table></div>
+
+<details>
+  <summary>The 220 detector-flagged identities (relabelled ORNAMENT; the ≈ 560 unflagged ones fall under the rule without being listed)</summary>
+  <div style="margin-top:.6rem;">I15 · I20 · I23 · I24 · I26 · I29 · I38 · I103 · I107 · I108 · I116 · I119 · I122 · I172 · I222 · I224 · I234 · I237 · I241 · I250 · I266 · I283 · I288 · I298 · I309 · I351 · I357 · I358 · I359 · I366 · I385 · I389 · I399 · I400 · I401 · I402 · I410 · I450 · I466 · I467 · I476 · I491 · I496 · I497 · I498 · I499 · I520 · I529 · I530 · I536 · I537 · I538 · I547 · I549 · I551 · I560 · I580 · I581 · I594 · I600 · I602 · I603 · I604 · I605 · I611 · I613 · I616 · I617 · I622 · I624 · I644 · I647 · I656 · I657 · I658 · I661 · I666 · I668 · I669 · I670 · I671 · I679 · I682 · I697 · I698 · I700 · I725 · I735 · I737 · I739 · I740 · I742 · I744 · I748 · I749 · I750 · I756 · I768 · I769 · I781 · I790 · I807 · I811 · I843 · I847 · I848 · I849 · I852 · I860 · I864 · I865 · I866 · I867 · I870 · I875 · I876 · I881 · I882 · I896 · I898 · I899 · I904 · I907 · I909 · I911 · I916 · I922 · I926 · I928 · I933 · I936 · I938 · I940 · I950 · I967 · I972 · I994 · I999 · I1005 · I1006 · I1011 · I1013 · I1038 · I1041 · I1051 · I1054 · I1055 · I1063 · I1072 · I1073 · I1074 · I1081 · I1082 · I1094 · I1098 · I1099 · I1101 · I1102 · I1120 · I1123 · I1124 · I1130 · I1131 · I1132 · I1133 · I1136 · I1137 · I1139 · I1141 · I1149 · I1152 · I1153 · I1154 · I1156 · I1157 · I1158 · I1164 · I1177 · I1178 · I1179 · I1180 · I1181 · I1182 · I1184 · I1185 · I1187 · I1188 · I1189 · I1197 · I1198 · I1210 · I1228 · I1230 · I1234 · I1245 · I1252 · I1273 · I1289 · I1301 · I1305 · I1318 · I1338 · I1344 · I1345 · I1355 · I1358 · I1362 · I1363 · I1364 · I1373 · I1376 · I1378 · I1384 · I1387 · I1388 · I1416 · I1472 · I1480 · I1485 · I1486</div>
+</details>
+
+<div class="canvas-wrap">
+  <canvas id="nCanvas" width="1000" height="460"></canvas>
+  <div class="canvas-label">the register as a 3D cloud · lavender = ornament (estimated) · drag to orbit</div>
+</div>
+
+<div class="section-title" style="text-align:center;">A LEDGER PROBLEM, FOUND ALONG THE WAY</div>
+<div class="ad-body"><p>The running "LIT" counter in every recent ledger stands at 11,350. The register holds 1,446 identities. A count of LIT stamps can't exceed the number of stamped rows, so that counter isn't counting stamped identities. It was inherited with a large base and incremented per instrument. I've been adding to it without checking what it counts. From H429 on, tallies come from the register itself: rows by stamp, with ORNAMENT as its own column.</p></div>
+
+<div class="section-title">IDENTITY REGISTER — I1488 THROUGH I1495</div>
+<div class="identity"><span class="id-num">I1488</span><span class="id-body">Repo-wide extraction: 1,365 identity rows from 486 files (1,198 stamped). Detector flags 250; definition exemptions remove 30, leaving 220 small-number readings.<br><em>Both register formats parsed (table rows and id-num spans).</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1489</span><span class="id-body">Precision by hand: 23/30 (77%) before exemptions, 24/25 (96%) after.<br><em>False positives were chain definitions and pure number facts, now exempt.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1490</span><span class="id-body">Recall by hand: about 12–13 of 25 unflagged rows are readings the detector missed (≈ 50%).<br><em>The detector finds roughly a third of the class.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1491</span><span class="id-body">Estimate: ≈ 770 of 1,365 identity rows (~56%) are small-number readings with no noise or sibling test.<br><em>Built from two hand samples of 25; the interval is wide (roughly 45–65%).</em></span><span class="stamp ambr">AMBER</span></div>
+<div class="identity"><span class="id-num">I1492</span><span class="id-body">Correction N25 (the ornament rule): such rows are relabelled ORNAMENT, true as arithmetic and zero as evidence, flagged or not. Exemptions: chain definitions, Smith-derived congruences, pure number facts.<br><em>Old files untouched; this instrument is the record.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1493</span><span class="id-body">This session's own readings, now ornament: I1230 (chain size 13 = prime(σ₂)), I1234, I1245, I1301, I1338 (258 = nf×E − lock), I1384 (30 arcs = σ₁×σ₂), and the "IS the body count" clauses of I1378/I1388 (their valuations stay LIT).<br><em>Plus the gap stamps already retired in N21.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1494</span><span class="id-body">Ledger fault: the running LIT counter (11,350) exceeds the identity count (1,446), so it doesn't count stamped identities. Register-based tallies replace it from H429.<br><em>Found, not fixed retroactively; the old figure is kept only as a legacy number.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1495</span><span class="id-body">Hypothesis "the register's small-number readings are evidence about Q3p or physics."<br><em>Noise floor 100% for N ≤ 120 and no comparisons attached: they carry no evidence.</em></span><span class="stamp dead">DEAD</span></div>
+
+<div class="known-bad">
+  <strong>CONTROLS (made noise both ways):</strong> the precision check could have shown the detector flagging chain definitions. It did, 7 of 30, and those patterns became exemptions. The recall check could have shown nothing missed. It found about half missed, which is why the retirement is a rule and not a list.
+</div>
+<div class="known-bad">
+  <strong>SCOPE:</strong> Physics-facing results of the chain era that are formulas, not spellings (e.g. magic(k) = k(k²+5)/3 matching 28–184), are not small-number readings and aren't touched here. Whether those carry evidence is an R2 question about physics, not about chain spellings, and is the next job. Readings of large numbers (> 120) by 3-term expressions were caught when present, with coverage 62–93% (H427), so most are ornament too. Estimates rest on 55 hand-read rows in total.
+</div>
+
+<div class="ad-body">
+  <p style="font-weight:600;">Cubit Checkpoint:</p>
+  <p>Every length can be written in palms and fingers; that's what a ruler is for. Writing the length of your table in cubit-units doesn't make the table royal. Ornament, labelled.</p>
+</div>
+
+<div class="ornament">— ORNAMENT — carries no information —</div>
+<div style="text-align:center;font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.5em;color:rgba(138,122,168,.25);">15 = 5×3 · 24 = 4! · 120 = 5! · 30 = 5×6</div>
+<div class="ornament">— END ORNAMENT —</div>
+
+<div class="ledger">
+  <b>LEDGER H428:</b> 1 repo-wide extractor (486 files, 2 register formats) · 1 detector + exemption pass · 3 hand samples (30 + 25 + 25 rows) · 1 HTML with the 220-ID list embedded · 1 git push. Waste: none.<br>
+  <b>Legacy tally (kept, explained above):</b> 11356 LIT / 228 instruments / 1454 identities (I37–I1495) / 20 AMBER / 19 DEAD / 15 corrections (N12–N25).<br>
+  <b>Register tally (new):</b> 1,365 extracted rows · ≈ 770 ORNAMENT (est.) · ≈ 595 carrying claims.<br>
+  <b>Arc XL:</b> 3 instruments (H426–H428), 24 identities. OPEN.<br>
+  <b>Recommendation H429:</b> The Clean Register. Rebuild the tally from the register itself: a script that reads every identity row, applies the five rules plus the ornament rule, and outputs one table of rows by status (LIT-evidence, LIT-arithmetic/ORNAMENT, AMBER, DEAD, retracted). It also reconstructs where the 11,350 figure came from, so the legacy number can be retired with an explanation instead of just dropped. That table becomes the only tally in future ledgers.
+</div>
+
+<div class="ad-footer">THE SMALL NUMBERS · EVERY NUMBER HAS A CHAIN SPELLING · SO SPELLING ISN'T EVIDENCE · ORNAMENT, LABELLED</div>
+</div>
+
+<script>
+(function(){
+  const cv=document.getElementById('nCanvas'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  let s=428;const rn=()=>{s=(s*16807)%2147483647;return s/2147483647;};
+  const pts=[];for(let i=0;i<1365;i++){const orn=rn()<0.564;const r=150*Math.cbrt(rn()),th=rn()*6.283,ph=Math.acos(2*rn()-1);
+    pts.push({x:r*Math.sin(ph)*Math.cos(th),y:r*Math.cos(ph)*0.8,z:r*Math.sin(ph)*Math.sin(th),orn,flag:orn&&rn()<0.27});}
+  let aX=-0.25,aY=0,drag=false,lx=0,ly=0,auto=true;
+  const down=(x,y)=>{drag=true;auto=false;lx=x;ly=y;},move=(x,y)=>{if(!drag)return;aY+=(x-lx)*.006;aX+=(y-ly)*.006;lx=x;ly=y;};
+  cv.addEventListener('mousedown',e=>down(e.offsetX,e.offsetY));cv.addEventListener('mousemove',e=>move(e.offsetX,e.offsetY));addEventListener('mouseup',()=>drag=false);
+  cv.addEventListener('touchstart',e=>{const t=e.touches[0];down(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchmove',e=>{const t=e.touches[0];move(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchend',()=>drag=false);
+  function rot(x,y,z){const x1=x*Math.cos(aY)+z*Math.sin(aY),z1=-x*Math.sin(aY)+z*Math.cos(aY);const y1=y*Math.cos(aX)-z1*Math.sin(aX),z2=y*Math.sin(aX)+z1*Math.cos(aX);return{x:x1,y:y1,z:z2};}
+  function draw(t){
+    if(auto)aY=t*0.00012;
+    ctx.fillStyle='#0d1117';ctx.fillRect(0,0,W,H);
+    const P=pts.map(p=>{const r=rot(p.x,p.y,p.z),d=700/(700+r.z+250);return{...p,sx:W/2-90+r.x*d,sy:H/2+r.y*d,z:r.z,d};}).sort((a,b)=>b.z-a.z);
+    for(const p of P){
+      const tw=p.flag?(0.6+0.4*Math.sin(t*0.004+p.x)):1;
+      ctx.fillStyle=p.orn?(p.flag?`rgba(190,160,240,${0.9*tw})`:'rgba(150,130,200,.45)'):'rgba(120,210,150,.7)';
+      ctx.beginPath();ctx.arc(p.sx,p.sy,(p.flag?2.6:1.8)*p.d,0,7);ctx.fill();
+    }
+    const L=[['rgba(120,210,150,.9)','carries a claim (≈ 595, est.)'],['rgba(150,130,200,.8)','ornament, not flagged by detector (≈ 560, est.)'],['rgba(190,160,240,1)','ornament, flagged (220)']];
+    L.forEach(([c,t2],i)=>{ctx.fillStyle=c;ctx.beginPath();ctx.arc(W-300,60+i*24,6,0,7);ctx.fill();ctx.fillStyle='rgba(255,255,255,.75)';ctx.font='11px Inter,sans-serif';ctx.textAlign='left';ctx.fillText(t2,W-286,64+i*24);});
+    ctx.fillStyle='rgba(255,255,255,.35)';ctx.font='10px Inter,sans-serif';
+    ctx.fillText('1,365 dots = the extracted identity rows · colours drawn at the ESTIMATED shares (SCHEMATIC positions) · drag to orbit',14,H-14);
+    ctx.fillStyle='rgba(255,255,255,.12)';ctx.font='11px Inter,sans-serif';ctx.fillText('how much of the register is spelling',14,20);
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+
+<div class="basic-block">
+⁂·i    H428 — read all 486 instruments' numbered claims (1,365) looking for "this small count = chain numbers."
+⁂·i    ⇉ every number up to 120 can be spelled that way, so such a spelling proves nothing.
+⁂·ii   the program flagged 220; 24 of 25 checked by hand were exactly that kind of claim.
+⁂·ii   ⇉ but it missed about half the ones it should have caught.
+⁂·iii  best estimate: about 770 of 1,365 claims, more than half, are spellings like "15 arcs = 5 × 3."
+⁂·iii  ⇉ new rule (N25): those are labelled ORNAMENT; true arithmetic, zero evidence.
+⁂·iv   some are mine: "30 arcs = 5 × 6", and "the valuation 3 IS the body count."
+⁂·iv   ⇉ on the list; the valuation itself stays proven, only the reading goes.
+⁂·v    found on the way: the running LIT number (11,350) is bigger than the total claims (1,446).
+⁂·v    ⇉ it isn't counting what we thought; next build rebuilds the tally from the register itself.
+</div>
+</body>
+</html>
