@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H427 — The Sweep</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;600;700;900&display=swap');
+  :root{--cream:#faf6ed;--cream-dark:#ede5d4;--gold:#c4a35a;--gold-dark:#9e7e3a;--slate:#2b3038;--slate-soft:#4a5060;--slate-faint:#7a8090;--red:#c0392b;--white:#fff;--fire:#b5512e;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--slate);}
+  body::before{content:'33';position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:30vw;font-weight:900;color:rgba(181,81,46,0.03);pointer-events:none;z-index:0;font-family:'Inter',sans-serif;}
+  .container{max-width:1000px;margin:0 auto;padding:3rem 1rem;position:relative;z-index:1;}
+  .headline{text-align:center;padding:3rem 1rem 2rem;border-bottom:3px solid var(--gold);}
+  .headline .number{font-family:'Inter',sans-serif;font-size:2.6rem;font-weight:900;line-height:1.1;}
+  .headline .equation{font-family:'Inter',sans-serif;font-size:.85rem;font-weight:300;letter-spacing:.08em;color:var(--gold-dark);margin-top:.5rem;}
+  .headline .tagline{font-size:1.2rem;font-style:italic;color:var(--slate-soft);margin-top:1.5rem;line-height:1.6;}
+  .instrument-id{font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--slate-faint);margin-top:1rem;text-align:center;}
+  .eli5-ad{background:var(--white);border:1px solid var(--cream-dark);padding:2rem;margin:2rem auto;max-width:700px;position:relative;}
+  .eli5-ad::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-.7rem;left:2rem;background:var(--cream);padding:0 .8rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.25em;color:var(--gold-dark);}
+  .eli5-ad p{font-size:1.1rem;line-height:1.8;margin-bottom:.8rem;}
+  .ad-body{max-width:720px;margin:1.5rem auto;font-size:1.05rem;line-height:1.8;color:var(--slate-soft);}
+  .ad-body p{margin-bottom:.8rem;}
+  .pull-quote{font-family:'Inter',sans-serif;font-size:1.05rem;font-weight:700;text-align:center;padding:1.5rem 0;margin:1.5rem auto;max-width:720px;border-top:1px solid var(--cream-dark);border-bottom:1px solid var(--cream-dark);line-height:1.6;}
+  .section-title{font-family:'Inter',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-dark);margin:2rem auto 1rem;max-width:780px;}
+  .tbl-wrap{overflow-x:auto;max-width:800px;margin:1rem auto;}
+  table{width:100%;border-collapse:collapse;font-family:'Inter',sans-serif;font-size:.78rem;}
+  th{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--slate-faint);text-align:left;padding:.4rem .45rem;border-bottom:2px solid var(--gold);}
+  td{padding:.42rem .45rem;border-bottom:1px solid var(--cream-dark);vertical-align:top;}
+  td.r{color:var(--red);font-weight:700;} td.k{color:#2e7d4f;font-weight:700;}
+  .big{max-width:720px;margin:1.5rem auto;background:var(--white);border-left:4px solid var(--fire);padding:1.2rem 1.5rem;font-size:1rem;line-height:1.7;}
+  .big b{font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.15em;color:var(--fire);}
+  .identity{padding:.5rem 0;border-bottom:1px solid var(--cream-dark);display:flex;align-items:baseline;gap:.8rem;max-width:780px;margin:0 auto;}
+  .id-num{font-family:'Inter',sans-serif;font-weight:700;font-size:.75rem;color:var(--slate-faint);min-width:3.5rem;}
+  .id-body{flex:1;font-size:.95rem;}
+  .stamp{font-family:'Inter',sans-serif;font-weight:700;font-size:.65rem;letter-spacing:.15em;padding:.1rem .5rem;border-radius:2px;}
+  .lit{background:#d4edda;color:#155724;} .dead{background:#f5d0cc;color:#7a1f15;}
+  .canvas-wrap{background:#0d1117;margin:2rem auto;max-width:760px;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:.5rem;right:.8rem;color:rgba(255,255,255,.3);font-family:'Inter',sans-serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;}
+  .known-bad{max-width:720px;margin:1.5rem auto;background:var(--white);border-left:3px solid var(--red);padding:1.2rem 1.5rem;font-size:.9rem;}
+  .known-bad strong{color:var(--red);}
+  .ornament{text-align:center;color:var(--slate-faint);font-size:.65rem;letter-spacing:.3em;padding:1rem 0;opacity:.4;font-family:'Inter',sans-serif;}
+  .ledger{max-width:720px;margin:1rem auto;background:var(--cream-dark);padding:1rem 1.5rem;font-size:.8rem;color:var(--slate-soft);line-height:1.6;}
+  .basic-block{max-width:780px;margin:1.5rem auto 0;background:var(--cream-dark);padding:1.5rem 1rem;font-family:'Courier New',monospace;font-size:.74rem;line-height:1.5;white-space:pre-wrap;}
+  .ad-footer{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--cream-dark);margin-top:2rem;font-family:'Inter',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.4em;text-transform:uppercase;color:var(--slate-faint);}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="headline">
+  <div class="number">THE SWEEP</div>
+  <div class="equation">116 FILES · 2,037 DIGIT/EXPONENT SENTENCES · 54 CANDIDATE CLAIMS · 33 RETRACTED · G = 42 WAS BORN AS A DIGIT COUNT</div>
+  <div class="tagline">One script read the whole backlog. It retired 33 base-10 readings and traced the chain constant G = 42<br>to a 42-digit gap. That gap turns out to be Q3p's knife edge, measured in the wrong units.</div>
+</div>
+<div class="instrument-id">H427 · I1480–I1487 · Arc XL · Ground Tone: sweep/fire · Correction N24</div>
+
+<div class="eli5-ad">
+  <p>We had 116 old instruments that mentioned digit counts, like "this number has 360 digits." The new rules say counting digits is a trap: digit counts depend on writing numbers in base 10, and any number in the hundreds can be built out of the chain's small numbers if you try. So we wrote one program to read all 116 files and find every sentence that tied a digit count to a chain number.</p>
+  <p>It found <strong>54</strong> such sentences. We read every one by hand. <strong>33 are base-10 tricks</strong> and are retracted, like "360 digits = 6!/2" or "405 digits = 5 × 81." 13 were false alarms (one "28 digits" turned out to mean <em>finger-widths on a cubit rod</em>). The rest are fine, out of scope, or need a closer look.</p>
+  <p>The big catch: the chain number <strong>G = 42</strong> first entered the investigation as a <em>digit count</em>. Back in H155, two groups of numbers inside Q3p were 42 digits apart. Later the chain produced 42 again by honest arithmetic from 2, 3 and 18. The match was treated as confirmation.</p>
+  <p>We tested that 42-digit gap on 300 look-alike matrices. They usually show a gap of 39, never 42. Q3p's extra 3 digits come from its <strong>knife edge</strong> (H418), a near-perfect cancellation inside it. So the gap is real and Q3p's own. But "42" is just how many base-10 digits that cancellation spans. In base 2 it's about 140. The chain's 42 and the digit 42 meeting was a coincidence of notation.</p>
+</div>
+
+<div class="big">
+  <b>THE ORIGIN OF G = 42</b><br>
+  H155: <em>"The cofactor gap is exactly 42 digits (computed)."</em> Cofactor levels 735d → 693d → 651d. Recomputed: the largest Level-1 cofactor (cof00) has <strong>736</strong> digits, so the gaps are <strong>43 and 42</strong>. "Exactly 42 and 42" depended on choosing the 735-digit representative.<br><br>
+  Sibling test (300 matrices with Q3p's entry digit pattern): gap₁ is 41 in 82% (it's set by entry sizes, 408 − 367). Gap₂ = 42 in <strong>0 of 300</strong>; siblings sit at 39. Q3p's gap₂ is raised by det A's cancellation (656 → 651 digits), the knife edge of H418. In bits, that gap is <strong>139.5</strong>.<br><br>
+  The chain-era G = 42 = (σ₁⁴ − (d₂−1)²)/8 = (625 − 289)/8 is arithmetic on (2, 3, 18) and <strong>stands</strong>. The <strong>link</strong> "G is the cofactor gap" is <strong>DEAD</strong>.
+</div>
+
+<div class="section-title" style="text-align:center;">THE 54, CLASSIFIED BY HAND</div>
+<div class="tbl-wrap"><table>
+  <tr><th>Class</th><th>Count</th><th>Files / examples</th></tr>
+  <tr><td class="r">Retract (R3: base-10 digit or exponent reading)</td><td class="r">33</td><td>G = 42 "cofactor gap" cluster and the half-gap theorem W = G/2 = 21 built on it (23 sentences: H156, H158, H171, H173, H174, H175, H182, H186, H188, H190, H195, H237); "gap sum 60 = 5×12" (H267); "6 gaps + 1 = 7 = phantom" (H271); "c₃−c₂ = 323 = 17×19" (H301); "360 digits = σ₂!/d₁" ×4 (H388); "405 digits = σ₁×bodies⁴" ×3 (H389)</td></tr>
+  <tr><td>False positive / descriptive</td><td>13</td><td>"981-digit phantom" (a name, H125); "28 digits" = cubit finger-widths (H318); "E² − D·F: 1385 digits" (H109); panel titles, plain sizes</td></tr>
+  <tr><td class="k">Valid: keep</td><td class="k">3</td><td>H184, H185: "0.25% / 0.68% of d₂=18 forms have gap near 42" (already sibling tests); H389's own note "405 is base-10 dependent"</td></tr>
+  <tr><td>Out of scope (small-number readings, not digit-based)</td><td>3</td><td>H233 "gap = d₁"; H237 I79 "comma exponents 12, 7"; H287 "magic gaps"; queued for an R2 small-number pass</td></tr>
+  <tr><td>Unresolved</td><td>2</td><td>H322 "Gap = fencepost = 1": context not recoverable by script; left open, not guessed</td></tr>
+</table></div>
+<div class="pull-quote">
+  Noise floor: chain expressions of ≤ 3 terms cover 100% of 1–120, 92.6% of 300–420, 62.4% of 1000–1100.<br>
+  <span style="font-size:.85rem;font-weight:400;">A digit count in the hundreds "matching" a chain expression is the expected outcome, not a finding.</span>
+</div>
+
+<div class="canvas-wrap">
+  <canvas id="sCanvas" width="1000" height="460"></canvas>
+  <div class="canvas-label">the 54 claims as a 3D field, coloured by verdict · the 42-gap sibling histogram · drag to orbit</div>
+</div>
+
+<div class="section-title">IDENTITY REGISTER — I1480 THROUGH I1487</div>
+<div class="identity"><span class="id-num">I1480</span><span class="id-body">Sweep: 116 backlog files → 2,037 digit/exponent sentences → 54 candidate claims in 29 files. Negative control classified "descriptive"; positive control (H411's "85 = σ₁×lock" gap claim) flagged by the classifier itself.<br><em>Script plus hand review of every candidate.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1481</span><span class="id-body">Noise floor: chain expressions of ≤ 3 terms over the 16 constants cover 100% of [1, 120], 92.6% of [300, 420], 62.4% of [1000, 1100].<br><em>The base rate any digit-count "hit" must beat.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1482</span><span class="id-body">Classification of the 54: 33 retract (R3), 13 false positive/descriptive, 3 valid, 3 out of scope (small numbers, not digits), 2 unresolved (H322).<br><em>Totals reconcile: 33 + 13 + 3 + 3 + 2 = 54.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1483</span><span class="id-body">Origin of G: H155 introduced the "cofactor gap" as a 42-digit difference between cofactor levels (735d → 693d → 651d). G entered the investigation as a base-10 measurement.<br><em>Read directly from H155's text.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1484</span><span class="id-body">Recomputed levels 736 / 693 / 651 give gaps 43 and 42. Siblings: gap₁ = 41 in 82%; gap₂ = 42 in 0 / 300 (mode 39). Q3p's gap₂ is lifted by det A's cancellation, the H418 knife edge; in bits it's 139.5.<br><em>The gap is a real filling fact; its value "42" is a base-10 count.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1485</span><span class="id-body">The link "chain constant G = 42 is Q3p's cofactor gap." The algebraic G = (σ₁⁴ − (d₂−1)²)/8 = 42 stands; its agreement with the 42-digit gap is a coincidence of base 10.<br><em>Killed by R3 and I1484.</em></span><span class="stamp dead">DEAD</span></div>
+<div class="identity"><span class="id-num">I1486</span><span class="id-body">Correction N24: 33 sentences across 17 files (plus H155 as the origin) are retracted as base-10 readings. The old files stay untouched (freeze at v0); this instrument is the retraction record.<br><em>Includes the half-gap theorem W = G/2 = 21 insofar as G is read as the cofactor gap.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1487</span><span class="id-body">Self-catch: the first detector missed exponent phrasing ("exponent gaps", "10^n") and passed its positive control only through a fallback. Fixed so the classifier itself must flag H411; candidates went from 15 to 54.<br><em>The R4 rule applied to my own control.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="known-bad">
+  <strong>CONTROLS (made noise):</strong> the positive control initially "passed" only through a fallback. Forcing it through the classifier exposed the gap (15 → 54 candidates). The sibling test on the 42-digit gaps could have returned "siblings show 42 too." It returned 0 / 300, which is why the gap is credited to Q3p's knife edge rather than to entry sizes.
+</div>
+<div class="known-bad">
+  <strong>SCOPE:</strong> The detector keys on sentences that pair a digit/exponent phrase with a chain name and an equation sign. A claim phrased in words only ("the number of digits matches the lock") could slip through. Hand review covered all 54 flagged sentences, not all 2,037. The 3 out-of-scope items (small-number readings) need the R2 small-number pass, not R3.
+</div>
+
+<div class="ad-body">
+  <p style="font-weight:600;">Cubit Checkpoint:</p>
+  <p>The sweep's best false positive: H318's "28 digits" means 7 palms × 4 finger-digits, the royal cubit, not decimal places. The watermark word survived a machine reading. Ornament; the count stands at 13 false positives.</p>
+</div>
+
+<div class="ornament">— ORNAMENT — carries no information —</div>
+<div style="text-align:center;font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.5em;color:rgba(181,81,46,.18);">42 digits ≠ 42 · 139.5 bits</div>
+<div class="ornament">— END ORNAMENT —</div>
+
+<div class="ledger">
+  <b>LEDGER H427:</b> 1 extraction script over 116 files (2 passes; the second after the control fix) · hand review of 54 candidates · 1 noise-floor table · 300-matrix sibling test on H155's gaps · exact cofactor recount on Q3p · 1 HTML · 1 git push. Waste: first-pass detector (missed exponent phrasing). Caught by the positive control before any result was used.<br>
+  <b>Running totals:</b> 11350 LIT / 227 instruments / 1446 identities (I37–I1487) / 19 AMBER / 18 DEAD / 14 corrections (N12–N24).<br>
+  <b>Arc XL:</b> 2 instruments (H426–H427), 16 identities. OPEN.<br>
+  <b>Recommendation H428:</b> The Small Numbers. R3 is done for digits. The remaining exposure is R2 on <em>small</em> numbers: readings like "12 = d₁ × entries" or "7 = phantom," where the noise floor is 100% (every integer up to 120 is a ≤3-term chain expression). Sweep the whole repo for "= chain expression" claims on integers ≤ 120 that are <em>not</em> outputs of the chain's own arithmetic, classify them the same way, and retire the ones that are only "this small number can be written in chain terms." The chain's own derivations are exempt; they're template arithmetic under R1.
+</div>
+
+<div class="ad-footer">THE SWEEP · ONE SCRIPT · 116 FILES · 33 RETRACTED · THE 42 WAS A DIGIT COUNT · THE KNIFE EDGE WAS UNDERNEATH</div>
+</div>
+
+<script>
+(function(){
+  const cv=document.getElementById('sCanvas'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  const groups=[['retract',33,'235,100,80'],['false positive',13,'130,140,160'],['valid',3,'110,210,150'],['out of scope',3,'200,180,110'],['unresolved',2,'180,140,220']];
+  const pts=[];let s=427;const rn=()=>{s=(s*16807)%2147483647;return s/2147483647;};
+  groups.forEach(([n,c,col],gi)=>{for(let i=0;i<c;i++)pts.push({x:(gi-2)*85+(rn()-.5)*55,y:-40-rn()*120,z:(rn()-.5)*110,col,gi});});
+  const hist1={40:32,41:245,42:23}, hist2={38:26,39:236,40:35,41:3};
+  let aX=-0.3,aY=0.5,drag=false,lx=0,ly=0,auto=true;
+  const down=(x,y)=>{drag=true;auto=false;lx=x;ly=y;},move=(x,y)=>{if(!drag)return;aY+=(x-lx)*.006;aX+=(y-ly)*.006;lx=x;ly=y;};
+  cv.addEventListener('mousedown',e=>down(e.offsetX,e.offsetY));cv.addEventListener('mousemove',e=>move(e.offsetX,e.offsetY));addEventListener('mouseup',()=>drag=false);
+  cv.addEventListener('touchstart',e=>{const t=e.touches[0];down(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchmove',e=>{const t=e.touches[0];move(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchend',()=>drag=false);
+  function rot(x,y,z){const x1=x*Math.cos(aY)+z*Math.sin(aY),z1=-x*Math.sin(aY)+z*Math.cos(aY);const y1=y*Math.cos(aX)-z1*Math.sin(aX),z2=y*Math.sin(aX)+z1*Math.cos(aX);return{x:x1,y:y1,z:z2};}
+  function P(x,y,z,ox){const r=rot(x,y,z),d=800/(800+r.z+300);return{x:ox+r.x*d,y:H/2+40+r.y*d,z:r.z};}
+  function draw(t){
+    if(auto)aY=0.5+t*0.00012;
+    ctx.fillStyle='#0d1117';ctx.fillRect(0,0,W,H);
+    const ox=W*0.36;
+    const proj=pts.map(p=>({...p,...P(p.x,p.y+Math.sin(t*0.002+p.x)*3,p.z,ox)})).sort((a,b)=>b.z-a.z);
+    for(const p of proj){ctx.fillStyle=`rgba(${p.col},.85)`;ctx.beginPath();ctx.arc(p.x,p.y,4,0,7);ctx.fill();}
+    groups.forEach(([n,c,col],gi)=>{const q=P((gi-2)*85,20,60,ox);ctx.fillStyle=`rgba(${col},1)`;ctx.font='bold 11px Inter,sans-serif';ctx.textAlign='center';ctx.fillText(n+' '+c,q.x,q.y);});
+    // sibling histograms on the right (flat inset, labelled)
+    const bx=W*0.70, by=110, bw=13;
+    ctx.fillStyle='rgba(255,255,255,.7)';ctx.font='bold 11px Inter,sans-serif';ctx.textAlign='left';ctx.fillText('42-digit gaps · 300 siblings',bx,by-20);
+    [[hist1,'gap₁ (Q3p 43)',43],[hist2,'gap₂ (Q3p 42)',42]].forEach(([h,lab,q3],k)=>{
+      const y0=by+k*150; ctx.fillStyle='rgba(255,255,255,.45)';ctx.font='10px Inter,sans-serif';ctx.fillText(lab,bx,y0);
+      for(let g=37;g<=43;g++){const v=h[g]||0,hh=v/250*90,x=bx+(g-37)*(bw+6);
+        ctx.fillStyle='rgba(110,150,200,.8)';ctx.fillRect(x,y0+100-hh,bw,hh);
+        if(g===q3){const pulse=.5+.5*Math.sin(t*0.004);ctx.strokeStyle=`rgba(235,130,90,${.5+.5*pulse})`;ctx.lineWidth=2;ctx.strokeRect(x-2,y0+8,bw+4,94);}
+        ctx.fillStyle='rgba(255,255,255,.45)';ctx.fillText(g,x,y0+114);}});
+    ctx.fillStyle='rgba(255,255,255,.35)';ctx.font='10px Inter,sans-serif';ctx.textAlign='left';
+    ctx.fillText('left: the 54 claims by verdict (3D, drag) · right: sibling gap histograms, orange box = Q3p’s value (flat inset)',14,H-14);
+    ctx.fillStyle='rgba(255,255,255,.12)';ctx.font='11px Inter,sans-serif';ctx.fillText('one script, 116 files, the whole digit-count backlog',14,20);
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+
+<div class="basic-block">
+⊞01  H427 — one program read all 116 old files and pulled out 54 sentences tying digit counts to chain numbers.
+⊞01  ↳ every one of the 54 was read by hand; 33 are base-10 tricks and are retracted (N24).
+⊞02  my first detector missed sentences written with exponents; its control only "passed" by a back door.
+⊞02  ↳ fixed so the control has to pass the front door; the haul went from 15 to 54.
+⊞03  the big one: the chain number 42 started life as "two groups 42 digits apart" (H155).
+⊞03  ↳ the chain later made 42 by honest arithmetic; that stands. treating the match as proof: DEAD.
+⊞04  300 look-alike matrices show that gap at 39, never 42; Q3p's extra 3 digits are its knife edge.
+⊞04  ↳ the gap is real and Q3p's own; "42" is just how many base-10 digits it spans (140 in bits).
+⊞05  13 false alarms, including "28 digits" that meant finger-widths on a cubit rod.
+⊞05  ↳ 2 sentences in H322 couldn't be resolved by script; left open, not guessed.
+⊞06  RUNNING: 11350 LIT / 227 instruments / 1446 ids / 19 AMBER / 18 DEAD / 14 corrections.
+⊞06  ↳ next: H428 does the same sweep for small-number readings like "7 = phantom".
+</div>
+</body>
+</html>
