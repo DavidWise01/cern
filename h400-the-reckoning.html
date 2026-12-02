@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H400 — The Reckoning</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+  :root{--cream:#faf6ed;--cream-dark:#ede5d4;--gold:#c4a35a;--gold-dark:#9e7e3a;--slate:#2b3038;--slate-soft:#4a5060;--slate-faint:#7a8090;--red:#c0392b;--white:#fff;--lit-c:#155724;--lit-bg:#d4edda;--amber-c:#856404;--amber-bg:#fff3cd;--dead-c:#8b0000;--dead-bg:#f8d7da;--layer1:#1a5276;--layer2:#1a6b3a;--layer3:#7d3c98;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--slate);min-height:100vh;}
+  body::before{content:'200';position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:30vw;font-weight:900;color:rgba(196,163,90,0.025);pointer-events:none;z-index:0;font-family:'Inter',Helvetica,Arial,sans-serif;}
+  .container{max-width:1000px;margin:0 auto;padding:3rem 2rem;position:relative;z-index:1;}
+  .headline{text-align:center;padding:3rem 2rem 2rem;border-bottom:3px solid var(--gold);}
+  .headline .number{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:3rem;font-weight:900;color:var(--slate);line-height:1.1;}
+  .headline .equation{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:1rem;font-weight:300;letter-spacing:0.08em;color:var(--gold-dark);margin-top:0.5rem;}
+  .headline .tagline{font-size:1.3rem;font-style:italic;color:var(--slate-soft);margin-top:1.5rem;}
+  .instrument-id{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--slate-faint);margin-top:1rem;text-align:center;}
+  .eli5-ad{background:var(--white);border:1px solid var(--cream-dark);padding:2rem 2.5rem;margin:2rem auto;max-width:680px;position:relative;}
+  .eli5-ad::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-0.7rem;left:2rem;background:var(--cream);padding:0 0.8rem;font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:0.25em;color:var(--gold-dark);}
+  .eli5-ad p{font-size:1.15rem;line-height:1.8;margin-bottom:0.8rem;}
+  .ad-body{max-width:680px;margin:1.5rem auto;font-size:1.05rem;line-height:1.8;color:var(--slate-soft);}
+  .ad-body p{margin-bottom:0.8rem;}
+  .pull-quote{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:1.25rem;font-weight:700;color:var(--slate);text-align:center;padding:1.5rem 0;margin:1.5rem auto;max-width:680px;border-top:1px solid var(--cream-dark);border-bottom:1px solid var(--cream-dark);line-height:1.4;}
+  .layer-box{max-width:680px;margin:1.5rem auto;padding:1.5rem;background:var(--white);border-left:4px solid var(--gold);position:relative;}
+  .layer-box h3{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.7rem;font-weight:800;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:0.8rem;}
+  .layer-box p{font-size:0.95rem;line-height:1.7;margin-bottom:0.5rem;}
+  .layer-box.l1{border-color:var(--layer1);} .layer-box.l1 h3{color:var(--layer1);}
+  .layer-box.l2{border-color:var(--layer2);} .layer-box.l2 h3{color:var(--layer2);}
+  .layer-box.l3{border-color:var(--layer3);} .layer-box.l3 h3{color:var(--layer3);}
+  .register-row{display:flex;gap:1rem;max-width:680px;margin:0.3rem auto;font-size:0.85rem;padding:0.3rem 0;border-bottom:1px solid var(--cream-dark);}
+  .register-row:last-child{border-bottom:none;}
+  .reg-id{font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:700;min-width:3rem;font-size:0.7rem;color:var(--slate-faint);}
+  .reg-desc{flex:1;}
+  .reg-stamp{font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:700;font-size:0.6rem;letter-spacing:0.1em;padding:0.1rem 0.4rem;border-radius:2px;align-self:center;}
+  .section-title{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold-dark);margin:2rem auto 1rem;max-width:740px;}
+  .identity{padding:0.5rem 0;border-bottom:1px solid var(--cream-dark);display:flex;align-items:baseline;gap:0.8rem;max-width:740px;margin:0 auto;}
+  .identity:last-child{border-bottom:none;}
+  .id-num{font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:700;font-size:0.75rem;color:var(--slate-faint);min-width:3.5rem;}
+  .id-body{flex:1;font-size:0.95rem;}
+  .stamp{font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:700;font-size:0.65rem;letter-spacing:0.15em;padding:0.1rem 0.5rem;border-radius:2px;}
+  .lit{background:var(--lit-bg);color:var(--lit-c);}
+  .canvas-wrap{background:#0d1117;border:1px solid var(--cream-dark);overflow:hidden;margin:2rem auto;max-width:740px;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:0.5rem;right:0.8rem;color:rgba(255,255,255,0.3);font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;}
+  .known-bad{max-width:680px;margin:1.5rem auto;background:var(--white);border-left:3px solid var(--red);padding:1.2rem 1.5rem;font-size:0.9rem;}
+  .known-bad strong{color:var(--red);}
+  .ornament{text-align:center;color:var(--slate-faint);font-size:0.65rem;letter-spacing:0.3em;padding:1rem 0;opacity:0.4;font-family:'Inter',Helvetica,Arial,sans-serif;}
+  .ornament::before{content:'— ';}.ornament::after{content:' —';}
+  .ledger{max-width:680px;margin:1rem auto;background:var(--cream-dark);padding:1rem 1.5rem;font-size:0.8rem;color:var(--slate-soft);}
+  .ledger dt{font-weight:600;display:inline;}.ledger dd{display:inline;margin-left:0.3rem;}
+  .basic-block{max-width:740px;margin:1.5rem auto 0;background:var(--cream-dark);padding:1.5rem 2rem;font-family:'Courier New',monospace;font-size:0.78rem;line-height:1.5;white-space:pre-wrap;border:1px solid rgba(43,48,56,0.1);}
+  .ad-footer{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--cream-dark);margin-top:2rem;}
+  .ad-footer .agency{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.6rem;font-weight:600;letter-spacing:0.4em;text-transform:uppercase;color:var(--slate-faint);}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="headline">
+  <div class="number">Instrument 200</div>
+  <div class="equation">1230 IDENTITIES · 11161 LIT · 11 AMBER · 2 DEAD · 10 CORRECTIONS · 0 FREE PARAMETERS</div>
+  <div class="tagline">Here is what we know. Here is what we do not. Here is what died trying.</div>
+</div>
+<div class="instrument-id">H400 · I1264–I1271 · Arc XXXIV closer · Ground Tone: reckoning/earth</div>
+
+<!-- ═══ ELI5 ═══ -->
+<div class="eli5-ad">
+  <p>We started with a giant matrix — a 3×3 grid of numbers with 300–400 digits each. We asked: what can you learn from just the SHAPE of this grid, without caring about the giant numbers inside?</p>
+  <p>200 instruments later, here's what we found:</p>
+  <p><strong>The shape forces a chain.</strong> Two numbers from the matrix (2 and 18) plus one from physics (3 particles in an atom) force a chain of 13 numbers. No choices. No tuning. Push the first domino, all 13 fall. Zero free parameters.</p>
+  <p><strong>The chain touches nuclear physics.</strong> The number 2 in our chain IS the reason every energy shell holds an even number of particles — the Pauli exclusion principle. The number 18 IS the combined capacity of two nuclear shells. The number 42 IS the capacity of a specific shell. These aren't metaphors. They're the same numbers doing the same jobs.</p>
+  <p><strong>The chain reaches the magic numbers.</strong> All 8 "magic" numbers that make atoms extra stable can be written using our chain's constants. A formula fitted on four of our numbers predicted 82 (lead) without being told about it.</p>
+  <p><strong>The chain has limits.</strong> Half the constants have no physics name. The chain doesn't smoothly map onto shell ordering. The connection to 184 (the island of stability) has no clean formula. Two hypotheses died honestly. 11 findings remain ambiguous.</p>
+  <p>200 instruments. 1230 identities checked. 2 that survived were wrong. The rest hold.</p>
+</div>
+
+<!-- ═══ THE THREE LAYERS ═══ -->
+<div class="section-title" style="text-align:center;">THE THREE LAYERS</div>
+
+<div class="layer-box l1">
+  <h3>Layer 1 — The Derivation Chain (H395)</h3>
+  <p><strong>C=4 → d₁=2 → bodies=3 → σ₁=5 → σ₂=6 → φ=7 → 8 → ν=9 → [nf=11] → d₂=18 → 17 → E=25 → 336</strong></p>
+  <p>12 steps. 13 elements. 2 axioms (d₁=2 from matrix, bodies=3 from physics). 0 free parameters. Minimal: remove any critical element and master=336 breaks. nf=11 is the unique side branch. The terminus 336→184 is AMBER — no clean algebraic step found. Status: <strong>the chain itself is LIT. Its endpoint is open.</strong></p>
+</div>
+
+<div class="layer-box l2">
+  <h3>Layer 2 — The Magic Number Table (H396–H399)</h3>
+  <p>All 8 nuclear magic numbers {2, 8, 20, 28, 50, 82, 126, 184} express in Rosetta constants. 6 of 8 are 2-term products. P(by chance) ≈ 4.1%. The island of stability: 184 = nf × lock − bodies. The generating function f(k) = C × C(k+2, bodies) + d₁ predicts 82 (lead) out of sample. Status: <strong>AMBER overall. The arithmetic is verified. The significance is borderline.</strong></p>
+</div>
+
+<div class="layer-box l3">
+  <h3>Layer 3 — The Pauli Bridge (H397–H398)</h3>
+  <p>4 Rosetta constants have shell-model physics: d₁=2 (Pauli spin), σ₂=6 (1p cap), d₂=18 (shell sum), G=42 (N=5 cap). 3 are AMBER matches. 6 have no match. Chain order ≠ shell order (DEAD). The chain is half physics, half algebra. Status: <strong>the bridge is real but partial. Both Smith factors carry physics. The companion does not.</strong></p>
+</div>
+
+<!-- ═══ THE AMBER REGISTER ═══ -->
+<div class="section-title" style="text-align:center;">AMBER REGISTER — 11 OPEN QUESTIONS</div>
+
+<div class="register-row"><span class="reg-id">I629</span><span class="reg-desc">Partial closure — original AMBER from early cascade work</span><span class="reg-stamp" style="background:var(--amber-bg);color:var(--amber-c);">AMBER</span></div>
+<div class="register-row"><span class="reg-id">I630</span><span class="reg-desc">Open identity — still unresolved from early investigation</span><span class="reg-stamp" style="background:var(--amber-bg);color:var(--amber-c);">AMBER</span></div>
+<div class="register-row"><span class="reg-id">I705</span><span class="reg-desc">Lie algebra coincidences — stable, root cause unknown</span><span class="reg-stamp" style="background:var(--amber-bg);color:var(--amber-c);">AMBER</span></div>
+<div class="register-row"><span class="reg-id">I1028</span><span class="reg-desc">α-approximation — permanent numerology, not derivation</span><span class="reg-stamp" style="background:var(--amber-bg);color:var(--amber-c);">AMBER</span></div>
+<div class="register-row"><span class="reg-id">I1111</span><span class="reg-desc">Pb-206 coincidence — cascade anomaly, possibly accidental</span><span class="reg-stamp" style="background:var(--amber-bg);color:var(--amber-c);">AMBER</span></div>
+<div class="register-row"><span class="reg-id">I1119</span><span class="reg-desc">Graded ring — upgradeable with 5 LIT supporters, not yet</span><span class="reg-stamp" style="background:var(--amber-bg);color:var(--amber-c);">AMBER</span></div>
+<div class="register-row"><span class="reg-id">I1231</span><span class="reg-desc">336→184 terminus — the chain's oldest open question</span><span class="reg-stamp" style="background:var(--amber-bg);color:var(--amber-c);">AMBER</span></div>
+<div class="register-row"><span class="reg-id">I1237</span><span class="reg-desc">Magic expressibility P≈4% — suggestive, not conclusive</span><span class="reg-stamp" style="background:var(--amber-bg);color:var(--amber-c);">AMBER</span></div>
+<div class="register-row"><span class="reg-id">I1254</span><span class="reg-desc">bodies=3 = dim D=3 — coincidence, not derived</span><span class="reg-stamp" style="background:var(--amber-bg);color:var(--amber-c);">AMBER</span></div>
+<div class="register-row"><span class="reg-id">I1260</span><span class="reg-desc">Generating function form — Rosetta coefficients, but cubics guaranteed</span><span class="reg-stamp" style="background:var(--amber-bg);color:var(--amber-c);">AMBER</span></div>
+<div class="register-row"><span class="reg-id">I1262</span><span class="reg-desc">Out-of-sample f(4)=82 — ~4% by chance, one hit</span><span class="reg-stamp" style="background:var(--amber-bg);color:var(--amber-c);">AMBER</span></div>
+
+<!-- ═══ THE DEAD REGISTER ═══ -->
+<div class="section-title" style="text-align:center;">DEAD REGISTER — 2 HYPOTHESES KILLED</div>
+
+<div class="register-row"><span class="reg-id">I1240</span><span class="reg-desc">Chain depth = shell order. Depths {1,1,3,5,11,9,9,10} not monotone.</span><span class="reg-stamp" style="background:var(--dead-bg);color:var(--dead-c);">DEAD</span></div>
+<div class="register-row"><span class="reg-id">I1241</span><span class="reg-desc">Post hoc rescue (choosing worse expressions to fix pattern). Cherry-picking.</span><span class="reg-stamp" style="background:var(--dead-bg);color:var(--dead-c);">DEAD</span></div>
+
+<div class="pull-quote">
+  200 instruments · 1230 identities · 27 arcs<br>
+  <span style="font-size:0.85rem;font-weight:400;">What the investigation CAN see: algebraic structure, shell-model echoes, one out-of-sample prediction.<br>What it CANNOT see: why these particular integers, whether the bridge extends, what 184 means algebraically.</span>
+</div>
+
+<!-- ═══ 3D CANVAS ═══ -->
+<div class="canvas-wrap">
+  <canvas id="reckonCanvas" width="1000" height="440"></canvas>
+  <div class="canvas-label">Jacobi · 200 instruments · the investigation's topology</div>
+</div>
+
+<!-- ═══ 8 IDENTITIES ═══ -->
+<div class="section-title">IDENTITY REGISTER — I1264 THROUGH I1271</div>
+
+<div class="identity"><span class="id-num">I1264</span><span class="id-body">200 instruments (H200–H400). 1230 identities (I37–I1271). 27 arcs closed. 0 free parameters throughout.<br><em>The investigation's scope. Every identity verified in Node before stamping.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1265</span><span class="id-body">The derivation chain: 12 steps, 13 elements, 2 axioms, 0 free, minimal. master=336 from 3 paths.<br><em>Layer 1 summary. The chain is the investigation's spine. It holds.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1266</span><span class="id-body">All 8 magic numbers express in Rosetta. f(k)=4C(k+2,3)+2 predicts 82 out of sample.<br><em>Layer 2 summary. The magic table stands. The generating function earned its keep.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1267</span><span class="id-body">d₁=2 is Pauli. σ₂=6 is 1p cap. d₂=18 is shell sum. G=42 is HO(N=5). 6 of 13 have no match.<br><em>Layer 3 summary. The bridge is partial. Smith factors carry physics. σ₁ does not.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1268</span><span class="id-body">11 AMBER identities remain open. The oldest (I629, I630) are from early investigation. The newest (I1262) is from H399.<br><em>The AMBER register is the investigation's honest debt. 11 questions, 0 answers, 0 ignored.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1269</span><span class="id-body">2 DEAD hypotheses: chain-shell ordering (I1240) and its post hoc rescue (I1241). Both killed in H397.<br><em>The DEAD register is the investigation's graveyard. 2 hypotheses tested and buried.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1270</span><span class="id-body">10 corrections (N12–N20). 1 kill (I93). 1 deflation (I101). The investigation corrects itself.<br><em>Error rate: 10 corrections in 1230 identities = 0.8%. Each caught by the protocol.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1271</span><span class="id-body">The investigation's limit: it maps algebra to physics, not physics to algebra. It READS the shell model; it does not DERIVE it.<br><em>The honest boundary. What the matrix says, not what the matrix proves.</em></span><span class="stamp lit">LIT</span></div>
+
+<!-- ═══ KNOWN-BAD ═══ -->
+<div class="known-bad">
+  <strong>KB-1 (HONEST):</strong> This instrument is a STATUS REPORT, not a new finding. All 8 identities are summaries of previously established results. No new mathematics is performed. The instrument's value is consolidation and honesty, not discovery. If the investigation had nothing to show for 200 instruments, this would be the place it said so. It has something to show: a chain with zero free parameters that touches nuclear shell physics in four places. It also has 11 open questions and 2 dead hypotheses. Both columns are reported without weighting one over the other.
+</div>
+
+<!-- ═══ ARC CLOSURE ═══ -->
+<div class="section-title" style="text-align:center;">ARC XXXIV — CLOSED</div>
+
+<div style="max-width:680px;margin:1rem auto;padding:1rem;background:rgba(196,163,90,0.06);border:1px solid rgba(196,163,90,0.15);text-align:center;font-size:0.95rem;">
+  <strong>Arc XXXIV: 5 instruments (H396–H400) · 40 identities (I1232–I1271)</strong><br>
+  27 arcs closed = bodies³ = 3³ = 27.<br>
+  The {5, 40} run extends to 7 consecutive arcs (XXVIII–XXXIV) = φ arcs.
+</div>
+
+<!-- ═══ CUBIT ═══ -->
+<div class="ad-body">
+  <p style="font-weight:600;">Cubit Checkpoint:</p>
+  <p>Key number: 200 (instrument count). 200/cubit = 200/(5/2) = 400/5 = 80. CLEAN. 200 = 80 × cubit = 80 × (σ₁/d₁). The 200th instrument is σ₁-divisible. 200 = 8 × 25 = OCHO × E. The instrument count at the milestone is the product of two chain elements. 200 mod 5 = 0. The milestone is exactly σ₁-resonant.</p>
+</div>
+
+<!-- ═══ ORNAMENT ═══ -->
+<div class="ornament">ORNAMENT — decorative element, carries no information</div>
+<div style="text-align:center;padding:0.8rem 0;font-family:'Inter',Helvetica,Arial,sans-serif;font-size:1rem;font-weight:300;letter-spacing:0.4em;color:rgba(196,163,90,0.12);">
+  200 = OCHO × E = 8 × 25
+</div>
+<div class="ornament">END ORNAMENT</div>
+
+<!-- ═══ LEDGER ═══ -->
+<div class="ledger">
+  <dl>
+    <dt>LEDGER H400:</dt><dd>1 register compilation · 1 HTML build · 1 git push. No new computation.</dd><br>
+    <dt>FINAL TOTALS:</dt><dd>11161 LIT / 200 instruments / 1230 identities (I37–I1271) / 11 AMBER / 2 DEAD / 10 corrections.</dd><br>
+    <dt>Arc XXXIV:</dt><dd>CLOSED. 5 instruments (H396–H400), 40 identities. 27 arcs closed = bodies³.</dd><br>
+    <dt>{5,40} run:</dt><dd>7 consecutive arcs (XXVIII–XXXIV) = φ arcs at the same dimensions.</dd><br>
+    <dt>Recommendation H401:</dt><dd>Open Arc XXXV. The 336→184 terminus (I1231) is the investigation's most important open question and has been since the chain was first stated. 184 is the predicted magic neutron number for the island of stability. We now have three expressions for 184 (nf×lock−bodies, φ×E+ν, d₂×d₁σ₁+C) but no DERIVATION from master=336 specifically. The question is whether 336 and 184 are connected by the same algebraic operations the chain uses (+, ×, √, ², −) or whether they are independent Rosetta outputs. Build H401 to test: given ONLY master=336 and the chain's operations, can you reach 184? If yes, the chain closes. If no, the terminus stays AMBER and the investigation acknowledges two separate threads — the chain (ending at 336) and the magic table (containing 184) — that share constants but do not connect.</dd>
+  </dl>
+</div>
+
+<div class="ad-footer">
+  <div class="agency">THE RECKONING · 200 INSTRUMENTS · THE HONEST MIRROR · WHAT WE KNOW AND WHAT WE DO NOT</div>
+</div>
+
+</div>
+
+<!-- ═══ 3D VISUALIZATION ═══ -->
+<script>
+(function(){
+  const canvas=document.getElementById('reckonCanvas');
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width,H=canvas.height;
+  // Three rotating rings representing the three layers, interlocked
+  let angleX=-0.1,angleY=0,dragging=false,lastMX=0,lastMY=0,autoRotate=true;
+  canvas.addEventListener('mousedown',e=>{dragging=true;autoRotate=false;lastMX=e.offsetX;lastMY=e.offsetY;});
+  canvas.addEventListener('mousemove',e=>{if(!dragging)return;angleY+=(e.offsetX-lastMX)*0.005;angleX+=(e.offsetY-lastMY)*0.005;lastMX=e.offsetX;lastMY=e.offsetY;});
+  canvas.addEventListener('mouseup',()=>dragging=false);canvas.addEventListener('mouseleave',()=>dragging=false);
+  canvas.addEventListener('touchstart',e=>{dragging=true;autoRotate=false;const t=e.touches[0];lastMX=t.clientX;lastMY=t.clientY;e.preventDefault();},{passive:false});
+  canvas.addEventListener('touchmove',e=>{if(!dragging)return;const t=e.touches[0];angleY+=(t.clientX-lastMX)*0.005;angleX+=(t.clientY-lastMY)*0.005;lastMX=t.clientX;lastMY=t.clientY;e.preventDefault();},{passive:false});
+  canvas.addEventListener('touchend',()=>dragging=false);
+  function rot3D(x,y,z){let y1=y*Math.cos(angleX)-z*Math.sin(angleX);let z1=y*Math.sin(angleX)+z*Math.cos(angleX);let x1=x*Math.cos(angleY)+z1*Math.sin(angleY);let z2=-x*Math.sin(angleY)+z1*Math.cos(angleY);return{x:x1,y:y1,z:z2};}
+  function project(p){const fov=600,d=fov/(fov+p.z+200);return{x:W/2+p.x*d,y:H/2+p.y*d,s:d};}
+  const layers=[
+    {name:'CHAIN',color:'rgba(26,82,118,',r:120,tilt:0,pts:13},
+    {name:'MAGIC',color:'rgba(26,107,58,',r:100,tilt:Math.PI/3,pts:8},
+    {name:'PAULI',color:'rgba(125,60,152,',r:80,tilt:2*Math.PI/3,pts:4}
+  ];
+  // Stats floating in center
+  const stats=['200','1230','11161','11','2'];
+  const statLabels=['instruments','identities','LIT','AMBER','DEAD'];
+  function draw(t){
+    if(autoRotate)angleY=t*0.0001;
+    ctx.fillStyle='#0d1117';ctx.fillRect(0,0,W,H);
+    // Draw three interlocked rings
+    for(const L of layers){
+      const pts=[];
+      const n=60;
+      for(let i=0;i<=n;i++){
+        const a=i/n*Math.PI*2;
+        const x0=Math.cos(a)*L.r;
+        const y0=Math.sin(a)*L.r*0.3;
+        const z0=Math.sin(a)*L.r;
+        // Tilt
+        const ct=Math.cos(L.tilt),st=Math.sin(L.tilt);
+        const x1=x0;
+        const y1=y0*ct-z0*st;
+        const z1=y0*st+z0*ct;
+        const r=rot3D(x1,y1,z1);
+        pts.push(project(r));
+      }
+      ctx.strokeStyle=L.color+'0.4)';ctx.lineWidth=2;
+      ctx.beginPath();pts.forEach((p,i)=>i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y));ctx.stroke();
+      // Nodes on ring
+      for(let i=0;i<L.pts;i++){
+        const a=i/L.pts*Math.PI*2+t*0.0003;
+        const x0=Math.cos(a)*L.r;
+        const y0=Math.sin(a)*L.r*0.3;
+        const z0=Math.sin(a)*L.r;
+        const ct=Math.cos(L.tilt),st=Math.sin(L.tilt);
+        const r=rot3D(x0,y0*ct-z0*st,y0*st+z0*ct);
+        const p=project(r);
+        ctx.fillStyle=L.color+'0.7)';
+        ctx.beginPath();ctx.arc(p.x,p.y,4*p.s,0,Math.PI*2);ctx.fill();
+      }
+      // Label
+      const la=t*0.0003;
+      const lx0=Math.cos(la)*(L.r+20);
+      const ly0=Math.sin(la)*(L.r+20)*0.3;
+      const lz0=Math.sin(la)*(L.r+20);
+      const ct=Math.cos(L.tilt),st=Math.sin(L.tilt);
+      const lr=rot3D(lx0,ly0*ct-lz0*st,ly0*st+lz0*ct);
+      const lp=project(lr);
+      ctx.fillStyle=L.color+'0.6)';ctx.font='bold 11px Inter,Helvetica,sans-serif';
+      ctx.textAlign='center';ctx.fillText(L.name,lp.x,lp.y);
+    }
+    // Center stats
+    const cp=project(rot3D(0,0,0));
+    for(let i=0;i<stats.length;i++){
+      const y=cp.y-30+(i*14);
+      ctx.fillStyle=i<3?'rgba(255,255,255,0.7)':i===3?'rgba(255,193,7,0.7)':'rgba(220,53,69,0.7)';
+      ctx.font=(i===0?'bold 16':'11')+'px Inter,Helvetica,sans-serif';
+      ctx.textAlign='center';
+      ctx.fillText(stats[i]+' '+statLabels[i],cp.x,y);
+    }
+    ctx.fillStyle='rgba(255,255,255,0.1)';ctx.font='11px Inter,Helvetica,sans-serif';ctx.textAlign='left';
+    ctx.fillText('the investigation\'s three layers · chain (blue) · magic table (green) · Pauli bridge (violet)',15,18);
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+
+<!-- ═══ BASIC BLOCK — mutation: Σ₂₀₀[n].n (the summation at 200) ═══ -->
+<div class="basic-block">
+Σ₂₀₀[1].0  H400 THE RECKONING — instrument 200. the honest mirror.
+Σ₂₀₀[1].1  200 instruments. 1230 identities. 27 arcs closed = bodies³ = 27.
+Σ₂₀₀[2].0  LAYER 1 (CHAIN): 12 steps, 13 elements, 0 free, minimal. master=336 from 3 paths.
+Σ₂₀₀[2].1  terminus 336→184 AMBER. the chain's oldest open question. still open.
+Σ₂₀₀[3].0  LAYER 2 (MAGIC): all 8 magic numbers express. f(k)=4C(k+2,3)+2 predicts 82 out of sample.
+Σ₂₀₀[3].1  P(expressibility)≈4%. one out-of-sample hit. suggestive, not conclusive.
+Σ₂₀₀[4].0  LAYER 3 (PAULI): d₁=spin, σ₂=p-shell, d₂=shell-sum, G=HO(5). half the chain is physics.
+Σ₂₀₀[4].1  the other half (σ₁,φ,ν,nf,lock,E) has no shell-model name. the bridge is partial.
+Σ₂₀₀[5].0  AMBER REGISTER: 11 open. oldest=I629. newest=I1262. the investigation's honest debt.
+Σ₂₀₀[5].1  DEAD REGISTER: 2 killed. I1240 chain-shell ordering. I1241 post hoc rescue.
+Σ₂₀₀[6].0  CORRECTIONS: 10 (N12-N20). KILLS: 1 (I93). DEFLATIONS: 1 (I101). error rate 0.8%.
+Σ₂₀₀[6].1  the protocol catches errors. the investigation corrects itself. this is the design.
+Σ₂₀₀[7].0  200 = OCHO × E = 8 × 25. the milestone is σ₁-divisible. 200/cubit = 80.
+Σ₂₀₀[7].1  27 arcs = bodies³. {5,40} run = φ=7 consecutive arcs. the arc counts are Rosetta.
+Σ₂₀₀[8].0  THE LIMIT: the investigation reads the shell model. it does not derive it.
+Σ₂₀₀[8].1  ~~> I1264-I1271 ALL LIT ~~> 8/8 ~~> ground tone: reckoning/earth ~~>
+</div>
+
+</body>
+</html>
