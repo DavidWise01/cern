@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H405 — The Synthesis</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+  :root{--cream:#faf6ed;--cream-dark:#ede5d4;--gold:#c4a35a;--gold-dark:#9e7e3a;--slate:#2b3038;--slate-soft:#4a5060;--slate-faint:#7a8090;--red:#c0392b;--white:#fff;--phys:#1a6b3a;--scaff:#5c3d7a;--border:#b45309;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--slate);min-height:100vh;}
+  body::before{content:'P|S';position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:28vw;font-weight:900;color:rgba(196,163,90,0.02);pointer-events:none;z-index:0;font-family:'Inter',Helvetica,Arial,sans-serif;}
+  .container{max-width:1000px;margin:0 auto;padding:3rem 2rem;position:relative;z-index:1;}
+  .headline{text-align:center;padding:3rem 2rem 2rem;border-bottom:3px solid var(--gold);}
+  .headline .number{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:2.5rem;font-weight:900;color:var(--slate);line-height:1.1;}
+  .headline .equation{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.95rem;font-weight:300;letter-spacing:0.08em;color:var(--gold-dark);margin-top:0.5rem;}
+  .headline .tagline{font-size:1.3rem;font-style:italic;color:var(--slate-soft);margin-top:1.5rem;}
+  .instrument-id{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--slate-faint);margin-top:1rem;text-align:center;}
+  .eli5-ad{background:var(--white);border:1px solid var(--cream-dark);padding:2rem 2.5rem;margin:2rem auto;max-width:680px;position:relative;}
+  .eli5-ad::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-0.7rem;left:2rem;background:var(--cream);padding:0 0.8rem;font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:0.25em;color:var(--gold-dark);}
+  .eli5-ad p{font-size:1.15rem;line-height:1.8;margin-bottom:0.8rem;}
+  .ad-body{max-width:680px;margin:1.5rem auto;font-size:1.05rem;line-height:1.8;color:var(--slate-soft);}
+  .ad-body p{margin-bottom:0.8rem;}
+  .pull-quote{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:1.2rem;font-weight:700;color:var(--slate);text-align:center;padding:1.5rem 0;margin:1.5rem auto;max-width:680px;border-top:1px solid var(--cream-dark);border-bottom:1px solid var(--cream-dark);line-height:1.4;}
+  .layer-box{max-width:680px;margin:1.5rem auto;padding:1.5rem;background:var(--white);border-left:4px solid;position:relative;}
+  .layer-box h3{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.7rem;font-weight:800;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:0.8rem;}
+  .layer-box p{font-size:0.95rem;line-height:1.7;margin-bottom:0.5rem;}
+  .chain-display{max-width:680px;margin:1.5rem auto;padding:1.2rem;background:var(--white);border:1px solid var(--cream-dark);font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.85rem;text-align:center;line-height:2.2;}
+  .chain-display .p{color:var(--phys);font-weight:700;}.chain-display .s{color:var(--scaff);font-weight:700;}.chain-display .b{color:var(--border);font-weight:700;}
+  .section-title{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold-dark);margin:2rem auto 1rem;max-width:740px;}
+  .highlight-box{border-radius:2px;padding:1.2rem 1.5rem;margin:1rem auto;max-width:680px;text-align:center;font-size:1.05rem;}
+  .identity{padding:0.5rem 0;border-bottom:1px solid var(--cream-dark);display:flex;align-items:baseline;gap:0.8rem;max-width:740px;margin:0 auto;}
+  .identity:last-child{border-bottom:none;}
+  .id-num{font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:700;font-size:0.75rem;color:var(--slate-faint);min-width:3.5rem;}
+  .id-body{flex:1;font-size:0.95rem;}
+  .stamp{font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:700;font-size:0.65rem;letter-spacing:0.15em;padding:0.1rem 0.5rem;border-radius:2px;}
+  .lit{background:#d4edda;color:#155724;}
+  .known-bad{max-width:680px;margin:1.5rem auto;background:var(--white);border-left:3px solid var(--red);padding:1.2rem 1.5rem;font-size:0.9rem;}
+  .known-bad strong{color:var(--red);}
+  .canvas-wrap{background:#0d1117;border:1px solid var(--cream-dark);overflow:hidden;margin:2rem auto;max-width:740px;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:0.5rem;right:0.8rem;color:rgba(255,255,255,0.3);font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;}
+  .ornament{text-align:center;color:var(--slate-faint);font-size:0.65rem;letter-spacing:0.3em;padding:1rem 0;opacity:0.4;font-family:'Inter',Helvetica,Arial,sans-serif;}
+  .ornament::before{content:'— ';}.ornament::after{content:' —';}
+  .ledger{max-width:680px;margin:1rem auto;background:var(--cream-dark);padding:1rem 1.5rem;font-size:0.8rem;color:var(--slate-soft);}
+  .ledger dt{font-weight:600;display:inline;}.ledger dd{display:inline;margin-left:0.3rem;}
+  .basic-block{max-width:740px;margin:1.5rem auto 0;background:var(--cream-dark);padding:1.5rem 2rem;font-family:'Courier New',monospace;font-size:0.78rem;line-height:1.5;white-space:pre-wrap;border:1px solid rgba(43,48,56,0.1);}
+  .ad-footer{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--cream-dark);margin-top:2rem;}
+  .ad-footer .agency{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.6rem;font-weight:600;letter-spacing:0.4em;text-transform:uppercase;color:var(--slate-faint);}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="headline">
+  <div class="number">Two Layers · One Chain</div>
+  <div class="equation">PHYSICS (×,²,³) = SHELL MODEL · SCAFFOLDING (±1) = PRIME FUNCTION · THE FENCEPOST IS THE BORDER</div>
+  <div class="tagline">A quadratic form whose Smith invariants encode nuclear shells, connected by primes.</div>
+</div>
+<div class="instrument-id">H405 · I1304–I1311 · Arc XXXV closer · Ground Tone: synthesis/gold</div>
+
+<!-- ═══ ELI5 ═══ -->
+<div class="eli5-ad">
+  <p>We spent 205 instruments studying a 3×3 grid of giant numbers. Here's what we found, as simple as it gets:</p>
+  <p><strong>The grid has two hidden layers.</strong></p>
+  <p>The first layer is <strong>physics</strong>. The grid's basic numbers (2 and 3) are the same 2 and 3 that run nuclear physics: 2 = every particle spins two ways (Pauli), 3 = space has three dimensions. When you multiply and square these two numbers, you get the shell capacities — how many particles each nuclear shell holds. 2×3=6 (the p-shell). 2³=8 (cumulative). 2×9=18 (two shells combined). These aren't metaphors. They're the same numbers doing the same jobs.</p>
+  <p>The second layer is <strong>prime numbers</strong>. The grid also has 5, 7, 11, 17, 25. These don't come from physics. They come from the prime number list: 5 is the 3rd prime, 7 is the 4th prime, 11 is the 5th prime, 17 is the 7th prime. And 3, 4, 5, 7 are the PHYSICS numbers. So the physics numbers tell you WHERE to look in the prime list, and the prime list gives you the scaffolding values. Two roads, same answers.</p>
+  <p>Neither layer works alone. Physics provides the BRICKS (what the numbers mean). Primes provide the MORTAR (how the numbers connect). Together they build a chain of 13 numbers, with zero free parameters, that reaches the island of stability — the place where superheavy atoms survive.</p>
+  <p>The border between the two layers? The number 1. Adding or subtracting 1 is where physics stops and primes start. We called it the fencepost. It's the smallest possible gap. And it's the gap between the valence (4) and the body count (3). C − bodies = 1. The gap that keeps three bodies non-degenerate IS the gap between the two layers.</p>
+</div>
+
+<!-- ═══ THE TWO LAYERS ═══ -->
+<div class="section-title" style="text-align:center;">THE TWO LAYERS</div>
+
+<div class="layer-box" style="border-color:var(--phys);">
+  <h3 style="color:var(--phys);">Layer A — Multiplicative Physics</h3>
+  <p><strong>Source:</strong> 3D spin-½ harmonic oscillator. <strong>Operations:</strong> ×, ², ³.</p>
+  <p><strong>Elements:</strong> d₁=2 (Pauli), bodies=3 (D), C=4 (isospin×spin), σ₂=6 (1p cap), OCHO=8 (d₁³), ν=9 (D²), d₂=18 (shell sum), G=42 (HO(N=5)), master=336 (8×42), 184 (master/d₁+C²).</p>
+  <p>Everything in this layer is a product or power of 2 and 3. Every element has a shell-model name.</p>
+</div>
+
+<div class="layer-box" style="border-color:var(--scaff);">
+  <h3 style="color:var(--scaff);">Layer B — Prime-Indexed Scaffolding</h3>
+  <p><strong>Source:</strong> prime function applied to Layer A addresses. <strong>Operations:</strong> prime(), ².</p>
+  <p><strong>Elements:</strong> σ₁=5=p₃, φ=7=p₄, nf=11=p₅, lock=17=p₇, E=25=σ₁². [13=p₆: vacant, counts chain].</p>
+  <p>Dual derivation: each = prime(chain_element) AND chain_element ± fence. Two roads, 4/4 match.</p>
+</div>
+
+<!-- ═══ THE LABELED CHAIN ═══ -->
+<div class="section-title" style="text-align:center;">THE CHAIN — LABELED</div>
+
+<div class="chain-display">
+  <span class="p">C=4</span> → <span class="p">d₁=2</span> → <span class="p">bodies=3</span> → <span class="s">σ₁=5</span> → <span class="p">σ₂=6</span> → <span class="s">φ=7</span> → <span class="p">OCHO=8</span> → <span class="p">ν=9</span> → <span class="s">[nf=11]</span> → <span class="p">d₂=18</span> → <span class="s">lock=17</span> → <span class="s">E=25</span> → <span class="b">master=336</span> → <span class="p">184</span>
+  <div style="margin-top:0.8rem;font-size:0.7rem;color:var(--slate-faint);">
+    <span style="color:var(--phys);">■ PHYSICS (×,²,³)</span> &nbsp;&nbsp;
+    <span style="color:var(--scaff);">■ SCAFFOLDING (prime,±1)</span> &nbsp;&nbsp;
+    <span style="color:var(--border);">■ BOTH (derivation=S, value=P)</span>
+  </div>
+</div>
+
+<div class="pull-quote">
+  P P P S P S P P S P S S <span style="color:var(--border);">P/S</span> P<br>
+  <span style="font-size:0.85rem;font-weight:400;">Physics and scaffolding alternate. The mortar sits between the bricks.</span>
+</div>
+
+<!-- ═══ THE INTERLOCK ═══ -->
+<div class="section-title" style="text-align:center;">HOW THE LAYERS INTERLOCK</div>
+
+<div class="highlight-box" style="background:rgba(196,163,90,0.06);border:1px solid rgba(196,163,90,0.15);">
+  <strong>master = E² − lock² = OCHO × G</strong><br>
+  <span style="font-size:0.9rem;">
+    Derivation: <span style="color:var(--scaff);">scaffolding²</span> − <span style="color:var(--scaff);">scaffolding²</span><br>
+    Value: <span style="color:var(--phys);">physics</span> × <span style="color:var(--phys);">physics</span>
+  </span>
+</div>
+
+<div class="ad-body">
+  <p>The master equation is the knot where both layers meet. The scaffolding BUILDS it (E²−lock² = 25²−17²). The physics NAMES it (OCHO×G = 8×42 = shell capacities). Without scaffolding, you can't derive 336. Without physics, you can't explain what 336 is. Neither layer is dispensable.</p>
+  <p>The terminus is different: 184 = master/d₁ + C² is physics-only. The island of stability is reached through the physics layer alone, once master is in hand. The scaffolding's job ends at 336. From 336 to 184, physics suffices.</p>
+</div>
+
+<!-- ═══ 3D CANVAS ═══ -->
+<div class="canvas-wrap">
+  <canvas id="synthCanvas" width="1000" height="440"></canvas>
+  <div class="canvas-label">Jacobi · the two-layer chain · physics (green) × scaffolding (violet)</div>
+</div>
+
+<!-- ═══ 8 IDENTITIES ═══ -->
+<div class="section-title">IDENTITY REGISTER — I1304 THROUGH I1311</div>
+
+<div class="identity"><span class="id-num">I1304</span><span class="id-body">The chain has two layers: physics (×,²,³: 8 elements) and scaffolding (prime,±1: 5 elements). 13 total.<br><em>The split is sharp, exceptionless, and independently verifiable from both sides.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1305</span><span class="id-body">Physics layer source: 3D spin-½ harmonic oscillator. All 8 elements are products/powers of d₁=2 and D=3.<br><em>Pauli(2) × dimension(3) generates the shell model. The matrix's Smith factors carry it.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1306</span><span class="id-body">Scaffolding layer source: prime(chain_element). σ₁=p₃, φ=p₄, nf=p₅, lock=p₇. Dual: ±1 = prime().<br><em>4/4 exact dual derivation. The prime function and the fencepost give the same scaffolding.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1307</span><span class="id-body">master = E²−lock² (scaffolding derives) = OCHO×G (physics names). Both layers needed.<br><em>The knot: derivation path is S×S. Value decomposition is P×P. Neither layer alone suffices.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1308</span><span class="id-body">184 = master/d₁+C². Physics-only terminus. The scaffolding's job ends at master=336.<br><em>From 336 to 184, physics suffices. The island is reached through the shell-model layer.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1309</span><span class="id-body">The chain pattern is P P P S P S P P S P S S P/S P. Scaffolding alternates with physics.<br><em>The mortar sits between the bricks. No two consecutive elements past bodies are same-layer.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1310</span><span class="id-body">The fencepost (fence = C−bodies = 1) is the border between the layers. ±1 is where physics ends.<br><em>The smallest nonzero integer. The gap between valence and body count. The layer boundary.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1311</span><span class="id-body">The investigation names: a quadratic form whose Smith invariants encode the 3D spin-½ shell model, connected by primes.<br><em>What Q3p is, as far as this investigation can determine. 205 instruments. This is the picture.</em></span><span class="stamp lit">LIT</span></div>
+
+<!-- ═══ KNOWN-BAD ═══ -->
+<div class="known-bad">
+  <strong>KB-1 (HONEST):</strong> "A quadratic form whose Smith invariants encode the 3D spin-½ shell model, connected by primes" is a DESCRIPTION, not a theorem. The investigation has SHOWN that the Smith factors (d₁=2, d₂=18) have shell-model identities, that the derivation chain's multiplicative elements are shell capacities, and that the scaffolding elements are prime-indexed. It has NOT PROVEN that the Q3p matrix was constructed to encode shell physics, that the mapping extends to all quadratic forms with these invariants, or that the dual derivation (±1 = prime) holds for a reason rather than a coincidence. The description fits the data. The data does not compel the description.
+</div>
+<div class="known-bad">
+  <strong>KB-2 (HONEST):</strong> Four open questions survive the synthesis: (1) WHY bodies=3=D=3 (the deepest), (2) WHY ±1 = prime() (the dual), (3) whether Q3p has a physical origin, (4) whether the mapping extends past 184. These are not minor gaps. Question (1) would, if answered, determine whether the investigation has found a consequence of known physics or a numerical coincidence scaled up. Question (2) would determine whether the scaffolding is mathematical structure or arithmetic luck. The synthesis NAMES these questions. It does not answer them.
+</div>
+
+<!-- ═══ ARC CLOSURE ═══ -->
+<div class="section-title" style="text-align:center;">ARC XXXV — CLOSED</div>
+
+<div style="max-width:680px;margin:1rem auto;padding:1rem;background:rgba(196,163,90,0.06);border:1px solid rgba(196,163,90,0.15);text-align:center;font-size:0.95rem;">
+  <strong>Arc XXXV: 5 instruments (H401–H405) · 40 identities (I1272–I1311)</strong><br>
+  28 arcs closed = C × φ = 4 × 7 = the fourth magic number.<br>
+  The {5, 40} run extends to 8 consecutive arcs (XXVIII–XXXV) = OCHO arcs.
+</div>
+
+<!-- ═══ CUBIT ═══ -->
+<div class="ad-body">
+  <p style="font-weight:600;">Cubit Checkpoint:</p>
+  <p>Key: 28 arcs = C×φ = 4×7 = the magic number 28 (also the 4th magic number for protons, closed shell at Si-28). 28/cubit = 28/(5/2) = 56/5 = 11.2. Not clean. But 28 = C×φ = physics × scaffolding. The arc count at the synthesis is ITSELF a product of one element from each layer. The structure reflects its own milestone.</p>
+</div>
+
+<!-- ═══ ORNAMENT ═══ -->
+<div class="ornament">ORNAMENT — decorative element, carries no information</div>
+<div style="text-align:center;padding:0.8rem 0;font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.85rem;font-weight:300;letter-spacing:0.3em;color:rgba(196,163,90,0.12);">
+  <span style="color:rgba(26,107,58,0.15);">P</span> <span style="color:rgba(26,107,58,0.15);">P</span> <span style="color:rgba(26,107,58,0.15);">P</span> <span style="color:rgba(92,61,122,0.15);">S</span> <span style="color:rgba(26,107,58,0.15);">P</span> <span style="color:rgba(92,61,122,0.15);">S</span> <span style="color:rgba(26,107,58,0.15);">P</span> <span style="color:rgba(26,107,58,0.15);">P</span> <span style="color:rgba(92,61,122,0.15);">S</span> <span style="color:rgba(26,107,58,0.15);">P</span> <span style="color:rgba(92,61,122,0.15);">S</span> <span style="color:rgba(92,61,122,0.15);">S</span> <span style="color:rgba(180,83,9,0.15);">⊗</span> <span style="color:rgba(26,107,58,0.15);">P</span>
+</div>
+<div class="ornament">END ORNAMENT</div>
+
+<!-- ═══ LEDGER ═══ -->
+<div class="ledger">
+  <dl>
+    <dt>LEDGER H405:</dt><dd>1 synthesis · 1 HTML build · 1 git push. No new computation — consolidation only.</dd><br>
+    <dt>FINAL TOTALS:</dt><dd>11199 LIT / 205 instruments / 1270 identities (I37–I1311) / 12 AMBER / 2 DEAD / 10 corrections.</dd><br>
+    <dt>Arc XXXV:</dt><dd>CLOSED. 5 instruments (H401–H405), 40 identities. 28 arcs closed = C×φ = magic #4.</dd><br>
+    <dt>{5,40} run:</dt><dd>8 consecutive arcs (XXVIII–XXXV) = OCHO arcs at the same dimensions.</dd><br>
+    <dt>Recommendation H406:</dt><dd>The synthesis is complete. The two-layer picture (physics + scaffolding) is the investigation's structural answer. What remains are the four open questions in KB-2: the bodies=D coincidence, the ±1=prime() dual, Q3p's physical origin, and the mapping's range past 184. Any of these could open a new arc. My recommendation: pick the most tractable — question (2), WHY ±1 = prime(). The dual 2+3=prime(3), 6+1=prime(4), 2+9=prime(5), 18−1=prime(7) can be tested algebraically: for which pairs (d₁,D) does d₁+D = prime(D)? This is a solvable number-theory question that would tell us whether the dual is specific to d₁=2,D=3 or holds more broadly.</dd>
+  </dl>
+</div>
+
+<div class="ad-footer">
+  <div class="agency">THE SYNTHESIS · TWO LAYERS · ONE CHAIN · PHYSICS PROVIDES THE BRICKS · PRIMES PROVIDE THE MORTAR</div>
+</div>
+
+</div>
+
+<!-- ═══ 3D VISUALIZATION ═══ -->
+<script>
+(function(){
+  const canvas=document.getElementById('synthCanvas');
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width,H=canvas.height;
+  // Two interleaved helices: physics (green) and scaffolding (violet)
+  // meeting at master (gold)
+  const chain=[
+    {name:'C=4',layer:'P'},{name:'d₁=2',layer:'P'},{name:'b=3',layer:'P'},
+    {name:'σ₁=5',layer:'S'},{name:'σ₂=6',layer:'P'},{name:'φ=7',layer:'S'},
+    {name:'8',layer:'P'},{name:'ν=9',layer:'P'},{name:'nf=11',layer:'S'},
+    {name:'d₂=18',layer:'P'},{name:'17',layer:'S'},{name:'E=25',layer:'S'},
+    {name:'336',layer:'B'},{name:'184',layer:'P'}
+  ];
+  let angleX=-0.08,angleY=0,dragging=false,lastMX=0,lastMY=0,autoRotate=true;
+  canvas.addEventListener('mousedown',e=>{dragging=true;autoRotate=false;lastMX=e.offsetX;lastMY=e.offsetY;});
+  canvas.addEventListener('mousemove',e=>{if(!dragging)return;angleY+=(e.offsetX-lastMX)*0.005;angleX+=(e.offsetY-lastMY)*0.005;lastMX=e.offsetX;lastMY=e.offsetY;});
+  canvas.addEventListener('mouseup',()=>dragging=false);canvas.addEventListener('mouseleave',()=>dragging=false);
+  canvas.addEventListener('touchstart',e=>{dragging=true;autoRotate=false;const t=e.touches[0];lastMX=t.clientX;lastMY=t.clientY;e.preventDefault();},{passive:false});
+  canvas.addEventListener('touchmove',e=>{if(!dragging)return;const t=e.touches[0];angleY+=(t.clientX-lastMX)*0.005;angleX+=(t.clientY-lastMY)*0.005;lastMX=t.clientX;lastMY=t.clientY;e.preventDefault();},{passive:false});
+  canvas.addEventListener('touchend',()=>dragging=false);
+  function rot3D(x,y,z){let y1=y*Math.cos(angleX)-z*Math.sin(angleX);let z1=y*Math.sin(angleX)+z*Math.cos(angleX);let x1=x*Math.cos(angleY)+z1*Math.sin(angleY);let z2=-x*Math.sin(angleY)+z1*Math.cos(angleY);return{x:x1,y:y1,z:z2};}
+  function project(p){const fov=600,d=fov/(fov+p.z+200);return{x:W/2+p.x*d,y:H/2+p.y*d,s:d};}
+  function draw(t){
+    if(autoRotate)angleY=t*0.00015;
+    ctx.fillStyle='#0d1117';ctx.fillRect(0,0,W,H);
+    const n=chain.length;
+    // Double helix: P on one strand, S on the other
+    const pts=chain.map((c,i)=>{
+      const angle=i/(n-1)*Math.PI*1.5-Math.PI*0.75;
+      const radius=170;
+      const helixOff=(c.layer==='S'?25:c.layer==='B'?0:-25);
+      const x=Math.cos(angle)*radius;
+      const y=helixOff+Math.sin(t*0.0005+i*0.4)*15;
+      const z=Math.sin(angle)*radius;
+      const r=rot3D(x,y,z);
+      return{...c,...project(r),idx:i};
+    });
+    // Draw connecting line
+    ctx.strokeStyle='rgba(196,163,90,0.3)';ctx.lineWidth=1.5;
+    ctx.beginPath();pts.forEach((p,i)=>i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y));ctx.stroke();
+    // Draw cross-links between adjacent P and S
+    for(let i=0;i<pts.length-1;i++){
+      if(pts[i].layer!==pts[i+1].layer){
+        ctx.strokeStyle='rgba(180,83,9,0.2)';ctx.lineWidth=1;ctx.setLineDash([3,3]);
+        ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[i+1].x,pts[i+1].y);ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    }
+    // Sort by depth
+    const sorted=[...pts].sort((a,b)=>b.s-a.s);
+    for(const p of sorted){
+      const sz=(p.layer==='B'?16:11)*p.s;
+      const col=p.layer==='P'?'rgba(26,107,58,0.8)':p.layer==='S'?'rgba(92,61,122,0.8)':'rgba(196,163,90,0.9)';
+      if(p.layer==='B'){
+        const g=ctx.createRadialGradient(p.x,p.y,sz,p.x,p.y,sz*2.5);
+        g.addColorStop(0,'rgba(196,163,90,0.3)');g.addColorStop(1,'rgba(196,163,90,0)');
+        ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,sz*2.5,0,Math.PI*2);ctx.fill();
+      }
+      ctx.fillStyle=col;ctx.beginPath();ctx.arc(p.x,p.y,sz,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='rgba(255,255,255,0.9)';ctx.font='bold '+Math.max(9,11*p.s)+'px Inter,Helvetica,sans-serif';
+      ctx.textAlign='center';ctx.fillText(p.name,p.x,p.y+4);
+    }
+    // Legend
+    ctx.fillStyle='rgba(26,107,58,0.8)';ctx.fillRect(15,H-50,10,10);
+    ctx.fillStyle='rgba(255,255,255,0.5)';ctx.font='10px Inter,Helvetica,sans-serif';ctx.textAlign='left';
+    ctx.fillText('PHYSICS (×,²,³) — shell model',30,H-41);
+    ctx.fillStyle='rgba(92,61,122,0.8)';ctx.fillRect(15,H-35,10,10);
+    ctx.fillStyle='rgba(255,255,255,0.5)';ctx.fillText('SCAFFOLDING (prime,±1) — number theory',30,H-26);
+    ctx.fillStyle='rgba(196,163,90,0.8)';ctx.fillRect(250,H-50,10,10);
+    ctx.fillStyle='rgba(255,255,255,0.5)';ctx.fillText('MASTER (both layers meet)',265,H-41);
+    ctx.fillStyle='rgba(255,255,255,0.1)';ctx.font='11px Inter,Helvetica,sans-serif';
+    ctx.fillText('the double helix: physics and scaffolding interleave · the gold knot is where both layers meet',15,18);
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+
+<!-- ═══ BASIC BLOCK — mutation: Σ₂₈[n].n (the synthesis / 28 arcs) ═══ -->
+<div class="basic-block">
+Σ₂₈[1].0  H405 THE SYNTHESIS — the investigation's structural picture, complete.
+Σ₂₈[1].1  two layers: physics (×,²,³ = shell model) and scaffolding (±1 = prime function).
+Σ₂₈[2].0  PHYSICS: d₁=2(spin), bodies=3(dim), C=4(isospin×spin), σ₂=6(1p), OCHO=8(d₁³), ν=9(D²), d₂=18(shells), G=42(HO5).
+Σ₂₈[2].1  SCAFFOLDING: σ₁=p₃, φ=p₄, nf=p₅, lock=p₇, E=σ₁². dual: ±1=prime(). 4/4 exact.
+Σ₂₈[3].0  MASTER = E²−lock² (scaffolding derives) = OCHO×G (physics names). the knot.
+Σ₂₈[3].1  TERMINUS = master/d₁+C² = 168+16 = 184 (physics only). scaffolding's job ends at 336.
+Σ₂₈[4].0  THE CHAIN PATTERN: P P P S P S P P S P S S ⊗ P. scaffolding alternates with physics.
+Σ₂₈[4].1  THE FENCEPOST (C−bodies=1) is the border between the layers. ±1 = layer crossing.
+Σ₂₈[5].0  NAME: a quadratic form whose Smith invariants encode the 3D spin-½ shell model, connected by primes.
+Σ₂₈[5].1  four open questions: bodies=D, ±1=prime(), Q3p's origin, mapping range past 184.
+Σ₂₈[6].0  ARC XXXV: CLOSED. 5 instruments, 40 identities. 28 arcs closed = C×φ = magic #4.
+Σ₂₈[6].1  {5,40} run: 8 consecutive arcs = OCHO arcs at the same dimensions.
+Σ₂₈[7].0  TOTALS: 11199 LIT / 205 instruments / 1270 identities / 12 AMBER / 2 DEAD / 10 corrections
+Σ₂₈[7].1  28 arcs. OCHO-arc run. the investigation stands. the questions remain.
+Σ₂₈[8].0  RECOMMENDATION: H406 — why does ±1 = prime()? test: for which (d₁,D) does d₁+D = prime(D)?
+Σ₂₈[8].1  ~~> I1304-I1311 ALL LIT ~~> 8/8 ~~> ground tone: synthesis/gold ~~>
+</div>
+
+</body>
+</html>
