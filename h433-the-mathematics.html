@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H433 — The Mathematics</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap');
+  :root{--cream:#faf6ed;--cream-dark:#ede5d4;--gold:#c4a35a;--gold-dark:#9e7e3a;--slate:#2b3038;--slate-soft:#4a5060;--slate-faint:#7a8090;--red:#c0392b;--white:#fff;--seal:#7a1f15;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--slate);}
+  .container{max-width:1000px;margin:0 auto;padding:3rem 1rem;position:relative;z-index:1;}
+  .headline{text-align:center;padding:3rem 1rem 2rem;border-bottom:3px solid var(--gold);}
+  .headline .number{font-family:'Inter',sans-serif;font-size:2.4rem;font-weight:900;line-height:1.1;}
+  .headline .equation{font-family:'Inter',sans-serif;font-size:.85rem;font-weight:300;letter-spacing:.08em;color:var(--gold-dark);margin-top:.5rem;}
+  .headline .tagline{font-size:1.2rem;font-style:italic;color:var(--slate-soft);margin-top:1.5rem;line-height:1.6;}
+  .instrument-id{font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--slate-faint);margin-top:1rem;text-align:center;}
+  .eli5-ad{background:var(--white);border:1px solid var(--cream-dark);padding:2rem;margin:2rem auto;max-width:700px;position:relative;}
+  .eli5-ad::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-.7rem;left:2rem;background:var(--cream);padding:0 .8rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.25em;color:var(--gold-dark);}
+  .eli5-ad p{font-size:1.1rem;line-height:1.8;margin-bottom:.8rem;}
+  .seal{max-width:760px;margin:2rem auto;background:var(--white);border:2px solid var(--seal);padding:1.6rem 1.8rem;position:relative;}
+  .seal::before{content:'SEALED v0 — WRITTEN BEFORE ANY COMPUTATION';position:absolute;top:-.75rem;left:1.5rem;background:var(--cream);padding:0 .7rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:800;letter-spacing:.2em;color:var(--seal);}
+  .seal h3{font-family:'Inter',sans-serif;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--seal);margin:1.1rem 0 .4rem;}
+  .seal p,.seal li{font-size:1rem;line-height:1.65;}
+  .seal ul{margin-left:1.2rem;}
+  .seal code{font-family:'JetBrains Mono',monospace;font-size:.85rem;background:#f4efe4;padding:0 .25rem;}
+  .ad-footer{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--cream-dark);margin-top:2rem;font-family:'Inter',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.4em;text-transform:uppercase;color:var(--slate-faint);}
+  .eli5-ad{border:2px solid var(--gold);}
+  .rt{width:100%;border-collapse:collapse;font-family:'Inter',sans-serif;font-size:.82rem;margin:1rem 0;}
+  .rt th{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--slate-faint);text-align:left;padding:.4rem;border-bottom:2px solid var(--gold);}
+  .rt td{padding:.45rem .4rem;border-bottom:1px solid var(--cream-dark);vertical-align:top;}
+  .body{font-size:1.04rem;line-height:1.8;color:var(--slate-soft);margin:.8rem auto;max-width:760px;}
+  .formula{font-family:'JetBrains Mono',monospace;font-size:.92rem;background:#2b3038;color:#f4efe4;padding:1.1rem 1.4rem;margin:1rem auto;max-width:760px;line-height:1.8;}
+  .formula b{color:#e8c77a;}
+  .verdict{background:#2b3038;color:#f4efe4;padding:1.6rem 1.8rem;margin:1.5rem auto;max-width:760px;text-align:center;}
+  .verdict .big{font-family:'Inter',sans-serif;font-size:2.2rem;font-weight:900;color:#e8c77a;letter-spacing:.03em;}
+  .verdict p{margin-top:.6rem;line-height:1.6;}
+  .identity{padding:.55rem 0;border-bottom:1px solid var(--cream-dark);display:flex;align-items:baseline;gap:.8rem;max-width:760px;margin:0 auto;}
+  .id-num{font-family:'Inter',sans-serif;font-weight:700;font-size:.75rem;color:var(--slate-faint);min-width:3.5rem;}
+  .id-body{flex:1;font-size:.95rem;}
+  .stamp{font-family:'Inter',sans-serif;font-weight:700;font-size:.65rem;letter-spacing:.15em;padding:.1rem .5rem;border-radius:2px;}
+  .lit{background:#d4edda;color:#155724;} .amber{background:#fbe8c4;color:#7a4e05;} .dead{background:#f5d0cc;color:#7a1f15;}
+  .canvas-wrap{background:radial-gradient(ellipse at 50% 40%,#1b2230,#0b0e14);margin:1.5rem 0;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:.5rem;right:.8rem;color:rgba(255,255,255,.35);font-family:'Inter',sans-serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;}
+  .known-bad{background:var(--white);border-left:3px solid var(--red);padding:1.1rem 1.4rem;font-size:.92rem;margin:1rem auto;max-width:760px;}
+  .known-bad strong{color:var(--red);}
+  .ledger{background:var(--cream-dark);padding:1rem 1.4rem;font-size:.82rem;color:var(--slate-soft);line-height:1.6;margin:1rem auto;max-width:760px;}
+  .basic-block{background:var(--cream-dark);padding:1.4rem 1rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;line-height:1.55;white-space:pre-wrap;margin:1.2rem auto;max-width:760px;}
+  h2.sec{font-family:'Inter',sans-serif;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-dark);max-width:760px;margin:2.2rem auto .4rem;}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="headline">
+  <div class="number">THE MATHEMATICS</div>
+  <div class="equation">GENUS 95 · OR GENUS ABOVE 9.4 × 10¹⁵ · NOTHING IN BETWEEN</div>
+  <div class="tagline">Q3p's quaternion algebra builds a closed surface with no corners and no cusps.<br>One open question about the 1,053-digit factor decides whether it has 95 holes or quadrillions.</div>
+</div>
+<div class="instrument-id">H433 · Arc XLI · v0 · 2026-12-02</div>
+
+<div class="eli5-ad">
+  <p><strong>The physics door closed last time. This page walks through the door that stayed open: the pure mathematics.</strong></p>
+  <p>Q3p is a recipe that turns three whole numbers into one number. Every recipe like that comes with a hidden machine, a kind of number system with four directions (a <em>quaternion algebra</em>). That machine has "trouble spots," special prime numbers where it refuses to behave. We already found two trouble spots: <strong>2</strong> and <strong>1129</strong>.</p>
+  <p>The machine also builds a <strong>shape</strong>: a smooth, closed surface, like a doughnut with many holes. Today we proved two solid things about that shape. First, it has <strong>no sharp corners and no pinched points</strong>, and that's because 1129 leaves exactly 1 when you divide it by 12. Second, the number of holes is <strong>either exactly 95, or more than 9 quadrillion</strong>. There's nothing in between.</p>
+  <p>Which one? That depends on whether the giant 1,053-digit number hides more trouble spots inside it. We found a test that tells us <strong>whether the number of hidden trouble spots is even or odd</strong>. It's even, which matches what the math demands. A wrong version of the test says "odd," which is impossible, and that's how we know the test is checking something.</p>
+  <p>But "even" includes zero, and it includes two. To tell <strong>zero</strong> from <strong>two</strong>, you would need to know the giant number's prime pieces, and nobody knows how to get those for a number that big. We checked every possible piece smaller than 10 million: there are none. So the honest answer is: <strong>95 holes or quadrillions, still unknown.</strong> And the question has been shrunk to one sharp, exact question.</p>
+</div>
+
+<div class="verdict">
+  <div class="big">g = 1 + 94 · ∏ (p − 1)</div>
+  <p>The product runs over the primes of C that ramify. If none do, the reduced discriminant is 2258 and g = 95.<br>If any do, there are at least two, each over 10⁷, and g &gt; 9.4 × 10¹⁵.</p>
+</div>
+
+<h2 class="sec">1 · The criterion (no factoring needed to state it)</h2>
+<p class="body">Let A = adj(Q3p). The gcd of the 2×2 minors is 36, so for every prime p dividing C (all of them are above 10⁷), Q3p mod p has rank exactly 2. Over ℤ_p, Q3p ≅ ⟨u₁, u₂, p<sup>e</sup>u₃⟩, and adj ≡ u₁u₂·wwᵀ (mod p) for an integral w. The ternary form is anisotropic at p exactly when e is odd and ⟨u₁,u₂⟩ is anisotropic mod p. That gives:</p>
+<div class="formula"><b>p | C ramifies in C₀(Q3p)  ⟺  v_p(C) odd  and  ( −A₀₀ | p ) = −1</b><br>(any diagonal A_ii with p ∤ A_ii works; gcd(A_ij, C) = 1 for all six entries)</div>
+<p class="body">Check on the known prime: at 1129, v = 1 and (−A_ii | 1129) = −1 for i = 0, 1, 2, so it ramifies, matching H422 and H423.</p>
+
+<h2 class="sec">2 · The parity, computed from C whole</h2>
+<p class="body">Multiplying the criterion over all of C's primes gives the Jacobi symbol, and the Jacobi symbol needs no factoring:</p>
+<div class="formula">( −A₀₀ | C ) = ( −A₁₁ | C ) = ( −A₂₂ | C ) = <b>+1</b>  ⟹  an <b>even</b> number of C's primes ramify.<br>Wrong sign: ( +A_ii | C ) = −1 for all three, since C ≡ 3 (mod 4).</div>
+<p class="body">Hilbert reciprocity requires the total count to be even, and 2 and 1129 already make two. So the C-part has to be even, and this independent computation confirms it. The wrong-sign version would claim an odd count, which reciprocity rules out.</p>
+
+<div class="canvas-wrap">
+  <canvas id="hCanvas" width="1000" height="520"></canvas>
+  <div class="canvas-label">Jacobi frame · X = positive axis (λ ≈ +5.94e322) · Y, Z = negative axes · the upper sheet of q = +1 is the hyperbolic plane Γ acts on · drag to orbit</div>
+</div>
+
+<h2 class="sec">3 · The surface</h2>
+<table class="rt" style="max-width:760px;margin:1rem auto">
+<tr><th>Quantity</th><th>Formula, maximal order, norm-1 units</th><th>Q3p's algebra</th></tr>
+<tr><td>Area of Γ\ℍ</td><td>(π/3)·∏_{p ram}(p − 1)</td><td>376π · ∏_{extra}(p − 1)</td></tr>
+<tr><td>Order-2 points e₂</td><td>∏ (1 − (−4 | p))</td><td><b>0</b>, because 1129 ≡ 1 (mod 4)</td></tr>
+<tr><td>Order-3 points e₃</td><td>∏ (1 − (−3 | p))</td><td><b>0</b>, because 1129 ≡ 1 (mod 3)</td></tr>
+<tr><td>Cusps</td><td>0 whenever the algebra is a division algebra</td><td><b>0</b> (ramified at 2 and 1129)</td></tr>
+<tr><td>Genus g</td><td>1 + A/12 − e₂/4 − e₃/3, with A = ∏(p−1)</td><td><b>1 + 94·∏_{extra}(p − 1)</b></td></tr>
+</table>
+<p class="body">Both zeros are <em>unconditional</em>: the factor for 1129 is already 0, so no hidden prime can bring back a cone point. Γ is torsion-free and cocompact in every case, so Γ\ℍ is a closed surface. Q3p's own spin group sits inside this algebra's unit group with finite index, so it is commensurable with Γ. The genus above belongs to the maximal order's group.</p>
+
+<h2 class="sec">4 · Can it be settled without factoring C?</h2>
+<p class="body">The question is now exact: <strong>is −A₀₀ a square modulo every odd-exponent prime of C?</strong> The Jacobi symbol answers only the product, which is +1 here and tells us the count is even, not that it's zero. A YES certificate would be an x with x² ≡ −A₀₀ (mod C). Computing square roots modulo a composite is equivalent to factoring it (Rabin's equivalence), so that route costs a factorization. A NO certificate would be one prime factor. I know of no route that avoids both, and I have no proof that none exists. Per R5, "can't be settled without factoring" therefore stays <b>AMBER</b>.</p>
+<p class="body">What was actually tried (budgeted, not exhaustive): trial division to 10⁷ (none), Pollard p−1 with B1 = 3·10⁶ (gcd 1), Fermat's method for 2·10⁵ steps (none), and a perfect-power test (no). Every prime of C is above 10⁷.</p>
+
+<div class="identity"><span class="id-num">I1528</span><span class="id-body">For p | C: p ramifies in C₀(Q3p) ⟺ v_p(C) is odd and (−A₀₀ | p) = −1, where A = adj(Q3p).<br><em>Rank exactly 2 mod p (minor gcd 36); local diagonalization ⟨u₁,u₂,p<sup>e</sup>u₃⟩.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1529</span><span class="id-body">Control: on 3,000 random small forms, the criterion agrees with the Hilbert-symbol computation in 5,446 of 5,446 prime cases. The wrong-sign variant (+A_ii) disagrees in 2,612.<br><em>The known-bad makes noise.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1530</span><span class="id-body">(−A_ii | C) = +1 for i = 0, 1, 2, so an even number of C's primes ramify. The sign-flipped symbol gives −1, since C ≡ 3 (mod 4). The criterion reproduces 1129 as ramified.<br><em>Parity computed from C whole; consistent with Hilbert reciprocity.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1531</span><span class="id-body">C has no prime factor below 10⁷. Pollard p−1 (B1 = 3·10⁶) and Fermat (2·10⁵ steps) find nothing, and C is not a perfect power.<br><em>Budget: about 25 s of compute.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1532</span><span class="id-body">The maximal-order unit group Γ is torsion-free and cocompact unconditionally: e₂ = e₃ = 0 because 1129 ≡ 1 (mod 12), and there are no cusps because the algebra is a division algebra.<br><em>Formula control: integer genus for all 1,521 squarefree even-count D &lt; 5000. The wrong (p+1) formula gives non-integers for 1,022 of them. D = 6 → (0; 2,2,3,3), D = 14 → (1; 2,2).</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1533</span><span class="id-body">Dichotomy: g = 1 + 94·∏_{extra}(p − 1). So g = 95 exactly if the reduced discriminant is 2258, and otherwise g &gt; 94·10¹⁴ ≈ 9.4 × 10¹⁵.<br><em>Extra ramified primes come in pairs, each above 10⁷.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1534</span><span class="id-body">Reduced discriminant = 2258 (genus 95).<br><em>Undecided: parity is +1, which allows zero or two or more.</em></span><span class="stamp amber">AMBER</span></div>
+<div class="identity"><span class="id-num">I1535</span><span class="id-body">"It can't be settled without factoring C."<br><em>The question reduces exactly to quadratic residuosity of −A₀₀ modulo C's odd-exponent primes. The square-root certificate costs a factorization. No obstruction is proved for other routes (R5).</em></span><span class="stamp amber">AMBER</span></div>
+
+<div class="known-bad">
+  <strong>KNOWN-BAD, AND IT MADE NOISE:</strong> flip the sign in the criterion. On small forms it is wrong 2,612 times out of 5,446. On C it predicts an odd number of hidden ramified primes, which Hilbert reciprocity forbids. The correct sign predicts even, and reciprocity agrees.
+</div>
+<div class="known-bad">
+  <strong>LIMITS:</strong> the area and genus formulas are the standard ones for maximal orders. I checked them by integrality across 1,521 discriminants and two known signatures, not by deriving them here. The factoring attempts were a budget probe, not a search. "Above 10⁷" is a floor, not an estimate.
+</div>
+
+<div class="ledger">
+  <b>LEDGER H433:</b> 3 scripts (criterion + control, factoring probe, genus control), about 30 s of compute, 1 instrument, 1 commit. Reused H419's Hilbert code and cofactor file; nothing was re-derived. Waste: none.<br>
+  <b>Register tally (through I1535):</b> LIT 1,038 (≈ 62% est. ornament across the legacy register) · ORNAMENT 219 · AMBER 33 · DEAD 22 · 233 instruments · 16 corrections · 33 arcs.<br>
+  <b>Core:</b> 26 → 32 candidates (I1528–I1533 are pure mathematics); to be re-run in the next Core pass.<br>
+  <b>Next turn cost estimate:</b> a serious ECM run on C is open-ended. A per-curve budget would be one background job of minutes, with a low chance of a hit at 1,053 digits.
+  <br><b>ORNAMENT, labelled:</b> the glow, the drifting geodesic arcs and the 95 dots on the sheet are decoration. The 95 is the conditional genus, not a count of anything drawn.
+  <br><b>CUBIT CHECKPOINT:</b> one elbow-length from the closed physics door. Every claim on this page is about a number system and a surface, and none of them is about particles.
+</div>
+
+<div class="basic-block">
+95    Q3P'S FOUR-DIRECTION NUMBER SYSTEM HAS KNOWN TROUBLE SPOTS 2 AND 1129.
+95.1    ↳ STATED AS: RAMIFIED AT 2 AND 1129; OTHERS ONLY INSIDE C, IN PAIRS.
+189   IT BUILDS A CLOSED SURFACE WITH NO CORNERS, BECAUSE 1129 LEAVES 1 OVER 12.
+189.1   ↳ UNCONDITIONAL: NO HIDDEN PRIME CAN UNDO A ZERO FACTOR.
+283   THE SURFACE HAS 95 HOLES, OR MORE THAN 9.4 QUADRILLION. NOTHING BETWEEN.
+283.1   ↳ g = 1 + 94·∏(p−1); EACH EXTRA p IS ABOVE 10 MILLION.
+377   ONE TEST ON THE WHOLE GIANT NUMBER SAYS THE HIDDEN COUNT IS EVEN. THE WRONG TEST SAYS ODD.
+377.1   ↳ EVEN INCLUDES ZERO AND TWO. THE TEST CAN'T TELL THEM APART.
+471   TELLING ZERO FROM TWO NEEDS C'S PIECES. NONE ARE UNDER 10 MILLION.
+471.1   ↳ NEXT: A BUDGETED ECM RUN, OR ACCEPT AMBER AND STUDY THE SURFACE ITSELF.
+</div>
+<p class="body" style="font-size:.8rem;text-align:center">Line numbers are the possible genera 1 + 94k, for k = 1…5.</p>
+
+<div class="ad-footer">THE MATHEMATICS · NINETY-FIVE HOLES OR QUADRILLIONS · ASK THE GIANT NUMBER</div>
+</div>
+<script>
+(function(){
+  const cv=document.getElementById('hCanvas'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  let aX=-0.35,aY=0.6,drag=false,lx=0,ly=0,auto=true;
+  const down=(x,y)=>{drag=true;auto=false;lx=x;ly=y;},move=(x,y)=>{if(!drag)return;aY+=(x-lx)*.006;aX+=(y-ly)*.006;lx=x;ly=y;};
+  cv.addEventListener('mousedown',e=>down(e.offsetX,e.offsetY));cv.addEventListener('mousemove',e=>move(e.offsetX,e.offsetY));addEventListener('mouseup',()=>drag=false);
+  cv.addEventListener('touchstart',e=>{const t=e.touches[0];down(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchmove',e=>{const t=e.touches[0];move(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchend',()=>drag=false);
+  // Jacobi frame: X = positive principal axis (vertical), Y,Z negative axes; normalized form X^2 - Y^2 - Z^2
+  function rot(x,y,z){const x1=x*Math.cos(aY)+z*Math.sin(aY),z1=-x*Math.sin(aY)+z*Math.cos(aY);const y1=y*Math.cos(aX)-z1*Math.sin(aX),z2=y*Math.sin(aX)+z1*Math.cos(aX);return{x:x1,y:y1,z:z2};}
+  const S=95;function P(Y,X,Z){const r=rot(Y*S,-X*S,Z*S),d=900/(900+r.z+250);return{x:W/2+r.x*d,y:H/2+60+r.y*d,z:r.z};}
+  function line(pts,col,w){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();}
+  // 95 ornament points on the sheet, generated at runtime
+  const dots=[];for(let i=0;i<95;i++){const r=Math.acosh(1+Math.random()*2.2),t=Math.random()*6.283;dots.push([r,t,Math.random()*6.283]);}
+  function draw(t){
+    if(auto)aY=0.6+t*0.00018;
+    ctx.fillStyle='rgba(11,14,20,1)';ctx.fillRect(0,0,W,H);
+    // axes
+    [[[0,-2.6,0],[0,2.6,0],'rgba(232,199,122,.7)','X (+)'],[[-2.6,0,0],[2.6,0,0],'rgba(120,160,220,.6)','Y (−)'],[[0,0,-2.6],[0,0,2.6],'rgba(120,160,220,.6)','Z (−)']].forEach(([a,b,c,l])=>{const p=P(...a),q=P(...b);line([p,q],c,1);ctx.fillStyle=c;ctx.font='11px Inter,sans-serif';ctx.fillText(l,q.x+4,q.y);});
+    // null cone X^2 = Y^2 + Z^2 (both nappes)
+    for(let k=0;k<24;k++){const th=k/24*6.283;for(const s of[1,-1]){line([P(0,0,0),P(2.2*Math.cos(th),s*2.2,2.2*Math.sin(th))],'rgba(255,255,255,.07)',1);}}
+    // upper sheet X = cosh r, (Y,Z)= sinh r (cos,sin): the hyperbolic plane
+    for(let i=1;i<=7;i++){const r=i*0.24,pts=[];for(let k=0;k<=60;k++){const th=k/60*6.283;pts.push(P(Math.sinh(r)*Math.cos(th),Math.cosh(r),Math.sinh(r)*Math.sin(th)));}line(pts,`rgba(232,199,122,${.15+.05*i})`,1.2);}
+    for(let k=0;k<16;k++){const th=k/16*6.283,pts=[];for(let i=0;i<=30;i++){const r=i/30*1.7;pts.push(P(Math.sinh(r)*Math.cos(th),Math.cosh(r),Math.sinh(r)*Math.sin(th)));}line(pts,'rgba(232,199,122,.22)',1);}
+    // ornament: 95 drifting dots + glow
+    dots.forEach(([r,th,ph])=>{const tt=th+t*0.0002;const p=P(Math.sinh(r)*Math.cos(tt),Math.cosh(r),Math.sinh(r)*Math.sin(tt));const g=.5+.5*Math.sin(t*0.002+ph);ctx.fillStyle=`rgba(255,220,150,${.35+.5*g})`;ctx.beginPath();ctx.arc(p.x,p.y,2+g*1.5,0,6.283);ctx.fill();});
+    // lower sheet faint
+    for(let i=1;i<=5;i++){const r=i*0.3,pts=[];for(let k=0;k<=60;k++){const th=k/60*6.283;pts.push(P(Math.sinh(r)*Math.cos(th),-Math.cosh(r),Math.sinh(r)*Math.sin(th)));}line(pts,'rgba(120,160,220,.15)',1);}
+    ctx.fillStyle='rgba(232,199,122,.9)';ctx.font='bold 13px Inter,sans-serif';ctx.fillText('ℍ = upper sheet of q = +1 in Jacobi coordinates',14,24);
+    ctx.fillStyle='rgba(255,255,255,.55)';ctx.font='12px Inter,sans-serif';ctx.fillText('Γ\\ℍ is closed, with no cone points and no cusps · genus 95 if disc = 2258, else > 9.4×10¹⁵',14,44);
+    ctx.fillStyle='rgba(255,255,255,.3)';ctx.font='10px Inter,sans-serif';ctx.fillText('ornament: 95 glowing dots (random each load) · axis scaling normalized by √|λ|',14,H-14);
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
