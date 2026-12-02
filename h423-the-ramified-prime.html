@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H423 — The Ramified Prime</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;600;700;900&display=swap');
+  :root{--cream:#faf6ed;--cream-dark:#ede5d4;--gold:#c4a35a;--gold-dark:#9e7e3a;--slate:#2b3038;--slate-soft:#4a5060;--slate-faint:#7a8090;--red:#c0392b;--white:#fff;--steel:#4f6378;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--slate);}
+  body::before{content:'1129';position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:24vw;font-weight:900;color:rgba(79,99,120,0.035);pointer-events:none;z-index:0;font-family:'Inter',sans-serif;}
+  .container{max-width:1000px;margin:0 auto;padding:3rem 1rem;position:relative;z-index:1;}
+  .headline{text-align:center;padding:3rem 1rem 2rem;border-bottom:3px solid var(--gold);}
+  .headline .number{font-family:'Inter',sans-serif;font-size:2.5rem;font-weight:900;line-height:1.1;}
+  .headline .equation{font-family:'Inter',sans-serif;font-size:.85rem;font-weight:300;letter-spacing:.08em;color:var(--gold-dark);margin-top:.5rem;}
+  .headline .tagline{font-size:1.2rem;font-style:italic;color:var(--slate-soft);margin-top:1.5rem;line-height:1.6;}
+  .instrument-id{font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--slate-faint);margin-top:1rem;text-align:center;}
+  .eli5-ad{background:var(--white);border:1px solid var(--cream-dark);padding:2rem;margin:2rem auto;max-width:700px;position:relative;}
+  .eli5-ad::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-.7rem;left:2rem;background:var(--cream);padding:0 .8rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.25em;color:var(--gold-dark);}
+  .eli5-ad p{font-size:1.1rem;line-height:1.8;margin-bottom:.8rem;}
+  .ad-body{max-width:700px;margin:1.5rem auto;font-size:1.05rem;line-height:1.8;color:var(--slate-soft);}
+  .ad-body p{margin-bottom:.8rem;}
+  .pull-quote{font-family:'Inter',sans-serif;font-size:1.05rem;font-weight:700;text-align:center;padding:1.5rem 0;margin:1.5rem auto;max-width:700px;border-top:1px solid var(--cream-dark);border-bottom:1px solid var(--cream-dark);line-height:1.6;}
+  .section-title{font-family:'Inter',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-dark);margin:2rem auto 1rem;max-width:740px;}
+  .tbl-wrap{overflow-x:auto;max-width:740px;margin:1rem auto;}
+  table{width:100%;border-collapse:collapse;font-family:'Inter',sans-serif;font-size:.82rem;}
+  th{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--slate-faint);text-align:left;padding:.4rem .5rem;border-bottom:2px solid var(--gold);}
+  td{padding:.45rem .5rem;border-bottom:1px solid var(--cream-dark);}
+  td.hit{color:var(--red);font-weight:700;}
+  .mx{max-width:520px;margin:1rem auto;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--cream-dark);font-family:'Inter',sans-serif;font-size:.85rem;}
+  .mx div{background:var(--white);padding:.6rem;text-align:center;}
+  .mx .g{background:#f6e7e3;color:var(--red);font-weight:700;}
+  .identity{padding:.5rem 0;border-bottom:1px solid var(--cream-dark);display:flex;align-items:baseline;gap:.8rem;max-width:740px;margin:0 auto;}
+  .id-num{font-family:'Inter',sans-serif;font-weight:700;font-size:.75rem;color:var(--slate-faint);min-width:3.5rem;}
+  .id-body{flex:1;font-size:.95rem;}
+  .stamp{font-family:'Inter',sans-serif;font-weight:700;font-size:.65rem;letter-spacing:.15em;padding:.1rem .5rem;border-radius:2px;}
+  .lit{background:#d4edda;color:#155724;} .dead{background:#f5d0cc;color:#7a1f15;}
+  .canvas-wrap{background:#0d1117;margin:2rem auto;max-width:740px;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:.5rem;right:.8rem;color:rgba(255,255,255,.3);font-family:'Inter',sans-serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;}
+  .known-bad{max-width:700px;margin:1.5rem auto;background:var(--white);border-left:3px solid var(--red);padding:1.2rem 1.5rem;font-size:.9rem;}
+  .known-bad strong{color:var(--red);}
+  .ornament{text-align:center;color:var(--slate-faint);font-size:.65rem;letter-spacing:.3em;padding:1rem 0;opacity:.4;font-family:'Inter',sans-serif;}
+  .ledger{max-width:700px;margin:1rem auto;background:var(--cream-dark);padding:1rem 1.5rem;font-size:.8rem;color:var(--slate-soft);line-height:1.6;}
+  .basic-block{max-width:740px;margin:1.5rem auto 0;background:var(--cream-dark);padding:1.5rem 1rem;font-family:'Courier New',monospace;font-size:.74rem;line-height:1.5;white-space:pre-wrap;}
+  .ad-footer{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--cream-dark);margin-top:2rem;font-family:'Inter',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.4em;text-transform:uppercase;color:var(--slate-faint);}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="headline">
+  <div class="number">THE RAMIFIED PRIME</div>
+  <div class="equation">1129 ∤ ANY ENTRY · ∤ ANY 2×2 MINOR · ∥ det · LIVES ONLY IN d₃ · (−738 | 1129) = −1 · ORDINARY</div>
+  <div class="tagline">The stranger prime hides in the one Smith factor the chain never touches.<br>It can be pulled out of a row, or made a corner entry of 24,838, and half of all random matrices carry one like it.</div>
+</div>
+<div class="instrument-id">H423 · I1448–I1455 · Arc XXXIX · Ground Tone: ramified/metal</div>
+
+<div class="eli5-ad">
+  <p>The prime 1129 showed up twice: it stops Q3p from hitting zero (H419), and it breaks Q3p's quaternion system (H422). The chain never mentions it. So where does it come from?</p>
+  <p><strong>Not from any single number in the matrix.</strong> None of the nine entries is divisible by 1129. None of the little 2×2 cross-products is either. It appears only when all three rows meet in the full determinant, and only <strong>once</strong>.</p>
+  <p>The matrix has three "Smith factors": 2, 18, and a giant one. The whole chain was built from the first two. <strong>1129 lives only in the giant third one</strong>, the part the chain never used. So it's not a contradiction of the chain. It's just outside it.</p>
+  <p>Can we make it visible? Yes. Change to a different set of whole-number axes and 1129 comes out of an entire row as a common factor. Push further and some set of axes puts <strong>24,838 = 22 × 1129</strong> in the corner, small next to 400-digit numbers. We know that set exists, but haven't built it.</p>
+  <p>Finally, the honest question: is 1129 special? We built 300 random matrices with the same digit sizes. About <strong>half</strong> had a prime like this, and about <strong>half</strong> of those primes broke the quaternion system too. 1129 is the typical case, a stranger that most matrices this size would have.</p>
+</div>
+
+<div class="section-title" style="text-align:center;">WHERE 1129 SITS</div>
+<div class="tbl-wrap"><table>
+  <tr><th>Object</th><th>Divisible by 1129?</th></tr>
+  <tr><td>the 9 entries of Q3p</td><td>no (v = 0 for all)</td></tr>
+  <tr><td>all 9 2×2 minors</td><td>no (v = 0 for all)</td></tr>
+  <tr><td>det Q3p</td><td class="hit">exactly once (v = 1)</td></tr>
+  <tr><td>Smith factors d₁ = 2, d₂ = 18, d₃</td><td class="hit">0, 0, 1: only d₃</td></tr>
+</table></div>
+<div class="pull-quote">
+  The chain is built from d₁ and d₂. 1129 lives in d₃.<br>
+  <span style="font-size:.85rem;font-weight:400;">It doesn't contradict the chain. It sits where the chain never looked.</span>
+</div>
+
+<div class="section-title" style="text-align:center;">MOD 1129: A KERNEL AND A LEGENDRE SYMBOL</div>
+<div class="ad-body">
+  <p>Mod 1129, Q3p drops to rank 2, with kernel vector <strong>k = (1, −516, 143)</strong>. Its adjugate (the matrix of cofactors) collapses to a single multiple: <strong>adj(Q3p) ≡ 738 · k kᵀ (mod 1129)</strong>. Every 2×2 principal minor lies in the square class of 738.</p>
+  <p>At a prime dividing det exactly once, the form splits as ⟨u₁, u₂⟩ ⊥ 1129·⟨u₃⟩. It has no zero there exactly when the binary part ⟨u₁, u₂⟩ has none mod 1129, i.e. when −u₁u₂ ≡ −738 is a non-square. <strong>(−738 | 1129) = −1</strong>, so it's ramified. That's a third route to the same answer as H419 and H422, from a different calculation.</p>
+</div>
+
+<div class="section-title" style="text-align:center;">PULLING IT INTO VIEW</div>
+<div class="ad-body"><p>Unimodular change of basis U with first column k:</p></div>
+<div class="pull-quote" style="font-weight:400;font-size:.95rem;">
+  U = [[1, 0, 0], [−516, −3, −2], [143, −2, −1]] &nbsp;·&nbsp; det U = ±1 &nbsp;·&nbsp; Q′ = UᵀQ3pU
+</div>
+<div class="mx">
+  <div class="g">1129¹ · (412 digits)</div><div class="g">1129¹ · …</div><div class="g">1129¹ · …</div>
+  <div class="g">1129¹ · …</div><div>not divisible</div><div>not divisible</div>
+  <div class="g">1129¹ · …</div><div>not divisible</div><div>not divisible</div>
+</div>
+<div class="ad-body">
+  <p>The prime now factors out of the first row and column, each exactly once. The corner Q′₀₀ = Q3p(k) is still 412 digits long. A better basis exists. H421 proved Q3p is the only class in its genus, so it primitively represents every value all primes allow. The smallest multiple of 1129 allowed at 2, 3 and 1129 is <strong>1129 · 22 = 24,838</strong> (then −1129·26, 1129·34). Any primitive vector with that value extends to a basis with <strong>Q′₀₀ = 24,838</strong>. That's existence; the vector isn't built.</p>
+</div>
+
+<div class="canvas-wrap">
+  <canvas id="pCanvas" width="1000" height="440"></canvas>
+  <div class="canvas-label">where 1129 lives · entries, minors, det, Smith factors · drag to orbit</div>
+</div>
+
+<div class="section-title" style="text-align:center;">IS 1129 SPECIAL? THE CONTROL</div>
+<div class="tbl-wrap"><table>
+  <tr><th>300 random symmetric matrices, Q3p's digit pattern, even entries</th><th>Result</th></tr>
+  <tr><td>have ≥ 1 prime in [1000, 2×10⁶] dividing det exactly once</td><td>55.0%</td></tr>
+  <tr><td>such primes found</td><td>242 (0.81 per matrix; heuristic ln ln predicts ≈ 0.74)</td></tr>
+  <tr><td>of those, ramified (same Legendre rule)</td><td>119 = 49.2% (coin flip predicts 50%)</td></tr>
+</table></div>
+<div class="ad-body"><p>Q3p has exactly one such prime, and it ramifies. Both are the most likely outcomes for a matrix this size. <strong>1129 is ordinary.</strong></p></div>
+
+<div class="section-title">IDENTITY REGISTER — I1448 THROUGH I1455</div>
+<div class="identity"><span class="id-num">I1448</span><span class="id-body">1129 divides none of Q3p's 9 entries and none of its 9 2×2 minors; v₁₁₂₉(det Q3p) = 1.<br><em>The prime appears only at the full 3×3 level.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1449</span><span class="id-body">v₁₁₂₉(d₁, d₂, d₃) = (0, 0, 1). 1129 lives only in d₃, the Smith factor the derivation chain never uses.<br><em>Outside the chain's inputs by construction; no conflict with it.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1450</span><span class="id-body">Q3p mod 1129 has rank 2 and kernel k = (1, −516, 143); adj(Q3p) ≡ 738·k kᵀ (mod 1129).<br><em>All nonzero principal 2×2 minors lie in the square class of 738.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1451</span><span class="id-body">Ramified at 1129 ⟺ (−738 | 1129) = −1, and it is −1.<br><em>A third, independent derivation of H419 and H422's result at this prime.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1452</span><span class="id-body">U = [[1,0,0],[−516,−3,−2],[143,−2,−1]], det ±1: Q′ = UᵀQU has its first row and column divisible by 1129 exactly once; Q′₀₀ has 412 digits.<br><em>1129 exposed as a row factor by an explicit basis.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1453</span><span class="id-body">A basis exists with corner entry Q′₀₀ = 1129·22 = 24,838, the smallest |1129·t| allowed at every prime (next −26, 34).<br><em>Existence via H421's one-class genus and primitive local representations; vector not constructed. 22 contains 11; that is not read as a chain number.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1454</span><span class="id-body">Control: 55.0% of 300 random matrices of Q3p's digit pattern carry a prime in [1000, 2×10⁶] exactly once; 49.2% of those primes ramify.<br><em>Matches the ln ln heuristic and a fair coin.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1455</span><span class="id-body">Hypothesis "1129 is a structurally special prime of Q3p": its presence and its ramification are both the most common outcome for random matrices of this size.<br><em>1129 is a fact about d₃, nothing more.</em></span><span class="stamp dead">DEAD</span></div>
+
+<div class="known-bad">
+  <strong>CONTROL (made noise in both directions):</strong> random matrices sometimes have no such prime (45%) and sometimes have primes that don't ramify (51%). So the control could have found 1129 rare. It didn't.
+</div>
+<div class="known-bad">
+  <strong>SELF-CATCH:</strong> my first draft stamped "a basis exposes 1129 as a small entry" DEAD, because the explicit basis gave a 412-digit corner. That was the H420 mistake again: concluding from one attempt. H421's one-class theorem says a 24,838 corner exists. The stamp went to LIT before shipping.
+</div>
+
+<div class="ad-body">
+  <p style="font-weight:600;">Cubit Checkpoint:</p>
+  <p>d₁ and d₂ are the forearm the chain measured with. d₃ is the rest of the arm. 1129 is a mark on the part of the rod nobody had read yet. Ornament; I1449 is the fact.</p>
+</div>
+
+<div class="ornament">— ORNAMENT — carries no information —</div>
+<div style="text-align:center;font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.5em;color:rgba(79,99,120,.18);">d₁ · d₂ · [ d₃ ∋ 1129 ]</div>
+<div class="ornament">— END ORNAMENT —</div>
+
+<div class="ledger">
+  <b>LEDGER H423:</b> v₁₁₂₉ of 9 entries + 9 minors + det + Smith factors · adjugate mod 1129 · Legendre symbol · unimodular basis search (one hit) · local tests of 1129·t at 2, 3, 1129 for |t| ≤ 60 · 300-matrix random control with trial division to 2×10⁶ · 1 HTML · 1 git push. Waste: none. The self-catch happened before shipping.<br>
+  <b>Running totals:</b> 11321 LIT / 223 instruments / 1414 identities (I37–I1455) / 19 AMBER / 15 DEAD / 12 corrections.<br>
+  <b>Arc XXXIX:</b> 3 instruments (H421–H423), 24 identities. OPEN.<br>
+  <b>Recommendation H424:</b> The Arithmetic Ledger. Arcs XXXVIII–XXXIX moved the work onto the integer side, and it now holds a set of proved facts: no rational zero; floor −2; +2 never; one class in the genus; a quaternion algebra ramified at 2 and 1129. Put them into one audited table, each with its proof route, its control, and whether it uses d₁ and d₂ (the chain's inputs) or d₃ (outside the chain). The question that table answers: how much of Q3p's proven arithmetic is the chain's, and how much belongs to the part it never read?
+</div>
+
+<div class="ad-footer">THE RAMIFIED PRIME · NOT IN ANY ENTRY · NOT IN ANY MINOR · ONLY IN d₃ · ORDINARY AS A COIN FLIP</div>
+</div>
+
+<script>
+(function(){
+  const cv=document.getElementById('pCanvas'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  const layers=[{n:'entries (9)',hit:0,y:-120},{n:'2×2 minors (9)',hit:0,y:-40},{n:'det',hit:1,y:40},{n:'Smith d₁=2 · d₂=18 · d₃',hit:2,y:120}];
+  let aX=-0.5,aY=0.6,drag=false,lx=0,ly=0,auto=true;
+  const down=(x,y)=>{drag=true;auto=false;lx=x;ly=y;},move=(x,y)=>{if(!drag)return;aY+=(x-lx)*.006;aX+=(y-ly)*.006;lx=x;ly=y;};
+  cv.addEventListener('mousedown',e=>down(e.offsetX,e.offsetY));cv.addEventListener('mousemove',e=>move(e.offsetX,e.offsetY));addEventListener('mouseup',()=>drag=false);
+  cv.addEventListener('touchstart',e=>{const t=e.touches[0];down(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchmove',e=>{const t=e.touches[0];move(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchend',()=>drag=false);
+  function rot(x,y,z){const x1=x*Math.cos(aY)+z*Math.sin(aY),z1=-x*Math.sin(aY)+z*Math.cos(aY);const y1=y*Math.cos(aX)-z1*Math.sin(aX),z2=y*Math.sin(aX)+z1*Math.cos(aX);return{x:x1,y:y1,z:z2};}
+  function P(x,y,z){const r=rot(x,y,z),d=800/(800+r.z+300);return{x:W/2-80+r.x*d,y:H/2+r.y*d,d};}
+  function draw(t){
+    if(auto)aY=0.6+t*0.00013;
+    ctx.fillStyle='#0d1117';ctx.fillRect(0,0,W,H);
+    layers.forEach((L,li)=>{
+      const n=li<2?9:(li===2?1:3);
+      for(let i=0;i<n;i++){
+        const gx=(n===9)?((i%3)-1)*60:(n===3?(i-1)*90:0), gz=(n===9)?(Math.floor(i/3)-1)*60:0;
+        const p=P(gx,L.y,gz);
+        const hot=(li===2)||(li===3&&i===2);
+        const pulse=0.5+0.5*Math.sin(t*0.004+i+li);
+        if(hot){const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,30);g.addColorStop(0,`rgba(230,90,70,${0.45+0.4*pulse})`);g.addColorStop(1,'rgba(230,90,70,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,30,0,7);ctx.fill();}
+        ctx.fillStyle=hot?'rgba(245,120,95,1)':(li===3?'rgba(196,163,90,.9)':'rgba(120,140,165,.6)');
+        ctx.beginPath();ctx.arc(p.x,p.y,(hot?8:5)*p.d,0,7);ctx.fill();
+        if(li===3){ctx.fillStyle='rgba(255,255,255,.8)';ctx.font='11px Inter,sans-serif';ctx.textAlign='center';ctx.fillText(['d₁ = 2','d₂ = 18','d₃ ∋ 1129'][i],p.x,p.y+22);}
+      }
+      const lab=P(170,L.y,0);ctx.fillStyle=L.hit?'rgba(245,140,120,.95)':'rgba(255,255,255,.5)';ctx.font=(L.hit?'bold ':'')+'12px Inter,sans-serif';ctx.textAlign='left';
+      ctx.fillText(L.n+(L.hit?'  ← 1129 here':'  · no 1129'),lab.x,lab.y+4);
+    });
+    const c=P(-190,120,0);ctx.fillStyle='rgba(196,163,90,.7)';ctx.font='11px Inter,sans-serif';ctx.textAlign='right';ctx.fillText('chain uses d₁, d₂ →',c.x,c.y+4);
+    ctx.fillStyle='rgba(255,255,255,.35)';ctx.font='10px Inter,sans-serif';ctx.textAlign='left';
+    ctx.fillText('each layer = a level of the matrix · red glow = divisible by 1129 · drag to orbit',14,H-14);
+    ctx.fillStyle='rgba(255,255,255,.12)';ctx.font='11px Inter,sans-serif';ctx.fillText('the stranger prime appears only where all three rows meet',14,20);
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+
+<div class="basic-block">
+p∤1  H423 — traced the stranger prime 1129 through Q3p, level by level.
+p∤1 ↳ none of the 9 entries, none of the 9 small cross-products: it only appears in the full determinant.
+p∤2  of the three Smith factors (2, 18, giant), 1129 is in the giant one only.
+p∤2 ↳ the chain was built from 2 and 18, so 1129 sits outside it, not against it.
+p∤3  mod 1129 the matrix loses one direction, (1, −516, 143); one remainder test (−738) decides the breakage.
+p∤3 ↳ that's the third separate proof that the quaternion system breaks at 1129.
+p∤4  a new set of axes pulls 1129 out of a whole row; a better set would put 24,838 in the corner.
+p∤4 ↳ I almost stamped "can't be made small" DEAD from one try; caught and fixed before shipping.
+p∤5  300 random look-alike matrices: half have a prime like this, half of those break the same way.
+p∤5 ↳ "1129 is special": DEAD. it's the ordinary outcome.
+p∤6  RUNNING: 11321 LIT / 223 instruments / 1414 ids / 19 AMBER / 15 DEAD / 12 corrections.
+p∤6 ↳ next: H424 puts every proven whole-number fact in one audited table, chain-owned vs not.
+</div>
+</body>
+</html>
