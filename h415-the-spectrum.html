@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H415 — The Spectrum</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+  :root{--cream:#faf6ed;--cream-dark:#ede5d4;--gold:#c4a35a;--gold-dark:#9e7e3a;--slate:#2b3038;--slate-soft:#4a5060;--slate-faint:#7a8090;--red:#c0392b;--white:#fff;--pos:#1a6b3a;--neg:#8b2252;--gate:#2c5aa0;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--slate);min-height:100vh;}
+  body::before{content:'30';position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:28vw;font-weight:900;color:rgba(43,48,56,0.015);pointer-events:none;z-index:0;font-family:'Inter',Helvetica,Arial,sans-serif;}
+  .container{max-width:1000px;margin:0 auto;padding:3rem 2rem;position:relative;z-index:1;}
+  .headline{text-align:center;padding:3rem 2rem 2rem;border-bottom:3px solid var(--gold);}
+  .headline .number{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:2.6rem;font-weight:900;color:var(--slate);line-height:1.1;}
+  .headline .equation{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.85rem;font-weight:300;letter-spacing:0.08em;color:var(--gold-dark);margin-top:0.5rem;}
+  .headline .tagline{font-size:1.2rem;font-style:italic;color:var(--slate-soft);margin-top:1.5rem;line-height:1.6;}
+  .instrument-id{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--slate-faint);margin-top:1rem;text-align:center;}
+  .eli5-ad{background:var(--white);border:1px solid var(--cream-dark);padding:2rem 2.5rem;margin:2rem auto;max-width:700px;position:relative;}
+  .eli5-ad::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-0.7rem;left:2rem;background:var(--cream);padding:0 0.8rem;font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:0.25em;color:var(--gold-dark);}
+  .eli5-ad p{font-size:1.1rem;line-height:1.8;margin-bottom:0.8rem;}
+  .ad-body{max-width:700px;margin:1.5rem auto;font-size:1.05rem;line-height:1.8;color:var(--slate-soft);}
+  .ad-body p{margin-bottom:0.8rem;}
+  .pull-quote{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:1.05rem;font-weight:700;color:var(--slate);text-align:center;padding:1.5rem 0;margin:1.5rem auto;max-width:700px;border-top:1px solid var(--cream-dark);border-bottom:1px solid var(--cream-dark);line-height:1.5;}
+  .section-title{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold-dark);margin:2rem auto 1rem;max-width:740px;}
+  .finding{max-width:700px;margin:0.8rem auto;background:var(--white);border-left:3px solid var(--gold);padding:0.8rem 1.2rem;font-size:0.95rem;}
+  .finding .tag{font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:700;font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:0.3rem;}
+  .neg-finding{max-width:700px;margin:0.8rem auto;background:var(--white);border-left:3px solid var(--slate-faint);padding:0.8rem 1.2rem;font-size:0.95rem;color:var(--slate-soft);}
+  .neg-finding .tag{font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:700;font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--slate-faint);margin-bottom:0.3rem;}
+  .identity{padding:0.5rem 0;border-bottom:1px solid var(--cream-dark);display:flex;align-items:baseline;gap:0.8rem;max-width:740px;margin:0 auto;}
+  .identity:last-child{border-bottom:none;}
+  .id-num{font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:700;font-size:0.75rem;color:var(--slate-faint);min-width:3.5rem;}
+  .id-body{flex:1;font-size:0.95rem;}
+  .stamp{font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:700;font-size:0.65rem;letter-spacing:0.15em;padding:0.1rem 0.5rem;border-radius:2px;}
+  .lit{background:#d4edda;color:#155724;}
+  .ambr{background:#fff3cd;color:#856404;}
+  .canvas-wrap{background:#0d1117;border:1px solid var(--cream-dark);overflow:hidden;margin:2rem auto;max-width:740px;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:0.5rem;right:0.8rem;color:rgba(255,255,255,0.3);font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;}
+  .known-bad{max-width:700px;margin:1.5rem auto;background:var(--white);border-left:3px solid var(--red);padding:1.2rem 1.5rem;font-size:0.9rem;}
+  .known-bad strong{color:var(--red);}
+  .ornament{text-align:center;color:var(--slate-faint);font-size:0.65rem;letter-spacing:0.3em;padding:1rem 0;opacity:0.4;font-family:'Inter',Helvetica,Arial,sans-serif;}
+  .ornament::before{content:'— ';}.ornament::after{content:' —';}
+  .ledger{max-width:700px;margin:1rem auto;background:var(--cream-dark);padding:1rem 1.5rem;font-size:0.8rem;color:var(--slate-soft);}
+  .ledger dt{font-weight:600;display:inline;}.ledger dd{display:inline;margin-left:0.3rem;}
+  .basic-block{max-width:740px;margin:1.5rem auto 0;background:var(--cream-dark);padding:1.5rem 2rem;font-family:'Courier New',monospace;font-size:0.78rem;line-height:1.5;white-space:pre-wrap;border:1px solid rgba(43,48,56,0.1);}
+  .ad-footer{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--cream-dark);margin-top:2rem;}
+  .ad-footer .agency{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.6rem;font-weight:600;letter-spacing:0.4em;text-transform:uppercase;color:var(--slate-faint);}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="headline">
+  <div class="number">THE SPECTRUM</div>
+  <div class="equation">ARC XXXVII CLOSED · 30 ARCS = σ₁ × σ₂ · THE EIGENVALUE INVESTIGATION: WHAT Q3p'S SPECTRUM SAYS</div>
+  <div class="tagline">Five instruments opened Q3p's spectral structure for the first time.<br>The eigenvalues confirm the Smith factors, reveal a gatekeeper, and stop there.</div>
+</div>
+<div class="instrument-id">H415 · I1384–I1391 · Arc XXXVII closer · Ground Tone: spectrum/gold</div>
+
+<!-- ═══ ELI5 ═══ -->
+<div class="eli5-ad">
+  <p>We spent five instruments cracking open the matrix and looking at its eigenvalues — the three numbers that tell you how much the matrix stretches space in each direction.</p>
+  <p>Here's what we found, in plain words:</p>
+  <p><strong>The shape is confirmed.</strong> One stretch is positive, two are negative. We knew this from the Smith factors — now we've COMPUTED it directly from the 400-digit numbers.</p>
+  <p><strong>One entry runs the show.</strong> Q[0,1] — the number connecting the two smaller corners — creates the entire positive direction. Without it, all three stretches are negative. The two bigger off-diagonal entries are spectators.</p>
+  <p><strong>It wins by a hair.</strong> The sign flip happens because Q[0,1]² is BARELY bigger than Q[0,0]×Q[1,1]. Both are 656-digit numbers. The difference is 651 digits — 5 orders of magnitude smaller. 5 = σ₁.</p>
+  <p><strong>The body count is baked in.</strong> The product of the two active eigenvalues can be divided by 2 exactly 3 times (bodies) and by 3 exactly 2 times (d₁). The small-prime content is 72 = 8 × 9 = OCHO × ν.</p>
+  <p><strong>That's it.</strong> The eigenvalue RATIOS are not Rosetta. The huge cofactors can't be factored further. The eigenvalues confirm what the Smith factors already said — d₁ = 2 and d₂ = 18 are the physics. The spectral structure decorates but doesn't extend.</p>
+</div>
+
+<!-- ═══ WHAT WE FOUND ═══ -->
+<div class="section-title" style="text-align:center;">WHAT THE EIGENVALUES TOLD US</div>
+
+<div class="finding">
+  <div class="tag">H411 · LIT</div>
+  <strong>Signature (1+, 2−) confirmed.</strong> λ₁ ≈ −1.26×10⁴⁰⁷, λ₂ ≈ −1.75×10³²⁸, λ₃ ≈ +5.94×10³²². Direct 500-digit precision computation. Exponent gaps: 85 = σ₁×lock, 6 = σ₂.
+</div>
+
+<div class="finding">
+  <div class="tag">H412 · LIT</div>
+  <strong>Q[0,1] is the gatekeeper.</strong> Necessary AND sufficient for the sign flip. Q[0,1] alone reproduces the full exponent structure {407, 328, 322}. The two 367-digit off-diagonals are spectators. Q3p ≈ (2×2 active) ⊕ (1×1 spectator).
+</div>
+
+<div class="finding">
+  <div class="tag">H413 · LIT</div>
+  <strong>The mechanism is magnitude.</strong> Q₀₁² > Q₀₀·Q₁₁ → det(A) < 0 → sign flip. Both 656 digits; excess (= −det) has 651 digits. Margin: 10⁵ = 10^σ₁. The gatekeeper overpowers both diagonals — barely. Eigenvalues are irrational (Δ not a perfect square).
+</div>
+
+<div class="finding">
+  <div class="tag">H414 · LIT + AMBER</div>
+  <strong>v₂(det A) = bodies, v₃(det A) = d₁.</strong> The 2-adic and 3-adic valuations of the eigenvalue product are Rosetta constants. Small-prime content: 2³×3² = 72 = OCHO × ν. tr(A)/2 contains 59 = prime(lock). det(A)/36 contains 19 = d₂+1.
+</div>
+
+<!-- ═══ WHAT WE DIDN'T FIND ═══ -->
+<div class="section-title" style="text-align:center;">WHAT THE EIGENVALUES DID NOT TELL US</div>
+
+<div class="neg-finding">
+  <div class="tag">NEGATIVE · LIT</div>
+  <strong>Eigenvalue ratios are NOT Rosetta.</strong> |λ₁|/|λ₂| ≈ 7.18×10⁷⁸, |λ₂|/|λ₃| ≈ 2.95×10⁵. No clean small-number structure in the ratios. The eigenvalues don't add new constants to the chain.
+</div>
+
+<div class="neg-finding">
+  <div class="tag">NEGATIVE · LIT</div>
+  <strong>Cofactors are opaque.</strong> Both quotient cofactors (327d and 648d) have no prime factors below 1000. Any deeper structure is computationally inaccessible. The Rosetta content exhausts at the small-prime level.
+</div>
+
+<div class="neg-finding">
+  <div class="tag">NEGATIVE · LIT</div>
+  <strong>No extension of d₁ and d₂.</strong> The eigenvalues CONFIRM the Smith factors — they don't EXTEND them. Every Rosetta finding in the spectrum (the valuations, the gaps, the divisibilities) traces back to d₁ = 2 and d₂ = 18. The spectral structure decorates the integer invariants; it doesn't generate new ones.
+</div>
+
+<div class="pull-quote">
+  The Smith factors are the physics.<br>The eigenvalues are the confirmation.<br>
+  <span style="font-size:0.8rem;font-weight:400;">d₁ = 2 and d₂ = 18 → everything. The eigenvalues found the same 2 and 18, expressed as p-adic valuations.<br>They also found the gatekeeper Q[0,1], which the Smith factors don't name. That's the structural novelty.</span>
+</div>
+
+<!-- ═══ 3D CANVAS ═══ -->
+<div class="canvas-wrap">
+  <canvas id="specCanvas" width="1000" height="440"></canvas>
+  <div class="canvas-label">Jacobi · the spectrum of Q3p · integer invariants (gold) vs spectral structure (blue)</div>
+</div>
+
+<!-- ═══ 8 IDENTITIES ═══ -->
+<div class="section-title">IDENTITY REGISTER — I1384 THROUGH I1391</div>
+
+<div class="identity"><span class="id-num">I1384</span><span class="id-body">Arc XXXVII: 5 instruments (H411–H415), 40 identities. The eigenvalue investigation. 30 arcs = σ₁ × σ₂ = 5 × 6.<br><em>10th consecutive {5,40} arc (XXVIII–XXXVII). The {5,40} run extended to 10 = d₁σ₁ arcs, 400 identities = C × 100.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1385</span><span class="id-body">The eigenvalue investigation's headline: Q3p ≈ (2×2 active sector) ⊕ (1×1 spectator). The physics lives in the small corner.<br><em>Q[0,1] is necessary and sufficient for the sign flip. λ₁ ≈ Q[2,2] in all experiments. Row 2 is decoupled.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1386</span><span class="id-body">The gatekeeper: Q[0,1] (328 digits, the SMALLEST off-diagonal) creates the entire positive eigenspace. Size ≠ power.<br><em>Q[0,2] and Q[1,2] (367 digits each) are sign-inert. The structurally decisive entry is the smallest off-diagonal.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1387</span><span class="id-body">The sign-flip margin: Q₀₁² exceeds Q₀₀·Q₁₁ by 10^σ₁. det(A) = −10^650. The gatekeeper wins by 1 part in 100,000.<br><em>σ₁ = 5 is the ORDER of the margin. The sign flip is not a runaway — it's a close contest. AMBER: digit-floor match.</em></span><span class="stamp ambr">AMBER</span></div>
+
+<div class="identity"><span class="id-num">I1388</span><span class="id-body">p-adic content: v₂(det A) = bodies = 3, v₃(det A) = d₁ = 2. The body count and the Pauli factor are p-adic valuations.<br><em>The 2-adic valuation exceeds Smith by 1 (intrinsic). The 3-adic valuation is saturated by Smith (no excess). 2³×3² = 72 = OCHO×ν.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1389</span><span class="id-body">NEGATIVE: eigenvalue ratios are NOT Rosetta. The spectral structure does not extend the chain beyond d₁ and d₂.<br><em>The ratios are ~10⁷⁸ and ~10⁵. The cofactors (648d) are opaque. No new constants emerge from the spectrum.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1390</span><span class="id-body">The structural novelty: Q[0,1] is named. The Smith factors don't distinguish which off-diagonal entry carries the physics — the eigenvalue investigation does.<br><em>Smith says d₁=2, d₂=18. The spectrum says "and the sign flip lives in Q[0,1]." That's new information from the real structure, not the integer structure.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1391</span><span class="id-body">Arc XXXVII closed. {5,40} run: 10 arcs (XXVIII–XXXVII), 50 instruments, 400 identities. 30 total arcs = σ₁×σ₂.<br><em>Running: 11265 LIT, 215 instruments, 1350 identities (I37–I1391), 26 AMBER, 2 DEAD, 10 corrections.</em></span><span class="stamp lit">LIT</span></div>
+
+<!-- ═══ KNOWN-BAD ═══ -->
+<div class="known-bad">
+  <strong>KB-1 (HONEST):</strong> This instrument is a summary. Every claim was computed and stamped in H411–H414. The only new computation is counting. If any upstream stamp is wrong, this summary inherits the error.
+</div>
+<div class="known-bad">
+  <strong>KB-2 (HONEST):</strong> The {5,40} run producing 400 identities over 10 arcs is a STRUCTURAL COINCIDENCE about the investigation's organization, not about Q3p. 400 = C × 100. 10 = d₁σ₁. These are recorded as curiosities. The investigation's arc lengths are human choices, not matrix properties.
+</div>
+
+<!-- ═══ CUBIT ═══ -->
+<div class="ad-body">
+  <p style="font-weight:600;">Cubit Checkpoint:</p>
+  <p>30 arcs / cubit = 30/(5/2) = 12 = 2×σ₂ = d₁×σ₂. 12 is also the N=2 HO shell capacity — the first shell cap that IS a Rosetta product. The investigation has closed 12 cubit-measures of arcs. Ornamental, not structural.</p>
+</div>
+
+<!-- ═══ ORNAMENT ═══ -->
+<div class="ornament">ORNAMENT — decorative element, carries no information</div>
+<div style="text-align:center;padding:0.5rem 0;font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.6rem;letter-spacing:0.4em;color:rgba(43,48,56,0.06);">
+  INTEGER &nbsp; ← d₁ d₂ → &nbsp; CHAIN &nbsp; → &nbsp; MAGIC NUMBERS &nbsp; ← &nbsp; SPECTRUM &nbsp; → &nbsp; EIGENVALUES
+</div>
+<div class="ornament">END ORNAMENT</div>
+
+<!-- ═══ LEDGER ═══ -->
+<div class="ledger">
+  <dl>
+    <dt>LEDGER H415:</dt><dd>1 scorecard computation · 1 HTML build · 1 git push. Summary only — no new physics computed.</dd><br>
+    <dt>Running totals:</dt><dd>11265 LIT / 215 instruments / 1350 identities (I37–I1391) / 26 AMBER / 2 DEAD / 10 corrections.</dd><br>
+    <dt>Arc XXXVII:</dt><dd>CLOSED. 5 instruments (H411–H415), 40 identities. 30 arcs total = σ₁×σ₂.</dd><br>
+    <dt>{5,40} run:</dt><dd>10 arcs (XXVIII–XXXVII), 50 instruments, 400 identities. The longest structural run in the investigation.</dd><br>
+    <dt>Recommendation H416:</dt><dd>Open Arc XXXVIII. The eigenvalue investigation found the STRUCTURAL novelty: Q[0,1] is the gatekeeper. The ALGEBRAIC novelty was the valuation map: v₂=bodies, v₃=d₁. What hasn't been tested: the EIGENVECTORS. The eigenvectors of the 2×2 active sector define the DIRECTIONS of the positive and negative eigenspaces. The mixing angle θ = arctan(2Q₀₁/(Q₀₀−Q₁₁)) tells how much the eigenbasis rotates away from the coordinate axes. H416: The Mixing Angle — compute θ. If θ has Rosetta structure (a rational multiple of π, or tan θ is Rosetta), the matrix's geometry carries physics beyond its invariants.</dd>
+  </dl>
+</div>
+
+<div class="ad-footer">
+  <div class="agency">THE SPECTRUM · 30 ARCS · THE SMITH FACTORS ARE THE PHYSICS · THE EIGENVALUES ARE THE CONFIRMATION · Q[0,1] IS THE GATEKEEPER</div>
+</div>
+
+</div>
+
+<!-- ═══ 3D VISUALIZATION ═══ -->
+<script>
+(function(){
+  const canvas=document.getElementById('specCanvas');
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width,H=canvas.height;
+
+  // Two pillars: Integer structure (Smith) and Spectral structure (eigenvalues)
+  // Connected by arrows showing what confirmed what
+  const nodes=[
+    {x:-200,y:-100,label:'d₁ = 2',sub:'Smith factor',layer:'int'},
+    {x:-200,y:0,label:'d₂ = 18',sub:'Smith factor',layer:'int'},
+    {x:-200,y:100,label:'det ≡ 0 mod 36',sub:'d₁·d₂ | det(A)',layer:'int'},
+    {x:0,y:-130,label:'Q[0,1]',sub:'gatekeeper',layer:'gate'},
+    {x:200,y:-100,label:'λ₃ > 0',sub:'sign flip',layer:'spec'},
+    {x:200,y:0,label:'v₂ = 3 = bodies',sub:'2-adic',layer:'spec'},
+    {x:200,y:60,label:'v₃ = 2 = d₁',sub:'3-adic',layer:'spec'},
+    {x:200,y:130,label:'72 = OCHO×ν',sub:'small-prime content',layer:'spec'},
+    {x:0,y:130,label:'margin = 10^σ₁',sub:'Q₀₁²−Q₀₀·Q₁₁',layer:'conn'}
+  ];
+
+  let aX=-0.08,aY=0,drag=false,lmx=0,lmy=0,auto=true;
+  canvas.addEventListener('mousedown',e=>{drag=true;auto=false;lmx=e.offsetX;lmy=e.offsetY;});
+  canvas.addEventListener('mousemove',e=>{if(!drag)return;aY+=(e.offsetX-lmx)*0.005;aX+=(e.offsetY-lmy)*0.005;lmx=e.offsetX;lmy=e.offsetY;});
+  canvas.addEventListener('mouseup',()=>drag=false);canvas.addEventListener('mouseleave',()=>drag=false);
+  canvas.addEventListener('touchstart',e=>{drag=true;auto=false;const t=e.touches[0];lmx=t.clientX;lmy=t.clientY;e.preventDefault();},{passive:false});
+  canvas.addEventListener('touchmove',e=>{if(!drag)return;const t=e.touches[0];aY+=(t.clientX-lmx)*0.005;aX+=(t.clientY-lmy)*0.005;lmx=t.clientX;lmy=t.clientY;e.preventDefault();},{passive:false});
+  canvas.addEventListener('touchend',()=>drag=false);
+
+  function rot(x,y,z){let y1=y*Math.cos(aX)-z*Math.sin(aX),z1=y*Math.sin(aX)+z*Math.cos(aX);let x1=x*Math.cos(aY)+z1*Math.sin(aY),z2=-x*Math.sin(aY)+z1*Math.cos(aY);return{x:x1,y:y1,z:z2};}
+  function proj(p){const f=600,d=f/(f+p.z+200);return{x:W/2+p.x*d,y:H/2+p.y*d,s:d};}
+
+  function draw(t){
+    if(auto)aY=t*0.00005;
+    ctx.fillStyle='#0d1117';ctx.fillRect(0,0,W,H);
+
+    const pts=nodes.map((n,i)=>{
+      const z=Math.sin(t*0.0004+i*0.8)*15;
+      const r=rot(n.x,n.y,z);
+      return{...n,...proj(r)};
+    });
+
+    // Connections
+    const conns=[[0,4],[0,6],[1,5],[1,7],[2,5],[2,6],[3,4],[3,8],[8,4]];
+    for(const[a,b]of conns){
+      ctx.strokeStyle='rgba(196,163,90,0.15)';ctx.lineWidth=1;
+      ctx.beginPath();ctx.moveTo(pts[a].x,pts[a].y);ctx.lineTo(pts[b].x,pts[b].y);ctx.stroke();
+    }
+
+    // Labels
+    ctx.fillStyle='rgba(196,163,90,0.5)';ctx.font='bold 10px Inter,Helvetica,sans-serif';ctx.textAlign='center';
+    ctx.fillText('INTEGER',pts[0].x,pts[0].y-80);
+    ctx.fillStyle='rgba(100,140,200,0.5)';
+    ctx.fillText('SPECTRAL',pts[4].x,pts[4].y-80);
+
+    for(const p of pts){
+      const col=p.layer==='int'?'rgba(196,163,90,':p.layer==='spec'?'rgba(100,140,200,':p.layer==='gate'?'rgba(44,90,160,':'rgba(26,107,58,';
+      const r=8*p.s;
+      const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,r*3);
+      g.addColorStop(0,col+'0.3)');g.addColorStop(1,col+'0)');
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,r*3,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle=col+'0.85)';ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='rgba(255,255,255,0.9)';ctx.font='bold 11px Inter,Helvetica,sans-serif';ctx.textAlign='center';
+      ctx.fillText(p.label,p.x,p.y-r-8);
+      ctx.fillStyle='rgba(255,255,255,0.4)';ctx.font='9px Inter,Helvetica,sans-serif';
+      ctx.fillText(p.sub,p.x,p.y-r-20);
+    }
+
+    ctx.fillStyle='rgba(255,255,255,0.08)';ctx.font='11px Inter,Helvetica,sans-serif';ctx.textAlign='left';
+    ctx.fillText('integer invariants (Smith) ↔ spectral structure (eigenvalues) · connected by the gatekeeper Q[0,1]',15,18);
+
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+
+<!-- ═══ BASIC BLOCK — mutation: Σ₃₀[n].n (summation at 30 arcs) ═══ -->
+<div class="basic-block">
+Σ₃₀[1].0  H415 THE SPECTRUM — Arc XXXVII CLOSED. 30 arcs = σ₁×σ₂ = 5×6.
+Σ₃₀[1].1  {5,40} run: 10 arcs (XXVIII–XXXVII), 50 instruments, 400 identities. longest structural run.
+Σ₃₀[2].0  FOUND: signature (1+,2−) confirmed by direct 500-dps eigenvalue computation.
+Σ₃₀[2].1  FOUND: Q[0,1] is the gatekeeper. necessary and sufficient. the smallest off-diagonal rules.
+Σ₃₀[3].0  FOUND: sign-flip mechanism: Q₀₁² > Q₀₀·Q₁₁ by margin 10^σ₁. the gatekeeper barely wins.
+Σ₃₀[3].1  FOUND: v₂(det A)=bodies, v₃(det A)=d₁. small-prime content = 72 = OCHO×ν.
+Σ₃₀[4].0  NOT FOUND: eigenvalue ratios are not Rosetta. no new constants in the spectrum.
+Σ₃₀[4].1  NOT FOUND: 648-digit cofactors are opaque. the Rosetta content exhausts at small primes.
+Σ₃₀[5].0  VERDICT: the Smith factors ARE the physics. the eigenvalues CONFIRM them. one structural novelty:
+Σ₃₀[5].1  the gatekeeper Q[0,1]. Smith doesn't name it. the spectrum does. that's the new information.
+Σ₃₀[6].0  OPEN: bodies=D mechanism (3 locks, no mechanism). Q3p physical origin. 258 vs 228.
+Σ₃₀[6].1  CLOSED this arc: eigenvalue structure of Q3p. answered: d₁ and d₂ are the full content.
+Σ₃₀[7].0  SCORECARD: 11265 LIT / 26 AMBER / 2 DEAD / 215 instruments / 1350 identities / 10 corrections.
+Σ₃₀[7].1  30 arcs. 0 free parameters. 1 prediction (258). 1 theorem. 3 locks. 1 gatekeeper.
+Σ₃₀[8].0  RECOMMENDATION: H416 — the mixing angle θ of the 2×2 active sector.
+Σ₃₀[8].1  ~~> I1384-I1391: 7 LIT + 1 AMBER ~~> 7+1/8 ~~> ground tone: spectrum/gold ~~> ∎
+</div>
+
+</body>
+</html>
