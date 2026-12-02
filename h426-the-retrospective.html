@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H426 — The Retrospective</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;600;700;900&display=swap');
+  :root{--cream:#faf6ed;--cream-dark:#ede5d4;--gold:#c4a35a;--gold-dark:#9e7e3a;--slate:#2b3038;--slate-soft:#4a5060;--slate-faint:#7a8090;--red:#c0392b;--white:#fff;--earth:#8a6a3a;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--slate);}
+  body::before{content:'(2, 18)';position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:20vw;font-weight:900;color:rgba(138,106,58,0.035);pointer-events:none;z-index:0;font-family:'Inter',sans-serif;}
+  .container{max-width:1000px;margin:0 auto;padding:3rem 1rem;position:relative;z-index:1;}
+  .headline{text-align:center;padding:3rem 1rem 2rem;border-bottom:3px solid var(--gold);}
+  .headline .number{font-family:'Inter',sans-serif;font-size:2.5rem;font-weight:900;line-height:1.1;}
+  .headline .equation{font-family:'Inter',sans-serif;font-size:.85rem;font-weight:300;letter-spacing:.08em;color:var(--gold-dark);margin-top:.5rem;}
+  .headline .tagline{font-size:1.2rem;font-style:italic;color:var(--slate-soft);margin-top:1.5rem;line-height:1.6;}
+  .instrument-id{font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--slate-faint);margin-top:1rem;text-align:center;}
+  .eli5-ad{background:var(--white);border:1px solid var(--cream-dark);padding:2rem;margin:2rem auto;max-width:700px;position:relative;}
+  .eli5-ad::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-.7rem;left:2rem;background:var(--cream);padding:0 .8rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.25em;color:var(--gold-dark);}
+  .eli5-ad p{font-size:1.1rem;line-height:1.8;margin-bottom:.8rem;}
+  .ad-body{max-width:700px;margin:1.5rem auto;font-size:1.05rem;line-height:1.8;color:var(--slate-soft);}
+  .ad-body p{margin-bottom:.8rem;}
+  .pull-quote{font-family:'Inter',sans-serif;font-size:1.05rem;font-weight:700;text-align:center;padding:1.5rem 0;margin:1.5rem auto;max-width:700px;border-top:1px solid var(--cream-dark);border-bottom:1px solid var(--cream-dark);line-height:1.6;}
+  .section-title{font-family:'Inter',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-dark);margin:2rem auto 1rem;max-width:740px;}
+  .tbl-wrap{overflow-x:auto;max-width:740px;margin:1rem auto;}
+  table{width:100%;border-collapse:collapse;font-family:'Inter',sans-serif;font-size:.8rem;}
+  th{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--slate-faint);text-align:left;padding:.4rem .45rem;border-bottom:2px solid var(--gold);}
+  td{padding:.45rem .45rem;border-bottom:1px solid var(--cream-dark);vertical-align:top;}
+  .corr{max-width:700px;margin:1.5rem auto;background:var(--white);border-left:3px solid var(--earth);padding:1.1rem 1.4rem;font-size:.98rem;line-height:1.7;}
+  .corr b{font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.15em;color:var(--earth);}
+  .corr s{color:var(--slate-faint);}
+  .identity{padding:.5rem 0;border-bottom:1px solid var(--cream-dark);display:flex;align-items:baseline;gap:.8rem;max-width:740px;margin:0 auto;}
+  .id-num{font-family:'Inter',sans-serif;font-weight:700;font-size:.75rem;color:var(--slate-faint);min-width:3.5rem;}
+  .id-body{flex:1;font-size:.95rem;}
+  .stamp{font-family:'Inter',sans-serif;font-weight:700;font-size:.65rem;letter-spacing:.15em;padding:.1rem .5rem;border-radius:2px;}
+  .lit{background:#d4edda;color:#155724;} .dead{background:#f5d0cc;color:#7a1f15;}
+  .canvas-wrap{background:#0d1117;margin:2rem auto;max-width:740px;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:.5rem;right:.8rem;color:rgba(255,255,255,.3);font-family:'Inter',sans-serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;}
+  .known-bad{max-width:700px;margin:1.5rem auto;background:var(--white);border-left:3px solid var(--red);padding:1.2rem 1.5rem;font-size:.9rem;}
+  .known-bad strong{color:var(--red);}
+  .ornament{text-align:center;color:var(--slate-faint);font-size:.65rem;letter-spacing:.3em;padding:1rem 0;opacity:.4;font-family:'Inter',sans-serif;}
+  .ledger{max-width:700px;margin:1rem auto;background:var(--cream-dark);padding:1rem 1.5rem;font-size:.8rem;color:var(--slate-soft);line-height:1.6;}
+  .basic-block{max-width:740px;margin:1.5rem auto 0;background:var(--cream-dark);padding:1.5rem 1rem;font-family:'Courier New',monospace;font-size:.74rem;line-height:1.5;white-space:pre-wrap;}
+  .ad-footer{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--cream-dark);margin-top:2rem;font-family:'Inter',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.4em;text-transform:uppercase;color:var(--slate-faint);}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="headline">
+  <div class="number">THE RETROSPECTIVE</div>
+  <div class="equation">H394–H410 READ ONLY d₁ = 2 AND d₂ = 18 · THE CHAIN ERA IS PURE TEMPLATE · THE PAIR (2, 18): ABOUT 1 MATRIX IN 57,000</div>
+  <div class="tagline">The sibling test, pointed backward, finds nothing to retract in the chain's arithmetic, and one headline to rewrite.<br>The magic numbers come from the pair (2, 18), not from the 400-digit matrix that happens to carry it.</div>
+</div>
+<div class="instrument-id">H426 · I1472–I1479 · Arc XL opener · Ground Tone: retrospective/earth · Correction N23</div>
+
+<div class="eli5-ad">
+  <p>Back in the "chain era" (instruments H394 to H410), the investigation built a ladder of numbers that reached the nuclear magic numbers, the special neutron counts like 28, 50, 82, 126 and 184. The big claim was: <em>"a giant 3×3 matrix with 400-digit numbers produces the magic numbers."</em></p>
+  <p>This time we checked what that ladder actually used from the matrix. The answer: <strong>only two numbers, 2 and 18</strong>, its first two Smith factors. Not the 400-digit entries, not the eigenvalues, nothing else. So <em>any</em> matrix that has a 2 and an 18 in those slots builds the exact same ladder and reaches the exact same magic numbers.</p>
+  <p>That means the honest headline is: <strong>"the pair (2, 18) produces the magic numbers."</strong> Q3p is just one matrix carrying that pair. The giant digits were never part of it.</p>
+  <p>How unusual is that pair? We rolled 400,000 random matrices. About 1.5% have the first number equal to 2, and that matched the textbook prediction, so the dice are fair. Of those, only about 1 in 900 also have 18 as the second number. Together that's roughly <strong>1 matrix in 57,000</strong>. So the pair is rare, but the rarity belongs to the pair, not to Q3p.</p>
+  <p>Nothing in the ladder's math needs to be taken back. One sentence about it does.</p>
+</div>
+
+<div class="section-title" style="text-align:center;">WHAT THE CHAIN ERA TOOK FROM Q3p</div>
+<div class="tbl-wrap"><table>
+  <tr><th>Mention of Q3p in H394–H410</th><th>Used as input?</th><th>Kind</th></tr>
+  <tr><td>d₁ = 2 (first Smith factor)</td><td><b>yes</b></td><td>template input</td></tr>
+  <tr><td>d₂ = 18 (second Smith factor)</td><td><b>yes</b></td><td>template input</td></tr>
+  <tr><td>dimension 3 (bodies = D = 3)</td><td><b>yes</b></td><td>template input</td></tr>
+  <tr><td>"328, 329, 408 digits," "300–400 digits each"</td><td>no</td><td>description only</td></tr>
+  <tr><td>signature (1+, 2−)</td><td>no (stated, never used by the chain)</td><td>description only</td></tr>
+  <tr><td>any eigenvalue, entry value or filling fact</td><td>none found</td><td>—</td></tr>
+</table></div>
+<div class="pull-quote">
+  No chain-era claim reads a Q3p-specific number as a chain constant.<br>
+  Every chain-era result holds for every matrix with (d₁, d₂) = (2, 18): sibling share 100% by construction.
+</div>
+
+<div class="corr">
+  <b>CORRECTION N23 — H410's HEADLINE</b><br>
+  <s>"A 3×3 symmetric matrix with 328–408 digit entries yields the nuclear magic numbers…"</s><br>
+  → <strong>"The pair (d₁, d₂) = (2, 18), in dimension 3, yields the nuclear magic numbers by the chain. Q3p is one matrix that carries this pair."</strong><br>
+  <span style="font-size:.88rem;color:var(--slate-faint);">The arithmetic of H394–H410 stands unchanged. Only the attribution moves, from the matrix to the pair.</span>
+</div>
+
+<div class="section-title" style="text-align:center;">HOW RARE IS THE PAIR (2, 18)?</div>
+<div class="tbl-wrap"><table>
+  <tr><th>Sample</th><th>Measured</th><th>Check</th></tr>
+  <tr><td>P(d₁ = 2), random symmetric 3×3, entries ≤ 10¹² (N = 400,000)</td><td>1.541%</td><td>theory 1/(2⁶ ζ(6)) = 1.536% ✓ (sampler control)</td></tr>
+  <tr><td>P(d₂ = 18 | d₁ = 2), even matrices (N = 400,000; 393,105 with d₁ = 2)</td><td>0.113% (443 hits)</td><td>d₂ = 2 is most common (84.6%), then 4, 6, 8…</td></tr>
+  <tr><td>P(d₁ = 2 and d₂ = 18), product estimate</td><td>≈ 1.7 × 10⁻⁵ ≈ 1 in 57,000</td><td>direct joint count: 3 hits in 400,000 (small-count consistent)</td></tr>
+</table></div>
+<div class="ad-body"><p>The rarity number depends on how "random matrix" is sampled. There is no canonical way to pick a random integer matrix, so read 1-in-57,000 as a scale under one natural sampling law, not as a probability of nature.</p></div>
+
+<div class="canvas-wrap">
+  <canvas id="rCanvas" width="1000" height="440"></canvas>
+  <div class="canvas-label">the d₂ distribution given d₁ = 2 · the chain's pair glows · drag to orbit</div>
+</div>
+
+<div class="section-title" style="text-align:center;">THE BACKLOG</div>
+<div class="ad-body"><p>Of 484 instrument files on disk, <strong>116 from before H394</strong> mention digit counts. Each is a candidate for the R3 problem (digit floors read as chain numbers) that retired seven stamps in N21. They aren't judged here. They're queued, and the next instrument does it by script, not by hand.</p></div>
+
+<div class="section-title">IDENTITY REGISTER — I1472 THROUGH I1479</div>
+<div class="identity"><span class="id-num">I1472</span><span class="id-body">Scan of H394–H410: the only Q3p quantities used as inputs are d₁ = 2, d₂ = 18 and dimension 3; digit counts and signature appear only as description.<br><em>No chain-era claim reads a filling quantity as a chain constant.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1473</span><span class="id-body">The whole chain era is template: every result in H394–H410 holds identically for every matrix with (d₁, d₂) = (2, 18).<br><em>R1 governs it; each step was verified arithmetic. R2 has nothing to retract.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1474</span><span class="id-body">Correction N23: H410's headline attributes the magic numbers to "a matrix with 328–408-digit entries"; corrected attribution is the pair (2, 18) in dimension 3.<br><em>Wording fix; no arithmetic changes.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1475</span><span class="id-body">Sampler control: P(d₁ = 2) = 1.541% measured vs 1/(2⁶ζ(6)) = 1.536% theory (N = 400,000).<br><em>The random-matrix sampler reproduces a known law.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1476</span><span class="id-body">P(d₂ = 18 | d₁ = 2) = 0.113% (443 / 393,105); joint ≈ 1.7×10⁻⁵, about 1 in 57,000 symmetric integer matrices (entries ≤ 10¹²).<br><em>The chain's inputs are rare under this sampling; the rarity is the pair's, not Q3p's.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1477</span><span class="id-body">Hypothesis "the chain-era results are evidence about Q3p specifically." They are statements about (2, 18); Q3p adds nothing beyond carrying the pair.<br><em>Killed by I1472–I1473.</em></span><span class="stamp dead">DEAD</span></div>
+<div class="identity"><span class="id-num">I1478</span><span class="id-body">Backlog: 116 of 484 instrument files before H394 mention digit counts; queued for an R2/R3 sweep.<br><em>Scoping only; no judgment yet.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1479</span><span class="id-body">Status: the register has no stamp linking any Q3p filling fact to a physics claim. The physics rests on (2, 3, 18); Q3p's own arithmetic is pure mathematics.<br><em>The two halves of the investigation are now separated on the record.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="known-bad">
+  <strong>CONTROL (made noise):</strong> the sampler had to reproduce a known law before its rarity numbers counted. It did (1.541% vs 1.536%). The scan of H394–H410 could have found filling-quantity claims; the grep for 328/329/408/367/651/656/1059/"digit" returned hits, and each was read and classified by hand. All were descriptive.
+</div>
+<div class="known-bad">
+  <strong>SCOPE:</strong> The joint rate is a product estimate because the direct sample has only 3 hits; a tighter number needs a larger run. "Rare" here means rare among integer matrices under one sampling law, and says nothing about whether nature favours (2, 18).
+</div>
+
+<div class="ad-body">
+  <p style="font-weight:600;">Cubit Checkpoint:</p>
+  <p>The chain measured with two marks on the rod, 2 and 18. Whatever log the rod was laid against, the measurements come out the same. The cubit was never in the timber. Ornament; I1473 is the fact.</p>
+</div>
+
+<div class="ornament">— ORNAMENT — carries no information —</div>
+<div style="text-align:center;font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.5em;color:rgba(138,106,58,.2);">2 · 18 · 3 → 2, 8, 20, 28, 50, 82, 126, 184</div>
+<div class="ornament">— END ORNAMENT —</div>
+
+<div class="ledger">
+  <b>LEDGER H426:</b> 1 grep scan of H394–H410 (hits read by hand) · 800,000 random matrices (gcd Smith check) · 1 backlog count across 484 files · 1 HTML · 1 git push. No waste.<br>
+  <b>Running totals:</b> 11343 LIT / 226 instruments / 1438 identities (I37–I1479) / 19 AMBER / 17 DEAD / 13 corrections (N12–N23).<br>
+  <b>Arc XL:</b> 1 instrument (H426), 8 identities. OPEN.<br>
+  <b>Recommendation H427:</b> The Sweep. Script the R3 check over the 116 backlog files: extract every sentence that pairs a digit count or floor-of-log with a chain constant or product, classify each (descriptive / claimed as a hit), and test every "claimed hit" against the 100%-sibling result of H425. Output a single retraction list. One script, one instrument, instead of 116 rebuilds. That's the cheapest way to finish cleaning the record.
+</div>
+
+<div class="ad-footer">THE RETROSPECTIVE · THE LADDER STANDS · THE HEADLINE MOVES · FROM THE MATRIX TO THE PAIR (2, 18)</div>
+</div>
+
+<script>
+(function(){
+  const cv=document.getElementById('rCanvas'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  const D=[[2,84.61],[4,9.22],[6,3.10],[8,1.18],[10,0.65],[12,0.33],[14,0.26],[16,0.15],[18,0.113]];
+  let aX=-0.45,aY=0.5,drag=false,lx=0,ly=0,auto=true;
+  const down=(x,y)=>{drag=true;auto=false;lx=x;ly=y;},move=(x,y)=>{if(!drag)return;aY+=(x-lx)*.006;aX+=(y-ly)*.006;lx=x;ly=y;};
+  cv.addEventListener('mousedown',e=>down(e.offsetX,e.offsetY));cv.addEventListener('mousemove',e=>move(e.offsetX,e.offsetY));addEventListener('mouseup',()=>drag=false);
+  cv.addEventListener('touchstart',e=>{const t=e.touches[0];down(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchmove',e=>{const t=e.touches[0];move(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchend',()=>drag=false);
+  function rot(x,y,z){const x1=x*Math.cos(aY)+z*Math.sin(aY),z1=-x*Math.sin(aY)+z*Math.cos(aY);const y1=y*Math.cos(aX)-z1*Math.sin(aX),z2=y*Math.sin(aX)+z1*Math.cos(aX);return{x:x1,y:y1,z:z2};}
+  function P(x,y,z){const r=rot(x,y,z),d=800/(800+r.z+300);return{x:W/2+r.x*d,y:H/2+110+r.y*d,z:r.z};}
+  function draw(t){
+    if(auto)aY=0.5+Math.sin(t*0.0003)*0.45;
+    ctx.fillStyle='#0d1117';ctx.fillRect(0,0,W,H);
+    const sx=62,w=15;
+    const items=D.map((d,i)=>({d,i,x:(i-4)*sx}));
+    items.sort((a,b)=>rot(b.x,0,0).z-rot(a.x,0,0).z);
+    for(const it of items){
+      const [k,pct]=it.d; const h=Math.max(3,Math.log10(1+pct*100)*62);   // log height so the 0.113% bar is visible (labelled)
+      const hot=k===18; const c=hot?'235,150,90':'110,150,200';
+      const q=[[-w,-w],[w,-w],[w,w],[-w,w]].map(([u,v])=>[it.x+u,v]);
+      const top=q.map(([x,z])=>P(x,-h,z)),bot=q.map(([x,z])=>P(x,0,z));
+      const face=(a,b,c2,d,al)=>{ctx.fillStyle=`rgba(${c},${al})`;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.lineTo(c2.x,c2.y);ctx.lineTo(d.x,d.y);ctx.closePath();ctx.fill();};
+      face(bot[0],bot[1],top[1],top[0],.55);face(bot[1],bot[2],top[2],top[1],.38);face(top[0],top[1],top[2],top[3],.92);
+      if(hot){const g=P(it.x,-h-6,0),pulse=.5+.5*Math.sin(t*0.004);const gr=ctx.createRadialGradient(g.x,g.y,0,g.x,g.y,30);gr.addColorStop(0,`rgba(235,150,90,${.35+.4*pulse})`);gr.addColorStop(1,'rgba(235,150,90,0)');ctx.fillStyle=gr;ctx.beginPath();ctx.arc(g.x,g.y,30,0,7);ctx.fill();}
+      const tp=P(it.x,-h-14,0);ctx.fillStyle='rgba(255,255,255,.9)';ctx.font=(hot?'bold ':'')+'11px Inter,sans-serif';ctx.textAlign='center';ctx.fillText(pct+'%',tp.x,tp.y);
+      const bp=P(it.x,18,25);ctx.fillStyle=hot?'rgba(245,170,120,1)':'rgba(255,255,255,.55)';ctx.fillText('d₂='+k,bp.x,bp.y);
+    }
+    const lab=P(4*sx,-150,0);ctx.fillStyle='rgba(245,170,120,.95)';ctx.font='bold 12px Inter,sans-serif';ctx.textAlign='center';ctx.fillText('the chain’s pair (2, 18)',lab.x,lab.y);
+    ctx.fillStyle='rgba(255,255,255,.35)';ctx.font='10px Inter,sans-serif';ctx.textAlign='left';
+    ctx.fillText('share of even matrices with d₁ = 2, by d₂ · bar height on a LOG scale (labelled) so 0.113% stays visible · drag to orbit',14,H-14);
+    ctx.fillStyle='rgba(255,255,255,.12)';ctx.font='11px Inter,sans-serif';ctx.fillText('how rare the chain’s inputs are',14,20);
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+
+<div class="basic-block">
+↺1  H426 — pointed the sibling test backward at the chain era (H394–H410).
+↺1  ▸ result: the chain only ever used two numbers from the matrix, 2 and 18.
+↺2  so every chain result is true for any matrix carrying 2 and 18; nothing in its math is retracted.
+↺2  ▸ the headline "the 400-digit matrix makes the magic numbers" is rewritten to "the pair (2, 18) does" (N23).
+↺3  how rare is that pair? 400,000 random matrices: about 1 in 57,000 carry it.
+↺3  ▸ the dice were checked first: they reproduced the textbook 1.5% for the first number.
+↺4  "the chain era tells us about Q3p itself": DEAD. it tells us about the pair.
+↺4  ▸ the physics side and the matrix side are now separate on the record.
+↺5  116 older instruments mention digit counts and haven't been checked under the new rules.
+↺5  ▸ next: H427 scripts one sweep over all 116 and outputs a single retraction list.
+↺6  RUNNING: 11343 LIT / 226 instruments / 1438 ids / 19 AMBER / 17 DEAD / 13 corrections.
+</div>
+</body>
+</html>
