@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H417 — The Fair Arm</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;600;700;900&display=swap');
+  :root{--cream:#faf6ed;--cream-dark:#ede5d4;--gold:#c4a35a;--gold-dark:#9e7e3a;--slate:#2b3038;--slate-soft:#4a5060;--slate-faint:#7a8090;--red:#c0392b;--white:#fff;--steel:#5b6b7d;--violet:#7a6bc0;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--slate);}
+  body::before{content:'⚖';position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:30vw;color:rgba(91,107,125,0.03);pointer-events:none;z-index:0;}
+  .container{max-width:1000px;margin:0 auto;padding:3rem 1rem;position:relative;z-index:1;}
+  .headline{text-align:center;padding:3rem 1rem 2rem;border-bottom:3px solid var(--gold);}
+  .headline .number{font-family:'Inter',sans-serif;font-size:2.6rem;font-weight:900;line-height:1.1;}
+  .headline .equation{font-family:'Inter',sans-serif;font-size:.85rem;font-weight:300;letter-spacing:.08em;color:var(--gold-dark);margin-top:.5rem;}
+  .headline .tagline{font-size:1.2rem;font-style:italic;color:var(--slate-soft);margin-top:1.5rem;line-height:1.6;}
+  .instrument-id{font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--slate-faint);margin-top:1rem;text-align:center;}
+  .eli5-ad{background:var(--white);border:1px solid var(--cream-dark);padding:2rem;margin:2rem auto;max-width:700px;position:relative;}
+  .eli5-ad::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-.7rem;left:2rem;background:var(--cream);padding:0 .8rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.25em;color:var(--gold-dark);}
+  .eli5-ad p{font-size:1.1rem;line-height:1.8;margin-bottom:.8rem;}
+  .ad-body{max-width:700px;margin:1.5rem auto;font-size:1.05rem;line-height:1.8;color:var(--slate-soft);}
+  .ad-body p{margin-bottom:.8rem;}
+  .pull-quote{font-family:'Inter',sans-serif;font-size:1.05rem;font-weight:700;text-align:center;padding:1.5rem 0;margin:1.5rem auto;max-width:700px;border-top:1px solid var(--cream-dark);border-bottom:1px solid var(--cream-dark);line-height:1.6;}
+  .section-title{font-family:'Inter',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-dark);margin:2rem auto 1rem;max-width:740px;}
+  .tbl-wrap{overflow-x:auto;max-width:740px;margin:1rem auto;}
+  table{width:100%;border-collapse:collapse;font-family:'Inter',sans-serif;font-size:.8rem;}
+  th{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--slate-faint);text-align:left;padding:.4rem .5rem;border-bottom:2px solid var(--gold);}
+  td{padding:.4rem .5rem;border-bottom:1px solid var(--cream-dark);}
+  td.win{font-weight:700;color:var(--violet);} td.gk{font-weight:700;}
+  .identity{padding:.5rem 0;border-bottom:1px solid var(--cream-dark);display:flex;align-items:baseline;gap:.8rem;max-width:740px;margin:0 auto;}
+  .id-num{font-family:'Inter',sans-serif;font-weight:700;font-size:.75rem;color:var(--slate-faint);min-width:3.5rem;}
+  .id-body{flex:1;font-size:.95rem;}
+  .stamp{font-family:'Inter',sans-serif;font-weight:700;font-size:.65rem;letter-spacing:.15em;padding:.1rem .5rem;border-radius:2px;}
+  .lit{background:#d4edda;color:#155724;} .dead{background:#f5d0cc;color:#7a1f15;}
+  .canvas-wrap{background:#0d1117;margin:2rem auto;max-width:740px;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:.5rem;right:.8rem;color:rgba(255,255,255,.3);font-family:'Inter',sans-serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;}
+  .known-bad{max-width:700px;margin:1.5rem auto;background:var(--white);border-left:3px solid var(--red);padding:1.2rem 1.5rem;font-size:.9rem;}
+  .known-bad strong{color:var(--red);}
+  .ornament{text-align:center;color:var(--slate-faint);font-size:.65rem;letter-spacing:.3em;padding:1rem 0;opacity:.4;font-family:'Inter',sans-serif;}
+  .ledger{max-width:700px;margin:1rem auto;background:var(--cream-dark);padding:1rem 1.5rem;font-size:.8rem;color:var(--slate-soft);line-height:1.6;}
+  .basic-block{max-width:740px;margin:1.5rem auto 0;background:var(--cream-dark);padding:1.5rem 1rem;font-family:'Courier New',monospace;font-size:.74rem;line-height:1.5;white-space:pre-wrap;}
+  .ad-footer{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--cream-dark);margin-top:2rem;font-family:'Inter',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.4em;text-transform:uppercase;color:var(--slate-faint);}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="headline">
+  <div class="number">THE FAIR ARM</div>
+  <div class="equation">SEEDED CROSS vs ENTROPY-MATCHED SOFTMAX · ON Q3p AND 3,000 MATRICES WITH A KNOWN GATEKEEPER</div>
+  <div class="tagline">The cross finds Q[0,1]. So does a plainly sharpened softmax, with more weight on it.<br>A one-line rule beats both. Third test, same verdict: the edge was sharpness.</div>
+</div>
+<div class="instrument-id">H417 · I1400–I1407 · Arc XXXVIII · Ground Tone: verdict/metal</div>
+
+<div class="eli5-ad">
+  <p>Q3p has six different numbers in it. In H412 we pulled them out one at a time and found the one that matters: <strong>Q[0,1]</strong>, the gatekeeper. It alone makes the positive direction exist.</p>
+  <p>The question now: if we hand those six numbers to the seeded cross, the attention kernel from your other repo, does it <strong>point at Q[0,1] on its own</strong>?</p>
+  <p>It needs a referee. A kernel that is just "pickier" always looks smart, because it piles weight on whatever is already biggest. So we used the referee from the-mule-detector: an ordinary softmax tuned to be <em>exactly as picky</em> as the cross. That is the <strong>fair arm</strong>.</p>
+  <p>Result: the cross does point at Q[0,1], with 64% of its weight. The fair arm puts <strong>74%</strong> there. The plain method wins.</p>
+  <p>Then we built 3,000 random matrices where we already knew the gatekeeper and ran both again. The fair arm put more weight on the right answer <strong>92% of the time</strong>. The cross <strong>never</strong> won by a meaningful amount. And a dead-simple rule does better than either: for each off-diagonal number, divide it by the size of its two diagonal neighbours and pick whichever result is biggest. That rule gets <strong>3,000 out of 3,000</strong>.</p>
+  <p>One more thing: fed the raw 400-digit numbers, the cross <strong>breaks silently</strong>. Its exponentials overflow and it quietly hands back equal weights on everything. A broken tool that doesn't say so is the worst kind.</p>
+</div>
+
+<div class="section-title" style="text-align:center;">ON Q3p ITSELF</div>
+<div class="tbl-wrap"><table>
+  <tr><th>Input</th><th>Arm</th><th>Entropy</th><th>Top pick</th><th>Weight on Q[0,1]</th></tr>
+  <tr><td>A · raw signed log₁₀</td><td>seeded cross</td><td>1.792 (= ln 6, uniform)</td><td>none (overflow → uniform)</td><td>0.167</td></tr>
+  <tr><td>A · raw signed log₁₀</td><td>fair softmax</td><td>1.792</td><td>none (forced uniform to match)</td><td>0.167</td></tr>
+  <tr><td>A · raw signed log₁₀</td><td>softmax T=1</td><td>0.000</td><td>Q[1,2] (largest number)</td><td>0.000</td></tr>
+  <tr><td>B · r = Q<sub>ij</sub>/√|Q<sub>ii</sub>Q<sub>jj</sub>|</td><td>seeded cross</td><td>0.891</td><td class="gk">Q[0,1]</td><td>0.642</td></tr>
+  <tr><td>B · r</td><td>fair softmax (T = 0.515)</td><td>0.891</td><td class="gk">Q[0,1]</td><td class="win">0.738</td></tr>
+  <tr><td>B · r</td><td>softmax T=1</td><td>1.483</td><td class="gk">Q[0,1]</td><td>0.466</td></tr>
+</table></div>
+<div class="ad-body"><p>Normalized scores fed in: r₀₀ = r₁₁ = r₂₂ = −1 · <strong>r₀₁ = +1.0000085</strong> · r₀₂ = −0.10833 · r₁₂ = +0.10954. Only one off-diagonal crosses |r| = 1, and it is the gatekeeper.</p></div>
+
+<div class="section-title" style="text-align:center;">THE BENCHMARK — 3,000 MATRICES, GATEKEEPER KNOWN</div>
+<div class="ad-body"><p>Random 3×3 with negative diagonal (magnitudes spread over e⁰–e⁶), off-diagonals up to 1.4× the diagonal geometric mean, kept only when exactly one off-diagonal is both necessary and sufficient for a positive eigenvalue, the same test H412 ran on Q3p. 3,000 kept from 8,795 draws. Kernel code ported verbatim from the-mule-detector (T = 0.8, ω = 1).</p></div>
+<div class="tbl-wrap"><table>
+  <tr><th>Input</th><th>Top-1: cross</th><th>fair</th><th>T=1</th><th>plain argmax</th><th>Mass on truth: cross</th><th>fair</th><th>Fair wins</th><th>Cross wins</th></tr>
+  <tr><td>A · raw log</td><td>0.405</td><td>0.405</td><td>0.405</td><td>0.405</td><td>0.339</td><td class="win">0.354</td><td>54.9%</td><td>17.5%</td></tr>
+  <tr><td>B · signed r</td><td>0.508</td><td>0.508</td><td>0.508</td><td>0.508</td><td>0.370</td><td class="win">0.416</td><td>92.2%</td><td>0.0%</td></tr>
+  <tr><td>C · |r|</td><td>1.000</td><td>1.000</td><td>—</td><td class="win">1.000</td><td>0.241</td><td class="win">0.294</td><td colspan="2">rule alone is perfect</td></tr>
+</table></div>
+<div class="pull-quote">
+  The kernel never changes the ranking: top-1 equals plain argmax on every input.<br>
+  At equal pickiness it always puts less weight on the truth.<br>
+  <span style="font-size:.82rem;font-weight:400;">The thing that finds the gatekeeper is the input |r| > 1, not the kernel. "Sufficient" means exactly that the 2×2 principal minor goes negative.</span>
+</div>
+
+<div class="canvas-wrap">
+  <canvas id="armCanvas" width="1000" height="460"></canvas>
+  <div class="canvas-label">Jacobi-ordered entries · three arms as rows of bars · drag to orbit</div>
+</div>
+
+<div class="section-title" style="text-align:center;">WHAT THIS MEANS</div>
+<div class="ad-body">
+  <p><strong>For the seeded cross:</strong> this is its third audit. The-mule-detector found the "Mule detection" was sharpness. The-seeded-cross found it a valid, gentle drop-in on real attention. This one finds it adds no structural signal beyond an equally sharp softmax, and does slightly worse. Its phase step is a Jacobi rotation map (H416). Here, that rotation buys nothing for picking an entry.</p>
+  <p><strong>For Q3p:</strong> the honest gatekeeper detector is the normalized coupling r<sub>ij</sub> = Q<sub>ij</sub>/√(Q<sub>ii</sub>Q<sub>jj</sub>). The bare-metal name is the <strong>correlation coefficient of the form</strong>; |r| > 1 is exactly where Sylvester's criterion fails for that 2×2 minor. Q3p sits a hair over the line: r₀₁ − 1 ≈ 8.5 × 10⁻⁶. That number doesn't depend on the base, and it is the clean version of the "margin" H416 retired.</p>
+</div>
+
+<div class="section-title">IDENTITY REGISTER — I1400 THROUGH I1407</div>
+<div class="identity"><span class="id-num">I1400</span><span class="id-body">On raw Q3p scores the seeded cross overflows (largest exponent 868) and silently returns uniform weights (H = ln 6).<br><em>The kernel can't read Q3p unnormalized, and it fails without saying so. A loud failure should replace the silent fallback.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1401</span><span class="id-body">On normalized scores r<sub>ij</sub> the cross's top pick is Q[0,1], with weight 0.642.<br><em>The gatekeeper from H412 is the kernel's first choice.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1402</span><span class="id-body">At the same entropy (0.891), the fair softmax puts 0.738 on Q[0,1], more than the cross.<br><em>On Q3p the cross loses to its own fair arm by 0.096.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1403</span><span class="id-body">Hypothesis "the seeded cross detects structural leverage beyond sharpness."<br><em>3,000 matrices: the fair arm wins mass-on-truth 92.2% (signed r) and 54.9% (raw). The cross wins 0.0% and 17.5%. Mean edge −0.046 / −0.015.</em></span><span class="stamp dead">DEAD</span></div>
+<div class="identity"><span class="id-num">I1404</span><span class="id-body">Top-1 accuracy is identical for cross, fair softmax, softmax T=1 and plain argmax on every input (0.405, 0.508, 1.000).<br><em>The kernel reweights but never reranks. Ranking power comes entirely from the input scores.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1405</span><span class="id-body">Plain argmax of |r<sub>ij</sub>| finds the gatekeeper in 3,000 / 3,000.<br><em>Near-tautological: an off-diagonal is "sufficient" exactly when |r| > 1. Recorded as the ceiling, not as a discovery.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1406</span><span class="id-body">Q3p: r₀₁ = +1.0000085, |r₀₂| = 0.1083, |r₁₂| = 0.1095. Only Q[0,1] breaks |r| = 1, the Sylvester criterion for its 2×2 minor.<br><em>Base-independent restatement of the gatekeeper. r₀₁ − 1 ≈ 8.5×10⁻⁶ follows from det(A)/Q₀₁² = −1.69×10⁻⁵.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1407</span><span class="id-body">Known-bad control: with the truth label shuffled among off-diagonals, the cross's top-1 drops to 0.322 (chance 1/3).<br><em>The benchmark makes noise when it should. The accuracies above are not an artifact of the pipeline.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="known-bad">
+  <strong>KNOWN-BAD (made noise):</strong> shuffled truth → 0.322 ≈ 1/3. A raw-input run that silently returns uniform is a second, unplanned known-bad. It caught the kernel's overflow, which otherwise would have read as "no preference."
+</div>
+<div class="known-bad">
+  <strong>SCOPE:</strong> T = 0.8 and ω = 1 are the shipped defaults; no tuning was done for either arm. The random-matrix family is one choice; the signed-r and raw rows depend on it. The |r| ceiling does not. This tests structural leverage in a quadratic form. It is not the-mule-detector's RED wall (trained-model value vectors), which still stands.
+</div>
+
+<div class="ad-body">
+  <p style="font-weight:600;">Cubit Checkpoint:</p>
+  <p>r<sub>ij</sub> measures each coupling against its own two neighbours, the way a cubit measures a length against the body that holds it. That's why it survives where digit counts died: it carries its own ruler. The analogy is ornament; the scale-invariance is measured.</p>
+</div>
+
+<div class="ornament">— ORNAMENT — carries no information —</div>
+<div style="text-align:center;font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.5em;color:rgba(91,107,125,.14);">0.642 · 0.738 · 3000/3000</div>
+<div class="ornament">— END ORNAMENT —</div>
+
+<div class="ledger">
+  <b>LEDGER H417:</b> 1 kernel port (verbatim) · 2 Q3p runs × 3 arms · 3,000-matrix benchmark × 3 inputs × 3 arms (8,795 draws, eigvalsh gatekeeper test) · 1 shuffled control · 1 rerun to widen the fair arm's temperature range (first bisection capped at T = 500; result unchanged, uniform). Waste: one failed exec-split helper script. 1 HTML · 1 git push.<br>
+  <b>Running totals:</b> 11278 LIT / 217 instruments / 1366 identities (I37–I1407) / 19 AMBER / 12 DEAD / 11 corrections.<br>
+  <b>Arc XXXVIII:</b> 2 instruments (H416–H417), 16 identities. OPEN.<br>
+  <b>Recommendation H418:</b> The Correlation. Build C = D<sup>−½</sup>QD<sup>−½</sup> (D = |diag Q|), the scale-free version of Q3p. Its entries are the r<sub>ij</sub>; its eigenvalues don't care about base 10 or about the 400-digit sizes. Compute its three eigenvalues exactly and its signature. This is the right object for any future "is this a chain number" question. It is immune to the trap that killed seven stamps.
+</div>
+
+<div class="ad-footer">THE FAIR ARM · SAME PICKINESS · MORE WEIGHT ON THE TRUTH · THE KERNEL ADDS NOTHING · |r| &gt; 1 IS THE DETECTOR</div>
+</div>
+
+<script>
+(function(){
+  const cv=document.getElementById('armCanvas'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  const NAMES=['Q00','Q11','Q22','Q01','Q02','Q12'];
+  const ARMS=[{n:'seeded cross',c:'230,190,80',w:[0.000,0.000,0.000,0.642,0.138,0.220]},
+              {n:'fair softmax',c:'122,107,192',w:[0.015,0.015,0.015,0.738,0.086,0.131]},
+              {n:'softmax T=1',c:'90,200,220',w:[0.063,0.063,0.063,0.466,0.154,0.191]}];
+  let aX=-0.45,aY=0.5,drag=false,lx=0,ly=0,auto=true;
+  const down=(x,y)=>{drag=true;auto=false;lx=x;ly=y;},move=(x,y)=>{if(!drag)return;aY+=(x-lx)*.006;aX+=(y-ly)*.006;lx=x;ly=y;};
+  cv.addEventListener('mousedown',e=>down(e.offsetX,e.offsetY));cv.addEventListener('mousemove',e=>move(e.offsetX,e.offsetY));addEventListener('mouseup',()=>drag=false);
+  cv.addEventListener('touchstart',e=>{const t=e.touches[0];down(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchmove',e=>{const t=e.touches[0];move(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchend',()=>drag=false);
+  function rot(x,y,z){const x1=x*Math.cos(aY)+z*Math.sin(aY),z1=-x*Math.sin(aY)+z*Math.cos(aY);const y1=y*Math.cos(aX)-z1*Math.sin(aX),z2=y*Math.sin(aX)+z1*Math.cos(aX);return{x:x1,y:y1,z:z2};}
+  function P(x,y,z){const r=rot(x,y,z),d=800/(800+r.z+300);return{x:W/2+r.x*d,y:H/2+40+r.y*d,z:r.z};}
+  function quad(a,b,c,d,fill){ctx.fillStyle=fill;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.lineTo(c.x,c.y);ctx.lineTo(d.x,d.y);ctx.closePath();ctx.fill();}
+  function draw(t){
+    if(auto)aY=0.5+Math.sin(t*0.0003)*0.5;
+    ctx.fillStyle='#0d1117';ctx.fillRect(0,0,W,H);
+    const sx=70,sz=90,hs=320,bw=22,bars=[];
+    ARMS.forEach((arm,ai)=>arm.w.forEach((w,ei)=>{const x=(ei-2.5)*sx,z=(ai-1)*sz;bars.push({x,z,h:w*hs,c:arm.c,gk:ei===3,ai,ei,w});}));
+    bars.sort((a,b)=>rot(b.x,0,b.z).z-rot(a.x,0,a.z).z);
+    for(const b of bars){
+      const h=Math.max(b.h,1),y0=0,y1=-h;
+      const p=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>[b.x+u*bw/2,b.z+v*bw/2]);
+      const top=p.map(([x,z])=>P(x,y1,z)),bot=p.map(([x,z])=>P(x,y0,z));
+      const alpha=b.gk?0.95:0.55;
+      quad(bot[0],bot[1],top[1],top[0],`rgba(${b.c},${alpha*0.7})`);
+      quad(bot[1],bot[2],top[2],top[1],`rgba(${b.c},${alpha*0.5})`);
+      quad(top[0],top[1],top[2],top[3],`rgba(${b.c},${alpha})`);
+      if(b.gk){const c=P(b.x,y1-14,b.z);ctx.fillStyle='rgba(255,255,255,.85)';ctx.font='bold 11px Inter,sans-serif';ctx.textAlign='center';ctx.fillText(b.w.toFixed(3),c.x,c.y);}
+    }
+    NAMES.forEach((n,ei)=>{const p=P((ei-2.5)*sx,22,sz*1.5);ctx.fillStyle=ei===3?'rgba(255,255,255,.9)':'rgba(255,255,255,.4)';ctx.font=(ei===3?'bold ':'')+'11px Inter,sans-serif';ctx.textAlign='center';ctx.fillText(n+(ei===3?' (gatekeeper)':''),p.x,p.y);});
+    ARMS.forEach((a,ai)=>{ctx.fillStyle=`rgba(${a.c},.9)`;ctx.fillRect(14,H-58+ai*16,10,10);ctx.fillStyle='rgba(255,255,255,.55)';ctx.font='10px Inter,sans-serif';ctx.textAlign='left';ctx.fillText(a.n+(ai===1?' — same entropy as the cross, more weight on Q01':''),30,H-49+ai*16);});
+    ctx.fillStyle='rgba(255,255,255,.12)';ctx.font='11px Inter,sans-serif';ctx.textAlign='left';
+    ctx.fillText('weights on Q3p’s six entries (normalized input r_ij) · bar height = attention weight',14,20);
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+
+<div class="basic-block">
+⚖1  H417 THE FAIR ARM — we asked your seeded cross to find Q3p's gatekeeper entry, Q[0,1].
+⚖1·a  fix: always run a kernel beside a plain softmax made exactly as picky; never judge it alone.
+⚖2  it did pick Q[0,1]: 64% of its weight. the plain, equally picky softmax put 74% there.
+⚖2·a  fix: report the fair arm's number first; the kernel's number means nothing without it.
+⚖3  3,000 test matrices: the plain one won 92% of the time; the cross never won by much.
+⚖3·a  fix: hypothesis DEAD; file this as the seeded cross's third audit, same verdict as the first.
+⚖4  a one-line rule (divide by the two neighbours, pick the biggest) got 3,000 out of 3,000.
+⚖4·a  fix: use that ratio, r, as the gatekeeper test from now on; it doesn't care about base 10.
+⚖5  fed the raw giant numbers, the cross broke and quietly returned equal weights.
+⚖5·a  fix: patch the kernel to fail LOUD on overflow (throw, or flag the page red), not go flat.
+⚖6  shuffled-answer control scored 0.322, right at chance; the test itself is honest.
+⚖6·a  fix: keep the shuffle control in every benchmark page as a standing alarm.
+⚖7  RUNNING: 11278 LIT / 217 instruments / 1366 ids / 19 AMBER / 12 DEAD / 11 corrections.
+⚖7·a  fix: next, H418 The Correlation — the scale-free matrix built from r, and its eigenvalues.
+</div>
+</body>
+</html>
