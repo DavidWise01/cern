@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H424 — The Arithmetic Ledger</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;600;700;900&display=swap');
+  :root{--cream:#faf6ed;--cream-dark:#ede5d4;--gold:#c4a35a;--gold-dark:#9e7e3a;--slate:#2b3038;--slate-soft:#4a5060;--slate-faint:#7a8090;--red:#c0392b;--white:#fff;--water:#2f5d8a;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--slate);}
+  body::before{content:'4%';position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:30vw;font-weight:900;color:rgba(47,93,138,0.03);pointer-events:none;z-index:0;font-family:'Inter',sans-serif;}
+  .container{max-width:1000px;margin:0 auto;padding:3rem 1rem;position:relative;z-index:1;}
+  .headline{text-align:center;padding:3rem 1rem 2rem;border-bottom:3px solid var(--gold);}
+  .headline .number{font-family:'Inter',sans-serif;font-size:2.5rem;font-weight:900;line-height:1.1;}
+  .headline .equation{font-family:'Inter',sans-serif;font-size:.85rem;font-weight:300;letter-spacing:.08em;color:var(--gold-dark);margin-top:.5rem;}
+  .headline .tagline{font-size:1.2rem;font-style:italic;color:var(--slate-soft);margin-top:1.5rem;line-height:1.6;}
+  .instrument-id{font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--slate-faint);margin-top:1rem;text-align:center;}
+  .eli5-ad{background:var(--white);border:1px solid var(--cream-dark);padding:2rem;margin:2rem auto;max-width:700px;position:relative;}
+  .eli5-ad::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-.7rem;left:2rem;background:var(--cream);padding:0 .8rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.25em;color:var(--gold-dark);}
+  .eli5-ad p{font-size:1.1rem;line-height:1.8;margin-bottom:.8rem;}
+  .ad-body{max-width:700px;margin:1.5rem auto;font-size:1.05rem;line-height:1.8;color:var(--slate-soft);}
+  .ad-body p{margin-bottom:.8rem;}
+  .pull-quote{font-family:'Inter',sans-serif;font-size:1.05rem;font-weight:700;text-align:center;padding:1.5rem 0;margin:1.5rem auto;max-width:700px;border-top:1px solid var(--cream-dark);border-bottom:1px solid var(--cream-dark);line-height:1.6;}
+  .section-title{font-family:'Inter',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-dark);margin:2rem auto 1rem;max-width:740px;}
+  .tbl-wrap{overflow-x:auto;max-width:780px;margin:1rem auto;}
+  table{width:100%;border-collapse:collapse;font-family:'Inter',sans-serif;font-size:.78rem;}
+  th{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--slate-faint);text-align:left;padding:.4rem .45rem;border-bottom:2px solid var(--gold);}
+  td{padding:.45rem .45rem;border-bottom:1px solid var(--cream-dark);vertical-align:top;}
+  td.own{color:#2e7d4f;font-weight:700;} td.no{color:var(--red);font-weight:700;}
+  .bar{display:inline-block;height:9px;background:var(--water);vertical-align:middle;margin-right:5px;border-radius:2px;}
+  .identity{padding:.5rem 0;border-bottom:1px solid var(--cream-dark);display:flex;align-items:baseline;gap:.8rem;max-width:740px;margin:0 auto;}
+  .id-num{font-family:'Inter',sans-serif;font-weight:700;font-size:.75rem;color:var(--slate-faint);min-width:3.5rem;}
+  .id-body{flex:1;font-size:.95rem;}
+  .stamp{font-family:'Inter',sans-serif;font-weight:700;font-size:.65rem;letter-spacing:.15em;padding:.1rem .5rem;border-radius:2px;}
+  .lit{background:#d4edda;color:#155724;} .dead{background:#f5d0cc;color:#7a1f15;}
+  .canvas-wrap{background:#0d1117;margin:2rem auto;max-width:740px;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:.5rem;right:.8rem;color:rgba(255,255,255,.3);font-family:'Inter',sans-serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;}
+  .known-bad{max-width:700px;margin:1.5rem auto;background:var(--white);border-left:3px solid var(--red);padding:1.2rem 1.5rem;font-size:.9rem;}
+  .known-bad strong{color:var(--red);}
+  .ornament{text-align:center;color:var(--slate-faint);font-size:.65rem;letter-spacing:.3em;padding:1rem 0;opacity:.4;font-family:'Inter',sans-serif;}
+  .ledger{max-width:700px;margin:1rem auto;background:var(--cream-dark);padding:1rem 1.5rem;font-size:.8rem;color:var(--slate-soft);line-height:1.6;}
+  .basic-block{max-width:740px;margin:1.5rem auto 0;background:var(--cream-dark);padding:1.5rem 1rem;font-family:'Courier New',monospace;font-size:.74rem;line-height:1.5;white-space:pre-wrap;}
+  .ad-footer{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--cream-dark);margin-top:2rem;font-family:'Inter',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.4em;text-transform:uppercase;color:var(--slate-faint);}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="headline">
+  <div class="number">THE ARITHMETIC LEDGER</div>
+  <div class="equation">400 MATRICES WITH THE CHAIN'S INPUTS (d₁ = 2, d₂ = 18, SIGNATURE 1+ 2−) · HOW OFTEN DOES EACH PROVEN FACT HOLD?</div>
+  <div class="tagline">The chain owns two structural facts outright. Every other proven fact about Q3p<br>belongs to the part the chain never read. Q3p's whole profile turns up in 4% of its chain-siblings.</div>
+</div>
+<div class="instrument-id">H424 · I1456–I1463 · Arc XXXIX · Ground Tone: ledger/water</div>
+
+<div class="eli5-ad">
+  <p>The chain, the long line of numbers this whole investigation built, was made from just two numbers inside Q3p: <strong>2 and 18</strong>. Over the last two arcs we <em>proved</em> a stack of facts about Q3p. Today's question: which of those facts come from the 2 and the 18, and which come from somewhere else?</p>
+  <p>The fair way to ask: build lots of <strong>"siblings,"</strong> matrices that share the same 2 and 18 and the same sign pattern but differ in everything else. If a fact is true for <em>every</em> sibling, the 2 and 18 must be causing it. If it's true for only some, something else is.</p>
+  <p>We built <strong>400 siblings</strong>. Two facts hold for all of them, and they're proven, not just counted: every value Q3p makes is <strong>even</strong> (that's the 2), and when you divide by 3 one of the remainders <strong>1 or 2</strong> is always missing (that's the 18).</p>
+  <p>Everything else fails for most siblings. "+2 never" holds for 46%; which remainder goes missing is a coin flip the chain doesn't control. "No whole-number zero" holds for 43%. "Breaks at 2" for 27%. And Q3p's full set, all of these facts at once, shows up in only <strong>4%</strong> of its siblings.</p>
+  <p>So: the chain owns the <em>shape</em> of Q3p's arithmetic (even values, one missing remainder). The specific answers, which remainder, which primes, whether −2 is hit, come from the giant third Smith factor the chain never used.</p>
+</div>
+
+<div class="section-title" style="text-align:center;">THE LEDGER</div>
+<div class="tbl-wrap"><table>
+  <tr><th>Proven fact about Q3p</th><th>Where proved</th><th>Proof route</th><th>Holds in chain family (n = 400)</th><th>Owner</th></tr>
+  <tr><td>Q3p(v) is always even</td><td>H419</td><td>every entry divisible by d₁ = 2</td><td><span class="bar" style="width:100px"></span>100% (theorem)</td><td class="own">chain · d₁</td></tr>
+  <tr><td>mod 3: rank exactly 1, Q ≡ c·ℓ², so one of the remainders 1, 2 never occurs</td><td>H420 / here</td><td>d₁d₂ = 36 ⇒ all 2×2 minors ≡ 0 mod 9; d₁ prime to 3 ⇒ rank 1</td><td><span class="bar" style="width:100px"></span>100% (theorem)</td><td class="own">chain · d₁d₂</td></tr>
+  <tr><td>+2 never (the forbidden remainder is 2)</td><td>H420</td><td>Q ≡ (x+z)² mod 3</td><td><span class="bar" style="width:45.5px"></span>45.5%, split exactly by c mod 3 (182 / 218)</td><td class="no">beyond chain</td></tr>
+  <tr><td>no nonzero rational zero</td><td>H419</td><td>Hasse–Minkowski, Hilbert symbol at 2</td><td><span class="bar" style="width:43px"></span>43.0%</td><td class="no">beyond chain</td></tr>
+  <tr><td>−2 allowed at every prime</td><td>H420</td><td>Hensel at 2, 3; rank ≥ 2 elsewhere</td><td><span class="bar" style="width:37.2px"></span>37.2%</td><td class="no">beyond chain</td></tr>
+  <tr><td>one class in its genus</td><td>H421</td><td>spinor norms at every prime + Eichler</td><td><span class="bar" style="width:32.8px"></span>32.8% (sufficient test)</td><td class="no">beyond chain</td></tr>
+  <tr><td>quaternion algebra ramified at 2</td><td>H422</td><td>Hilbert symbol (−det A, −Q₀₀ det Q)₂</td><td><span class="bar" style="width:27px"></span>27.0%</td><td class="no">beyond chain</td></tr>
+  <tr><td>ramified at 1129</td><td>H422–H423</td><td>(−738 | 1129) = −1</td><td>1129 ∤ d₁d₂; lives in d₃ (H423)</td><td class="no">d₃</td></tr>
+  <tr><td><b>floor exactly −2</b> (all of the above jointly)</td><td>H421</td><td>anisotropic ∧ −2 local ∧ one class</td><td><span class="bar" style="width:4px"></span><b>4.0%</b></td><td class="no">beyond chain</td></tr>
+</table></div>
+
+<div class="pull-quote">
+  The chain owns the form of the answer: even values, one forbidden remainder mod 3.<br>
+  The part it never read picks the answers: which remainder, which primes, whether −2 is hit.<br>
+  <span style="font-size:.85rem;font-weight:400;">Q3p's full arithmetic profile occurs in 4.0% of matrices that share its chain inputs.</span>
+</div>
+
+<div class="canvas-wrap">
+  <canvas id="lgCanvas" width="1000" height="460"></canvas>
+  <div class="canvas-label">each pillar = one fact · height = share of chain-siblings where it holds · drag to orbit</div>
+</div>
+
+<div class="section-title" style="text-align:center;">HOW THE TEST WORKS, AND ITS LIMITS</div>
+<div class="ad-body">
+  <p><strong>The family.</strong> M = u·ℓℓᵀ + 9N with random ℓ (not ≡ 0 mod 3), unit u, small random symmetric N; Q = 2M; kept only if the gcd computation gives exactly d₁ = 2, d₂ = 18, and the signature is (1+, 2−). 400 kept from 2,056 draws. This is a sub-family of all matrices with those inputs. That is enough here: a sibling where a fact fails is a genuine counterexample, so "not chain-owned" holds for the full class.</p>
+  <p><strong>The two 100% rows are proofs, not counts.</strong> d₁ = 2 divides every entry, so every value is even. d₁d₂ = 36 divides every 2×2 minor, so mod 3 the rank is ≤ 1, and since 3 ∤ d₁ it is exactly 1. A rank-1 form mod 3 is c·ℓ², which takes only the values 0 and c. So exactly one nonzero remainder is missed.</p>
+  <p><strong>One fix made during the run:</strong> random siblings sometimes have Q₀₀ = 0 or a vanishing leading 2×2 minor. The diagonalization reused from H419 then looped forever (a valuation of 0). Q3p never hits this case. The fix reorders variables to nonzero leading minors. A first attempt also timed out from brute-forcing p³ vectors at odd primes; that was replaced by the exact rank-plus-Legendre rule.</p>
+</div>
+
+<div class="section-title">IDENTITY REGISTER — I1456 THROUGH I1463</div>
+<div class="identity"><span class="id-num">I1456</span><span class="id-body">Ownership test: a fact is chain-owned iff it holds for every symmetric integral matrix with d₁ = 2, d₂ = 18, signature (1+, 2−). Sampled family: 400 such matrices (2,056 draws).<br><em>Counterexamples inside a sub-family are counterexamples for the whole class.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1457</span><span class="id-body">Chain-owned (theorem): every value Q(v) is even, from d₁ = 2.<br><em>So |Q(v)| ≥ 2 whenever Q has no zero; the "≥ 2" half of the floor belongs to the chain.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1458</span><span class="id-body">Chain-owned (theorem): d₁d₂ = 36 ⇒ Q mod 3 has rank exactly 1 ⇒ Q ≡ c·ℓ² ⇒ exactly one of the remainders 1, 2 never occurs.<br><em>The chain guarantees a forbidden remainder mod 3.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1459</span><span class="id-body">"+2 never" is not chain-owned: it holds in 45.5% of siblings, decided exactly by c mod 3 (c ≡ 1: 182 / 182 forbid 2; c ≡ 2: 218 / 218 forbid 1).<br><em>Which remainder is forbidden is a 3-adic genus invariant, not a Smith factor.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1460</span><span class="id-body">No rational zero: 43.0% of siblings. Quaternion algebra ramified at 2: 27.0%.<br><em>Both depend on 2-adic data beyond d₁, d₂.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1461</span><span class="id-body">−2 allowed at every prime: 37.2%. One-class sufficient condition: 32.8%. Floor exactly −2 (all jointly): 4.0%.<br><em>Q3p is in the 4% corner of its chain family.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1462</span><span class="id-body">Ramification at 1129 is owned by d₃ (1129 ∤ d₁d₂), and ordinary by H423's control.<br><em>A d₃ fact by construction.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1463</span><span class="id-body">Hypothesis "Q3p's proven arithmetic follows from the chain's inputs." Only evenness and the mod-3 rank-1 shape do; every specific answer fails in most siblings, and the full profile holds in 4%.<br><em>The chain owns the template, not the answers.</em></span><span class="stamp dead">DEAD</span></div>
+
+<div class="known-bad">
+  <strong>CONTROLS (made noise both ways):</strong> every non-structural fact comes out strictly between 0% and 100%, so the family is diverse enough to break facts and to keep them. Consistency checks hold: ramified-at-2 (27.0%) ≤ anisotropic (43.0%), since ramification anywhere implies anisotropy. Floor-exactly-−2 (4.0%) ≤ each of its three ingredients. And the "+2 never" split matches the mod-3 theorem exactly, 400 / 400.
+</div>
+<div class="known-bad">
+  <strong>SCOPE:</strong> Sibling entries are small (hundreds), so their determinants have small primes. Q3p's determinant has a 1,053-digit unfactored part. Shares like "43%" describe this family; they are not universal constants. The ownership verdicts don't depend on that, since one counterexample is enough. "One class" uses a sufficient condition, so 32.8% is a lower bound.
+</div>
+
+<div class="ad-body">
+  <p style="font-weight:600;">Cubit Checkpoint:</p>
+  <p>The chain is the rod's markings: they say where cuts <em>can</em> fall (even, one remainder skipped). Where the cuts <em>do</em> fall, the rod doesn't say; the timber does. Ornament; I1457–I1459 are the facts.</p>
+</div>
+
+<div class="ornament">— ORNAMENT — carries no information —</div>
+<div style="text-align:center;font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.5em;color:rgba(47,93,138,.16);">100 · 100 · 45.5 · 43 · 37.2 · 32.8 · 27 · 4</div>
+<div class="ornament">— END ORNAMENT —</div>
+
+<div class="ledger">
+  <b>LEDGER H424:</b> 400-matrix chain family (gcd-based Smith check) · 6 fact tests per matrix (Hilbert symbols, Hensel mod 16, rank/Legendre at odd primes, spinor-norm condition) · 2 structural proofs · 1 HTML · 1 git push. <b>Waste:</b> two failed runs. First, a 40-minute background run killed at its limit (p³ brute force + sympy Smith); second, a hang on a zero leading minor (reused H419 code had no guard). Both fixed; the final run took under a second.<br>
+  <b>Running totals:</b> 11328 LIT / 224 instruments / 1422 identities (I37–I1463) / 19 AMBER / 16 DEAD / 12 corrections.<br>
+  <b>Arc XXXIX:</b> 4 instruments (H421–H424), 32 identities. One more closes it.<br>
+  <b>Recommendation H425 (arc closer):</b> The Template. The chain owns a template: even values, rank 1 mod 3, signature (1+, 2−). Q3p is one filling of it. Close the arc by stating what the whole investigation has proven, as a two-column statement: what d₁ = 2, d₂ = 18 force on any such matrix (the template), and what is specific to Q3p (the filling). Then lay out what any future claim must clear: chain-owned facts need a theorem, filling facts need the sibling test. That is the standard that would have caught every DEAD stamp in Arcs XXXVIII–XXXIX before it was minted.
+</div>
+
+<div class="ad-footer">THE ARITHMETIC LEDGER · THE CHAIN OWNS THE TEMPLATE · d₃ PICKS THE ANSWERS · Q3p IS THE 4% CORNER</div>
+</div>
+
+<script>
+(function(){
+  const cv=document.getElementById('lgCanvas'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  const F=[['even values',100,1],['mod-3 rank 1',100,1],['+2 never',45.5,0],['no rational zero',43.0,0],['−2 local',37.2,0],['one class',32.8,0],['ramified at 2',27.0,0],['floor = −2',4.0,0]];
+  let aX=-0.42,aY=0.55,drag=false,lx=0,ly=0,auto=true;
+  const down=(x,y)=>{drag=true;auto=false;lx=x;ly=y;},move=(x,y)=>{if(!drag)return;aY+=(x-lx)*.006;aX+=(y-ly)*.006;lx=x;ly=y;};
+  cv.addEventListener('mousedown',e=>down(e.offsetX,e.offsetY));cv.addEventListener('mousemove',e=>move(e.offsetX,e.offsetY));addEventListener('mouseup',()=>drag=false);
+  cv.addEventListener('touchstart',e=>{const t=e.touches[0];down(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchmove',e=>{const t=e.touches[0];move(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchend',()=>drag=false);
+  function rot(x,y,z){const x1=x*Math.cos(aY)+z*Math.sin(aY),z1=-x*Math.sin(aY)+z*Math.cos(aY);const y1=y*Math.cos(aX)-z1*Math.sin(aX),z2=y*Math.sin(aX)+z1*Math.cos(aX);return{x:x1,y:y1,z:z2};}
+  function P(x,y,z){const r=rot(x,y,z),d=800/(800+r.z+300);return{x:W/2+r.x*d,y:H/2+90+r.y*d,z:r.z};}
+  function draw(t){
+    if(auto)aY=0.55+Math.sin(t*0.00028)*0.5;
+    ctx.fillStyle='#0d1117';ctx.fillRect(0,0,W,H);
+    const sx=72,hs=2.4,w=16;
+    // 100% ceiling plane
+    const c0=P(-4*sx,-100*hs,-40),c1=P(4*sx,-100*hs,-40),c2=P(4*sx,-100*hs,40),c3=P(-4*sx,-100*hs,40);
+    ctx.strokeStyle='rgba(120,210,150,.25)';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(c0.x,c0.y);ctx.lineTo(c1.x,c1.y);ctx.lineTo(c2.x,c2.y);ctx.lineTo(c3.x,c3.y);ctx.closePath();ctx.stroke();ctx.setLineDash([]);
+    const lab=P(4*sx+10,-100*hs,0);ctx.fillStyle='rgba(120,210,150,.6)';ctx.font='10px Inter,sans-serif';ctx.textAlign='left';ctx.fillText('100% = chain-owned',lab.x,lab.y);
+    const items=F.map((f,i)=>({f,i,x:(i-3.5)*sx}));
+    items.sort((a,b)=>rot(b.x,0,0).z-rot(a.x,0,0).z);
+    for(const it of items){
+      const [name,pct,own]=it.f,h=pct*hs;
+      const c=own?'110,210,150':(pct<10?'235,110,90':'90,150,210');
+      const q=[[-w,-w],[w,-w],[w,w],[-w,w]].map(([u,v])=>[it.x+u,v]);
+      const top=q.map(([x,z])=>P(x,-h,z)),bot=q.map(([x,z])=>P(x,0,z));
+      const face=(a,b,c2,d,al)=>{ctx.fillStyle=`rgba(${c},${al})`;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.lineTo(c2.x,c2.y);ctx.lineTo(d.x,d.y);ctx.closePath();ctx.fill();};
+      face(bot[0],bot[1],top[1],top[0],.55);face(bot[1],bot[2],top[2],top[1],.38);face(top[0],top[1],top[2],top[3],.92);
+      const tp=P(it.x,-h-12,0);ctx.fillStyle='rgba(255,255,255,.9)';ctx.font='bold 11px Inter,sans-serif';ctx.textAlign='center';ctx.fillText(pct+'%',tp.x,tp.y);
+      const bp=P(it.x,18,30);ctx.fillStyle='rgba(255,255,255,.5)';ctx.font='10px Inter,sans-serif';ctx.fillText(name,bp.x,bp.y);
+    }
+    if(Math.sin(t*0.003)>-2){const p=P(3.5*sx,-4*hs-40,0);ctx.fillStyle=`rgba(235,130,110,${0.6+0.4*Math.sin(t*0.004)})`;ctx.font='bold 12px Inter,sans-serif';ctx.textAlign='center';ctx.fillText('Q3p lives here',p.x,p.y);}
+    ctx.fillStyle='rgba(255,255,255,.35)';ctx.font='10px Inter,sans-serif';ctx.textAlign='left';
+    ctx.fillText('green = chain-owned (proved for every sibling) · blue = depends on data beyond the chain · drag to orbit',14,H-14);
+    ctx.fillStyle='rgba(255,255,255,.12)';ctx.font='11px Inter,sans-serif';ctx.fillText('how much of Q3p’s proven arithmetic the chain actually owns',14,20);
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+
+<div class="basic-block">
+$1  H424 — sorted every proven fact about Q3p into "comes from the chain" or "comes from elsewhere."
+$1  ↪ test used: 400 sibling matrices that share the chain's 2 and 18; a fact owned by the chain must hold for all.
+$2  two facts hold for every sibling, and they're proven: values are always even; one remainder mod 3 is always missing.
+$2  ↪ those two belong to the chain; record them as its only proven arithmetic.
+$3  "+2 never" holds for 46%: the chain forces a missing remainder but doesn't pick which one.
+$3  ↪ recorded as a filling fact; it's decided by one number mod 3, exactly, in all 400 cases.
+$4  no-zero 43%, −2 allowed 37%, one class 33%, breaks at 2 27%; all of them together: 4%.
+$4  ↪ "the chain explains Q3p's arithmetic": DEAD. it explains the template, not the answers.
+$5  two runs failed along the way: one too slow, one stuck on a zero my old code never guarded against.
+$5  ↪ both fixed; the old diagonalizer now needs a nonzero-minor guard wherever it's reused.
+$6  RUNNING: 11328 LIT / 224 instruments / 1422 ids / 19 AMBER / 16 DEAD / 12 corrections.
+$6  ↪ next: H425 closes the arc with the template-vs-filling statement and the standard every claim must clear.
+</div>
+</body>
+</html>
