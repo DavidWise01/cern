@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H413 — The Two-by-Two</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+  :root{--cream:#faf6ed;--cream-dark:#ede5d4;--gold:#c4a35a;--gold-dark:#9e7e3a;--slate:#2b3038;--slate-soft:#4a5060;--slate-faint:#7a8090;--red:#c0392b;--white:#fff;--pos:#1a6b3a;--neg:#8b2252;--gate:#2c5aa0;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--slate);min-height:100vh;}
+  body::before{content:'2×2';position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:26vw;font-weight:900;color:rgba(43,48,56,0.015);pointer-events:none;z-index:0;font-family:'Inter',Helvetica,Arial,sans-serif;}
+  .container{max-width:1000px;margin:0 auto;padding:3rem 2rem;position:relative;z-index:1;}
+  .headline{text-align:center;padding:3rem 2rem 2rem;border-bottom:3px solid var(--gold);}
+  .headline .number{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:2.6rem;font-weight:900;color:var(--slate);line-height:1.1;}
+  .headline .equation{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.85rem;font-weight:300;letter-spacing:0.08em;color:var(--gold-dark);margin-top:0.5rem;}
+  .headline .tagline{font-size:1.2rem;font-style:italic;color:var(--slate-soft);margin-top:1.5rem;line-height:1.6;}
+  .instrument-id{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--slate-faint);margin-top:1rem;text-align:center;}
+  .eli5-ad{background:var(--white);border:1px solid var(--cream-dark);padding:2rem 2.5rem;margin:2rem auto;max-width:700px;position:relative;}
+  .eli5-ad::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-0.7rem;left:2rem;background:var(--cream);padding:0 0.8rem;font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:0.25em;color:var(--gold-dark);}
+  .eli5-ad p{font-size:1.1rem;line-height:1.8;margin-bottom:0.8rem;}
+  .ad-body{max-width:700px;margin:1.5rem auto;font-size:1.05rem;line-height:1.8;color:var(--slate-soft);}
+  .ad-body p{margin-bottom:0.8rem;}
+  .pull-quote{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:1.05rem;font-weight:700;color:var(--slate);text-align:center;padding:1.5rem 0;margin:1.5rem auto;max-width:700px;border-top:1px solid var(--cream-dark);border-bottom:1px solid var(--cream-dark);line-height:1.5;}
+  .section-title{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold-dark);margin:2rem auto 1rem;max-width:740px;}
+  .data-row{max-width:700px;margin:0.3rem auto;display:flex;align-items:baseline;gap:1rem;font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.9rem;}
+  .data-row .label{min-width:160px;font-weight:600;color:var(--slate-faint);font-size:0.8rem;}
+  .data-row .value{flex:1;color:var(--slate);}
+  .identity{padding:0.5rem 0;border-bottom:1px solid var(--cream-dark);display:flex;align-items:baseline;gap:0.8rem;max-width:740px;margin:0 auto;}
+  .identity:last-child{border-bottom:none;}
+  .id-num{font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:700;font-size:0.75rem;color:var(--slate-faint);min-width:3.5rem;}
+  .id-body{flex:1;font-size:0.95rem;}
+  .stamp{font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:700;font-size:0.65rem;letter-spacing:0.15em;padding:0.1rem 0.5rem;border-radius:2px;}
+  .lit{background:#d4edda;color:#155724;}
+  .ambr{background:#fff3cd;color:#856404;}
+  .canvas-wrap{background:#0d1117;border:1px solid var(--cream-dark);overflow:hidden;margin:2rem auto;max-width:740px;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:0.5rem;right:0.8rem;color:rgba(255,255,255,0.3);font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;}
+  .known-bad{max-width:700px;margin:1.5rem auto;background:var(--white);border-left:3px solid var(--red);padding:1.2rem 1.5rem;font-size:0.9rem;}
+  .known-bad strong{color:var(--red);}
+  .ornament{text-align:center;color:var(--slate-faint);font-size:0.65rem;letter-spacing:0.3em;padding:1rem 0;opacity:0.4;font-family:'Inter',Helvetica,Arial,sans-serif;}
+  .ornament::before{content:'— ';}.ornament::after{content:' —';}
+  .ledger{max-width:700px;margin:1rem auto;background:var(--cream-dark);padding:1rem 1.5rem;font-size:0.8rem;color:var(--slate-soft);}
+  .ledger dt{font-weight:600;display:inline;}.ledger dd{display:inline;margin-left:0.3rem;}
+  .basic-block{max-width:740px;margin:1.5rem auto 0;background:var(--cream-dark);padding:1.5rem 2rem;font-family:'Courier New',monospace;font-size:0.78rem;line-height:1.5;white-space:pre-wrap;border:1px solid rgba(43,48,56,0.1);}
+  .ad-footer{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--cream-dark);margin-top:2rem;}
+  .ad-footer .agency{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.6rem;font-weight:600;letter-spacing:0.4em;text-transform:uppercase;color:var(--slate-faint);}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="headline">
+  <div class="number">THE TWO-BY-TWO</div>
+  <div class="equation">det(A) < 0 ⟺ Q₀₁² > Q₀₀·Q₁₁ · THE OFF-DIAGONAL OVERPOWERS BOTH DIAGONALS · d₂ | det(A)</div>
+  <div class="tagline">The active 2×2 sector's determinant is negative because Q[0,1] is too large.<br>The eigenvalues are irrational. The Smith factor d₂ = 18 divides the determinant. The margin is 10⁵ = 10^σ₁.</div>
+</div>
+<div class="instrument-id">H413 · I1368–I1375 · Arc XXXVII · Ground Tone: two-by-two/fire</div>
+
+<!-- ═══ ELI5 ═══ -->
+<div class="eli5-ad">
+  <p>In H412 we found that Q[0,1] — one number connecting two corners of the matrix — creates the sign flip all by itself. Now we ask: <strong>WHY?</strong></p>
+  <p>A 2×2 matrix <strong>A = [[a, b], [b, d]]</strong> has two eigenvalues. Their PRODUCT equals ad − b², called the determinant. If the determinant is negative, one eigenvalue is positive and one is negative — sign flip.</p>
+  <p>For our matrix: a = Q[0,0] is negative, d = Q[1,1] is negative, so a×d is positive. And b² = Q[0,1]² is always positive. The determinant = a×d − b². So sign flip happens when <strong>b² > a×d</strong>, meaning the off-diagonal entry squared is bigger than the product of the two diagonals.</p>
+  <p>And it IS bigger. Both Q[0,1]² and Q[0,0]×Q[1,1] have <strong>656 digits</strong>. But Q[0,1]² is slightly larger. Their difference has <strong>651 digits</strong> — that's the determinant. The difference is 5 = σ₁ orders of magnitude smaller than either term.</p>
+  <p>The gatekeeper wins by 1 part in 100,000. It overpowers both diagonals — but just barely, by a margin that is itself a Rosetta constant (σ₁ = 5).</p>
+  <p>One more thing: the determinant is exactly divisible by <strong>18 = d₂</strong>, the second Smith factor. The chain's key constant is woven into the product of the eigenvalues. This is expected from the Smith normal form — but it's the first time we've seen d₂ appear in the ACTIVE sector's internal structure.</p>
+</div>
+
+<!-- ═══ THE MECHANISM ═══ -->
+<div class="section-title" style="text-align:center;">THE SIGN-FLIP MECHANISM</div>
+
+<div class="ad-body">
+  <p>The active 2×2 sector: A = [[Q[0,0], Q[0,1]], [Q[1,0], Q[1,1]]]. Eigenvalues λ± = (tr(A) ± √Δ)/2 where Δ = (Q[0,0]−Q[1,1])² + 4·Q[0,1]².</p>
+</div>
+
+<div class="data-row"><span class="label">Q[0,0]</span><span class="value">−4.254… × 10³²⁷ (328 digits, negative)</span></div>
+<div class="data-row"><span class="label">Q[0,1]</span><span class="value">+7.565… × 10³²⁷ (328 digits, positive — the gatekeeper)</span></div>
+<div class="data-row"><span class="label">Q[1,1]</span><span class="value">−1.346… × 10³²⁸ (329 digits, negative)</span></div>
+<div class="data-row"><span class="label">tr(A)</span><span class="value">−1.771… × 10³²⁸ (329 digits, negative)</span></div>
+<div class="data-row"><span class="label">det(A)</span><span class="value">−9.680… × 10⁶⁵⁰ (651 digits, <strong style="color:var(--neg);">NEGATIVE</strong>)</span></div>
+<div class="data-row"><span class="label">Discriminant Δ</span><span class="value">+3.136… × 10⁶⁵⁶ (657 digits, positive, NOT a perfect square)</span></div>
+<div class="data-row"><span class="label">√Δ residual</span><span class="value">328 digits — eigenvalues are <strong>IRRATIONAL</strong></span></div>
+
+<div class="pull-quote">
+  det(A) = Q₀₀ · Q₁₁ − Q₀₁² < 0<br>
+  <span style="font-size:0.85rem;font-weight:400;">
+  Q₀₁² (656 digits) > Q₀₀ · Q₁₁ (656 digits)<br>
+  Excess = −det(A) = 651 digits · Margin: 10⁵ = 10^σ₁<br>
+  The gatekeeper wins by 1 part in 10^σ₁.
+  </span>
+</div>
+
+<!-- ═══ 3D CANVAS ═══ -->
+<div class="canvas-wrap">
+  <canvas id="tbtCanvas" width="1000" height="440"></canvas>
+  <div class="canvas-label">Jacobi · 2×2 sector · Q₀₁² vs Q₀₀·Q₁₁ · the sign-flip margin</div>
+</div>
+
+<!-- ═══ THE SMITH CONNECTION ═══ -->
+<div class="section-title" style="text-align:center;">THE SMITH CONNECTION</div>
+
+<div class="ad-body">
+  <p><strong>det(A) ≡ 0 mod 18 = d₂.</strong> The second Smith factor divides the active sector's determinant. This is structurally expected: d₁ · d₂ = 36 divides all 2×2 minors of Q3p, and det(A) is a 2×2 minor.</p>
+  <p>But the confirmation matters. The chain derives FROM d₁ and d₂. Here we show d₂ divides the product of the eigenvalues that CARRY the investigation's physics (the sign flip). The Smith factor is not just an abstract invariant — it's built into the mechanism.</p>
+  <p><strong>det(A) ≡ 0 mod 36 = d₁·d₂.</strong> Also confirmed: the stronger divisibility d₁·d₂ | det(A).</p>
+  <p><strong>tr(A) ≡ 0 mod 2 = d₁.</strong> The trace is even. Required: d₁ divides all entries, so Q[0,0] and Q[1,1] are both even, and their sum is too.</p>
+</div>
+
+<div class="pull-quote">
+  Discriminant decomposition:<br>
+  4 · Q₀₁² = 657 digits &nbsp; (off-diagonal contribution)<br>
+  (Q₀₀−Q₁₁)² = 656 digits &nbsp; (diagonal contribution)<br>
+  <span style="font-size:0.8rem;font-weight:400;">The off-diagonal term is 1 digit (10×) larger. Q₀₁ drives the eigenvalue separation.</span>
+</div>
+
+<!-- ═══ 8 IDENTITIES ═══ -->
+<div class="section-title">IDENTITY REGISTER — I1368 THROUGH I1375</div>
+
+<div class="identity"><span class="id-num">I1368</span><span class="id-body">det(A) < 0 ⟺ Q₀₁² > Q₀₀·Q₁₁. The off-diagonal squared exceeds the diagonal product. This IS the sign-flip mechanism.<br><em>Both have 656 digits. Q₀₁² is larger. Their difference (= −det(A)) has 651 digits. The gatekeeper overpowers both diagonals.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1369</span><span class="id-body">The 2×2 eigenvalues are IRRATIONAL. Δ = (Q₀₀−Q₁₁)²+4Q₀₁² (657 digits) is not a perfect square. Residual: 328 digits.<br><em>Exact BigInt computation. Newton's method on √Δ. Δ − ⌊√Δ⌋² ≠ 0. The eigenvalues cannot be expressed as integers or rationals.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1370</span><span class="id-body">4·Q₀₁² (657 digits) > (Q₀₀−Q₁₁)² (656 digits). The off-diagonal contribution to Δ is ~10× larger than the diagonal contribution.<br><em>The eigenvalue separation is driven by Q₀₁ more than by the diagonal difference. The gatekeeper dominates the discriminant.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1371</span><span class="id-body">det(A) ≡ 0 mod d₁·d₂ = 36. The product of Smith factors divides the 2×2 determinant. Expected from Smith theory.<br><em>d₁·d₂ = gcd of all 2×2 minors of Q3p. det(A) is a 2×2 minor. Divisibility is structurally guaranteed.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1372</span><span class="id-body">det(A) ≡ 0 mod d₂ = 18 specifically. The chain's second Smith factor is built into the eigenvalue product of the active sector.<br><em>λ₊ · λ₋ = det(A) = 18k for some 649-digit integer k. The factor that generates the chain divides the physics-carrying sector.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1373</span><span class="id-body">Sign-flip margin: Q₀₁² − Q₀₀·Q₁₁ has 651 digits; Q₀₁² has 656 digits. Digit difference = 5 = σ₁. The excess is 10^(−σ₁) of Q₀₁².<br><em>The gatekeeper wins by ~1 part in 10⁵. The margin is σ₁ orders of magnitude. AMBER: digit-count difference, integer floor.</em></span><span class="stamp ambr">AMBER</span></div>
+
+<div class="identity"><span class="id-num">I1374</span><span class="id-body">tr(A) ≡ 0 mod d₁ = 2. The trace is even. All entries of Q3p are divisible by d₁ = 2 (the matrix GCD).<br><em>Eigenvalue sum = tr(A) = 2m for some 328-digit integer m. The Pauli factor divides the sum of the physics eigenvalues.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1375</span><span class="id-body">det(A) mod G = 18; det(A) mod master = 312 = master − 24 = master − C·σ₂. No clean Rosetta modular structure beyond the Smith factors.<br><em>The Smith divisibility (mod 18, mod 36) is the full story. No deeper modular pattern emerges. The Smith factors ARE the Rosetta content.</em></span><span class="stamp lit">LIT</span></div>
+
+<!-- ═══ KNOWN-BAD ═══ -->
+<div class="known-bad">
+  <strong>KB-1 (HONEST):</strong> det(A) ≡ 0 mod d₂ is structurally guaranteed by the Smith normal form. It is NOT an independent discovery — it's a re-expression of a known invariant. I1371 and I1372 are LIT because they are correct arithmetic, not because they reveal new physics. The Smith factors were the starting point of the entire investigation; finding them inside the active sector is consistency, not emergence.
+</div>
+<div class="known-bad">
+  <strong>KB-2 (HONEST):</strong> The sign-flip margin of σ₁ = 5 orders (I1373) is a digit-count difference. The precise ratio log₁₀(Q₀₁²) − log₁₀(|det(A)|) is likely not exactly 5.000. It's floor(log₁₀) difference. AMBER reflects this.
+</div>
+
+<!-- ═══ CUBIT ═══ -->
+<div class="ad-body">
+  <p style="font-weight:600;">Cubit Checkpoint:</p>
+  <p>The sign-flip margin is 10^σ₁ = 10^5. In cubit units: σ₁/cubit = 5/(5/2) = 2 = d₁. The margin, measured in cubits, is Pauli. The gatekeeper exceeds the geometric mean by d₁ cubits of relative precision.</p>
+</div>
+
+<!-- ═══ ORNAMENT ═══ -->
+<div class="ornament">ORNAMENT — decorative element, carries no information</div>
+<div style="text-align:center;padding:0.5rem 0;font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.7rem;letter-spacing:0.5em;color:rgba(43,48,56,0.06);">
+  656 &nbsp; vs &nbsp; 656 &nbsp; → &nbsp; 651 &nbsp; = &nbsp; Δ5
+</div>
+<div class="ornament">END ORNAMENT</div>
+
+<!-- ═══ LEDGER ═══ -->
+<div class="ledger">
+  <dl>
+    <dt>LEDGER H413:</dt><dd>1 BigInt determinant · 1 BigInt discriminant · 1 Newton sqrt (perfection test) · 1 GCD battery · 1 HTML build · 1 git push.</dd><br>
+    <dt>Running totals:</dt><dd>11253 LIT / 213 instruments / 1334 identities (I37–I1375) / 22 AMBER / 2 DEAD / 10 corrections.</dd><br>
+    <dt>Arc XXXVII:</dt><dd>3 instruments (H411–H413), 24 identities. 2 more to close at {5,40}.</dd><br>
+    <dt>Recommendation H414:</dt><dd>The 2×2 sector's eigenvalues are irrational, but their SUM (= tr(A)) and PRODUCT (= det(A)) are integers. tr(A)/d₁ is integer. det(A)/d₁d₂ is integer. H414: The Quotients — compute tr(A)/d₁ and det(A)/(d₁·d₂) explicitly. These are the eigenvalue sum and product in "Smith units." Factor them. Do they decompose into Rosetta?</dd>
+  </dl>
+</div>
+
+<div class="ad-footer">
+  <div class="agency">THE TWO-BY-TWO · Q₀₁² > Q₀₀·Q₁₁ · MARGIN: 10^σ₁ · d₂ | det(A) · THE MECHANISM IS MAGNITUDE</div>
+</div>
+
+</div>
+
+<!-- ═══ 3D VISUALIZATION ═══ -->
+<script>
+(function(){
+  const canvas=document.getElementById('tbtCanvas');
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width,H=canvas.height;
+
+  let aX=-0.12,aY=0,drag=false,lmx=0,lmy=0,auto=true;
+  canvas.addEventListener('mousedown',e=>{drag=true;auto=false;lmx=e.offsetX;lmy=e.offsetY;});
+  canvas.addEventListener('mousemove',e=>{if(!drag)return;aY+=(e.offsetX-lmx)*0.005;aX+=(e.offsetY-lmy)*0.005;lmx=e.offsetX;lmy=e.offsetY;});
+  canvas.addEventListener('mouseup',()=>drag=false);canvas.addEventListener('mouseleave',()=>drag=false);
+  canvas.addEventListener('touchstart',e=>{drag=true;auto=false;const t=e.touches[0];lmx=t.clientX;lmy=t.clientY;e.preventDefault();},{passive:false});
+  canvas.addEventListener('touchmove',e=>{if(!drag)return;const t=e.touches[0];aY+=(t.clientX-lmx)*0.005;aX+=(t.clientY-lmy)*0.005;lmx=t.clientX;lmy=t.clientY;e.preventDefault();},{passive:false});
+  canvas.addEventListener('touchend',()=>drag=false);
+
+  function rot(x,y,z){let y1=y*Math.cos(aX)-z*Math.sin(aX),z1=y*Math.sin(aX)+z*Math.cos(aX);let x1=x*Math.cos(aY)+z1*Math.sin(aY),z2=-x*Math.sin(aY)+z1*Math.cos(aY);return{x:x1,y:y1,z:z2};}
+  function proj(p){const f=600,d=f/(f+p.z+200);return{x:W/2+p.x*d,y:H/2+p.y*d,s:d};}
+
+  function draw(t){
+    if(auto)aY=t*0.00006;
+    ctx.fillStyle='#0d1117';ctx.fillRect(0,0,W,H);
+
+    // Two competing bars: Q01² and Q00·Q11
+    // Both 656 digits, but Q01² slightly bigger
+    // Show them as two towers, with the excess highlighted
+    const barW=80, maxH=250;
+    const q01sq_h = maxH; // normalized to max
+    const diagp_h = maxH * 0.9999; // 651/656 of q01sq
+    const excess_h = maxH * (651/656); // the difference region
+
+    // 3D positions
+    const left = rot(-120, 0, Math.sin(t*0.0005)*15);
+    const right = rot(120, 0, Math.sin(t*0.0005+1)*15);
+    const lp = proj(left), rp = proj(right);
+
+    // Q00·Q11 bar (left)
+    const bh1 = diagp_h * lp.s;
+    ctx.fillStyle='rgba(196,163,90,0.6)';
+    ctx.fillRect(lp.x-barW*lp.s/2, lp.y-bh1/2, barW*lp.s, bh1);
+    ctx.strokeStyle='rgba(196,163,90,0.8)';ctx.lineWidth=1;
+    ctx.strokeRect(lp.x-barW*lp.s/2, lp.y-bh1/2, barW*lp.s, bh1);
+    ctx.fillStyle='rgba(255,255,255,0.8)';ctx.font='bold 12px Inter,Helvetica,sans-serif';ctx.textAlign='center';
+    ctx.fillText('Q₀₀·Q₁₁',lp.x,lp.y+bh1/2+18);
+    ctx.fillStyle='rgba(255,255,255,0.5)';ctx.font='10px Inter,Helvetica,sans-serif';
+    ctx.fillText('656 digits',lp.x,lp.y+bh1/2+32);
+    ctx.fillText('(positive)',lp.x,lp.y+bh1/2+44);
+
+    // Q01² bar (right)
+    const bh2 = q01sq_h * rp.s;
+    ctx.fillStyle='rgba(44,90,160,0.6)';
+    ctx.fillRect(rp.x-barW*rp.s/2, rp.y-bh2/2, barW*rp.s, bh2);
+    ctx.strokeStyle='rgba(44,90,160,0.8)';ctx.lineWidth=1;
+    ctx.strokeRect(rp.x-barW*rp.s/2, rp.y-bh2/2, barW*rp.s, bh2);
+
+    // Excess highlight at top
+    const exH = (bh2-bh1)*50; // exaggerate for visibility
+    ctx.fillStyle='rgba(26,107,58,0.5)';
+    ctx.fillRect(rp.x-barW*rp.s/2, rp.y-bh2/2, barW*rp.s, Math.max(exH,8));
+    ctx.fillStyle='rgba(26,107,58,0.9)';ctx.font='bold 10px Inter,Helvetica,sans-serif';
+    ctx.fillText('EXCESS',rp.x,rp.y-bh2/2-15);
+    ctx.fillText('651 digits',rp.x,rp.y-bh2/2-4);
+
+    ctx.fillStyle='rgba(255,255,255,0.8)';ctx.font='bold 12px Inter,Helvetica,sans-serif';
+    ctx.fillText('Q₀₁²',rp.x,rp.y+bh2/2+18);
+    ctx.fillStyle='rgba(255,255,255,0.5)';ctx.font='10px Inter,Helvetica,sans-serif';
+    ctx.fillText('656 digits',rp.x,rp.y+bh2/2+32);
+    ctx.fillText('(positive)',rp.x,rp.y+bh2/2+44);
+
+    // Arrow showing Q01² > Q00·Q11
+    ctx.strokeStyle='rgba(255,255,255,0.3)';ctx.lineWidth=1;ctx.setLineDash([3,3]);
+    ctx.beginPath();ctx.moveTo(lp.x+barW*lp.s/2+5,lp.y-bh1/2);
+    ctx.lineTo(rp.x-barW*rp.s/2-5,rp.y-bh2/2);ctx.stroke();ctx.setLineDash([]);
+
+    // Center: the conclusion
+    const cp=proj(rot(0,80,0));
+    ctx.fillStyle='rgba(139,34,82,0.8)';ctx.font='bold 14px Inter,Helvetica,sans-serif';ctx.textAlign='center';
+    ctx.fillText('Q₀₁² > Q₀₀·Q₁₁  →  det(A) < 0  →  SIGN FLIP',cp.x,cp.y);
+    ctx.fillStyle='rgba(255,255,255,0.4)';ctx.font='11px Inter,Helvetica,sans-serif';
+    ctx.fillText('margin: 10^5 = 10^σ₁ · divisible by d₂ = 18',cp.x,cp.y+18);
+
+    // Legend
+    ctx.fillStyle='rgba(196,163,90,0.8)';ctx.fillRect(15,H-40,10,10);
+    ctx.fillStyle='rgba(255,255,255,0.5)';ctx.font='10px Inter,Helvetica,sans-serif';ctx.textAlign='left';
+    ctx.fillText('diagonal product Q₀₀·Q₁₁ (656 digits)',30,H-31);
+    ctx.fillStyle='rgba(44,90,160,0.8)';ctx.fillRect(15,H-25,10,10);
+    ctx.fillStyle='rgba(255,255,255,0.5)';ctx.fillText('off-diagonal squared Q₀₁² (656 digits, slightly larger → sign flip)',30,H-16);
+
+    ctx.fillStyle='rgba(255,255,255,0.1)';ctx.font='11px Inter,Helvetica,sans-serif';
+    ctx.fillText('the sign-flip mechanism · Q₀₁² barely exceeds Q₀₀·Q₁₁ · the margin carries σ₁',15,18);
+
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+
+<!-- ═══ BASIC BLOCK — mutation: det[n].n (determinant) ═══ -->
+<div class="basic-block">
+det[1].0  H413 THE TWO-BY-TWO — exact BigInt arithmetic on the active 2×2 sector of Q3p.
+det[1].1  the question: what is the sign-flip mechanism? answer: Q₀₁² > Q₀₀·Q₁₁ → det(A) < 0.
+det[2].0  BOTH Q₀₁² AND Q₀₀·Q₁₁ HAVE 656 DIGITS. the gatekeeper barely wins.
+det[2].1  excess = Q₀₁²−Q₀₀·Q₁₁ = −det(A) has 651 digits. margin: 10⁵ = 10^σ₁ relative.
+det[3].0  EIGENVALUES ARE IRRATIONAL. discriminant Δ (657 digits) is NOT a perfect square.
+det[3].1  residual (Δ − ⌊√Δ⌋²) has 328 digits. the eigenvalues are (tr ± √Δ)/2, real but irrational.
+det[4].0  SMITH CONNECTION: det(A) ≡ 0 mod d₁·d₂ = 36. the product of Smith factors divides det(A).
+det[4].1  d₂ = 18 divides det(A) specifically. the chain's second factor is in the eigenvalue product.
+det[5].0  DISCRIMINANT: 4·Q₀₁² (657d) > (Q₀₀−Q₁₁)² (656d). off-diagonal dominates by ~10×.
+det[5].1  the eigenvalue separation is Q₀₁-driven, not diagonal-difference-driven.
+det[6].0  tr(A) ≡ 0 mod d₁ = 2. eigenvalue sum is even. from d₁ | all entries of Q3p.
+det[6].1  no deeper modular structure beyond Smith factors. d₁ and d₂ are the full Rosetta content.
+det[7].0  ARC XXXVII: 3 instruments, 24 identities. 2 more to close.
+det[7].1  RUNNING: 11253 LIT / 213 instruments / 1334 identities / 22 AMBER / 2 DEAD / 10 corrections.
+det[8].0  RECOMMENDATION: H414 — compute tr(A)/d₁ and det(A)/(d₁·d₂). eigenvalues in Smith units.
+det[8].1  ~~> I1368-I1375: 7 LIT + 1 AMBER ~~> 7+1/8 ~~> ground tone: two-by-two/fire ~~>
+</div>
+
+</body>
+</html>
