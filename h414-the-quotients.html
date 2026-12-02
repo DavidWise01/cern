@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H414 — The Quotients</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+  :root{--cream:#faf6ed;--cream-dark:#ede5d4;--gold:#c4a35a;--gold-dark:#9e7e3a;--slate:#2b3038;--slate-soft:#4a5060;--slate-faint:#7a8090;--red:#c0392b;--white:#fff;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--slate);min-height:100vh;}
+  body::before{content:'72';position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:28vw;font-weight:900;color:rgba(43,48,56,0.015);pointer-events:none;z-index:0;font-family:'Inter',Helvetica,Arial,sans-serif;}
+  .container{max-width:1000px;margin:0 auto;padding:3rem 2rem;position:relative;z-index:1;}
+  .headline{text-align:center;padding:3rem 2rem 2rem;border-bottom:3px solid var(--gold);}
+  .headline .number{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:2.6rem;font-weight:900;color:var(--slate);line-height:1.1;}
+  .headline .equation{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.85rem;font-weight:300;letter-spacing:0.08em;color:var(--gold-dark);margin-top:0.5rem;}
+  .headline .tagline{font-size:1.2rem;font-style:italic;color:var(--slate-soft);margin-top:1.5rem;line-height:1.6;}
+  .instrument-id{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--slate-faint);margin-top:1rem;text-align:center;}
+  .eli5-ad{background:var(--white);border:1px solid var(--cream-dark);padding:2rem 2.5rem;margin:2rem auto;max-width:700px;position:relative;}
+  .eli5-ad::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-0.7rem;left:2rem;background:var(--cream);padding:0 0.8rem;font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:0.25em;color:var(--gold-dark);}
+  .eli5-ad p{font-size:1.1rem;line-height:1.8;margin-bottom:0.8rem;}
+  .ad-body{max-width:700px;margin:1.5rem auto;font-size:1.05rem;line-height:1.8;color:var(--slate-soft);}
+  .ad-body p{margin-bottom:0.8rem;}
+  .pull-quote{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:1.05rem;font-weight:700;color:var(--slate);text-align:center;padding:1.5rem 0;margin:1.5rem auto;max-width:700px;border-top:1px solid var(--cream-dark);border-bottom:1px solid var(--cream-dark);line-height:1.5;}
+  .section-title{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold-dark);margin:2rem auto 1rem;max-width:740px;}
+  .data-row{max-width:700px;margin:0.3rem auto;display:flex;align-items:baseline;gap:1rem;font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.9rem;}
+  .data-row .label{min-width:140px;font-weight:600;color:var(--slate-faint);font-size:0.8rem;}
+  .data-row .value{flex:1;color:var(--slate);}
+  .identity{padding:0.5rem 0;border-bottom:1px solid var(--cream-dark);display:flex;align-items:baseline;gap:0.8rem;max-width:740px;margin:0 auto;}
+  .identity:last-child{border-bottom:none;}
+  .id-num{font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:700;font-size:0.75rem;color:var(--slate-faint);min-width:3.5rem;}
+  .id-body{flex:1;font-size:0.95rem;}
+  .stamp{font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:700;font-size:0.65rem;letter-spacing:0.15em;padding:0.1rem 0.5rem;border-radius:2px;}
+  .lit{background:#d4edda;color:#155724;}
+  .ambr{background:#fff3cd;color:#856404;}
+  .canvas-wrap{background:#0d1117;border:1px solid var(--cream-dark);overflow:hidden;margin:2rem auto;max-width:740px;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:0.5rem;right:0.8rem;color:rgba(255,255,255,0.3);font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;}
+  .known-bad{max-width:700px;margin:1.5rem auto;background:var(--white);border-left:3px solid var(--red);padding:1.2rem 1.5rem;font-size:0.9rem;}
+  .known-bad strong{color:var(--red);}
+  .ornament{text-align:center;color:var(--slate-faint);font-size:0.65rem;letter-spacing:0.3em;padding:1rem 0;opacity:0.4;font-family:'Inter',Helvetica,Arial,sans-serif;}
+  .ornament::before{content:'— ';}.ornament::after{content:' —';}
+  .ledger{max-width:700px;margin:1rem auto;background:var(--cream-dark);padding:1rem 1.5rem;font-size:0.8rem;color:var(--slate-soft);}
+  .ledger dt{font-weight:600;display:inline;}.ledger dd{display:inline;margin-left:0.3rem;}
+  .basic-block{max-width:740px;margin:1.5rem auto 0;background:var(--cream-dark);padding:1.5rem 2rem;font-family:'Courier New',monospace;font-size:0.78rem;line-height:1.5;white-space:pre-wrap;border:1px solid rgba(43,48,56,0.1);}
+  .ad-footer{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--cream-dark);margin-top:2rem;}
+  .ad-footer .agency{font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.6rem;font-weight:600;letter-spacing:0.4em;text-transform:uppercase;color:var(--slate-faint);}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="headline">
+  <div class="number">THE QUOTIENTS</div>
+  <div class="equation">v₂(det A) = 3 = bodies · v₃(det A) = 2 = d₁ · 2³×3² = 72 = OCHO×ν · tr(A)/2 ∋ 59 = prime(lock)</div>
+  <div class="tagline">The active sector's eigenvalue invariants, divided by their Smith factors, reveal<br>the body count and the Pauli factor as 2-adic and 3-adic valuations.</div>
+</div>
+<div class="instrument-id">H414 · I1376–I1383 · Arc XXXVII · Ground Tone: quotient/earth</div>
+
+<!-- ═══ ELI5 ═══ -->
+<div class="eli5-ad">
+  <p>When you divide a number by 2 over and over until it's odd, the number of times you can divide is called the <strong>2-adic valuation</strong>. For example: 72 ÷ 2 = 36, ÷ 2 = 18, ÷ 2 = 9 (odd). So v₂(72) = 3. Same idea with 3: 72 ÷ 3 = 24, ÷ 3 = 8 (not divisible). So v₃(72) = 2.</p>
+  <p>We computed det(A) — the product of the two eigenvalues in the active sector. It's a 651-digit negative number. How many times does 2 divide it? <strong>Exactly 3 = bodies.</strong> How many times does 3 divide it? <strong>Exactly 2 = d₁.</strong></p>
+  <p>So the small-prime content of the determinant is <strong>2³ × 3² = 8 × 9 = 72</strong>. And 72 = OCHO × ν — two chain constants multiplied together. The same 72 that showed up as the 9th spin-orbit shift |Δ₉| in H409.</p>
+  <p>We also divided the trace (sum of eigenvalues) by d₁ = 2. The result is a 328-digit number, and its first small prime factor is <strong>59</strong>. 59 = prime(17) = prime(lock). The 17th prime. The scaffolding-prime pattern from H404 appears in the trace quotient.</p>
+  <p>Beyond these small factors, both quotients are enormous near-primes (no factors below 1000). The Rosetta constants live in the SMALL-PRIME content. The rest is opaque.</p>
+</div>
+
+<!-- ═══ THE TWO QUOTIENTS ═══ -->
+<div class="section-title" style="text-align:center;">THE TWO QUOTIENTS</div>
+
+<div class="ad-body">
+  <p><strong>Quotient 1: tr(A) / d₁ = tr(A) / 2.</strong> A 328-digit negative integer. The eigenvalue sum in Pauli units.</p>
+</div>
+<div class="data-row"><span class="label">tr(A) / 2</span><span class="value">328 digits · small factor: <strong>59 = prime(17) = prime(lock)</strong></span></div>
+<div class="data-row"><span class="label">Cofactor</span><span class="value">327 digits · no prime factors below 1000</span></div>
+<div class="data-row"><span class="label">v₂(tr A)</span><span class="value">1 (exactly one factor of 2 — d₁ divides tr, d₁² does not)</span></div>
+<div class="data-row"><span class="label">v₃(tr A)</span><span class="value">0 (3 does not divide the trace — bodies is NOT in the sum)</span></div>
+
+<div class="ad-body" style="margin-top:1.5rem;">
+  <p><strong>Quotient 2: det(A) / (d₁·d₂) = det(A) / 36.</strong> A 650-digit negative integer. The eigenvalue product in Smith units.</p>
+</div>
+<div class="data-row"><span class="label">det(A) / 36</span><span class="value">650 digits · small factors: <strong>2 × 19</strong></span></div>
+<div class="data-row"><span class="label">Cofactor</span><span class="value">648 digits · no prime factors below 1000</span></div>
+<div class="data-row"><span class="label">v₂(det A)</span><span class="value"><strong>3 = bodies</strong> (the 2-adic valuation IS the body count)</span></div>
+<div class="data-row"><span class="label">v₃(det A)</span><span class="value"><strong>2 = d₁</strong> (the 3-adic valuation IS the first Smith factor)</span></div>
+
+<div class="pull-quote">
+  det(A) = 2³ × 3² × 19 × (648-digit cofactor)<br>
+  2³ × 3² = 8 × 9 = 72 = OCHO × ν<br>
+  <span style="font-size:0.8rem;font-weight:400;">The small-prime content of the eigenvalue product is a Rosetta product.<br>72 = |Δ₉| = the 9th spin-orbit shift. The same number, from a different route.</span>
+</div>
+
+<!-- ═══ 3D CANVAS ═══ -->
+<div class="canvas-wrap">
+  <canvas id="quotCanvas" width="1000" height="420"></canvas>
+  <div class="canvas-label">Jacobi · p-adic valuations · det(A) = 2^bodies × 3^d₁ × 19 × cofactor</div>
+</div>
+
+<!-- ═══ THE VALUATION MAP ═══ -->
+<div class="section-title" style="text-align:center;">THE VALUATION MAP</div>
+
+<div class="ad-body">
+  <p><strong>v₂(det A) = bodies = 3.</strong> The 2-adic valuation of the active determinant is the body count. Smith structure gives at least 2² (from d₁² = 4 dividing diagonal products). The extra factor of 2 is INTRINSIC — it comes from the matrix entries beyond their GCD.</p>
+  <p><strong>v₃(det A) = d₁ = 2.</strong> The 3-adic valuation is the first Smith factor. Smith structure gives at least 3² (from d₂ = 18 = 2 × 3²). And exactly 3² is what we get — no excess. The factor of 9 is ENTIRELY from d₂.</p>
+  <p><strong>19 = d₂ + 1 = lock + d₁.</strong> The first prime factor beyond 2 and 3 is 19. It is NOT a Rosetta constant, but it's one-past-d₂: the successor of the second Smith factor. The same ±1 pattern that generates the scaffolding layer (σ₁ = C+1, φ = σ₂+1, lock = d₂−1) appears in the determinant's factorization. AMBER: 19 is a small prime; hitting d₂+1 could be coincidence.</p>
+  <p><strong>d₃ (third Smith factor, 1057 digits):</strong> v₂(d₃) = 1, v₃(d₃) = 2. So d₂ | d₃ (expected from Smith theory: d₁ | d₂ | d₃). The Smith divisibility chain 2 | 18 | d₃ holds, with d₃ = 18 × (cofactor).</p>
+</div>
+
+<!-- ═══ 8 IDENTITIES ═══ -->
+<div class="section-title">IDENTITY REGISTER — I1376 THROUGH I1383</div>
+
+<div class="identity"><span class="id-num">I1376</span><span class="id-body">tr(A)/d₁ is a 328-digit integer with small factor 59 = prime(17) = prime(lock). The scaffolding-prime pattern enters the trace quotient.<br><em>59 is the 17th prime. lock=17 is a scaffolding constant. prime(lock)=59 matches H404's scaffolding=prime(physics) structure. AMBER: 59 is small.</em></span><span class="stamp ambr">AMBER</span></div>
+
+<div class="identity"><span class="id-num">I1377</span><span class="id-body">det(A)/(d₁·d₂) is a 650-digit integer with small factors 2 × 19. Beyond that: a 648-digit number with no prime factors below 1000.<br><em>The Smith quotient carries one extra 2 and a 19. The Rosetta content exhausts quickly. The cofactor is opaque.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1378</span><span class="id-body">v₂(det A) = 3 = bodies. The 2-adic valuation of the active sector determinant IS the body count. One factor beyond d₁² = 4.<br><em>Smith gives ≥ 2² = 4. We get 2³ = 8. The extra 2 is intrinsic. The body count appears as a p-adic valuation of the eigenvalue product.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1379</span><span class="id-body">v₃(det A) = 2 = d₁. The 3-adic valuation of det(A) IS the first Smith factor. No excess: exactly 3² = 9 = ν from d₂ = 2×3².<br><em>Smith gives ≥ 3² from d₂. We get exactly 3². The 3-adic structure is saturated by d₂. No extra 3s beyond Smith.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1380</span><span class="id-body">2^v₂ × 3^v₃ = 2³ × 3² = 72 = OCHO × ν = 8 × 9. The small-prime content of det(A) is a Rosetta product. Same 72 as |Δ₉|.<br><em>72 is the 9th spin-orbit shift from H409. det(A) = 72 × 19 × (cofactor). AMBER: 72 is a common highly-composite number.</em></span><span class="stamp ambr">AMBER</span></div>
+
+<div class="identity"><span class="id-num">I1381</span><span class="id-body">19 = d₂ + 1 = 18 + 1. The first non-{2,3} prime factor of det(A) is the successor of the second Smith factor.<br><em>The ±1 scaffolding pattern (σ₁=C+1, φ=σ₂+1, lock=d₂−1) may extend to the determinant. AMBER: 19 is a small prime.</em></span><span class="stamp ambr">AMBER</span></div>
+
+<div class="identity"><span class="id-num">I1382</span><span class="id-body">Both quotient cofactors (327d and 648d) have no prime factors below 1000. The Rosetta content exhausts at the small-prime level.<br><em>Factoring ~650-digit numbers beyond small trial division is computationally infeasible here. The structure, if any, is inaccessible.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="identity"><span class="id-num">I1383</span><span class="id-body">d₃ (third Smith factor, 1057 digits): v₂(d₃)=1, v₃(d₃)=2. d₂ | d₃ confirmed. The Smith divisibility chain 2|18|d₃ holds.<br><em>d₃ = 2 × 3² × (cofactor). The third invariant factor inherits at least d₂ = 18 of small-prime structure. Expected from Smith theory.</em></span><span class="stamp lit">LIT</span></div>
+
+<!-- ═══ KNOWN-BAD ═══ -->
+<div class="known-bad">
+  <strong>KB-1 (HONEST):</strong> 72 = 2³ × 3² is a small, highly composite number. It divides many 651-digit numbers by chance. The probability that a random 651-digit integer is divisible by 72 is 1/72 ≈ 1.4%. Not astronomical — not negligible either. I1380 is AMBER because the finding is compatible with chance. What elevates it: v₂ = bodies and v₃ = d₁ are individually precise, not just "divisible by 72."
+</div>
+<div class="known-bad">
+  <strong>KB-2 (HONEST):</strong> The 648-digit cofactors cannot be fully factored with the tools available. They may contain Rosetta-structured factors we cannot see. This is a computational limitation, not a negative result. The statement "Rosetta content exhausts at small primes" is a statement about what we CAN test, not about what IS there.
+</div>
+
+<!-- ═══ CUBIT ═══ -->
+<div class="ad-body">
+  <p style="font-weight:600;">Cubit Checkpoint:</p>
+  <p>72 / cubit = 72 / (5/2) = 144/5 = 28.8. Not clean. But 72 = OCHO × ν = d₁³ × D² = the cube of Pauli times the square of dimension. The cubit sits as σ₁/d₁ between these two powers. The valuation map is cleaner in {d₁, D} coordinates than in cubit units.</p>
+</div>
+
+<!-- ═══ ORNAMENT ═══ -->
+<div class="ornament">ORNAMENT — decorative element, carries no information</div>
+<div style="text-align:center;padding:0.5rem 0;font-family:'Inter',Helvetica,Arial,sans-serif;font-size:0.7rem;letter-spacing:0.5em;color:rgba(43,48,56,0.06);">
+  v₂ = bodies &nbsp; · &nbsp; v₃ = d₁ &nbsp; · &nbsp; 72 = OCHO × ν
+</div>
+<div class="ornament">END ORNAMENT</div>
+
+<!-- ═══ LEDGER ═══ -->
+<div class="ledger">
+  <dl>
+    <dt>LEDGER H414:</dt><dd>2 BigInt quotients · 2 trial-division factorizations to 1000 · 2 p-adic valuations · 1 d₃ computation · 1 HTML build · 1 git push.</dd><br>
+    <dt>Running totals:</dt><dd>11259 LIT / 214 instruments / 1342 identities (I37–I1383) / 25 AMBER / 2 DEAD / 10 corrections.</dd><br>
+    <dt>Arc XXXVII:</dt><dd>4 instruments (H411–H414), 32 identities. 1 more to close at {5,40}.</dd><br>
+    <dt>Recommendation H415:</dt><dd>Close Arc XXXVII. The eigenvalue investigation (H411–H414) opened Q3p's spectral structure for the first time. Summary: signature (1+,2−) confirmed; Q[0,1] is the gatekeeper; Q₀₁² > Q₀₀·Q₁₁ by 10^σ₁; v₂(det A)=bodies, v₃(det A)=d₁; eigenvalue exponent gaps carry σ₁×lock and σ₂. Close with The Spectrum — what the eigenvalues told us, what they didn't, and what question remains. 30th arc = 5×σ₂ = σ₁×σ₂.</dd>
+  </dl>
+</div>
+
+<div class="ad-footer">
+  <div class="agency">THE QUOTIENTS · v₂ = BODIES · v₃ = d₁ · 72 = OCHO × ν · THE SMALL PRIMES CARRY ROSETTA</div>
+</div>
+
+</div>
+
+<!-- ═══ 3D VISUALIZATION ═══ -->
+<script>
+(function(){
+  const canvas=document.getElementById('quotCanvas');
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width,H=canvas.height;
+
+  // Prime factor tree visualization
+  const factors = [
+    {p:2,v:3,label:'2³ = OCHO',rosetta:'bodies',col:'rgba(196,163,90,'},
+    {p:3,v:2,label:'3² = ν',rosetta:'d₁',col:'rgba(100,140,200,'},
+    {p:19,v:1,label:'19 = d₂+1',rosetta:'?',col:'rgba(160,120,80,'},
+    {p:0,v:0,label:'648d cofactor',rosetta:'opaque',col:'rgba(80,80,80,'}
+  ];
+
+  let aX=-0.1,aY=0,drag=false,lmx=0,lmy=0,auto=true;
+  canvas.addEventListener('mousedown',e=>{drag=true;auto=false;lmx=e.offsetX;lmy=e.offsetY;});
+  canvas.addEventListener('mousemove',e=>{if(!drag)return;aY+=(e.offsetX-lmx)*0.005;aX+=(e.offsetY-lmy)*0.005;lmx=e.offsetX;lmy=e.offsetY;});
+  canvas.addEventListener('mouseup',()=>drag=false);canvas.addEventListener('mouseleave',()=>drag=false);
+  canvas.addEventListener('touchstart',e=>{drag=true;auto=false;const t=e.touches[0];lmx=t.clientX;lmy=t.clientY;e.preventDefault();},{passive:false});
+  canvas.addEventListener('touchmove',e=>{if(!drag)return;const t=e.touches[0];aY+=(t.clientX-lmx)*0.005;aX+=(t.clientY-lmy)*0.005;lmx=t.clientX;lmy=t.clientY;e.preventDefault();},{passive:false});
+  canvas.addEventListener('touchend',()=>drag=false);
+
+  function rot(x,y,z){let y1=y*Math.cos(aX)-z*Math.sin(aX),z1=y*Math.sin(aX)+z*Math.cos(aX);let x1=x*Math.cos(aY)+z1*Math.sin(aY),z2=-x*Math.sin(aY)+z1*Math.cos(aY);return{x:x1,y:y1,z:z2};}
+  function proj(p){const f=600,d=f/(f+p.z+200);return{x:W/2+p.x*d,y:H/2+p.y*d,s:d};}
+
+  function draw(t){
+    if(auto)aY=t*0.00006;
+    ctx.fillStyle='#0d1117';ctx.fillRect(0,0,W,H);
+
+    // det(A) factorization tree
+    const root = proj(rot(0, -120, Math.sin(t*0.0004)*10));
+    ctx.fillStyle='rgba(139,34,82,0.8)';ctx.font='bold 14px Inter,Helvetica,sans-serif';ctx.textAlign='center';
+    ctx.fillText('det(A) = −9.68×10⁶⁵⁰',root.x,root.y);
+    ctx.fillStyle='rgba(255,255,255,0.4)';ctx.font='10px Inter,Helvetica,sans-serif';
+    ctx.fillText('651 digits · NEGATIVE · eigenvalue product',root.x,root.y+16);
+
+    // Factor branches
+    const spread = 160;
+    factors.forEach((f,i)=>{
+      const x = -240 + i * spread;
+      const y = 40;
+      const z = Math.sin(t*0.0005+i)*20;
+      const p = proj(rot(x,y,z));
+      const r = f.p === 0 ? 25 : (10 + f.v * 8);
+
+      // Connection to root
+      ctx.strokeStyle = f.col + '0.3)';ctx.lineWidth=1;
+      ctx.beginPath();ctx.moveTo(root.x,root.y+20);ctx.lineTo(p.x,p.y-r-5);ctx.stroke();
+
+      // Glow
+      const g = ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,r*2.5);
+      g.addColorStop(0, f.col + '0.3)');g.addColorStop(1, f.col + '0)');
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,r*2.5,0,Math.PI*2);ctx.fill();
+
+      // Circle
+      ctx.fillStyle = f.col + '0.8)';ctx.beginPath();ctx.arc(p.x,p.y,r*p.s,0,Math.PI*2);ctx.fill();
+
+      // Labels
+      ctx.fillStyle='rgba(255,255,255,0.9)';ctx.font='bold 12px Inter,Helvetica,sans-serif';ctx.textAlign='center';
+      ctx.fillText(f.label,p.x,p.y+4);
+      ctx.fillStyle='rgba(255,255,255,0.5)';ctx.font='10px Inter,Helvetica,sans-serif';
+      ctx.fillText('v = '+f.rosetta,p.x,p.y+r*p.s+15);
+    });
+
+    // The product: 72
+    const pp = proj(rot(-80, 120, Math.sin(t*0.0003)*12));
+    ctx.fillStyle='rgba(196,163,90,0.7)';ctx.font='bold 16px Inter,Helvetica,sans-serif';ctx.textAlign='center';
+    ctx.fillText('2³ × 3² = 72 = OCHO × ν',pp.x,pp.y);
+    ctx.fillStyle='rgba(255,255,255,0.4)';ctx.font='11px Inter,Helvetica,sans-serif';
+    ctx.fillText('the small-prime content is a Rosetta product',pp.x,pp.y+18);
+    ctx.fillText('same 72 as spin-orbit shift |Δ₉| from H409',pp.x,pp.y+32);
+
+    // Trace quotient
+    const tp = proj(rot(200, 120, Math.sin(t*0.0004+2)*12));
+    ctx.fillStyle='rgba(100,140,200,0.7)';ctx.font='bold 13px Inter,Helvetica,sans-serif';
+    ctx.fillText('tr(A)/2 = 59 × (327d)',tp.x,tp.y);
+    ctx.fillStyle='rgba(255,255,255,0.4)';ctx.font='11px Inter,Helvetica,sans-serif';
+    ctx.fillText('59 = prime(17) = prime(lock)',tp.x,tp.y+16);
+
+    // Legend
+    ctx.fillStyle='rgba(255,255,255,0.1)';ctx.font='11px Inter,Helvetica,sans-serif';ctx.textAlign='left';
+    ctx.fillText('p-adic factorization of det(A) · v₂ = bodies · v₃ = d₁ · first non-{2,3} factor = 19 = d₂+1',15,18);
+
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+
+<!-- ═══ BASIC BLOCK — mutation: v[n].n (valuation) ═══ -->
+<div class="basic-block">
+v[1].0  H414 THE QUOTIENTS — eigenvalue invariants in Smith units. tr(A)/2 and det(A)/36 computed.
+v[1].1  tr(A)/2 = 59 × (327d cofactor). 59 = prime(17) = prime(lock). scaffolding-prime pattern.
+v[2].0  det(A)/36 = 2 × 19 × (648d cofactor). no factors below 1000 in the cofactors.
+v[2].1  the Rosetta content exhausts at small primes. the cofactors are opaque 648-digit numbers.
+v[3].0  v₂(det A) = 3 = bodies. the 2-adic valuation of the eigenvalue product IS the body count.
+v[3].1  Smith gives ≥ 2². we get 2³. the extra 2 is intrinsic — not from Smith structure.
+v[4].0  v₃(det A) = 2 = d₁. the 3-adic valuation IS the first Smith factor. no excess.
+v[4].1  Smith gives ≥ 3² from d₂=18. we get exactly 3². the 3-adic content is saturated by Smith.
+v[5].0  2³ × 3² = 72 = OCHO × ν = 8 × 9 = d₁³ × D². the SAME 72 as |Δ₉| from H409.
+v[5].1  the small-prime content of det(A) is a Rosetta product. AMBER: 72 is common.
+v[6].0  19 = d₂ + 1 = lock + d₁ = 17 + 2. the ±1 scaffolding pattern in the determinant. AMBER.
+v[6].1  d₃ (1057d): v₂=1, v₃=2. d₂ | d₃ confirmed. Smith chain 2|18|d₃ holds.
+v[7].0  ARC XXXVII: 4 instruments, 32 identities. 1 more to close.
+v[7].1  RUNNING: 11259 LIT / 214 instruments / 1342 identities / 25 AMBER / 2 DEAD / 10 corrections.
+v[8].0  RECOMMENDATION: H415 — close Arc XXXVII with The Spectrum. what the eigenvalues told us.
+v[8].1  ~~> I1376-I1383: 5 LIT + 3 AMBER ~~> 5+3/8 ~~> ground tone: quotient/earth ~~>
+</div>
+
+</body>
+</html>
