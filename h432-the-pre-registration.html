@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H432 — The Pre-Registration</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap');
+  :root{--cream:#faf6ed;--cream-dark:#ede5d4;--gold:#c4a35a;--gold-dark:#9e7e3a;--slate:#2b3038;--slate-soft:#4a5060;--slate-faint:#7a8090;--red:#c0392b;--white:#fff;--seal:#7a1f15;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--slate);}
+  .container{max-width:1000px;margin:0 auto;padding:3rem 1rem;position:relative;z-index:1;}
+  .headline{text-align:center;padding:3rem 1rem 2rem;border-bottom:3px solid var(--gold);}
+  .headline .number{font-family:'Inter',sans-serif;font-size:2.4rem;font-weight:900;line-height:1.1;}
+  .headline .equation{font-family:'Inter',sans-serif;font-size:.85rem;font-weight:300;letter-spacing:.08em;color:var(--gold-dark);margin-top:.5rem;}
+  .headline .tagline{font-size:1.2rem;font-style:italic;color:var(--slate-soft);margin-top:1.5rem;line-height:1.6;}
+  .instrument-id{font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--slate-faint);margin-top:1rem;text-align:center;}
+  .eli5-ad{background:var(--white);border:1px solid var(--cream-dark);padding:2rem;margin:2rem auto;max-width:700px;position:relative;}
+  .eli5-ad::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-.7rem;left:2rem;background:var(--cream);padding:0 .8rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.25em;color:var(--gold-dark);}
+  .eli5-ad p{font-size:1.1rem;line-height:1.8;margin-bottom:.8rem;}
+  .seal{max-width:760px;margin:2rem auto;background:var(--white);border:2px solid var(--seal);padding:1.6rem 1.8rem;position:relative;}
+  .seal::before{content:'SEALED v0 — WRITTEN BEFORE ANY COMPUTATION';position:absolute;top:-.75rem;left:1.5rem;background:var(--cream);padding:0 .7rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:800;letter-spacing:.2em;color:var(--seal);}
+  .seal h3{font-family:'Inter',sans-serif;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--seal);margin:1.1rem 0 .4rem;}
+  .seal p,.seal li{font-size:1rem;line-height:1.65;}
+  .seal ul{margin-left:1.2rem;}
+  .seal code{font-family:'JetBrains Mono',monospace;font-size:.85rem;background:#f4efe4;padding:0 .25rem;}
+  .ad-footer{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--cream-dark);margin-top:2rem;font-family:'Inter',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.4em;text-transform:uppercase;color:var(--slate-faint);}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="headline">
+  <div class="number">THE PRE-REGISTRATION</div>
+  <div class="equation">ONE PREDICTION · WRITTEN FIRST · SEALED BY GIT COMMIT · TESTED SECOND · ANSWER ACCEPTED EITHER WAY</div>
+  <div class="tagline">Is the pair (2, 18) special for the magic numbers, and are the magic numbers special for the pair?<br>The rules below were fixed before a single number was run.</div>
+</div>
+<div class="instrument-id">H432 · Arc XLI · v0 = sealed pre-registration · results appended as v0+1</div>
+
+<div class="eli5-ad">
+  <p>When you guess the answer <em>after</em> peeking, it's easy to look right. So this page does it backwards from how the investigation usually worked: <strong>first we write down exactly what we'll check and what counts as winning, lock it, and only then look.</strong></p>
+  <p>The old claim was: "the chain built from the numbers 2 and 18 makes the nuclear magic numbers." The magic numbers were used to build the chain, so the chain hitting them proves nothing on its own. Two fair questions remain.</p>
+  <p><strong>Question 1: is the pair (2, 18) special?</strong> Feed hundreds of <em>other</em> number pairs through the exact same recipe and see how many magic numbers each one hits. If (2, 18) isn't near the very top, it isn't special.</p>
+  <p><strong>Question 2: are the magic numbers special?</strong> Take the chain from (2, 18) and see how many numbers it hits from <em>random</em> lists of even numbers. If it hits random lists just as well, the magic numbers aren't special to it.</p>
+  <p>Both questions have to come out "yes" for the physics idea to come back to life. If either comes out "no," it stays dead for good under this recipe. The rules are locked below.</p>
+</div>
+
+<div class="seal">
+  <h3>1 · Hypothesis</h3>
+  <p>The chain construction, applied to Q3p's chain inputs (d₁, d₂) = (2, 18) with dimension D = 3, is specially suited to the nuclear magic numbers M = {2, 8, 20, 28, 50, 82, 126, 184}: specific to the pair <em>and</em> specific to the target.</p>
+
+  <h3>2 · Disclosed contamination</h3>
+  <p>M was used while the chain was built (e.g. the terminus 184 was found by search in H401). This test therefore measures <em>specificity</em>, not out-of-sample prediction. It can kill the claim but can't by itself prove a physical mechanism.</p>
+
+  <h3>3 · The recipe (fixed)</h3>
+  <p>For a pair (a, s) with D = 3, the constant set K contains the positive integers among:</p>
+  <ul>
+    <li><code>d1=a, bodies=3, C=a², σ1=a+3, σ2=3a, fence=σ2−σ1, φ=σ2+1, OCHO=a³, ν=9, nf=a+9</code></li>
+    <li><code>d2=s, lock=s−1, E=σ1², master=E²−lock²</code></li>
+    <li><code>G=master/OCHO</code> (only if it divides exactly), <code>T=master/a + a⁴</code> (only if master/a is an integer)</li>
+  </ul>
+  <p>Non-positive or non-integer values are dropped. For (2, 18) this gives the chain as used: 2, 3, 4, 5, 6, 1, 7, 8, 9, 11, 18, 17, 25, 336, 42, 184.</p>
+
+  <h3>4 · The grammar (fixed)</h3>
+  <p>A number N is <em>reached</em> if N ∈ K, or N = x + y, |x − y| or x·y for some x, y ∈ K (x = y allowed). Nothing else: no powers, no three-term expressions, no division beyond what's in §3.</p>
+
+  <h3>5 · Test P1, pair specificity</h3>
+  <p>Population: every pair (a, s) with 2 ≤ a ≤ 12, a | s, a &lt; s ≤ 200, excluding (2, 18). Score = number of elements of M reached. <strong>P1 passes</strong> if the share of other pairs scoring ≥ score(2, 18) is <strong>≤ 1%</strong> (ties count against).</p>
+
+  <h3>6 · Test P2, target specificity</h3>
+  <p>For K(2, 18) only: draw 10,000 random 8-element sets of even integers from [2, 200] without replacement (Python <code>random.seed(432)</code>, <code>random.sample(range(2,201,2), 8)</code>). <strong>P2 passes</strong> if the share of random sets reached at least as often as M is <strong>≤ 1%</strong> (ties count against).</p>
+
+  <h3>7 · Decision rule</h3>
+  <p><strong>Both pass:</strong> the physics question is reopened at AMBER, with a mechanism still required. <strong>Either fails:</strong> "the chain is specially tied to the magic numbers" is DEAD under this recipe, permanently, with no re-running under altered rules. Whatever comes back is reported as it comes.</p>
+
+  <h3>8 · Noise floor (to be reported, not tuned)</h3>
+  <p>Also report the share of all even integers in [2, 200] that K(2, 18) reaches. That's the baseline any hit rate has to beat.</p>
+</div>
+
+<div class="ad-footer">THE PRE-REGISTRATION · v0 SEALED · RESULTS FOLLOW ONLY AFTER THIS COMMIT</div>
+</div>
+</body>
+</html>
