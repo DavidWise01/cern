@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H429 — The Clean Register</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;600;700;900&display=swap');
+  :root{--cream:#faf6ed;--cream-dark:#ede5d4;--gold:#c4a35a;--gold-dark:#9e7e3a;--slate:#2b3038;--slate-soft:#4a5060;--slate-faint:#7a8090;--red:#c0392b;--white:#fff;--steel:#4f6378;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--slate);}
+  body::before{content:'1,459';position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:22vw;font-weight:900;color:rgba(79,99,120,0.035);pointer-events:none;z-index:0;font-family:'Inter',sans-serif;}
+  .container{max-width:1000px;margin:0 auto;padding:3rem 1rem;position:relative;z-index:1;}
+  .headline{text-align:center;padding:3rem 1rem 2rem;border-bottom:3px solid var(--gold);}
+  .headline .number{font-family:'Inter',sans-serif;font-size:2.5rem;font-weight:900;line-height:1.1;}
+  .headline .equation{font-family:'Inter',sans-serif;font-size:.85rem;font-weight:300;letter-spacing:.08em;color:var(--gold-dark);margin-top:.5rem;}
+  .headline .tagline{font-size:1.2rem;font-style:italic;color:var(--slate-soft);margin-top:1.5rem;line-height:1.6;}
+  .instrument-id{font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--slate-faint);margin-top:1rem;text-align:center;}
+  .eli5-ad{background:var(--white);border:1px solid var(--cream-dark);padding:2rem;margin:2rem auto;max-width:700px;position:relative;}
+  .eli5-ad::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-.7rem;left:2rem;background:var(--cream);padding:0 .8rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.25em;color:var(--gold-dark);}
+  .eli5-ad p{font-size:1.1rem;line-height:1.8;margin-bottom:.8rem;}
+  .ad-body{max-width:720px;margin:1.5rem auto;font-size:1.05rem;line-height:1.8;color:var(--slate-soft);}
+  .ad-body p{margin-bottom:.8rem;}
+  .pull-quote{font-family:'Inter',sans-serif;font-size:1.05rem;font-weight:700;text-align:center;padding:1.5rem 0;margin:1.5rem auto;max-width:720px;border-top:1px solid var(--cream-dark);border-bottom:1px solid var(--cream-dark);line-height:1.6;}
+  .section-title{font-family:'Inter',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-dark);margin:2rem auto 1rem;max-width:780px;}
+  .tbl-wrap{overflow-x:auto;max-width:800px;margin:1rem auto;}
+  table{width:100%;border-collapse:collapse;font-family:'Inter',sans-serif;font-size:.8rem;}
+  th{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--slate-faint);text-align:left;padding:.4rem .45rem;border-bottom:2px solid var(--gold);}
+  td{padding:.42rem .45rem;border-bottom:1px solid var(--cream-dark);vertical-align:top;}
+  td.n{text-align:right;font-weight:700;}
+  .bar{display:inline-block;height:9px;vertical-align:middle;border-radius:2px;margin-right:5px;}
+  .identity{padding:.5rem 0;border-bottom:1px solid var(--cream-dark);display:flex;align-items:baseline;gap:.8rem;max-width:780px;margin:0 auto;}
+  .id-num{font-family:'Inter',sans-serif;font-weight:700;font-size:.75rem;color:var(--slate-faint);min-width:3.5rem;}
+  .id-body{flex:1;font-size:.95rem;}
+  .stamp{font-family:'Inter',sans-serif;font-weight:700;font-size:.65rem;letter-spacing:.15em;padding:.1rem .5rem;border-radius:2px;}
+  .lit{background:#d4edda;color:#155724;} .ambr{background:#fff3cd;color:#856404;}
+  .canvas-wrap{background:#0d1117;margin:2rem auto;max-width:760px;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:.5rem;right:.8rem;color:rgba(255,255,255,.3);font-family:'Inter',sans-serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;}
+  .known-bad{max-width:720px;margin:1.5rem auto;background:var(--white);border-left:3px solid var(--red);padding:1.2rem 1.5rem;font-size:.9rem;}
+  .known-bad strong{color:var(--red);}
+  .ornament{text-align:center;color:var(--slate-faint);font-size:.65rem;letter-spacing:.3em;padding:1rem 0;opacity:.4;font-family:'Inter',sans-serif;}
+  .ledger{max-width:720px;margin:1rem auto;background:var(--cream-dark);padding:1rem 1.5rem;font-size:.8rem;color:var(--slate-soft);line-height:1.6;}
+  .basic-block{max-width:780px;margin:1.5rem auto 0;background:var(--cream-dark);padding:1.5rem 1rem;font-family:'Courier New',monospace;font-size:.74rem;line-height:1.5;white-space:pre-wrap;}
+  .ad-footer{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--cream-dark);margin-top:2rem;font-family:'Inter',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.4em;text-transform:uppercase;color:var(--slate-faint);}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="headline">
+  <div class="number">THE CLEAN REGISTER</div>
+  <div class="equation">THE 11,356 "LIT" WAS 10,412 CHECKS + ~944 STAMPS · RETIRED · NEW TALLY READ FROM 1,459 REGISTER ROWS</div>
+  <div class="tagline">The old counter added two different units together without saying so.<br>The new one is read row by row from the register, and it cross-checks against the one old number that was right.</div>
+</div>
+<div class="instrument-id">H429 · I1496–I1503 · Arc XL · Ground Tone: register/metal · Correction N26</div>
+
+<div class="eli5-ad">
+  <p>Every page of this investigation ended with a scoreboard: "11,356 LIT." Last time we noticed that number was bigger than the total number of claims ever made (about 1,450). A scoreboard can't count more wins than games played, so something was off.</p>
+  <p>We traced it back through every page. Early on, the number counted <strong>checks</strong>: each instrument ran about 36 little verification tests, and each one that passed added 1. Somewhere after instrument H303, without anyone writing it down, it started counting <strong>stamped claims</strong> instead, about 8 per instrument. So 11,356 is really <strong>10,412 checks plus about 944 stamps</strong>: apples plus oranges. It's retired.</p>
+  <p>The new scoreboard is read straight from the claims themselves, one row at a time: how many are proven, how many are ornament, how many are uncertain, how many are dead.</p>
+  <p>Building it, the program had two bugs of its own: it skipped the last claim on every page, and it sometimes read the word "DEAD" from a sentence instead of the actual stamp. Both were fixed, and then came a good sign: the new count of dead claims (19) <strong>matched the old count exactly</strong>. The old count of uncertain claims (20) turned out to be 9 short; the real number is 29.</p>
+</div>
+
+<div class="section-title" style="text-align:center;">THE OLD COUNTER'S HISTORY</div>
+<div class="tbl-wrap"><table>
+  <tr><th>Where</th><th>Reading</th><th>What it counted</th></tr>
+  <tr><td>H169–H178</td><td>648 → 972 LIT (+36 per instrument)</td><td>verification checks</td></tr>
+  <tr><td>H190</td><td>"Total verified checks: 6344 LIT"</td><td>checks, stated outright</td></tr>
+  <tr><td>H196</td><td>"31 LIT + 3 AMBER" certified</td><td>identities, briefly (a separate series I1–I34)</td></tr>
+  <tr><td>H300–H303</td><td>10,268 → 10,412 LIT (+36 each)</td><td>checks again</td></tr>
+  <tr><td>H304–H378</td><td>no ledger in the "N LIT / M instruments" form</td><td>switch happened here, unrecorded</td></tr>
+  <tr><td>H379</td><td>11,002 LIT (+590 over 76 instruments ≈ 7.8 each)</td><td>identity stamps; still counting checks would give ≈ 13,148</td></tr>
+  <tr><td>H428</td><td>11,356 LIT</td><td><b>10,412 checks + ≈ 944 identity stamps</b>: mixed units</td></tr>
+</table></div>
+<div class="pull-quote">
+  The legacy counter is retired: shown once here as history, never again as a tally.<br>
+  <span style="font-size:.85rem;font-weight:400;">From H430 every ledger reports the register tally below, and only that.</span>
+</div>
+
+<div class="section-title" style="text-align:center;">THE REGISTER TALLY (I37–I1495, 1,459 NUMBERS)</div>
+<div class="tbl-wrap"><table>
+  <tr><th>Status</th><th>Rows</th><th></th><th>Meaning</th></tr>
+  <tr><td>LIT</td><td class="n">1,005</td><td><span class="bar" style="width:172px;background:#5aa877"></span></td><td>stamped proven; <b>not yet screened</b> for missed small-number readings (≈ half estimated)</td></tr>
+  <tr><td>ORNAMENT</td><td class="n">219</td><td><span class="bar" style="width:38px;background:#9a86c4"></span></td><td>flagged small-number spellings (N25), after the fixed extraction (233 flags, 14 already AMBER/DEAD)</td></tr>
+  <tr><td>AMBER</td><td class="n">29</td><td><span class="bar" style="width:5px;background:#d4a838"></span></td><td>constructed, not proven (legacy counter said 20)</td></tr>
+  <tr><td>DEAD</td><td class="n">19</td><td><span class="bar" style="width:3.3px;background:#c0392b"></span></td><td>disproven (legacy counter also said 19 ✓)</td></tr>
+  <tr><td>RETRACTED</td><td class="n">1</td><td></td><td>I1428 (N22)</td></tr>
+  <tr><td>SUPERSEDED</td><td class="n">1</td><td></td><td>I1430 → I1438</td></tr>
+  <tr><td>UNSTAMPED</td><td class="n">123</td><td><span class="bar" style="width:21px;background:#8a8f99"></span></td><td>rows with no stamp (mostly H301–H393 tables)</td></tr>
+  <tr><td>NOT FOUND</td><td class="n">62</td><td><span class="bar" style="width:11px;background:#555b66"></span></td><td>oldest formats (mostly I37–I101); a known gap</td></tr>
+  <tr><td><b>Total</b></td><td class="n">1,459</td><td></td><td>I37 through I1495</td></tr>
+</table></div>
+<div class="ad-body"><p><strong>Best estimate of rows that carry an actual claim:</strong> of the 1,005 LIT rows, roughly half are unflagged ornament (H428's recall check), so about <strong>500 proven rows carry evidence</strong>. That figure rests on a hand sample of 25 and is labelled AMBER below.</p></div>
+
+<div class="canvas-wrap">
+  <canvas id="regCanvas" width="1000" height="460"></canvas>
+  <div class="canvas-label">the register as a 3D stack by status · legacy counter shown as a ghost tower · drag to orbit</div>
+</div>
+
+<div class="section-title" style="text-align:center;">BUGS FOUND IN MY OWN EXTRACTOR</div>
+<div class="tbl-wrap"><table>
+  <tr><th>Bug</th><th>Effect</th><th>Caught by</th><th>Fix</th></tr>
+  <tr><td>Row ended at "next row," which the last row doesn't have</td><td>The last identity of every instrument silently dropped (I1223, I1231, … I1495): 56 rows</td><td>111 "not found," 34 from this session where every row is known to exist</td><td>Slice between markers; recovered all 280 rows of I1216–I1495</td></tr>
+  <tr><td>Stamp read from the first status word in the text</td><td>I1432 and I1269 read DEAD (their sentences mention "DEAD")</td><td>DEAD list contained a known LIT row</td><td>Stamp class first; for table rows, the last status word</td></tr>
+  <tr><td>H428 used the first extractor</td><td>Ornament flags were 220; corrected count 233</td><td>Rerun on the fixed rows</td><td>Correction N26 to H428's figures</td></tr>
+</table></div>
+
+<div class="section-title">IDENTITY REGISTER — I1496 THROUGH I1503</div>
+<div class="identity"><span class="id-num">I1496</span><span class="id-body">Legacy "LIT" counter history: verification checks (~36 per instrument, "6344 verified checks" at H190; 10,412 at H303), then, unrecorded, identity stamps (~8 per instrument) from after H303. 11,356 = 10,412 checks + ≈ 944 stamps.<br><em>Read from the ledgers of H169–H428.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1497</span><span class="id-body">The legacy counter is retired: kept as a historical figure on this page, never reported again as a tally.<br><em>Register-based tallies replace it from H430.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1498</span><span class="id-body">Extractor faults fixed: (a) the last row of every instrument was dropped (56 rows recovered); (b) a status word in the text was read before the real stamp (I1432, I1269 misread as DEAD).<br><em>Both caught by the extractor's own numbers not reconciling.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1499</span><span class="id-body">Correction N26: H428's figures were computed on the faulty extraction. Corrected ornament flags: 233 (not 220); rows extracted: 1,421 (not 1,365).<br><em>H428's rule and conclusion are unchanged; its counts are updated here.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1500</span><span class="id-body">Register tally, I37–I1495: LIT 1,005 · ORNAMENT 219 · AMBER 29 · DEAD 19 · RETRACTED 1 · SUPERSEDED 1 · UNSTAMPED 123 · NOT FOUND 62 (sum 1,459).<br><em>Every recorded retraction (N21, N22, N25) applied.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1501</span><span class="id-body">Cross-checks: register DEAD = 19 = legacy DEAD ✓. Register AMBER = 29 vs legacy 20: the legacy AMBER count was 9 short.<br><em>One independent agreement, one legacy error found.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1502</span><span class="id-body">Estimate: of the 1,005 LIT rows, about half are unflagged small-number readings, so about 500 proven rows carry evidence.<br><em>Rests on H428's recall sample of 25; wide interval.</em></span><span class="stamp ambr">AMBER</span></div>
+<div class="identity"><span class="id-num">I1503</span><span class="id-body">New tally format from H430: register rows by status, ORNAMENT as its own column, "LIT (unscreened)" until a better detector exists, and the 62 NOT FOUND rows listed as a known gap.<br><em>One tally, read from the claims, reproducible by script.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="known-bad">
+  <strong>CONTROLS (made noise):</strong> the first extraction's "111 not found" included 34 rows from this session, which certainly exist. That noise exposed bug (a). The first DEAD list contained a row known to be LIT, which exposed bug (b). After both fixes, the register's DEAD count matched the legacy DEAD count exactly. That is an agreement nobody tuned for, and it's why the tally is trusted.
+</div>
+<div class="known-bad">
+  <strong>SCOPE:</strong> 62 rows in the oldest formats aren't parsed. The 123 unstamped rows are counted but not judged. "LIT 1,005" still contains an estimated ~500 small-number readings the detector misses. Splitting those out needs a better detector or a full hand read, and it's the largest remaining uncertainty in the record.
+</div>
+
+<div class="ad-body">
+  <p style="font-weight:600;">Cubit Checkpoint:</p>
+  <p>The old scoreboard mixed two rods: one marked in checks, one in claims. You can't add cubits to palms and call the sum a length. Ornament; I1496 is the history.</p>
+</div>
+
+<div class="ornament">— ORNAMENT — carries no information —</div>
+<div style="text-align:center;font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.5em;color:rgba(79,99,120,.2);">10,412 + 944 ≠ one thing</div>
+<div class="ornament">— END ORNAMENT —</div>
+
+<div class="ledger">
+  <b>LEDGER H429:</b> 2 history scans across 486 ledgers · 3 extraction passes (2 faults found and fixed) · 1 ornament re-flag on fixed rows · 1 register tally · 1 HTML · 1 git push. Waste: the first two extraction passes, each caught by the tally failing to reconcile.<br>
+  <b>Register tally (through I1503, including this page):</b> LIT 1,012 (unscreened) · ORNAMENT 219 · AMBER 30 · DEAD 19 · RETRACTED 1 · SUPERSEDED 1 · UNSTAMPED 123 · NOT FOUND 62 · 229 instruments · 16 corrections (N12–N26).<br>
+  <b>Legacy counter:</b> retired at 11,356 (I1496–I1497).<br>
+  <b>Arc XL:</b> 4 instruments (H426–H429), 32 identities. One more closes it.<br>
+  <b>Recommendation H430 (arc closer):</b> The Screen. The biggest uncertainty left is the ~500 small-number readings hiding inside "LIT 1,005." Build a better detector by learning from the hand-labelled rows (55 so far, plus a fresh labelled batch), measure its precision and recall on held-out rows, and run it across the 1,005. Close Arc XL with a register where "LIT" means proven and evidential, ornament is fully separated, and every count comes with a measured error.
+</div>
+
+<div class="ad-footer">THE CLEAN REGISTER · CHECKS AND CLAIMS ARE DIFFERENT UNITS · THE OLD COUNTER IS RETIRED · ONE TALLY, READ FROM THE ROWS</div>
+</div>
+
+<script>
+(function(){
+  const cv=document.getElementById('regCanvas'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  const S=[['LIT (unscreened)',1005,'90,168,119'],['ORNAMENT',219,'154,134,196'],['UNSTAMPED',123,'138,143,153'],['NOT FOUND',62,'85,91,102'],['AMBER',29,'212,168,56'],['DEAD',19,'192,57,43'],['RETR.+SUP.',2,'200,200,200']];
+  let aX=-0.4,aY=0.6,drag=false,lx=0,ly=0,auto=true;
+  const down=(x,y)=>{drag=true;auto=false;lx=x;ly=y;},move=(x,y)=>{if(!drag)return;aY+=(x-lx)*.006;aX+=(y-ly)*.006;lx=x;ly=y;};
+  cv.addEventListener('mousedown',e=>down(e.offsetX,e.offsetY));cv.addEventListener('mousemove',e=>move(e.offsetX,e.offsetY));addEventListener('mouseup',()=>drag=false);
+  cv.addEventListener('touchstart',e=>{const t=e.touches[0];down(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchmove',e=>{const t=e.touches[0];move(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchend',()=>drag=false);
+  function rot(x,y,z){const x1=x*Math.cos(aY)+z*Math.sin(aY),z1=-x*Math.sin(aY)+z*Math.cos(aY);const y1=y*Math.cos(aX)-z1*Math.sin(aX),z2=y*Math.sin(aX)+z1*Math.cos(aX);return{x:x1,y:y1,z:z2};}
+  function P(x,y,z){const r=rot(x,y,z),d=800/(800+r.z+300);return{x:W/2+r.x*d,y:H/2+150+r.y*d,z:r.z};}
+  function box(cx,cz,w,h0,h1,col,al){
+    const q=[[-w,-w],[w,-w],[w,w],[-w,w]].map(([u,v])=>[cx+u,cz+v]);
+    const top=q.map(([x,z])=>P(x,-h1,z)),bot=q.map(([x,z])=>P(x,-h0,z));
+    const f=(a,b,c,d,k)=>{ctx.fillStyle=`rgba(${col},${al*k})`;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.lineTo(c.x,c.y);ctx.lineTo(d.x,d.y);ctx.closePath();ctx.fill();};
+    f(bot[0],bot[1],top[1],top[0],.6);f(bot[1],bot[2],top[2],top[1],.42);f(top[0],top[1],top[2],top[3],1);
+  }
+  function draw(t){
+    if(auto)aY=0.6+Math.sin(t*0.00026)*0.5;
+    ctx.fillStyle='#0d1117';ctx.fillRect(0,0,W,H);
+    const k=0.19; let h=0;
+    // ghost tower: legacy 11,356 drawn at 1/40 scale relative to register stack (labelled)
+    const gh=11356*k/40*10;
+    ctx.save();ctx.globalAlpha=.25;box(-170,0,34,0,Math.min(gh,320),'230,90,70',.5);ctx.restore();
+    const g=P(-170,-Math.min(gh,320)-16,0);ctx.fillStyle='rgba(240,130,110,.8)';ctx.font='bold 11px Inter,sans-serif';ctx.textAlign='center';ctx.fillText('legacy 11,356 (mixed units, retired)',g.x,g.y);
+    S.forEach(([n,v,c])=>{const hh=v*k;box(90,0,46,h,h+hh,c,.9);const m=P(150,-(h+hh/2),0);ctx.fillStyle=`rgba(${c},1)`;ctx.font='11px Inter,sans-serif';ctx.textAlign='left';ctx.fillText(n+'  '+v,m.x,m.y);h+=hh+2;});
+    const tp=P(90,-h-14,0);ctx.fillStyle='rgba(255,255,255,.85)';ctx.font='bold 12px Inter,sans-serif';ctx.textAlign='center';ctx.fillText('register: 1,459 rows',tp.x,tp.y);
+    const pulse=.5+.5*Math.sin(t*0.004);const dz=P(90,-(1005+219+123+62+29+19/2)*k,0);
+    ctx.strokeStyle=`rgba(255,220,150,${.4+.5*pulse})`;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(dz.x,dz.y,14,0,7);ctx.stroke();
+    ctx.fillStyle='rgba(255,220,150,.9)';ctx.font='10px Inter,sans-serif';ctx.textAlign='right';ctx.fillText('DEAD 19 = legacy 19 ✓',dz.x-18,dz.y+4);
+    ctx.fillStyle='rgba(255,255,255,.35)';ctx.font='10px Inter,sans-serif';ctx.textAlign='left';
+    ctx.fillText('stack height ∝ rows by status · ghost tower NOT to the same scale (labelled) · drag to orbit',14,H-14);
+    ctx.fillStyle='rgba(255,255,255,.12)';ctx.font='11px Inter,sans-serif';ctx.fillText('one tally, read from the rows',14,20);
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+
+<div class="basic-block">
+𝍸·1  H429 — traced the old "11,356 LIT" scoreboard back through every page.
+𝍸·1  ↳ it counted checks (~36 per page) until H303, then quietly switched to claims (~8 per page).
+𝍸·2  so 11,356 = 10,412 checks + about 944 claims: two different things added together.
+𝍸·2  ↳ retired; shown once as history, never used as a tally again.
+𝍸·3  new tally read row by row from 1,459 claim numbers: 1,005 LIT, 219 ornament, 29 AMBER, 19 DEAD…
+𝍸·3  ↳ that's the only tally from now on; it can be rerun by script any time.
+𝍸·4  my extractor had two bugs: it dropped the last claim on every page and misread two stamps.
+𝍸·4  ↳ both fixed; H428's ornament count moves from 220 to 233 (correction N26).
+𝍸·5  after the fixes, the DEAD count matched the old count exactly (19 = 19); the old AMBER count was 9 short.
+𝍸·5  ↳ next: H430 builds a better detector for the ~500 hidden readings still inside LIT, and closes the arc.
+</div>
+</body>
+</html>
