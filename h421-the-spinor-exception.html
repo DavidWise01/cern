@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H421 — The Spinor Exception</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;600;700;900&display=swap');
+  :root{--cream:#faf6ed;--cream-dark:#ede5d4;--gold:#c4a35a;--gold-dark:#9e7e3a;--slate:#2b3038;--slate-soft:#4a5060;--slate-faint:#7a8090;--red:#c0392b;--white:#fff;--wood:#3f7a5a;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--slate);}
+  body::before{content:'θ(O⁺)';position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:17vw;font-weight:900;color:rgba(63,122,90,0.03);pointer-events:none;z-index:0;font-family:'Inter',sans-serif;}
+  .container{max-width:1000px;margin:0 auto;padding:3rem 1rem;position:relative;z-index:1;}
+  .headline{text-align:center;padding:3rem 1rem 2rem;border-bottom:3px solid var(--gold);}
+  .headline .number{font-family:'Inter',sans-serif;font-size:2.5rem;font-weight:900;line-height:1.1;}
+  .headline .equation{font-family:'Inter',sans-serif;font-size:.85rem;font-weight:300;letter-spacing:.08em;color:var(--gold-dark);margin-top:.5rem;}
+  .headline .tagline{font-size:1.2rem;font-style:italic;color:var(--slate-soft);margin-top:1.5rem;line-height:1.6;}
+  .instrument-id{font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--slate-faint);margin-top:1rem;text-align:center;}
+  .eli5-ad{background:var(--white);border:1px solid var(--cream-dark);padding:2rem;margin:2rem auto;max-width:700px;position:relative;}
+  .eli5-ad::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-.7rem;left:2rem;background:var(--cream);padding:0 .8rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.25em;color:var(--gold-dark);}
+  .eli5-ad p{font-size:1.1rem;line-height:1.8;margin-bottom:.8rem;}
+  .ad-body{max-width:700px;margin:1.5rem auto;font-size:1.05rem;line-height:1.8;color:var(--slate-soft);}
+  .ad-body p{margin-bottom:.8rem;}
+  .pull-quote{font-family:'Inter',sans-serif;font-size:1.05rem;font-weight:700;text-align:center;padding:1.5rem 0;margin:1.5rem auto;max-width:700px;border-top:1px solid var(--cream-dark);border-bottom:1px solid var(--cream-dark);line-height:1.6;}
+  .section-title{font-family:'Inter',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-dark);margin:2rem auto 1rem;max-width:740px;}
+  .tbl-wrap{overflow-x:auto;max-width:740px;margin:1rem auto;}
+  table{width:100%;border-collapse:collapse;font-family:'Inter',sans-serif;font-size:.8rem;}
+  th{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--slate-faint);text-align:left;padding:.4rem .5rem;border-bottom:2px solid var(--gold);}
+  td{padding:.4rem .5rem;border-bottom:1px solid var(--cream-dark);}
+  td.y{color:#2e7d4f;font-weight:600;} td.n{color:var(--red);font-weight:600;}
+  .step{max-width:700px;margin:.6rem auto;background:var(--white);border-left:3px solid var(--wood);padding:.7rem 1.1rem;font-size:.95rem;line-height:1.65;}
+  .step b{font-family:'Inter',sans-serif;font-size:.68rem;letter-spacing:.14em;color:var(--wood);}
+  .identity{padding:.5rem 0;border-bottom:1px solid var(--cream-dark);display:flex;align-items:baseline;gap:.8rem;max-width:740px;margin:0 auto;}
+  .id-num{font-family:'Inter',sans-serif;font-weight:700;font-size:.75rem;color:var(--slate-faint);min-width:3.5rem;}
+  .id-body{flex:1;font-size:.95rem;}
+  .stamp{font-family:'Inter',sans-serif;font-weight:700;font-size:.65rem;letter-spacing:.15em;padding:.1rem .5rem;border-radius:2px;}
+  .lit{background:#d4edda;color:#155724;} .ambr{background:#fff3cd;color:#856404;} .dead{background:#f5d0cc;color:#7a1f15;} .ret{background:#e3e3e3;color:#444;}
+  .canvas-wrap{background:#0d1117;margin:2rem auto;max-width:740px;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:.5rem;right:.8rem;color:rgba(255,255,255,.3);font-family:'Inter',sans-serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;}
+  .known-bad{max-width:700px;margin:1.5rem auto;background:var(--white);border-left:3px solid var(--red);padding:1.2rem 1.5rem;font-size:.9rem;}
+  .known-bad strong{color:var(--red);}
+  .ornament{text-align:center;color:var(--slate-faint);font-size:.65rem;letter-spacing:.3em;padding:1rem 0;opacity:.4;font-family:'Inter',sans-serif;}
+  .ledger{max-width:700px;margin:1rem auto;background:var(--cream-dark);padding:1rem 1.5rem;font-size:.8rem;color:var(--slate-soft);line-height:1.6;}
+  .basic-block{max-width:740px;margin:1.5rem auto 0;background:var(--cream-dark);padding:1.5rem 1rem;font-family:'Courier New',monospace;font-size:.74rem;line-height:1.5;white-space:pre-wrap;}
+  .ad-footer{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--cream-dark);margin-top:2rem;font-family:'Inter',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.4em;text-transform:uppercase;color:var(--slate-faint);}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="headline">
+  <div class="number">THE SPINOR EXCEPTION</div>
+  <div class="equation">THE 78 LEAKS WERE MY CONTROL'S FAULT · Q3p'S GENUS HAS ONE CLASS · Q3p REPRESENTS −2 · FLOOR = 2</div>
+  <div class="tagline">Last time I killed a theorem with a broken test. Fixed, the test passes it.<br>Proven: the closest Q3p ever gets to zero is −2, exactly. Correction N22.</div>
+</div>
+<div class="instrument-id">H421 · I1432–I1439 · Arc XXXIX opener · Ground Tone: exception/wood · Correction N22</div>
+
+<div class="eli5-ad">
+  <p>Last time, a shortcut said: "if every prime allows −2, then Q3p itself reaches −2." I tested the shortcut on small practice matrices, it seemed to fail 78 times, and I stamped it <strong>DEAD</strong>.</p>
+  <p>This time I went looking for <em>why</em> it failed, and found the problem was <strong>my test</strong>, not the shortcut. For the practice matrices I had only asked the prime 2 for permission. I never asked their other primes. All 78 "failures" were values one of those other primes forbids. The shortcut was never claiming them.</p>
+  <p>With every prime asked properly: <strong>1,663 predictions, 0 failures.</strong> Then a proper "bad" test, using matrices where the shortcut is known <em>not</em> to apply: 303 failures. So the test now tells good from bad for the right reason.</p>
+  <p>Then the shortcut itself, checked piece by piece on Q3p instead of from memory. It needs Q3p to have special "flip moves" (reflections) at every prime that cover all the possible sign patterns. Found them, with the exact vectors written down. That means Q3p is the <strong>only</strong> matrix in its family. Whatever the family reaches, Q3p reaches.</p>
+  <p>And the family reaches −2 (H420). So: <strong>Q3p hits −2 exactly.</strong> The floor is 2, and it's touched from below. It never touches +2 (H420).</p>
+</div>
+
+<div class="section-title" style="text-align:center;">WHAT WENT WRONG IN H420</div>
+<div class="tbl-wrap"><table>
+  <tr><th>Control family</th><th>H420 test (prime 2 only)</th><th>H421 test (every prime)</th><th>Missing at ±90</th></tr>
+  <tr><td>meets the theorem's conditions</td><td>1,741 predicted · 78 "leaks"</td><td>1,663 predicted</td><td class="y">0</td></tr>
+  <tr><td>H420's "known-bad"</td><td>1,504 predicted · 748 "leaks"</td><td>756 predicted</td><td class="y">0</td></tr>
+  <tr><td>difference</td><td colspan="2">78 + 748 values forbidden at an odd prime the old test never asked</td><td></td></tr>
+</table></div>
+<div class="ad-body"><p>The old "known-bad" family wasn't bad. Its noise came from the same missing check, so it couldn't referee anything. A real known-bad needs a case where the theorem genuinely doesn't apply.</p></div>
+<div class="tbl-wrap"><table>
+  <tr><th>Genuine known-bad</th><th>Locally predicted</th><th>NOT represented (exact search)</th><th>Found though blocked</th></tr>
+  <tr><td>positive-definite forms, same 2-adic shape (Eichler's theorem needs indefinite)</td><td>1,602</td><td class="n">303 (18.9%)</td><td>0</td></tr>
+</table></div>
+
+<div class="section-title" style="text-align:center;">THE PROOF, STEP BY STEP</div>
+<div class="step"><b>1 · SPINOR NORMS AT 2</b><br>Q3p = 2·Q′ with det Q′ odd: one Jordan block of rank 3. Reflections in vectors with Q′(v) odd are integral. Witnesses: v = (1,0,0) → Q′ ≡ 1, (0,1,3) → 3, (0,0,1) → 7 (mod 8). Products of pairs: {1, 3, 5, 7}, every unit square class of ℚ₂. So θ(O⁺(L₂)) ⊇ ℤ₂<sup>×</sup>.</div>
+<div class="step"><b>2 · SPINOR NORMS AT 3</b><br>Jordan blocks at 3: a rank-1 block of scale 1 and a rank-2 block of scale 9. Integral reflections in that block: v = (−8, −9, −7) gives Q(v)/9 ≡ 1, and v = (−9, −8, −6) gives ≡ 2 (mod 3). Both have Q·v ≡ 0 (mod 9). Both unit classes are reached, so θ(O⁺(L₃)) ⊇ ℤ₃<sup>×</sup>.</div>
+<div class="step"><b>3 · EVERY OTHER PRIME</b><br>The 2×2 minors have gcd d₁d₂ = 36, so mod any p ∤ 6 there is a unimodular block of rank ≥ 2. Over ℤ<sub>p</sub> it reaches both unit classes, so θ ⊇ ℤ<sub>p</sub><sup>×</sup>. This covers 1129 and every unknown prime of the 1,053-digit factor, without knowing them.</div>
+<div class="step"><b>4 · ONE SPINOR GENUS</b><br>The number of spinor genera in the genus is [J<sub>ℚ</sub> : ℚ<sup>×</sup>·∏θ(O⁺(L<sub>p</sub>))]. With every θ ⊇ units and ℝ<sup>×</sup> at infinity (indefinite form), and ℚ having class number 1, that index is 1.</div>
+<div class="step"><b>5 · ONE CLASS</b><br>Eichler: for an indefinite form of rank ≥ 3, spinor genus = class. So Q3p's genus is a single class.</div>
+<div class="step"><b>6 · −2 IS REPRESENTED</b><br>H420: −2 is represented over every ℤ<sub>p</sub> and over ℝ, so some lattice in the genus represents it. That lattice is Q3p. <b>Q3p(v) = −2 for some integer vector v.</b></div>
+<div class="pull-quote">
+  min |Q3p(v)| over integer v ≠ 0 &nbsp;=&nbsp; 2, attained only as −2<br>
+  <span style="font-size:.85rem;font-weight:400;">≥ 2: every entry even + no rational zero (H419) · ≠ +2: Q3p ≡ (x+z)² mod 3 (H420) · = −2: this page.<br>Existence by theorem. No explicit v is printed; see the scope note.</span>
+</div>
+
+<div class="canvas-wrap">
+  <canvas id="spCanvas" width="1000" height="460"></canvas>
+  <div class="canvas-label">spinor-norm coverage at each prime · each ring = unit square classes · drag to orbit</div>
+</div>
+
+<div class="section-title" style="text-align:center;">RETRACTIONS — CORRECTION N22</div>
+<div class="tbl-wrap"><table>
+  <tr><th>Stamp</th><th>Said</th><th>Now</th></tr>
+  <tr><td>I1428</td><td>class-number-one shortcut DEAD (78 leaks)</td><td><span class="stamp ret">RETRACTED</span> leaks were control error; shortcut verified (I1437)</td></tr>
+  <tr><td>I1429</td><td>"known-bad family separates the families"</td><td>clause retracted: that family's noise was the same error. "0 false blocks" stands.</td></tr>
+  <tr><td>I1430</td><td>floor attained? AMBER</td><td>superseded by I1438 (LIT)</td></tr>
+</table></div>
+<div class="ad-body"><p>The pattern: H420 trusted a control without checking that the control asked every question the theorem asks. The fix is now part of the method. Any local-to-global control must run the full local test at every prime of 2·det, or it isn't a control.</p></div>
+
+<div class="section-title">IDENTITY REGISTER — I1432 THROUGH I1439</div>
+<div class="identity"><span class="id-num">I1432</span><span class="id-body">Audit of H420's control: all 78 "leaks" were values blocked at an odd prime the 2-only test never checked. With the full local test, 1,663 predictions and 0 missing at ±90.<br><em>Correction N22. H420's DEAD stamp on the shortcut is retracted.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1433</span><span class="id-body">H420's "known-bad" family was not bad: 756 predicted, 0 missing under the full test. Its 748 "leaks" were the same flaw.<br><em>Recorded so it isn't reused as a referee.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1434</span><span class="id-body">Genuine known-bad: definite forms of the same 2-adic shape. Exact search shows 303 of 1,602 locally predicted values are not represented, with 0 false blocks.<br><em>The control makes noise because the theorem doesn't apply there (Eichler needs indefinite).</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1435</span><span class="id-body">θ(O⁺(L₂)) ⊇ ℤ₂<sup>×</sup>: integral reflections in (1,0,0), (0,1,3), (0,0,1) have Q/2 ≡ 1, 3, 7 (mod 8); pair products cover {1, 3, 5, 7}.<br><em>Verified on Q3p directly, not quoted from memory.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1436</span><span class="id-body">θ(O⁺(L₃)) ⊇ ℤ₃<sup>×</sup>: integral reflections in (−8,−9,−7) and (−9,−8,−6) give Q(v)/9 ≡ 1 and 2 (mod 3). For p ∤ 6, a rank ≥ 2 unimodular block (gcd of 2×2 minors = 36) gives the same.<br><em>Covers 1129 and every unknown prime of the 1,053-digit factor.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1437</span><span class="id-body">Q3p's genus is a single spinor genus, and therefore a single class (Eichler: indefinite, rank 3).<br><em>Spinor-genus count = 1 from I1435–I1436, class number of ℚ = 1, and ℝ<sup>×</sup> at infinity.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1438</span><span class="id-body">THEOREM: Q3p represents −2. The floor min |Q3p(v)| over nonzero integer v equals 2, attained only as −2.<br><em>Supersedes I1430. Existence proof; no explicit vector computed.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1439</span><span class="id-body">Corollary: Q3p represents an integer m exactly when every prime allows it. Smallest values by size: −2, 4, −8, −14, 16, ±18, −20, 22.<br><em>The local tables of H420 are now the complete answer for small values.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="known-bad">
+  <strong>KNOWN-BAD (made noise, for the right reason this time):</strong> on positive-definite forms, where the theorem doesn't apply, the same local test over-predicts by 18.9%. On indefinite forms of Q3p's type it over-predicts by 0%. The test now separates the two cases the theorem distinguishes.
+</div>
+<div class="known-bad">
+  <strong>SCOPE:</strong> Steps 4–6 use standard theorems: the spinor-genus count via spinor norms, Eichler's strong approximation (indefinite, rank ≥ 3), and genus-level local-global representation. Their hypotheses for Q3p were checked by machine. The theorems themselves are cited, not re-proved here. The result is an existence proof. An explicit v with Q3p(v) = −2 probably has astronomically large entries, and building one is believed to be as hard as factoring the 1,059-digit determinant.
+</div>
+
+<div class="ad-body">
+  <p style="font-weight:600;">Cubit Checkpoint:</p>
+  <p>Last turn I measured with a rod that had only one mark, the prime 2, and called the arm short. With every mark on the rod, the arm reaches −2. The lesson is about the rod, not the arm. Ornament; the proof stands on steps 1–6.</p>
+</div>
+
+<div class="ornament">— ORNAMENT — carries no information —</div>
+<div style="text-align:center;font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.5em;color:rgba(63,122,90,.16);">ℤ₂ˣ ✓ · ℤ₃ˣ ✓ · ℤₚˣ ✓ · one class · −2</div>
+<div class="ornament">— END ORNAMENT —</div>
+
+<div class="ledger">
+  <b>LEDGER H421:</b> control rerun with full local test (120 forms, ±22 then ±90) · new definite-form known-bad (60 forms, exact search) · 2-adic reflection witnesses (mod 8) · 3-adic integral reflection search (±9 box) · 1 HTML · 1 git push. Waste: H420's control pass and its DEAD stamp. Both came from asking one prime instead of all; this page repays it.<br>
+  <b>Running totals:</b> 11307 LIT / 221 instruments / 1398 identities (I37–I1439) / 19 AMBER / 13 DEAD / 12 corrections (N12–N22) · 1 retracted (I1428).<br>
+  <b>Arc XXXIX:</b> 1 instrument (H421), 8 identities. OPEN.<br>
+  <b>Recommendation H422:</b> The Quaternion Algebra. Every ternary form has an <em>even Clifford algebra</em>, a quaternion algebra over ℚ, and it is ramified exactly where the form is anisotropic. H419 found those places: 2 and 1129, plus possibly an even number of primes hidden in the 1,053-digit factor; split at ℝ. So Q3p carries an indefinite quaternion division algebra, written as a Hilbert symbol (α, β)<sub>ℚ</sub> from the diagonal form. It's computable now and checkable by its multiplication table. (A representation count via local densities was considered and dropped: the hidden primes enter those densities by value, so it would wait on factoring.)
+</div>
+
+<div class="ad-footer">THE SPINOR EXCEPTION · THERE ISN'T ONE · ONE CLASS · −2 IS HIT · THE CONTROL WAS WRONG AND NOW IT ISN'T</div>
+</div>
+
+<script>
+(function(){
+  const cv=document.getElementById('spCanvas'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  const P_=[{p:'2',cls:['1','3','5','7'],hit:[1,1,1,1],wit:'(1,0,0) (0,1,3) (0,0,1)'},
+            {p:'3',cls:['1','2'],hit:[1,1],wit:'(−8,−9,−7) (−9,−8,−6)'},
+            {p:'1129',cls:['■','□'],hit:[1,1],wit:'rank-2 unimodular block'},
+            {p:'p | C',cls:['■','□'],hit:[1,1],wit:'gcd 2×2 minors = 36'}];
+  let aX=-0.45,aY=0.2,drag=false,lx=0,ly=0,auto=true;
+  const down=(x,y)=>{drag=true;auto=false;lx=x;ly=y;},move=(x,y)=>{if(!drag)return;aY+=(x-lx)*.006;aX+=(y-ly)*.006;lx=x;ly=y;};
+  cv.addEventListener('mousedown',e=>down(e.offsetX,e.offsetY));cv.addEventListener('mousemove',e=>move(e.offsetX,e.offsetY));addEventListener('mouseup',()=>drag=false);
+  cv.addEventListener('touchstart',e=>{const t=e.touches[0];down(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchmove',e=>{const t=e.touches[0];move(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchend',()=>drag=false);
+  function rot(x,y,z){const x1=x*Math.cos(aY)+z*Math.sin(aY),z1=-x*Math.sin(aY)+z*Math.cos(aY);const y1=y*Math.cos(aX)-z1*Math.sin(aX),z2=y*Math.sin(aX)+z1*Math.cos(aX);return{x:x1,y:y1,z:z2};}
+  function Pt(x,y,z){const r=rot(x,y,z),d=800/(800+r.z+300);return{x:W/2+r.x*d,y:H/2+r.y*d,z:r.z,d};}
+  function draw(t){
+    if(auto)aY=0.2+Math.sin(t*0.0003)*0.6;
+    ctx.fillStyle='#0d1117';ctx.fillRect(0,0,W,H);
+    const sp=200;
+    P_.forEach((pr,i)=>{
+      const cx=(i-1.5)*sp, R=62;
+      // ring
+      const ring=[];for(let k=0;k<=64;k++){const a=k/64*2*Math.PI;ring.push(Pt(cx+R*Math.cos(a),R*Math.sin(a)*0.15,R*Math.sin(a)));}
+      ctx.strokeStyle='rgba(120,200,150,.35)';ctx.lineWidth=1.2;ctx.beginPath();ring.forEach((q,j)=>j?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));ctx.stroke();
+      // class nodes, lit when covered
+      pr.cls.forEach((c,k)=>{const a=k/pr.cls.length*2*Math.PI+t*0.0004;const q=Pt(cx+R*Math.cos(a),R*Math.sin(a)*0.15,R*Math.sin(a));
+        const pulse=0.6+0.4*Math.sin(t*0.003+k+i);
+        const g=ctx.createRadialGradient(q.x,q.y,0,q.x,q.y,16);g.addColorStop(0,`rgba(120,230,160,${0.55*pulse})`);g.addColorStop(1,'rgba(120,230,160,0)');
+        ctx.fillStyle=g;ctx.beginPath();ctx.arc(q.x,q.y,16,0,7);ctx.fill();
+        ctx.fillStyle='rgba(160,240,190,.95)';ctx.beginPath();ctx.arc(q.x,q.y,5*q.d,0,7);ctx.fill();
+        ctx.fillStyle='rgba(255,255,255,.75)';ctx.font='10px Inter,sans-serif';ctx.textAlign='center';ctx.fillText(c,q.x,q.y-10);});
+      const lab=Pt(cx,-R-34,0);ctx.fillStyle='rgba(255,255,255,.92)';ctx.font='bold 13px Inter,sans-serif';ctx.textAlign='center';ctx.fillText('p = '+pr.p,lab.x,lab.y);
+      const w=Pt(cx,R+40,0);ctx.fillStyle='rgba(255,255,255,.4)';ctx.font='10px Inter,sans-serif';ctx.fillText(pr.wit,w.x,w.y);
+    });
+    const c=Pt(0,150,0);ctx.fillStyle='rgba(230,200,120,.95)';ctx.font='bold 13px Inter,sans-serif';ctx.textAlign='center';
+    ctx.fillText('every ring fully lit ⇒ one spinor genus ⇒ one class ⇒ Q3p(v) = −2 for some v',c.x,c.y);
+    ctx.fillStyle='rgba(255,255,255,.35)';ctx.font='10px Inter,sans-serif';ctx.textAlign='left';
+    ctx.fillText('dots = unit square classes at that prime · lit = reached by a spinor norm of integral reflections · drag to orbit',14,H-14);
+    ctx.fillStyle='rgba(255,255,255,.12)';ctx.font='11px Inter,sans-serif';ctx.fillText('spinor-norm coverage of Q3p, prime by prime',14,20);
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+
+<div class="basic-block">
+(1)   H421 — I went looking for why the shortcut failed last time. the fault was my test.
+(1)═► every practice "failure" was a value some other prime forbids; I'd only asked the prime 2.
+(2)   with every prime asked: 1,663 predictions, 0 failures.
+(2)═► H420's DEAD stamp on the shortcut is retracted (correction N22).
+(3)   a proper bad case (definite matrices, where the theorem doesn't apply) fails 19% of the time.
+(3)═► keep this as the standing referee; the old "bad" family is retired.
+(4)   checked the theorem's conditions on Q3p directly, with the actual vectors written down.
+(4)═► primes 2, 3, 1129 and all hidden primes pass; Q3p is alone in its family.
+(5)   so Q3p hits −2. the closest it ever gets to zero is exactly 2, from below.
+(5)═► floor solved: LIT. no explicit vector yet; building one is about as hard as factoring.
+(6)   RUNNING: 11307 LIT / 221 instruments / 1398 ids / 19 AMBER / 13 DEAD / 12 corrections.
+(6)═► next: H422 counts HOW MANY ways Q3p hits each small value, prime by prime.
+</div>
+</body>
+</html>
