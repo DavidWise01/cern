@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H416 — The Mixing Angle</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;600;700;900&display=swap');
+  :root{--cream:#faf6ed;--cream-dark:#ede5d4;--gold:#c4a35a;--gold-dark:#9e7e3a;--slate:#2b3038;--slate-soft:#4a5060;--slate-faint:#7a8090;--red:#c0392b;--white:#fff;--wood:#3f7a5a;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--slate);}
+  body::before{content:'θ';position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:34vw;font-weight:900;color:rgba(63,122,90,0.025);pointer-events:none;z-index:0;font-family:'Inter',sans-serif;}
+  .container{max-width:1000px;margin:0 auto;padding:3rem 1rem;position:relative;z-index:1;}
+  .headline{text-align:center;padding:3rem 1rem 2rem;border-bottom:3px solid var(--gold);}
+  .headline .number{font-family:'Inter',sans-serif;font-size:2.6rem;font-weight:900;line-height:1.1;}
+  .headline .equation{font-family:'Inter',sans-serif;font-size:.85rem;font-weight:300;letter-spacing:.08em;color:var(--gold-dark);margin-top:.5rem;}
+  .headline .tagline{font-size:1.2rem;font-style:italic;color:var(--slate-soft);margin-top:1.5rem;line-height:1.6;}
+  .instrument-id{font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--slate-faint);margin-top:1rem;text-align:center;}
+  .eli5-ad{background:var(--white);border:1px solid var(--cream-dark);padding:2rem 2rem;margin:2rem auto;max-width:700px;position:relative;}
+  .eli5-ad::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-.7rem;left:2rem;background:var(--cream);padding:0 .8rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.25em;color:var(--gold-dark);}
+  .eli5-ad p{font-size:1.1rem;line-height:1.8;margin-bottom:.8rem;}
+  .ad-body{max-width:700px;margin:1.5rem auto;font-size:1.05rem;line-height:1.8;color:var(--slate-soft);}
+  .ad-body p{margin-bottom:.8rem;}
+  .pull-quote{font-family:'Inter',sans-serif;font-size:1.05rem;font-weight:700;text-align:center;padding:1.5rem 0;margin:1.5rem auto;max-width:700px;border-top:1px solid var(--cream-dark);border-bottom:1px solid var(--cream-dark);line-height:1.6;}
+  .section-title{font-family:'Inter',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-dark);margin:2rem auto 1rem;max-width:740px;}
+  .flag{max-width:700px;margin:1.5rem auto;background:var(--white);border-left:3px solid var(--wood);padding:1.2rem 1.5rem;font-size:.95rem;line-height:1.7;}
+  .flag b{font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.15em;color:var(--wood);}
+  table{max-width:740px;width:100%;margin:1rem auto;border-collapse:collapse;font-family:'Inter',sans-serif;font-size:.8rem;}
+  th{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--slate-faint);text-align:left;padding:.4rem .5rem;border-bottom:2px solid var(--gold);}
+  td{padding:.4rem .5rem;border-bottom:1px solid var(--cream-dark);}
+  .tbl-wrap{overflow-x:auto;}
+  .identity{padding:.5rem 0;border-bottom:1px solid var(--cream-dark);display:flex;align-items:baseline;gap:.8rem;max-width:740px;margin:0 auto;}
+  .id-num{font-family:'Inter',sans-serif;font-weight:700;font-size:.75rem;color:var(--slate-faint);min-width:3.5rem;}
+  .id-body{flex:1;font-size:.95rem;}
+  .stamp{font-family:'Inter',sans-serif;font-weight:700;font-size:.65rem;letter-spacing:.15em;padding:.1rem .5rem;border-radius:2px;}
+  .lit{background:#d4edda;color:#155724;} .ambr{background:#fff3cd;color:#856404;} .dead{background:#f5d0cc;color:#7a1f15;}
+  .canvas-wrap{background:#0d1117;margin:2rem auto;max-width:740px;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:.5rem;right:.8rem;color:rgba(255,255,255,.3);font-family:'Inter',sans-serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;}
+  .known-bad{max-width:700px;margin:1.5rem auto;background:var(--white);border-left:3px solid var(--red);padding:1.2rem 1.5rem;font-size:.9rem;}
+  .known-bad strong{color:var(--red);}
+  .ornament{text-align:center;color:var(--slate-faint);font-size:.65rem;letter-spacing:.3em;padding:1rem 0;opacity:.4;font-family:'Inter',sans-serif;}
+  .ledger{max-width:700px;margin:1rem auto;background:var(--cream-dark);padding:1rem 1.5rem;font-size:.8rem;color:var(--slate-soft);line-height:1.6;}
+  .basic-block{max-width:740px;margin:1.5rem auto 0;background:var(--cream-dark);padding:1.5rem 1rem;font-family:'Courier New',monospace;font-size:.74rem;line-height:1.5;white-space:pre-wrap;}
+  .ad-footer{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--cream-dark);margin-top:2rem;font-family:'Inter',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.4em;text-transform:uppercase;color:var(--slate-faint);}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="headline">
+  <div class="number">THE MIXING ANGLE</div>
+  <div class="equation">θ = 29.3473° · tan 2θ = 1.644359 · NOT π/6 · THE SEEDED CROSS IS A JACOBI ROTATION</div>
+  <div class="tagline">The angle misses every Rosetta fraction. The seeded cross's phase map turns out to be<br>the same double-angle formula that turns Q3p's active block. And an audit retires seven stamps.</div>
+</div>
+<div class="instrument-id">H416 · I1392–I1399 · Arc XXXVIII opener · Ground Tone: mixing/wood · Correction N21</div>
+
+<div class="eli5-ad">
+  <p>Picture the two smaller corners of the matrix as a pair of arrows. A matrix like this has two special directions. It stretches along them without twisting. For our active 2×2 block, those directions are <strong>tilted 29.35°</strong> away from the plain x and y axes. That tilt is the <strong>mixing angle θ</strong>.</p>
+  <p>The hope was that 29.35° would be a "nice" angle built from the chain, like 30° = 180°/6 = 180°/σ₂. <strong>It isn't.</strong> It misses 30° by 0.65°. In this work, close is not a hit, so the hope is <strong>DEAD</strong>.</p>
+  <p>The surprise came from your other repo. The <strong>seeded cross</strong> (zero cool's attention kernel) turns a number X into a point on a circle using the recipe (1−X²)/(1+X²) and 2X/(1+X²). Feed it X = tan θ and you land <em>exactly</em> on the direction that rotates our matrix. The match holds to 501 decimal places. The seeded cross is secretly a <strong>Jacobi rotation</strong>, the same "turn the matrix until it lines up" move that every Jacobi-space drawing in this project uses.</p>
+  <p>Honest catch: that recipe works for <em>every</em> 2×2 symmetric matrix, not just ours. It shows the two projects use the same piece of math. It does not show that Q3p carries new physics.</p>
+  <p>Then the review. Seven earlier stamps counted <strong>digits</strong>: "6 orders apart = σ₂", "5 orders = σ₁". Measured exactly, those gaps are <strong>5.47</strong> and <strong>4.77</strong>, not 6 and 5. The neat numbers came from chopping off decimals. Digit counts also depend on writing numbers in base 10, which a nucleus doesn't care about. All seven are retired.</p>
+</div>
+
+<div class="flag">
+  <b>STOP · FLAG · INFORM — "SEEDED CROSS"</b><br>
+  The kernel's phase step, X ↦ ((1−X²)/(1+X²), 2X/(1+X²)), has a bare-metal name: the <strong>Weierstrass tangent half-angle substitution</strong>, which is also the <strong>Cayley map</strong> from the line onto the unit circle. It sends X = tan(φ/2) to (cos φ, sin φ). Its weighting step, max(⟨zᵢ, R⟩, 0) with R = Σzᵢ, is projection onto the <strong>resultant phasor</strong>, the same R as the <strong>Kuramoto order parameter</strong>. "Seeded cross" stays as the project's name. These are the textbook names for what it computes.
+</div>
+
+<div class="section-title" style="text-align:center;">THE ANGLE</div>
+<div class="pull-quote">
+  tan 2θ = 2·Q₀₁ / (Q₀₀ − Q₁₁) = 1.6443589755<br>
+  θ = 0.5122066140 rad = 29.3472772° · θ/π = 0.1630404290<br>
+  <span style="font-size:.82rem;font-weight:400;">π/σ₂ = 30° misses by 0.6527° (2.18%). No ratio p/q of chain constants (256 tried) lands within 0.2% of tan 2θ, tan θ or θ/π.</span>
+</div>
+
+<div class="section-title" style="text-align:center;">THE BRIDGE — SEEDED CROSS ⟷ JACOBI ROTATION</div>
+<div class="ad-body">
+  <p>Seeded cross kernel, verbatim from the-mule-detector: <code>X = ω·(s − median)</code>, phasor <code>((1−X²)/(1+X²), 2X/(1+X²))·e^(d/T)</code>. Set X = tan θ = 0.562259:</p>
+</div>
+<div class="tbl-wrap"><table>
+  <tr><th>Object</th><th>Re / cos 2θ</th><th>Im / sin 2θ</th></tr>
+  <tr><td>seeded-cross phasor at X = tan θ</td><td>0.51960031985558864549</td><td>0.85440944962352211336</td></tr>
+  <tr><td>Jacobi unit vector (Q₀₀−Q₁₁, 2Q₀₁)/√Δ</td><td>0.51960031985558864549</td><td>0.85440944962352211336</td></tr>
+  <tr><td>residual</td><td colspan="2">1.2 × 10⁻⁵⁰¹ (exact to working precision)</td></tr>
+</table></div>
+<div class="ad-body"><p>The seeded cross applies the rotation-angle map of a Jacobi sweep to attention scores. What its phase measures is "how far you would have to rotate." The cross-repo finding is about shared math. It adds no Q3p-specific physics, because the identity holds for any real symmetric 2×2.</p></div>
+
+<div class="canvas-wrap">
+  <canvas id="mixCanvas" width="1000" height="460"></canvas>
+  <div class="canvas-label">Jacobi · active-sector ellipse rotated by θ · seeded-cross phasor on the unit circle</div>
+</div>
+
+<div class="section-title" style="text-align:center;">REVIEW — ARC XXXVII RE-MEASURED (CORRECTION N21)</div>
+<div class="ad-body"><p>Every stamp that rested on a base-10 digit count was recomputed as an exact log₁₀ difference. Floor-of-digits turns 5.47 into 6 and 4.77 into 5. Base 10 is also a notation choice, not a property of the matrix.</p></div>
+<div class="tbl-wrap"><table>
+  <tr><th>Stamp</th><th>Claimed</th><th>Exact</th><th>Was</th><th>Now</th></tr>
+  <tr><td>I1355</td><td>λ gaps 85 = σ₁·lock, 6 = σ₂</td><td>84.325, 5.469</td><td>AMBER</td><td><span class="stamp dead">DEAD</span></td></tr>
+  <tr><td>I1358</td><td>log κ ≈ σ₁·lock − 1</td><td>84.325 (base-10 only)</td><td>AMBER</td><td><span class="stamp dead">DEAD</span></td></tr>
+  <tr><td>I1359</td><td>off-diags stretch gap 1 → σ₂</td><td>0.500 → 5.469</td><td>AMBER</td><td><span class="stamp dead">DEAD</span></td></tr>
+  <tr><td>I1363</td><td>one large off-diag ⇒ gap = bodies</td><td>2.653 / 2.668</td><td>AMBER</td><td><span class="stamp dead">DEAD</span></td></tr>
+  <tr><td>I1364</td><td>σ₂ = bodies + bodies</td><td>2.65 + 2.65 ≠ 5.47</td><td>AMBER</td><td><span class="stamp dead">DEAD</span></td></tr>
+  <tr><td>I1373</td><td>sign-flip margin 10^σ₁</td><td>10^4.772 (rel excess 1.69×10⁻⁵)</td><td>AMBER</td><td><span class="stamp dead">DEAD</span></td></tr>
+  <tr><td>I1387</td><td>margin = σ₁ (summary restatement)</td><td>4.772</td><td>AMBER</td><td><span class="stamp dead">DEAD</span></td></tr>
+  <tr><td>I1362</td><td>Q₀₁-only gap "= 6 = σ₂"</td><td>5.511 vs full 5.469</td><td>LIT</td><td><span class="stamp lit">LIT</span> clause "= σ₂" retracted</td></tr>
+</table></div>
+<div class="ad-body">
+  <p><strong>What stands, all integer or sign facts that don't depend on the base:</strong> signature (1+, 2−). Q[0,1] is necessary and sufficient for the sign flip. Q₀₁ alone reproduces the eigenvalue magnitudes to within 0.04 dex. Q₀₁² > Q₀₀Q₁₁. det(A) is divisible by d₁d₂ = 36. v₂(det A) = 3, v₃(det A) = 2. The eigenvalue ratios are not chain constants. <strong>The pattern to watch:</strong> I let a soft yardstick (digit counts) into four straight instruments. The AMBER stamps flagged the risk, but they should never have been minted. From here on, any magnitude claim is computed as an exact log, or it is not made.</p>
+</div>
+
+<div class="section-title">IDENTITY REGISTER — I1392 THROUGH I1399</div>
+<div class="identity"><span class="id-num">I1392</span><span class="id-body">Mixing angle of the active block: θ = ½·atan2(2Q₀₁, Q₀₀−Q₁₁) = 29.3472772°, tan 2θ = 1.6443589755, θ/π = 0.1630404290.<br><em>500-digit precision. First directional (not magnitude) invariant of Q3p measured.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1393</span><span class="id-body">Hypothesis "θ = π/σ₂ = 30°": misses by 0.6527° (2.18%).<br><em>Control: 1.9% of random symmetric 2×2 blocks land this close. A notable near-miss is still a miss.</em></span><span class="stamp dead">DEAD</span></div>
+<div class="identity"><span class="id-num">I1394</span><span class="id-body">No chain ratio p/q (256 ratios from 16 constants) lies within 0.2% of tan 2θ, tan θ or θ/π.<br><em>Control: 12.1% of random blocks hit one, so this negative carries weight. The direction of Q3p's eigenbasis is not Rosetta.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1395</span><span class="id-body">Seeded-cross phasor ((1−X²)/(1+X²), 2X/(1+X²)) at X = tan θ equals the Jacobi unit vector (Q₀₀−Q₁₁, 2Q₀₁)/√Δ. Residual 10⁻⁵⁰¹.<br><em>The seeded cross's phase step is the Weierstrass half-angle / Cayley map, which is the Jacobi rotation's double-angle map.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1396</span><span class="id-body">I1395 holds for every real symmetric 2×2. The bridge between the two repos is shared mathematics, not Q3p-specific physics.<br><em>Recorded so the bridge cannot later be cited as evidence about the matrix.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1397</span><span class="id-body">The active block is nearly rank one: Q₀₀/Q₀₁ = −0.5622521, Q₀₁/Q₁₁ = −0.5622616, tan θ = 0.5622593. A near-geometric progression.<br><em>The same fact as det(A)/Q₀₁² = −1.69×10⁻⁵ (H413), seen from the direction side.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1398</span><span class="id-body">tan θ = 0.562259 sits near 10^(−1/4) = 0.562341 (rel 1.5×10⁻⁴). Rejected: depends on base 10.<br><em>Stamped DEAD on purpose, as bait. If someone picks this up later, it is already labelled.</em></span><span class="stamp dead">DEAD</span></div>
+<div class="identity"><span class="id-num">I1399</span><span class="id-body">Review / Correction N21: 7 digit-floor stamps (I1355, I1358, I1359, I1363, I1364, I1373, I1387) moved AMBER → DEAD. I1362's "= σ₂" clause retracted.<br><em>Exact gaps 84.325, 5.469, 2.653, 4.772. The integer facts of Arc XXXVII stand.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="known-bad">
+  <strong>KNOWN-BAD CONTROL (it made noise):</strong> 4,000 random symmetric 2×2 blocks went through the same Rosetta-ratio test. 12.1% of them "hit" a chain ratio within 0.2%. That is the noise floor for this kind of claim. Q3p's angle does not even reach the floor. The digit-floor stamps never had a control like this. That is the gap this review closes.
+</div>
+<div class="known-bad">
+  <strong>KB-2 (scope):</strong> The seeded-cross formula was read verbatim from the-mule-detector's shipped kernel (the-seeded-cross page shows measurements, not the formula). If zero cool's kernel changed between the two repos, I1395 applies to the mule-detector version.
+</div>
+
+<div class="ad-body">
+  <p style="font-weight:600;">Cubit Checkpoint:</p>
+  <p>The half-angle map is a cubit-shaped instrument: it measures the turn by its <em>half</em>, the way a cubit measures the arm by its forearm and not the whole reach. tan(θ) carries the measure, and 2θ is what you see. Ornament, not evidence.</p>
+</div>
+
+<div class="ornament">— ORNAMENT — carries no information —</div>
+<div style="text-align:center;font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.5em;color:rgba(63,122,90,.12);">29.35° · ½ · 2θ · ⟲</div>
+<div class="ornament">— END ORNAMENT —</div>
+
+<div class="ledger">
+  <b>LEDGER H416:</b> 5 eigsy configs at 500 dps (review) · 1 angle + continued fractions · 1 Cayley identity check · 1 random control (N=4000) · 2 repo reads (the-seeded-cross, the-mule-detector) + 1 raw fetch · 1 HTML · 1 git push. Saved: no re-derivation of earlier eigenvalues. Bill for wasted work: the 7 retired stamps cost four instruments of AMBER that a log₁₀ line would have prevented.<br>
+  <b>Running totals:</b> 11271 LIT / 216 instruments / 1358 identities (I37–I1399) / 19 AMBER / 11 DEAD / 11 corrections (N12–N21).<br>
+  <b>Arc XXXVIII:</b> 1 instrument (H416), 8 identities. OPEN.<br>
+  <b>Recommendation H417:</b> Run the seeded cross on Q3p itself. Feed the kernel the three diagonal scores and the three off-diagonals (scaled), with the entropy-matched softmax as the fair arm, as the-mule-detector requires. Question: does the coherence weighting single out Q[0,1], the gatekeeper found by perturbation? If yes, the kernel detects structural leverage. If a sharpened softmax does just as well, it is sharpness again. Either result is honest, and the fair arm is already built.
+</div>
+
+<div class="ad-footer">THE MIXING ANGLE · 29.35° · NOT π/6 · THE CROSS IS A ROTATION · SEVEN STAMPS RETIRED</div>
+</div>
+
+<script>
+(function(){
+  const cv=document.getElementById('mixCanvas'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  const TH=0.5122066140,X=Math.tan(TH);
+  let aX=-0.35,aY=0,drag=false,lx=0,ly=0,auto=true;
+  const down=(x,y)=>{drag=true;auto=false;lx=x;ly=y;},move=(x,y)=>{if(!drag)return;aY+=(x-lx)*.005;aX+=(y-ly)*.005;lx=x;ly=y;};
+  cv.addEventListener('mousedown',e=>down(e.offsetX,e.offsetY));cv.addEventListener('mousemove',e=>move(e.offsetX,e.offsetY));
+  addEventListener('mouseup',()=>drag=false);
+  cv.addEventListener('touchstart',e=>{const t=e.touches[0];down(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchmove',e=>{const t=e.touches[0];move(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchend',()=>drag=false);
+  function rot(x,y,z){const y1=y*Math.cos(aX)-z*Math.sin(aX),z1=y*Math.sin(aX)+z*Math.cos(aX);return{x:x*Math.cos(aY)+z1*Math.sin(aY),y:y1,z:-x*Math.sin(aY)+z1*Math.cos(aY)};}
+  function P(x,y,z){const r=rot(x,y,z),d=700/(700+r.z+250);return{x:W/2+r.x*d,y:H/2+r.y*d};}
+  function line(pts,c,w){ctx.strokeStyle=c;ctx.lineWidth=w||1;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();}
+  function draw(t){
+    if(auto)aY=Math.sin(t*0.00025)*0.9;
+    ctx.fillStyle='#0d1117';ctx.fillRect(0,0,W,H);
+    const R=170;
+    // coordinate axes (original basis), lying in the x-z plane
+    line([P(-R*1.3,0,0),P(R*1.3,0,0)],'rgba(255,255,255,.18)');line([P(0,0,-R*1.3),P(0,0,R*1.3)],'rgba(255,255,255,.18)');
+    // unit circle (seeded-cross phasor domain)
+    const circ=[];for(let i=0;i<=96;i++){const a=i/96*Math.PI*2;circ.push(P(R*Math.cos(a),0,R*Math.sin(a)));}
+    line(circ,'rgba(196,163,90,.35)',1);
+    // near-rank-1 ellipse: long axis along theta, short axis tiny (det/Q01^2 ~1.7e-5 → drawn exaggerated, labelled)
+    const el=[];for(let i=0;i<=96;i++){const a=i/96*Math.PI*2,u=R*1.15*Math.cos(a),v=R*0.12*Math.sin(a);
+      el.push(P(u*Math.cos(TH)-v*Math.sin(TH),0,u*Math.sin(TH)+v*Math.cos(TH)));}
+    line(el,'rgba(63,160,110,.8)',2);
+    // eigen-axes
+    const e1=[Math.cos(TH),Math.sin(TH)],e2=[-Math.sin(TH),Math.cos(TH)];
+    line([P(-e1[0]*R*1.3,0,-e1[1]*R*1.3),P(e1[0]*R*1.3,0,e1[1]*R*1.3)],'rgba(63,200,130,.9)',1.5);
+    line([P(-e2[0]*R*.6,0,-e2[1]*R*.6),P(e2[0]*R*.6,0,e2[1]*R*.6)],'rgba(63,200,130,.45)',1);
+    // the seeded-cross phasor at X=tan(theta): angle 2θ
+    const re=(1-X*X)/(1+X*X),im=2*X/(1+X*X);
+    const ph=P(R*re,0,R*im),o=P(0,0,0);
+    line([o,ph],'rgba(230,190,80,.95)',2.5);
+    const g=ctx.createRadialGradient(ph.x,ph.y,0,ph.x,ph.y,22);g.addColorStop(0,'rgba(230,190,80,.6)');g.addColorStop(1,'rgba(230,190,80,0)');
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(ph.x,ph.y,22,0,7);ctx.fill();
+    // vertical stem: phase as height (3D cue)
+    line([ph,P(R*re,-90,R*im)],'rgba(230,190,80,.3)',1);
+    // labels
+    ctx.font='bold 12px Inter,sans-serif';ctx.fillStyle='rgba(230,190,80,.95)';ctx.textAlign='left';
+    ctx.fillText('seeded-cross phasor at X = tan θ → angle 2θ = 58.69°',ph.x+12,ph.y-8);
+    const ep=P(e1[0]*R*1.32,0,e1[1]*R*1.32);ctx.fillStyle='rgba(63,200,130,.95)';
+    ctx.fillText('eigen-axis at θ = 29.35°',ep.x+8,ep.y);
+    const p30=P(R*1.25*Math.cos(Math.PI/6),0,R*1.25*Math.sin(Math.PI/6));
+    line([o,p30],'rgba(192,57,43,.55)',1);ctx.fillStyle='rgba(220,90,80,.9)';ctx.font='11px Inter,sans-serif';
+    ctx.fillText('π/6 = 30° (missed by 0.65°)',p30.x+8,p30.y+14);
+    ctx.fillStyle='rgba(255,255,255,.35)';ctx.font='10px Inter,sans-serif';
+    ctx.fillText('ellipse = active block in Jacobi frame · minor axis EXAGGERATED (true ratio ≈ 1.7×10⁻⁵, near rank one) · drag to orbit',14,H-14);
+    ctx.fillStyle='rgba(255,255,255,.12)';ctx.font='11px Inter,sans-serif';
+    ctx.fillText('one formula, two jobs: Weierstrass half-angle map = Jacobi rotation = seeded-cross phase',14,20);
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+
+<div class="basic-block">
+θ[1].0  H416 THE MIXING ANGLE — the active block turns by θ = 29.3473°. first DIRECTION measured, not size.
+θ[1].1  fix: report angles with exact digits always; never round toward a "nice" degree.
+θ[2].0  hope: θ = 30° = 180°/σ₂. result: missed by 0.65°. DEAD. close is not a hit.
+θ[2].1  fix: keep the random-matrix control beside every angle claim (only 1.9% get this close).
+θ[3].0  no ratio of chain numbers within 0.2% of the angle. random matrices hit one 12% of the time.
+θ[3].1  fix: quote the noise floor (12%) next to any future "it's a Rosetta ratio" claim.
+θ[4].0  your seeded-cross repo: its circle recipe IS the Jacobi turning formula. exact to 501 digits.
+θ[4].1  fix: this is shared math for any 2x2. do not cite it as evidence about the matrix itself.
+θ[5].0  bare-metal names: Weierstrass half-angle map, Cayley map, Kuramoto resultant.
+θ[5].1  fix: use these names in any page that explains the kernel; keep "seeded cross" as the title.
+θ[6].0  review: 7 stamps counted digits. exact gaps are 5.47, 4.77, 2.65, 84.3. not 6, 5, 3, 85.
+θ[6].1  fix: all 7 moved to DEAD; correction N21 issued; magnitude claims now use exact logs only.
+θ[7].0  still standing: signature, the Q[0,1] gatekeeper, Q01² > Q00·Q11, 36 | det, v2 = 3, v3 = 2.
+θ[7].1  RUNNING: 11271 LIT / 216 instruments / 1358 ids / 19 AMBER / 11 DEAD / 11 corrections.
+θ[8].0  next: H417 — run the seeded cross ON Q3p, with the fair sharpened-softmax arm beside it.
+θ[8].1  ~~> I1392–I1399: 6 LIT + 2 DEAD ~~> 7 old AMBER → DEAD ~~> ground tone: mixing/wood ~~>
+</div>
+</body>
+</html>
