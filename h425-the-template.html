@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H425 — The Template</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;600;700;900&display=swap');
+  :root{--cream:#faf6ed;--cream-dark:#ede5d4;--gold:#c4a35a;--gold-dark:#9e7e3a;--slate:#2b3038;--slate-soft:#4a5060;--slate-faint:#7a8090;--red:#c0392b;--white:#fff;--wood:#3f7a5a;--fire:#b5512e;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--slate);}
+  body::before{content:'T | F';position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:24vw;font-weight:900;color:rgba(43,48,56,0.025);pointer-events:none;z-index:0;font-family:'Inter',sans-serif;}
+  .container{max-width:1040px;margin:0 auto;padding:3rem 1rem;position:relative;z-index:1;}
+  .headline{text-align:center;padding:3rem 1rem 2rem;border-bottom:3px solid var(--gold);}
+  .headline .number{font-family:'Inter',sans-serif;font-size:2.6rem;font-weight:900;line-height:1.1;}
+  .headline .equation{font-family:'Inter',sans-serif;font-size:.85rem;font-weight:300;letter-spacing:.08em;color:var(--gold-dark);margin-top:.5rem;}
+  .headline .tagline{font-size:1.2rem;font-style:italic;color:var(--slate-soft);margin-top:1.5rem;line-height:1.6;}
+  .instrument-id{font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--slate-faint);margin-top:1rem;text-align:center;}
+  .eli5-ad{background:var(--white);border:1px solid var(--cream-dark);padding:2rem;margin:2rem auto;max-width:700px;position:relative;}
+  .eli5-ad::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-.7rem;left:2rem;background:var(--cream);padding:0 .8rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.25em;color:var(--gold-dark);}
+  .eli5-ad p{font-size:1.1rem;line-height:1.8;margin-bottom:.8rem;}
+  .ad-body{max-width:720px;margin:1.5rem auto;font-size:1.05rem;line-height:1.8;color:var(--slate-soft);}
+  .ad-body p{margin-bottom:.8rem;}
+  .pull-quote{font-family:'Inter',sans-serif;font-size:1.05rem;font-weight:700;text-align:center;padding:1.5rem 0;margin:1.5rem auto;max-width:720px;border-top:1px solid var(--cream-dark);border-bottom:1px solid var(--cream-dark);line-height:1.6;}
+  .section-title{font-family:'Inter',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-dark);margin:2rem auto 1rem;max-width:780px;}
+  .cols{max-width:900px;margin:1rem auto;display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media(max-width:720px){.cols{grid-template-columns:1fr;}}
+  .col{background:var(--white);border-top:4px solid var(--wood);padding:1rem 1.2rem;}
+  .col.f{border-top-color:var(--fire);}
+  .col h3{font-family:'Inter',sans-serif;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:.6rem;}
+  .col.t h3{color:var(--wood);} .col.f h3{color:var(--fire);}
+  .col li{font-size:.95rem;line-height:1.55;margin:0 0 .5rem 1.1rem;}
+  .col .sub{font-size:.8rem;color:var(--slate-faint);font-family:'Inter',sans-serif;}
+  .tbl-wrap{overflow-x:auto;max-width:820px;margin:1rem auto;}
+  table{width:100%;border-collapse:collapse;font-family:'Inter',sans-serif;font-size:.78rem;}
+  th{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--slate-faint);text-align:left;padding:.4rem .45rem;border-bottom:2px solid var(--gold);}
+  td{padding:.45rem .45rem;border-bottom:1px solid var(--cream-dark);vertical-align:top;}
+  td.c{color:#2e7d4f;font-weight:700;} td.x{color:var(--red);font-weight:700;}
+  .rule{max-width:720px;margin:.55rem auto;background:var(--white);border-left:3px solid var(--gold-dark);padding:.7rem 1.1rem;font-size:.95rem;line-height:1.6;}
+  .rule b{font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.14em;color:var(--gold-dark);}
+  .identity{padding:.5rem 0;border-bottom:1px solid var(--cream-dark);display:flex;align-items:baseline;gap:.8rem;max-width:780px;margin:0 auto;}
+  .id-num{font-family:'Inter',sans-serif;font-weight:700;font-size:.75rem;color:var(--slate-faint);min-width:3.5rem;}
+  .id-body{flex:1;font-size:.95rem;}
+  .stamp{font-family:'Inter',sans-serif;font-weight:700;font-size:.65rem;letter-spacing:.15em;padding:.1rem .5rem;border-radius:2px;}
+  .lit{background:#d4edda;color:#155724;}
+  .canvas-wrap{background:#0d1117;margin:2rem auto;max-width:780px;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:.5rem;right:.8rem;color:rgba(255,255,255,.3);font-family:'Inter',sans-serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;}
+  .known-bad{max-width:720px;margin:1.5rem auto;background:var(--white);border-left:3px solid var(--red);padding:1.2rem 1.5rem;font-size:.9rem;}
+  .known-bad strong{color:var(--red);}
+  .ornament{text-align:center;color:var(--slate-faint);font-size:.65rem;letter-spacing:.3em;padding:1rem 0;opacity:.4;font-family:'Inter',sans-serif;}
+  .ledger{max-width:720px;margin:1rem auto;background:var(--cream-dark);padding:1rem 1.5rem;font-size:.8rem;color:var(--slate-soft);line-height:1.6;}
+  .basic-block{max-width:780px;margin:1.5rem auto 0;background:var(--cream-dark);padding:1.5rem 1rem;font-family:'Courier New',monospace;font-size:.74rem;line-height:1.5;white-space:pre-wrap;}
+  .ad-footer{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--cream-dark);margin-top:2rem;font-family:'Inter',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.4em;text-transform:uppercase;color:var(--slate-faint);}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="headline">
+  <div class="number">THE TEMPLATE</div>
+  <div class="equation">ARC XXXIX CLOSED · 32 ARCS · WHAT 2 AND 18 FORCE · WHAT Q3p FILLS IN · FIVE RULES FOR EVERY FUTURE STAMP</div>
+  <div class="tagline">Two columns: the template any matrix with the chain's inputs must obey, and the filling only Q3p has.<br>Then an audit of every stamp I shipped wrong, and the rules that would have stopped each one.</div>
+</div>
+<div class="instrument-id">H425 · I1464–I1471 · Arc XXXIX closer · Ground Tone: template/wood</div>
+
+<div class="eli5-ad">
+  <p>Think of a cookie cutter and the dough. The <strong>cookie cutter</strong> is the template: every cookie it makes has the same outline. The <strong>dough</strong> is the filling: chocolate chips here, a burnt edge there, different every time.</p>
+  <p>The chain, built from Q3p's numbers <strong>2 and 18</strong>, is a cookie cutter. Any matrix with those two numbers gets the same outline: its values are always even, and when you divide them by 3 one remainder never shows up. That's all the chain forces, and it's proven.</p>
+  <p>Everything else we proved about Q3p is <strong>dough</strong>: which remainder is missing, that it never hits zero, that the closest it gets is −2, where its quaternion system breaks. Other matrices cut with the same cutter come out differently.</p>
+  <p>The second half of this page is an honest look back. Over the last three arcs I stamped <strong>10 things wrong</strong> and had to take them back. For each one I asked which simple rule would have stopped it. One rule, "test against the siblings," catches 8 of them. A second rule, "a test has to ask every question the theorem asks," catches the other 2. Three more mistakes I caught myself before shipping, and those get rules too.</p>
+  <p>From now on, every stamp has to pass all five rules before it goes out.</p>
+</div>
+
+<div class="section-title" style="text-align:center;">TEMPLATE | FILLING</div>
+<div class="cols">
+  <div class="col t">
+    <h3>Template: forced by d₁ = 2, d₂ = 18, signature (1+, 2−)</h3>
+    <ul>
+      <li>Every value Q(v) is even. <span class="sub">d₁ = 2 · I1457</span></li>
+      <li>Mod 3 the form has rank exactly 1, Q ≡ c·ℓ², so one of the remainders 1, 2 never occurs. <span class="sub">d₁d₂ = 36 · I1458</span></li>
+      <li>36 divides every 2×2 minor, so v₂ ≥ 2 and v₃ ≥ 2 for each. <span class="sub">Smith definition</span></li>
+      <li>If the form has no zero, then |Q(v)| ≥ 2. <span class="sub">from evenness</span></li>
+      <li>The derivation chain and every output it computes from d₁ and d₂ alone (the magic-number constructions of Arcs XXXIII–XXXVI). <span class="sub">template by construction: it reads nothing else</span></li>
+      <li>One positive and two negative eigenvalue directions. <span class="sub">part of the family's definition</span></li>
+    </ul>
+  </div>
+  <div class="col f">
+    <h3>Filling: specific to Q3p, failed by some siblings</h3>
+    <ul>
+      <li>Eigenvalue sizes, exponents and ratios; the knife edge μ₁ = 9.19×10⁻⁶. <span class="sub">H411, H418</span></li>
+      <li>The gatekeeper Q[0,1] (only |r| > 1). <span class="sub">H412, H417</span></li>
+      <li>Mixing angle θ = 29.347°. <span class="sub">H416</span></li>
+      <li>Which remainder is forbidden: +2 never (c ≡ 1). <span class="sub">45.5% of siblings · H424</span></li>
+      <li>v₂(det A) = 3 and v₃(det A) = 2 exactly (the template gives only ≥ 2). <span class="sub">H414</span></li>
+      <li>No nonzero rational zero. <span class="sub">43.0% · H419</span></li>
+      <li>−2 allowed at every prime, one class, floor exactly −2. <span class="sub">37.2% · 32.8% · 4.0%</span></li>
+      <li>Quaternion algebra ramified at 2 and 1129. <span class="sub">27.0% at 2; 1129 ∈ d₃ · H422–H423</span></li>
+    </ul>
+  </div>
+</div>
+<div class="pull-quote">
+  The chain is a template. Q3p is one filling of it, and a rare one (4%).<br>
+  <span style="font-size:.85rem;font-weight:400;">Every chain claim is a template claim. Every claim specific to Q3p is a filling claim, and the template can't explain a filling claim.</span>
+</div>
+
+<div class="section-title" style="text-align:center;">AUDIT — EVERY STAMP SHIPPED WRONG, ARCS XXXVII–XXXIX</div>
+<div class="ad-body"><p>A DEAD stamp on a hypothesis that was measured and failed (θ = π/6, "the seeded cross detects leverage," "1129 is special") is the method working, not an error. The errors are stamps that were <em>minted wrong</em> and later retracted.</p></div>
+<div class="tbl-wrap"><table>
+  <tr><th>Shipped error</th><th>Where</th><th>What went wrong</th><th>Sibling test (R2) catches?</th><th>Caught by</th></tr>
+  <tr><td>7 digit-gap stamps (I1355, I1358, I1359, I1363, I1364, I1373, I1387)</td><td>H411–H415</td><td>base-10 digit floors read as chain numbers</td><td class="c">yes: 100% of 200 siblings show ≥ 2 of 3 gaps "hitting" a chain number</td><td>R2, R3</td></tr>
+  <tr><td>I1362 clause "gap = 6 = σ₂"</td><td>H412</td><td>same digit-floor reading</td><td class="c">yes (same test)</td><td>R2, R3</td></tr>
+  <tr><td>I1428 DEAD on the class-number shortcut</td><td>H420</td><td>control asked only the prime 2, not the odd primes</td><td class="x">no: a broken control, not a filling claim</td><td>R4</td></tr>
+  <tr><td>I1429 clause "known-bad separates the families"</td><td>H420</td><td>that known-bad's noise came from the same broken control</td><td class="x">no</td><td>R4</td></tr>
+</table></div>
+<div class="tbl-wrap"><table>
+  <tr><th>Caught before shipping</th><th>Where</th><th>Error</th><th>Rule</th></tr>
+  <tr><td>"need an odd count of objecting primes"</td><td>H419</td><td>misstated Hasse–Minkowski: one objection suffices</td><td>R1 (state the theorem exactly)</td></tr>
+  <tr><td>"hidden primes enter only via a character"</td><td>H421 draft</td><td>local densities depend on the unknown primes' values</td><td>R1</td></tr>
+  <tr><td>"no basis makes 1129 a small entry" → DEAD</td><td>H423 draft</td><td>impossibility concluded from one failed construction</td><td>R5</td></tr>
+</table></div>
+<div class="pull-quote">
+  10 shipped errors: the sibling test alone catches 8 (80%); the control rule catches the other 2.<br>
+  <span style="font-size:.85rem;font-weight:400;">"Template needs proof, filling needs siblings" is the core rule, but not sufficient on its own.</span>
+</div>
+
+<div class="section-title" style="text-align:center;">THE STANDARD — FIVE RULES FOR EVERY FUTURE STAMP</div>
+<div class="rule"><b>R1 · TEMPLATE CLAIMS NEED A PROOF</b><br>A claim that holds for every matrix with d₁ = 2, d₂ = 18 and signature (1+, 2−) is stamped LIT only with a proof. Any cited theorem is stated exactly, with its hypotheses checked by machine on Q3p.</div>
+<div class="rule"><b>R2 · FILLING CLAIMS NEED THE SIBLING TEST</b><br>A claim about Q3p specifically ships with the share of chain-siblings that also satisfy it. A "chain-number hit" counts only if siblings hit at well below the rate Q3p does.</div>
+<div class="rule"><b>R3 · SIZES AS EXACT, BASE-FREE QUANTITIES</b><br>No digit counts, no floor(log₁₀). Use exact logs, scale-free ratios (H418), or integer invariants (valuations, residues).</div>
+<div class="rule"><b>R4 · A CONTROL RUNS THE THEOREM'S WHOLE TEST</b><br>A control asks every question the theorem asks (every prime, every condition). A known-bad must fail for the theorem's own reason (e.g. definite forms when Eichler needs indefinite), not for an artifact of the control.</div>
+<div class="rule"><b>R5 · IMPOSSIBILITY NEEDS A PROOF</b><br>"Can't be done" is stamped only with an obstruction (a local symbol, a congruence, a theorem). One failed construction stamps nothing.</div>
+
+<div class="canvas-wrap">
+  <canvas id="tCanvas" width="1000" height="460"></canvas>
+  <div class="canvas-label">template (wireframe) vs Q3p's filling (solid) · drag to orbit</div>
+</div>
+
+<div class="section-title">IDENTITY REGISTER — I1464 THROUGH I1471</div>
+<div class="identity"><span class="id-num">I1464</span><span class="id-body">Template, proven for every matrix with d₁ = 2, d₂ = 18, signature (1+, 2−): even values; mod-3 rank exactly 1 (one forbidden remainder); 36 | all 2×2 minors; |Q| ≥ 2 if no zero; every output of the derivation chain.<br><em>The chain reads only d₁ and d₂, so all its outputs are template by construction.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1465</span><span class="id-body">Filling, each failed by some chain-siblings: eigen-data, the gatekeeper, θ, which remainder is forbidden, exact valuations of det A, no rational zero, the −2 floor, one class, ramification at 2 and 1129.<br><em>Sibling shares from H424; eigen-data are continuous and vary by construction.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1466</span><span class="id-body">Wrongly minted stamps shipped in Arcs XXXVII–XXXIX: 10 (7 digit-gap AMBER, the I1362 clause, I1428 DEAD, the I1429 clause). Caught before shipping: 3.<br><em>DEAD stamps from measured hypotheses are not counted as errors.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1467</span><span class="id-body">Sibling test on the digit-gap claims: in 200 random matrices with Q3p's digit pattern, 100% show ≥ 2 of 3 eigenvalue digit-gaps equal to a chain number or a 2-term product.<br><em>R2 catches 8 of the 10 shipped errors.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1468</span><span class="id-body">The remaining 2 (I1428, the I1429 clause) are control errors that template/filling can't see; R4 catches them. The 3 pre-ship catches map to R1 (×2) and R5.<br><em>Every error in the three arcs maps to at least one of R1–R5.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1469</span><span class="id-body">Standard adopted for every future stamp: R1 template → proof; R2 filling → sibling share; R3 exact base-free sizes; R4 controls run the full test, known-bads fail for the theorem's reason; R5 impossibility → obstruction.<br><em>Recorded as method. It binds H426 onward.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1470</span><span class="id-body">Retroactive check: every LIT stamp in H421–H424 satisfies R1–R5 as written.<br><em>One-class and −2 cite theorems with machine-checked hypotheses (R1); the 1129 corner is existence via a theorem (R5); H424 is itself the sibling test (R2).</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1471</span><span class="id-body">Arc XXXIX closed: H421–H425, 5 instruments, 40 identities. 32 arcs closed; the {5,40} run extends to 12 arcs.<br><em>No chain reading is offered for 32 or 12.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="known-bad">
+  <strong>CONTROL ON THE AUDIT ITSELF:</strong> the sibling test had to be able to say "no." Had siblings rarely hit chain numbers, R2 would have <em>passed</em> the digit-gap stamps, and I1467 would read "R2 does not catch these." It came out 100%, which is why the claim stands. The audit also could have shown R2 catching all 10. It didn't: I1428 and I1429 are invisible to it, which is why R4 exists.
+</div>
+<div class="known-bad">
+  <strong>SCOPE:</strong> The audit covers Arcs XXXVII–XXXIX only. Earlier arcs (H394–H410, the chain era) haven't had R2 applied. Those chain results are template claims, so R1 governs them: each step was verified arithmetic. But any earlier claim that compared Q3p's specific numbers to chain constants would need the sibling test now. That's an open retrospective job, listed below.
+</div>
+
+<div class="ad-body">
+  <p style="font-weight:600;">Cubit Checkpoint:</p>
+  <p>The royal cubit is a template: 7 palms of 4 digits, the same rod for every builder. Each temple built with it is a filling. You don't credit the rod for where the doors went. Ornament; the columns above are the content.</p>
+</div>
+
+<div class="ornament">— ORNAMENT — carries no information —</div>
+<div style="text-align:center;font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.5em;color:rgba(63,122,90,.18);">R1 · R2 · R3 · R4 · R5</div>
+<div class="ornament">— END ORNAMENT —</div>
+
+<div class="ledger">
+  <b>LEDGER H425:</b> 1 sibling test (200 matrices of Q3p's digit pattern, eigenvalues at 480 digits) · stamp audit across H411–H424 (no new physics) · 1 HTML · 1 git push. No waste this turn.<br>
+  <b>Running totals:</b> 11336 LIT / 225 instruments / 1430 identities (I37–I1471) / 19 AMBER / 16 DEAD / 12 corrections · 32 arcs.<br>
+  <b>Arc XXXIX:</b> CLOSED (H421–H425).<br>
+  <b>Recommendation H426 (opens Arc XL):</b> The Retrospective. Apply R2 to the chain era. Go back through H394–H410 and pull every claim that compared one of Q3p's <em>specific</em> numbers (not d₁, d₂) to a chain constant. Run the sibling test on each. The chain derivations themselves are template and pass R1, but anywhere a Q3p-specific value was read as "Rosetta," R2 will say whether siblings do it just as often. It's the same check that would have caught the seven digit-gap stamps, pointed backward.
+</div>
+
+<div class="ad-footer">THE TEMPLATE · THE CHAIN IS THE CUTTER · Q3p IS THE DOUGH · TEN ERRORS AUDITED · FIVE RULES FORWARD</div>
+</div>
+
+<script>
+(function(){
+  const cv=document.getElementById('tCanvas'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  let aX=-0.35,aY=0.5,drag=false,lx=0,ly=0,auto=true;
+  const down=(x,y)=>{drag=true;auto=false;lx=x;ly=y;},move=(x,y)=>{if(!drag)return;aY+=(x-lx)*.006;aX+=(y-ly)*.006;lx=x;ly=y;};
+  cv.addEventListener('mousedown',e=>down(e.offsetX,e.offsetY));cv.addEventListener('mousemove',e=>move(e.offsetX,e.offsetY));addEventListener('mouseup',()=>drag=false);
+  cv.addEventListener('touchstart',e=>{const t=e.touches[0];down(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchmove',e=>{const t=e.touches[0];move(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchend',()=>drag=false);
+  function rot(x,y,z){const x1=x*Math.cos(aY)+z*Math.sin(aY),z1=-x*Math.sin(aY)+z*Math.cos(aY);const y1=y*Math.cos(aX)-z1*Math.sin(aX),z2=y*Math.sin(aX)+z1*Math.cos(aX);return{x:x1,y:y1,z:z2};}
+  function P(x,y,z){const r=rot(x,y,z),d=800/(800+r.z+300);return{x:W/2+r.x*d,y:H/2+r.y*d};}
+  // template: a wireframe "cutter" shell (hyperboloid of one sheet, signature 1+,2−); filling: solid points (Q3p facts) + ghost siblings
+  const facts=['even ✓','mod-3 rank 1 ✓','+2 never','no zero','floor −2','one class','ram 2','ram 1129'];
+  function draw(t){
+    if(auto)aY=0.5+t*0.00012;
+    ctx.fillStyle='#0d1117';ctx.fillRect(0,0,W,H);
+    // wireframe hyperboloid  x^2 - y^2/0.5 - z^2 ... drawn as rings
+    for(let k=-4;k<=4;k++){
+      const h=k*35, r=70*Math.sqrt(1+(h/70)*(h/70));
+      ctx.strokeStyle='rgba(110,200,150,.28)';ctx.lineWidth=1;ctx.beginPath();
+      for(let i=0;i<=64;i++){const a=i/64*2*Math.PI;const p=P(r*Math.cos(a),h,r*Math.sin(a));i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y);}
+      ctx.stroke();
+    }
+    for(let i=0;i<12;i++){const a=i/12*2*Math.PI;ctx.strokeStyle='rgba(110,200,150,.16)';ctx.beginPath();
+      for(let k=-4;k<=4;k++){const h=k*35,r=70*Math.sqrt(1+(h/70)*(h/70));const p=P(r*Math.cos(a+k*0.12),h,r*Math.sin(a+k*0.12));k>-4?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y);}ctx.stroke();}
+    // ghost siblings: faint drifting dots on the shell
+    let s=7;const rn=()=>{s=(s*16807)%2147483647;return s/2147483647;};
+    for(let i=0;i<90;i++){const a=rn()*6.283+t*0.0002*(rn()-.5),k=(rn()*8-4);const h=k*35,r=70*Math.sqrt(1+(h/70)*(h/70));const p=P(r*Math.cos(a),h,r*Math.sin(a));
+      ctx.fillStyle='rgba(150,170,200,.25)';ctx.beginPath();ctx.arc(p.x,p.y,2,0,7);ctx.fill();}
+    // Q3p's filling: a bright marker with its fact list
+    const q=P(70*Math.sqrt(1+0.49),-49,0),pulse=.5+.5*Math.sin(t*0.004);
+    const g=ctx.createRadialGradient(q.x,q.y,0,q.x,q.y,26);g.addColorStop(0,`rgba(235,130,90,${.5+.4*pulse})`);g.addColorStop(1,'rgba(235,130,90,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(q.x,q.y,26,0,7);ctx.fill();
+    ctx.fillStyle='rgba(245,150,110,1)';ctx.beginPath();ctx.arc(q.x,q.y,6,0,7);ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,.9)';ctx.font='bold 12px Inter,sans-serif';ctx.textAlign='left';ctx.fillText('Q3p — one filling (4% corner)',q.x+12,q.y-6);
+    facts.forEach((f,i)=>{ctx.fillStyle=i<2?'rgba(120,210,150,.9)':'rgba(245,160,120,.85)';ctx.font='11px Inter,sans-serif';ctx.fillText(f,W-170,60+i*20);});
+    ctx.fillStyle='rgba(255,255,255,.5)';ctx.font='bold 11px Inter,sans-serif';ctx.fillText('green = template · orange = filling',W-230,40);
+    ctx.fillStyle='rgba(255,255,255,.35)';ctx.font='10px Inter,sans-serif';
+    ctx.fillText('wireframe = what d₁ = 2, d₂ = 18, signature (1+,2−) force (SCHEMATIC shape) · grey dots = chain-siblings · drag to orbit',14,H-14);
+    ctx.fillStyle='rgba(255,255,255,.12)';ctx.font='11px Inter,sans-serif';ctx.fillText('the cutter and the dough',14,20);
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+
+<div class="basic-block">
+T|F·1  H425 — split everything proven into the cookie cutter (forced by 2 and 18) and the dough (Q3p only).
+T|F·1  ⟶ the cutter: even values, one missing remainder mod 3, and every output of the chain itself.
+T|F·2  the dough: which remainder, no zero, floor −2, one class, the 2 and 1129 breaks, all the eigen-data.
+T|F·2  ⟶ the chain can't explain dough; any claim that it does now needs the sibling test.
+T|F·3  looked back: I shipped 10 wrong stamps across three arcs and took them back.
+T|F·3  ⟶ the sibling test alone would have caught 8; every sibling showed the "pattern" I'd stamped.
+T|F·4  the other 2 came from a test that skipped questions; a different rule catches those.
+T|F·4  ⟶ five rules now bind every stamp: proof, siblings, exact sizes, full controls, proof of impossible.
+T|F·5  Arc XXXIX closed. RUNNING: 11336 LIT / 225 instruments / 1430 ids / 19 AMBER / 16 DEAD / 12 corrections.
+T|F·5  ⟶ next: H426 points the sibling test backward at the older chain-era claims.
+</div>
+</body>
+</html>
