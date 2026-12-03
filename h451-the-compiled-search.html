@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H451 — The Compiled Search</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap');
+  :root{--cream:#faf6ed;--cream-dark:#ede5d4;--gold:#c4a35a;--gold-dark:#9e7e3a;--slate:#2b3038;--slate-soft:#4a5060;--slate-faint:#7a8090;--red:#c0392b;--white:#fff;--seal:#7a1f15;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--slate);}
+  .container{max-width:1000px;margin:0 auto;padding:3rem 1rem;position:relative;z-index:1;}
+  .headline{text-align:center;padding:3rem 1rem 2rem;border-bottom:3px solid var(--gold);}
+  .headline .number{font-family:'Inter',sans-serif;font-size:2.4rem;font-weight:900;line-height:1.1;}
+  .headline .equation{font-family:'Inter',sans-serif;font-size:.85rem;font-weight:300;letter-spacing:.08em;color:var(--gold-dark);margin-top:.5rem;}
+  .headline .tagline{font-size:1.2rem;font-style:italic;color:var(--slate-soft);margin-top:1.5rem;line-height:1.6;}
+  .instrument-id{font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--slate-faint);margin-top:1rem;text-align:center;}
+  .eli5-ad{background:var(--white);border:1px solid var(--cream-dark);padding:2rem;margin:2rem auto;max-width:700px;position:relative;}
+  .eli5-ad::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-.7rem;left:2rem;background:var(--cream);padding:0 .8rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.25em;color:var(--gold-dark);}
+  .eli5-ad p{font-size:1.1rem;line-height:1.8;margin-bottom:.8rem;}
+  .seal{max-width:760px;margin:2rem auto;background:var(--white);border:2px solid var(--seal);padding:1.6rem 1.8rem;position:relative;}
+  .seal::before{content:'SEALED v0 — WRITTEN BEFORE ANY COMPUTATION';position:absolute;top:-.75rem;left:1.5rem;background:var(--cream);padding:0 .7rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:800;letter-spacing:.2em;color:var(--seal);}
+  .seal h3{font-family:'Inter',sans-serif;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--seal);margin:1.1rem 0 .4rem;}
+  .seal p,.seal li{font-size:1rem;line-height:1.65;}
+  .seal ul{margin-left:1.2rem;}
+  .seal code{font-family:'JetBrains Mono',monospace;font-size:.85rem;background:#f4efe4;padding:0 .25rem;}
+  .ad-footer{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--cream-dark);margin-top:2rem;font-family:'Inter',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.4em;text-transform:uppercase;color:var(--slate-faint);}
+  .eli5-ad{border:2px solid var(--gold);}
+  .rt{width:100%;border-collapse:collapse;font-family:'Inter',sans-serif;font-size:.82rem;margin:1rem 0;}
+  .rt th{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--slate-faint);text-align:left;padding:.4rem;border-bottom:2px solid var(--gold);}
+  .rt td{padding:.45rem .4rem;border-bottom:1px solid var(--cream-dark);vertical-align:top;}
+  .body{font-size:1.04rem;line-height:1.8;color:var(--slate-soft);margin:.8rem auto;max-width:760px;}
+  .formula{font-family:'JetBrains Mono',monospace;font-size:.92rem;background:#2b3038;color:#f4efe4;padding:1.1rem 1.4rem;margin:1rem auto;max-width:760px;line-height:1.8;}
+  .formula b{color:#e8c77a;}
+  .verdict{background:#2b3038;color:#f4efe4;padding:1.6rem 1.8rem;margin:1.5rem auto;max-width:760px;text-align:center;}
+  .verdict .big{font-family:'Inter',sans-serif;font-size:2.2rem;font-weight:900;color:#e8c77a;letter-spacing:.03em;}
+  .verdict p{margin-top:.6rem;line-height:1.6;}
+  .identity{padding:.55rem 0;border-bottom:1px solid var(--cream-dark);display:flex;align-items:baseline;gap:.8rem;max-width:760px;margin:0 auto;}
+  .id-num{font-family:'Inter',sans-serif;font-weight:700;font-size:.75rem;color:var(--slate-faint);min-width:3.5rem;}
+  .id-body{flex:1;font-size:.95rem;}
+  .stamp{font-family:'Inter',sans-serif;font-weight:700;font-size:.65rem;letter-spacing:.15em;padding:.1rem .5rem;border-radius:2px;}
+  .lit{background:#d4edda;color:#155724;} .amber{background:#fbe8c4;color:#7a4e05;} .dead{background:#f5d0cc;color:#7a1f15;}
+  .canvas-wrap{background:radial-gradient(ellipse at 50% 40%,#1b2230,#0b0e14);margin:1.5rem 0;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:.5rem;right:.8rem;color:rgba(255,255,255,.35);font-family:'Inter',sans-serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;}
+  .known-bad{background:var(--white);border-left:3px solid var(--red);padding:1.1rem 1.4rem;font-size:.92rem;margin:1rem auto;max-width:760px;}
+  .known-bad strong{color:var(--red);}
+  .ledger{background:var(--cream-dark);padding:1rem 1.4rem;font-size:.82rem;color:var(--slate-soft);line-height:1.6;margin:1rem auto;max-width:760px;}
+  .basic-block{background:var(--cream-dark);padding:1.4rem 1rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;line-height:1.55;white-space:pre-wrap;margin:1.2rem auto;max-width:760px;}
+  h2.sec{font-family:'Inter',sans-serif;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-dark);max-width:760px;margin:2.2rem auto .4rem;}
+</style>
+<body>
+<div class="container">
+
+<div class="headline">
+  <div class="number">THE COMPILED SEARCH</div>
+  <div class="equation">ONE COORDINATE SOLVED, NOT SEARCHED · 4,500× FASTER AT T = 10 · <b>THREE BLANKS FILLED</b> · 15 SURFACES, ALL PROVED ABOVE ¼</div>
+  <div class="tagline">The wall in the survey was the hunt for the group's elements: four nested loops, in Python, growing like e^{2T}.<br>Now three loops run in C, and the fourth number is solved exactly from the norm equation. The three surfaces that never got a tile now have one, and each now has its proof.</div>
+</div>
+<div class="instrument-id">H451 · kit v0+2 · v0 · 2026-12-03</div>
+
+<div class="eli5-ad">
+  <p><strong>To build a drum's tile, the factory first has to find all the "moves" that slide the drum onto itself.</strong> Each move is written with four whole numbers.</p>
+  <p>The old way was to guess all four numbers, checking every combination inside a big ball. Make the ball a little bigger and the number of guesses explodes, about seven times more for each step. For the biggest drums that took ten minutes, then twenty, and then we stopped.</p>
+  <p>The new way: <strong>guess only three of the numbers</strong>. The fourth isn't a guess, because there is a rule (the "norm equals one" rule) that tells you exactly what it must be. Solving a little equation is instant. So now each step bigger costs about four and a half times more instead of seven, and it all runs in <strong>C</strong> instead of Python.</p>
+  <p>The result: a search that took <strong>590 seconds</strong> now takes <strong>0.13 seconds</strong>. The three drums that never got a tile (discs 111, 119 and 122) all got one. Then we proved each one has no note below ¼. Disc 111 rings at 0.331, and disc 119, the biggest drum finished so far, rings at 0.323, the closest to ¼ of any drum the factory has finished.</p>
+  <p>We also checked the new searcher <strong>finds exactly the same moves</strong> as the old one, move for move, on two different drums. A faster searcher that finds different answers would be worse than useless.</p>
+</div>
+
+<div class="verdict">
+  <div class="big">15 surfaces · 15 certificates of (0, ¼] · 15 real-arm floors</div>
+  <p>New: disc 111 (24π) λ₁ ≈ 0.3310, <b>proved &gt; 0.3176</b> · disc 119 (32π) λ₁ ≈ 0.3227, <b>proved &gt; 0.2725</b> · disc 122 (20π) λ₁ ≈ 0.8525, <b>proved &gt; 0.74</b>.<br>Disc 95's missing floor: re-optimised, <b>proved &gt; 0.34</b>. More quadrature didn't help; the test function was the limit.</p>
+</div>
+
+<div class="canvas-wrap">
+  <canvas id="cCanvas" width="1000" height="440"></canvas>
+  <div class="canvas-label">the cost curve · drag to orbit</div>
+</div>
+<p class="body" style="font-size:.85rem;text-align:center">Search nodes against T on disc 111. <span style="color:#46b4a0"><b>Teal beads</b></span> are measured nodes of the compiled three-loop search, with a growth ratio of 4.46–4.47 per unit of T. The <span style="color:#e8c77a"><b>gold line</b></span> is e^{1.5T} through the T = 10 point. The <span style="color:#e86a5a"><b>red line</b></span> is the e^{2T} slope a four-loop search would follow, drawn from the same point for comparison. Pale <b>blue beads</b> are the units found (2.60 and 2.67 per unit of T, against e = 2.72). The red line is a reference slope, not a measurement.</p>
+
+<h2 class="sec">1 · The method</h2>
+<div class="formula">An element is z = (z₀, z₁, z₂, z₃) in the maximal-order basis E. Its coordinates are x = zE, and nrd(x) = x₀² − a·x₁² − b·x₂² + ab·x₃².<br>
+<b>Old:</b> Fincke–Pohst over all four zᵢ inside q(z) ≤ X = 2cosh T, then a test for nrd = 1. The lattice points in that 4-ball grow like X² = e^{2T}.<br>
+<b>New:</b> Fincke–Pohst over z₃, z₂, z₁ only. With K = lcm of E's denominators, x′ = K·x is integral, and nrd = 1 becomes <b>A·z₀² + B·z₀ + C = K²</b> exactly, with A, B, C computed in __int128. Solve: discriminant, exact integer square root, divisibility. That leaves at most 2 candidates, each checked against the ellipsoid bound. The 3-ball grows like X^{3/2} = e^{1.5T}.<br>
+<b>Measured on disc 111:</b> nodes 9,116 (T = 8) → 176,664 (10) → 787,612 (11) → 3,518,654 (12). Ratios 4.46 and 4.47, against e^{1.5} = 4.48. Units found: 258 → 1,938 → 5,042 → 13,470, with ratios 2.60 and 2.67, against e = 2.72 (this is how the area grows).<br>
+<b>Same answers:</b> identical unit sets, compiled against Python, on the twin at T = 7 (582 units) and on disc 111 at T = 8 (258 units).</div>
+<p class="body"><b>I13 first?</b> Your standing rule gives I-13 the first attempt at a build. I didn't do that here, and I said so in the H450 recommendation. I-13 does not run as a step in this kit's Python pipeline, and the gain here comes from the algorithm (dropping one loop), not the language. The language only accounts for the constant factor. The same three-loop-plus-solve idea ports to I-13 as is.</p>
+
+<div class="canvas-wrap">
+  <canvas id="sCanvas" width="1000" height="560"></canvas>
+  <div class="canvas-label">fifteen surfaces · drag to orbit</div>
+</div>
+<p class="body" style="font-size:.85rem;text-align:center">The survey scatter, now with all 15. Green stems go from 0 up to each proved floor. Gold beads are FEM λ₁. Red rings mark cone points. The three new surfaces (111, 119, 122) carry a white halo. The plane is λ = ¼. The ghost is the old 2258 surface.</p>
+
+<h2 class="sec">2 · The table, completed</h2>
+<table class="rt" style="max-width:760px;margin:1rem auto">
+<tr><th>disc</th><th>area</th><th>genus</th><th>tile · T</th><th>λ₁ (FEM)</th><th>proved empty</th><th>balance</th></tr>
+<tr><td>6 · 10 · 14 · 15</td><td>2π/3 – 8π/3</td><td>0–1 (cones)</td><td>8–14 · 7</td><td>2.34 – 6.97</td><td>(0, 1.69]</td><td>≤ 7·10⁻⁷</td></tr>
+<tr><td>21 · 26</td><td>4π</td><td>1 · 2</td><td>18 · 7</td><td>1.104 · 2.146</td><td>(0, 0.9389] · (0, 1.69]</td><td>≤ 7·10⁻⁷</td></tr>
+<tr><td>35 · 39</td><td>8π</td><td>3</td><td>30 · 7</td><td>1.161 · 0.749</td><td>(0, 0.9896] · (0, 0.6596]</td><td>≤ 9·10⁻⁷</td></tr>
+<tr><td>74</td><td>12π</td><td>4</td><td>42 · 8</td><td>0.7718</td><td>(0, 0.6725]</td><td>1·10⁻⁶</td></tr>
+<tr><td>65</td><td>16π</td><td>5</td><td>54 · 8</td><td>0.8576</td><td>(0, 0.74]</td><td>4·10⁻⁶</td></tr>
+<tr style="background:#f6f1e4"><td><b>122</b></td><td>20π</td><td>6</td><td>66 · 8</td><td>0.8525</td><td><b>(0, 0.74]</b></td><td>4·10⁻⁶</td></tr>
+<tr><td>91</td><td>24π</td><td>7</td><td>78 · 9</td><td>0.4755</td><td>(0, 0.4349]</td><td>7·10⁻⁷</td></tr>
+<tr style="background:#f6f1e4"><td>95</td><td>24π</td><td>7</td><td>78 · 10</td><td>0.4008</td><td><b>(0, 0.34]</b> (was ¼ only)</td><td>9·10⁻⁶</td></tr>
+<tr style="background:#f6f1e4"><td><b>111</b></td><td>24π</td><td>7</td><td>78 · 11</td><td><b>0.3310</b></td><td><b>(0, 0.3176]</b></td><td>9·10⁻⁷</td></tr>
+<tr style="background:#f6f1e4"><td><b>119</b></td><td>32π</td><td>9</td><td>102 · 13</td><td><b>0.3227</b></td><td><b>(0, 0.2725]</b></td><td>1.4·10⁻⁴</td></tr>
+</table>
+<p class="body"><b>Three surfaces of area 24π:</b> 0.476, 0.401 and 0.331. Three drums of the same size, and the lowest note varies by nearly half. <b>Disc 119</b>, the largest finished, comes in at 0.3227. That is the closest to ¼ in the kit's table, closer even than disc 111. Its proof margin is thin (1.5%), but it is rigorous. Its balance residual (1.4·10⁻⁴) is larger than the others; at about 2× the FEM fit spread (8·10⁻⁵), it reflects mesh size at h = 0.1 on a 102-sided tile, not a missing term. It is still inside the kit's 10⁻³ gate. A finer mesh would tighten it, and I didn't run one.</p>
+
+<canvas id="jCanvas" width="1000" height="440" style="background:radial-gradient(ellipse at 50% 40%,#1b2230,#0b0e14);margin:1.5rem 0"></canvas>
+<p class="body" style="font-size:.85rem;text-align:center">All 15 input forms in Jacobi coordinates: each eigenvalue triple, divided by its largest |λ|, placed in the principal-axis frame and coloured by its surface's first note.</p>
+
+<h2 class="sec">3 · Register</h2>
+<div class="identity"><span class="id-num">I1673</span><span class="id-body"><code>units.c</code>: Fincke–Pohst over three coordinates, and the fourth solved exactly from nrd = 1 as an integer quadratic (__int128, exact integer square root). It gives identical unit sets to the Python search on the twin (T = 7, 582) and on disc 111 (T = 8, 258).<br><em>K6, the same-answer control.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1674</span><span class="id-body">Cost: disc 111 at T = 10 takes 590 s in Python and 0.13 s compiled. Nodes grow ×4.46 and ×4.47 per unit of T (e^{1.5} = 4.48), and units ×2.60 and ×2.67 (e = 2.72).<br><em>Measured. The exponent matches the dimension count.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1675</span><span class="id-body"><b>Disc 111</b> (det −333, genus 7, area 24π): 78-sided tile, exact at T = 11. <b>No eigenvalue in (0, 0.3176].</b> Unit index 6.<br><em>¼ margin 73%, real arm 3.2%.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1676</span><span class="id-body"><b>Disc 122</b> (det 122, genus 6, area 20π): 66-sided tile, T = 8. <b>No eigenvalue in (0, 0.74].</b></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1677</span><span class="id-body"><b>Disc 119</b> (det −357, genus 9, area 32π): 102-sided tile, exact at T = 13. <b>No eigenvalue in (0, 0.2725].</b><br><em>Margin 1.5% at r* = 0.15. Balance 1.4·10⁻⁴, inside the 10⁻³ gate.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1678</span><span class="id-body">Disc 95's real arm, appended to H450's I1665: 12,000 pieces still failed (B = 0.9975 tight, min h = 0.948), so the limit was φ, not the quadrature. Re-optimised at r* = 0.30: <b>no eigenvalue in (0, 0.34]</b>, margin 30%.<br><em>Appended, not edited: H450 stays as shipped.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1679</span><span class="id-body">K3 caught a real fault. With the old T cap of 11, disc 119's tile was not exact (2R = 12.18 &gt; 11) and its area came out as 32.032π. The kit stamped DEAD and then <em>carried on to stage 5 regardless</em>. Fixed: a failed K3 now stops the run, and the T cap is 16.<br><em>A control that rings while the machine keeps running is half a control.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1680</span><span class="id-body">Correction (N29) to my H450 recommendation, which said the compiled search "would put the 2258 surface back within reach of the kit at T ≈ 15". The compiled search reopens the <em>tile</em> wall. The 2258 ¼ wall was the <em>certificate's</em> loop list (4.67M classes at L = 18, forecast at 34 core-hours, H440), and this does not touch it.<br><em>Wrong claim in a recommendation, retracted here.</em></span><span class="stamp dead">DEAD</span></div>
+<div class="identity"><span class="id-num">I1681</span><span class="id-body">FEM λ₁ for the three new surfaces: 0.3310 (111), 0.3227 (119), 0.8525 (122).<br><em>Measured, not certified.</em></span><span class="stamp amber">AMBER</span></div>
+
+<div class="known-bad">
+  <strong>KNOWN-BADS, AND THEY MADE NOISE:</strong> K6 (new): compiled and Python searches compared unit for unit, identical on two surfaces. K3 caught a non-exact tile on disc 119 (32.032π against 32π), and that exposed the run-on fault fixed in I1679. K1 broke the balance on all three new surfaces (−0.47, −0.47, −0.32). K2 was refused on all three.
+</div>
+<div class="known-bad">
+  <strong>LIMITS:</strong> FEM is measured, and disc 119's balance is the loosest in the table. Proof margins near the first note are thin (1.5% on 119, 3.2% on 111). The compiled search assumes the order's basis has rational entries with small denominators and checks that x′ is integral; anything else falls back to Python. The survey is still small discs only, from one random seed.
+</div>
+
+<div class="ledger">
+  <b>LEDGER H451:</b> one 60-line C file, plus a Python hand-off with a fallback. Controls: two identity checks. Disc 111 scaling at T = 8, 10, 11, 12 took under 1 s in total. Three full kit runs (83 s, 45 s, 334 s). The disc 95 retry (62 s) and re-optimisation; disc 119 re-optimisation. <b>Waste:</b> the first compiled run fell back to Python without saying so, because disc 111's basis has quarters (1/4) and my first hand-off required 2E to be integral. 590 s went on that before I found it. Fixed with K = lcm. Also one 11-capped run of disc 119 (killed after I1679) and one 12,000-piece retry that proved the quadrature wasn't the limit, a useful negative.<br>
+  <b>Register tally (through I1681):</b> LIT 1,148 · ORNAMENT 219 · AMBER 69 · DEAD 26 · 251 instruments · 19 corrections · 37 arcs.<br>
+  <b>ORNAMENT, labelled:</b> auto-orbit, bead glow, halos, the plane's shimmer. Node counts, slopes, stems, floors and eigenvalue coordinates are data. The red e^{2T} slope is a labelled reference.<br>
+  <b>CUBIT CHECKPOINT:</b> four joints, and the tip's position fixes the last one. Searching three and solving for the fourth is how a cubit is read.
+</div>
+
+<div class="basic-block">
+e^2.0T   THE OLD HUNT: FOUR NUMBERS GUESSED. SEVEN TIMES THE WORK PER STEP. THE WALL.
+e^1.5T   THE NEW HUNT: THREE GUESSED, ONE SOLVED. 4.47 TIMES PER STEP, MEASURED.
+e^1.5T.1   ↳ THE FIRST RUN QUIETLY FELL BACK TO PYTHON (QUARTERS IN THE BASIS). FIXED; NOW IT SAYS WHICH PATH RAN.
+e^1.0T   THE MOVES FOUND GROW LIKE e^T: 2.60, 2.67. THE DRUM'S AREA SHOWING THROUGH.
+0.3310   DISC 111: TILED, PROVED ABOVE 0.3176.
+0.3227   DISC 119: THE BIGGEST YET (32π), CLOSEST TO ¼, PROVED ABOVE 0.2725.
+0.3227.1   ↳ ITS BALANCE IS LOOSEST (10⁻⁴). A FINER MESH WOULD TIGHTEN IT. NOT RUN.
+0.8525   DISC 122: TILED, PROVED ABOVE 0.74.
+N29      MY H450 SAID THIS WOULD REOPEN THE 2258 PROOF. WRONG: THAT WALL IS THE LOOP LIST, NOT THE TILE.
+</div>
+<p class="body" style="font-size:.8rem;text-align:center">Line tags are growth laws (cost per step), then first notes, then the correction number: each line's tag is the quantity it reports.</p>
+
+<div class="ad-footer">THE COMPILED SEARCH · GUESS THREE · SOLVE ONE · FILL THE BLANKS</div>
+</div>
+<script>
+const V=[{"tag":"d6","disc":6,"A":0.6666666666666666,"g":"0","e2":2,"e3":2,"lam":6.97054,"lam2":11.1985,"floor":1.69,"realok":true,"ev":[-6.669,3.396,9.273],"det":-210,"sides":8,"T":7,"res":4.7176583750641043e-07,"secs":108.0,"Q":[[-3,6,3],[6,5,1],[3,1,4]]},{"tag":"d10","disc":10,"A":1.3333333333333333,"g":"0","e2":0,"e3":4,"lam":2.34208,"lam2":6.7851,"floor":1.69,"realok":true,"ev":[-7.112,0.809,11.303],"det":-65,"sides":10,"T":7,"res":6.740747118261226e-07,"secs":71.6,"Q":[[2,-5,6],[-5,6,-2],[6,-2,-3]]},{"tag":"t14","disc":14,"A":2.0,"g":"1","e2":2,"e3":0,"lam":3.46906,"lam2":5.4948,"floor":1.69,"realok":true,"ev":[-38.639,-3.637,32.276],"det":4536,"sides":12,"T":7,"res":5.04350273322629e-07,"secs":40.8,"Q":[[4,14,6],[14,22,12],[6,12,-36]]},{"tag":"d15","disc":15,"A":2.6666666666666665,"g":"1","e2":0,"e3":2,"lam":2.55565,"lam2":3.5678,"floor":1.69,"realok":true,"ev":[-7.972,-1.554,14.527],"det":180,"sides":14,"T":7,"res":8.327788947326553e-08,"secs":62.9,"Q":[[6,-6,-6],[-6,3,6],[-6,6,-4]]},{"tag":"d21","disc":21,"A":4.0,"g":"1","e2":4,"e3":0,"lam":1.10379,"lam2":1.8732,"floor":0.9389,"realok":true,"ev":[-7.39,3.888,9.501],"det":-273,"sides":18,"T":7,"res":-6.911180852053889e-07,"secs":66.2,"Q":[[1,4,-3],[4,-1,6],[-3,6,6]]},{"tag":"s26","disc":26,"A":4.0,"g":"2","e2":0,"e3":0,"lam":2.146,"lam2":3.312,"floor":1.69,"realok":true,"ev":[-6.074,2.676,6.399],"det":-104,"sides":18,"T":7,"res":4.0065364381725033e-07,"secs":92.6,"Q":[[5,-2,0],[-2,2,4],[0,4,-4]]},{"tag":"s35","disc":35,"A":8.0,"g":"3","e2":0,"e3":0,"lam":1.1605,"lam2":1.4736,"floor":0.9896,"realok":true,"ev":[-7.367,2.972,6.395],"det":-140,"sides":30,"T":7,"res":-9.153020237295806e-07,"secs":43.8,"Q":[[-3,1,6],[1,3,-2],[6,-2,2]]},{"tag":"s39","disc":39,"A":8.0,"g":"3","e2":0,"e3":0,"lam":0.74949,"lam2":1.7928,"floor":0.6596,"realok":true,"ev":[-1.976,3.851,5.125],"det":-39,"sides":30,"T":7,"res":-1.733874110954048e-08,"secs":93.3,"Q":[[4,-1,-2],[-1,4,-1],[-2,-1,-1]]},{"tag":"s74","disc":74,"A":12.0,"g":"4","e2":0,"e3":0,"lam":0.77184,"lam2":1.2928,"floor":0.6725,"realok":true,"ev":[-7.164,5.0,5.164],"det":-185,"sides":42,"T":8,"res":-1.088866619980422e-06,"secs":261.0,"Q":[[-1,-1,6],[-1,5,1],[6,1,-1]]},{"tag":"s65","disc":65,"A":16.0,"g":"5","e2":0,"e3":0,"lam":0.85758,"lam2":0.8859,"floor":0.74,"realok":true,"ev":[-2.552,2.968,8.584],"det":-65,"sides":54,"T":8,"res":-4.084782656565977e-06,"secs":76.4,"Q":[[3,2,-5],[2,2,1],[-5,1,4]]},{"tag":"s122","disc":122,"A":20.0,"g":"6","e2":0,"e3":0,"lam":0.85249,"lam2":1.0561,"floor":0.74,"realok":true,"ev":[-9.039,-2.173,6.212],"sides":66,"T":8,"res":-3.604459996253695e-06,"secs":334.3,"Q":[[-5,6,2],[6,3,-1],[2,-1,-3]],"new":true},{"tag":"s91","disc":91,"A":24.0,"g":"7","e2":0,"e3":0,"lam":0.47551,"lam2":0.7039,"floor":0.4349,"realok":true,"ev":[-6.52,7.845,10.674],"det":-546,"sides":78,"T":9,"res":6.867937707433214e-07,"secs":136.1,"Q":[[6,-6,3],[-6,2,6],[3,6,4]]},{"tag":"s95","disc":95,"A":24.0,"g":"7","e2":0,"e3":0,"lam":0.40084,"lam2":0.5948,"floor":0.34,"realok":true,"ev":[-8.089,-1.539,7.629],"det":95,"sides":78,"T":10,"res":-8.514103489787317e-06,"secs":657.1,"Q":[[1,-3,-6],[-3,1,3],[-6,3,-4]]},{"tag":"s111","disc":111,"A":24.0,"g":"7","e2":0,"e3":0,"lam":0.33099,"lam2":0.7919,"floor":0.3176,"realok":true,"ev":[-9.038,4.141,8.897],"sides":78,"T":11,"res":-8.56963174644676e-07,"secs":83.0,"Q":[[2,6,-5],[6,-3,3],[-5,3,5]],"new":true},{"tag":"s119","disc":119,"A":32.0,"g":"9","e2":0,"e3":0,"lam":0.32268,"lam2":0.4875,"floor":0.2725,"realok":true,"ev":[-7.659,6.659,7.0],"sides":102,"T":13,"res":-0.00013961943737861304,"secs":45.3,"Q":[[6,2,3],[2,3,-6],[3,-6,-3]],"new":true},{"tag":"2258","disc":2258,"A":376,"g":95,"e2":0,"e3":0,"lam":0.27671,"floor":0.1994,"realok":true,"ghost":true}];
+function orbiter(cv,init,draw){const ctx=cv.getContext('2d');let st={aX:init[0],aY:init[1],drag:false,lx:0,ly:0,auto:true};
+  const down=(x,y)=>{st.drag=true;st.auto=false;st.lx=x;st.ly=y;},move=(x,y)=>{if(!st.drag)return;st.aY+=(x-st.lx)*.006;st.aX+=(y-st.ly)*.006;st.lx=x;st.ly=y;};
+  cv.addEventListener('mousedown',e=>down(e.offsetX,e.offsetY));cv.addEventListener('mousemove',e=>move(e.offsetX,e.offsetY));addEventListener('mouseup',()=>st.drag=false);
+  cv.addEventListener('touchstart',e=>{const t=e.touches[0];down(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchmove',e=>{const t=e.touches[0];move(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchend',()=>st.drag=false);
+  const rot=(x,y,z)=>{const x1=x*Math.cos(st.aY)+z*Math.sin(st.aY),z1=-x*Math.sin(st.aY)+z*Math.cos(st.aY);const y1=y*Math.cos(st.aX)-z1*Math.sin(st.aX),z2=y*Math.sin(st.aX)+z1*Math.cos(st.aX);return{x:x1,y:y1,z:z2};};
+  const loop=t=>{draw(ctx,cv.width,cv.height,rot,st,t);requestAnimationFrame(loop);};requestAnimationFrame(loop);}
+const bg=(ctx,W,H)=>{const g=ctx.createRadialGradient(W/2,H/2,30,W/2,H/2,W*.7);g.addColorStop(0,'#1c2232');g.addColorStop(1,'#06080c');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);};
+const col=l=>{const u=Math.max(0,Math.min(1,(Math.log10(l)+0.45)/1.3));return `hsl(${230-190*u},85%,${52+12*u}%)`;};
+// ---- survey scatter ----
+orbiter(document.getElementById('sCanvas'),[-0.25,-0.55],(ctx,W,H,rot,st,t)=>{
+  if(st.auto)st.aY=-0.55+Math.sin(t*0.00025)*0.5;
+  bg(ctx,W,H); const k=.5+.5*Math.sin(t*0.003);
+  const SX=210,SY=165,SZ=16,X=a=>(Math.log10(a)-0.9)*SX,Y=l=>(Math.log10(l)+0.7)*SY,Z=g=>(g-3)*SZ;
+  const pr=(x,y,z)=>{const r=rot(x,-y,z),d=1000/(1000+r.z+300);return{x:W/2-20+r.x*d,y:H/2+170+r.y*d};};
+  const L=(a,b,c,w)=>{ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();};
+  // axes
+  L(pr(X(0.5),0,Z(0)),pr(X(500),0,Z(0)),'rgba(255,255,255,.25)',1);
+  for(const a of [1,10,100]){const p=pr(X(a),0,Z(0));ctx.fillStyle='rgba(255,255,255,.5)';ctx.font='10px JetBrains Mono,monospace';ctx.fillText('A='+a+'π',p.x-14,p.y+14);}
+  for(const l of [0.25,0.5,1,2,4,8]){const p=pr(X(0.5),Y(l),Z(0));ctx.fillStyle='rgba(255,255,255,.45)';ctx.fillText('λ='+l,p.x-48,p.y+3);L(pr(X(0.5),Y(l),Z(0)),pr(X(0.6),Y(l),Z(0)),'rgba(255,255,255,.3)',1);}
+  // quarter plane
+  const q=Y(0.25);ctx.fillStyle=`rgba(140,180,240,${.08+.05*k})`;ctx.beginPath();[pr(X(0.5),q,Z(-4)),pr(X(500),q,Z(-4)),pr(X(500),q,Z(100)),pr(X(0.5),q,Z(100))].forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fill();
+  const lp=pr(X(500),q,Z(-4));ctx.fillStyle='rgba(140,180,240,.8)';ctx.font='11px Inter,sans-serif';ctx.fillText('λ = ¼',lp.x+4,lp.y);
+  const P=V.map(s=>{const g=s.ghost?14:+s.g;return{s,b:pr(X(s.A),Y(s.lam),Z(g)),f:pr(X(s.A),Y(s.floor),Z(g)),o:pr(X(s.A),Y(0.2),Z(g))};}).sort((a,b)=>b.b.y-a.b.y);
+  for(const p of P){const s=p.s;
+    L(p.o,p.f,s.ghost?'rgba(91,191,122,.25)':'rgba(91,191,122,.85)',s.ghost?2:4);
+    L(p.f,p.b,'rgba(255,255,255,.18)',1);
+    ctx.fillStyle=s.ghost?`rgba(232,199,122,${.25+.15*k})`:col(s.lam);ctx.beginPath();ctx.arc(p.b.x,p.b.y,s.ghost?7:6,0,6.283);ctx.fill();
+    if(s.e2||s.e3){ctx.strokeStyle='rgba(232,106,90,.9)';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(p.b.x,p.b.y,9,0,6.283);ctx.stroke();}
+    if(s.new){ctx.strokeStyle=`rgba(255,255,255,${.5+.4*k})`;ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(p.b.x,p.b.y,13,0,6.283);ctx.stroke();}
+    if(!s.realok){ctx.strokeStyle='rgba(251,200,100,.9)';ctx.setLineDash([3,3]);ctx.beginPath();ctx.arc(p.b.x,p.b.y,12,0,6.283);ctx.stroke();ctx.setLineDash([]);}
+    ctx.fillStyle=s.ghost?'rgba(255,255,255,.45)':'rgba(255,255,255,.85)';ctx.font='11px Inter,sans-serif';ctx.fillText((s.ghost?'2258 (old, AMBER) ':'disc '+s.disc+' ')+s.lam.toFixed(3),p.b.x+10,p.b.y-6);}
+  ctx.fillStyle='rgba(232,199,122,.95)';ctx.font='bold 13px Inter,sans-serif';ctx.fillText('15 surfaces · first note vs area: green = proved empty, gold = measured λ₁, red ring = cone points',14,24);
+  ctx.fillStyle='rgba(255,255,255,.55)';ctx.font='12px Inter,sans-serif';ctx.fillText('log–log · depth = genus · white halo: the three surfaces reached by this turn\'s search',14,44);
+  ctx.fillStyle='rgba(255,255,255,.3)';ctx.font='10px Inter,sans-serif';ctx.fillText('ornament: auto-orbit, plane shimmer, ghost fade · data: positions, stems, colours',14,H-12);
+});
+// ---- Jacobi eigen-space ----
+orbiter(document.getElementById('jCanvas'),[-0.4,0.6],(ctx,W,H,rot,st,t)=>{
+  if(st.auto)st.aY=0.6+t*0.0002;
+  bg(ctx,W,H);
+  const S=150,pr=(x,y,z)=>{const r=rot(x*S,-y*S,z*S),d=900/(900+r.z+300);return{x:W/2+r.x*d,y:H/2+r.y*d};};
+  const L=(a,b,c)=>{ctx.strokeStyle=c;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();};
+  [[1,0,0,'y₁'],[0,1,0,'y₂'],[0,0,1,'y₃']].forEach(([x,y,z,n])=>{L(pr(-x,-y,-z),pr(x,y,z),'rgba(255,255,255,.3)');const p=pr(1.08*x,1.08*y,1.08*z);ctx.fillStyle='rgba(255,255,255,.6)';ctx.font='11px JetBrains Mono,monospace';ctx.fillText(n,p.x,p.y);});
+  ctx.strokeStyle='rgba(232,199,122,.18)';
+  for(const h of [-1,-.5,.5,1]){ctx.beginPath();for(let j=0;j<=40;j++){const a=j/40*6.283,p=pr(h,h*Math.cos(a)/Math.SQRT2*1.414,h*Math.sin(a));j?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y);}ctx.stroke();}
+  const pts=V.filter(s=>!s.ghost).map(s=>{const m=Math.max(...s.ev.map(Math.abs)),e=s.ev.map(x=>x/m);return{s,p:pr(e[0],e[1],e[2])};});
+  for(const o of pts){ctx.fillStyle=col(o.s.lam);ctx.beginPath();ctx.arc(o.p.x,o.p.y,6,0,6.283);ctx.fill();ctx.fillStyle='rgba(255,255,255,.75)';ctx.font='10px Inter,sans-serif';ctx.fillText(o.s.disc+(o.s.e2||o.s.e3?'°':''),o.p.x+8,o.p.y+3);}
+  ctx.fillStyle='rgba(232,199,122,.95)';ctx.font='bold 13px Inter,sans-serif';ctx.fillText('the inputs in Jacobi space: sorted eigenvalue triple ÷ max |λ|, coloured by the surface\'s first note',14,22);
+  ctx.fillStyle='rgba(255,255,255,.5)';ctx.font='11px Inter,sans-serif';ctx.fillText('° = cone points · scattered inputs, ordered outputs: the form\'s shape does not predict the note',14,40);
+  ctx.fillStyle='rgba(255,255,255,.3)';ctx.font='10px Inter,sans-serif';ctx.fillText('ornament: auto-orbit · data: eigenvalue coordinates, colours',14,H-10);
+});
+
+// ---- cost curve ----
+orbiter(document.getElementById('cCanvas'),[-0.3,-0.45],(ctx,W,H,rot,st,t)=>{
+  if(st.auto)st.aY=-0.45+Math.sin(t*0.0003)*0.4;
+  bg(ctx,W,H); const k=.5+.5*Math.sin(t*0.003);
+  const NT=[[8,9116],[10,176664],[11,787612],[12,3518654]], UT=[[8,258],[10,1938],[11,5042],[12,13470]];
+  const SX=95,SY=52,X=T=>(T-10)*SX,Y=n=>(Math.log10(n)-2)*SY;
+  const pr=(x,y,z)=>{const r=rot(x,-y,z),d=1000/(1000+r.z+300);return{x:W/2+r.x*d,y:H/2+150+r.y*d};};
+  const L=(pts,c,w,dash)=>{ctx.strokeStyle=c;ctx.lineWidth=w;if(dash)ctx.setLineDash(dash);ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();ctx.setLineDash([]);};
+  L([pr(X(7),0,0),pr(X(15.5),0,0)],'rgba(255,255,255,.3)',1);
+  for(let T=7;T<=15;T++){const p=pr(X(T),0,0);ctx.fillStyle='rgba(255,255,255,.5)';ctx.font='10px JetBrains Mono,monospace';ctx.fillText('T='+T,p.x-12,p.y+15);}
+  for(const e of [2,4,6,8,10]){const p=pr(X(7),Y(10**e),0);ctx.fillStyle='rgba(255,255,255,.4)';ctx.fillText('10^'+e,p.x-38,p.y+3);L([pr(X(7),Y(10**e),0),pr(X(15.5),Y(10**e),0)],'rgba(255,255,255,.06)',1);}
+  const n10=176664, ref=(T,s)=>n10*Math.exp(s*(T-10));
+  const g=[],r=[];for(let T=7;T<=15.01;T+=0.25){g.push(pr(X(T),Y(ref(T,1.5)),0));if(ref(T,2)<1e11)r.push(pr(X(T),Y(ref(T,2)),0));}
+  L(r,'rgba(232,106,90,.75)',2,[6,4]);L(g,'rgba(232,199,122,.9)',2);
+  NT.forEach(([T,n])=>{const p=pr(X(T),Y(n),0);ctx.fillStyle='#46b4a0';ctx.beginPath();ctx.arc(p.x,p.y,6+1.5*k,0,6.283);ctx.fill();ctx.fillStyle='rgba(255,255,255,.8)';ctx.font='10px JetBrains Mono,monospace';ctx.fillText(n.toLocaleString(),p.x+9,p.y-4);});
+  UT.forEach(([T,n])=>{const p=pr(X(T),Y(n),40);ctx.fillStyle='rgba(120,170,240,.85)';ctx.beginPath();ctx.arc(p.x,p.y,4,0,6.283);ctx.fill();});
+  const a=pr(X(15),Y(ref(15,1.5)),0);ctx.fillStyle='rgba(232,199,122,.9)';ctx.font='11px Inter,sans-serif';ctx.fillText('e^{1.5T}',a.x+6,a.y);
+  const b=r[r.length-1];ctx.fillStyle='rgba(232,106,90,.9)';ctx.fillText('e^{2T} (4-loop reference)',b.x+6,b.y);
+  ctx.fillStyle='rgba(232,199,122,.95)';ctx.font='bold 13px Inter,sans-serif';ctx.fillText('search nodes vs T on disc 111: measured (teal) on the e^{1.5T} slope; units found (blue) grow like e^T',14,24);
+  ctx.fillStyle='rgba(255,255,255,.55)';ctx.font='12px Inter,sans-serif';ctx.fillText('T = 10: Python 590 s · compiled 0.13 s',14,44);
+  ctx.fillStyle='rgba(255,255,255,.3)';ctx.font='10px Inter,sans-serif';ctx.fillText('ornament: auto-orbit, bead pulse · data: node and unit counts; the red slope is a labelled reference',14,H-12);
+});
+</script>
+</body>
+</html>

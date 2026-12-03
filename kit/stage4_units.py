@@ -23,6 +23,21 @@ from fractions import Fraction as Fr
 def nrd_z(z):
     x=[sum(z[m]*Ef[m][r] for m in range(4)) for r in range(4)]
     return x[0]**2-a*x[1]**2-b*x[2]**2+a*b*x[3]**2
+import os, subprocess
+USE_PY=('--python' in sys.argv)
+from math import lcm as _lcm
+KS=1
+for r in Ef:
+    for x in r: KS=_lcm(KS,x.denominator)
+E2=[[KS*c for c in r] for r in Ef]
+if not USE_PY and all(x.denominator==1 for r in E2 for x in r):
+    src=os.path.join(os.path.dirname(os.path.realpath(__file__)),'units.c'); exe=os.path.abspath('units_bin')
+    if not os.path.exists(exe) or os.path.getmtime(exe)<os.path.getmtime(src):
+        subprocess.run(['gcc','-O2','-o',exe,src,'-lm'],check=True)
+    inp=f"{a} {b} {X!r} {KS}\n"+"\n".join(" ".join(repr(float(v)) for v in row) for row in Q)+"\n"+"\n".join(" ".join(repr(float(v)) for v in row) for row in Gz)+"\n"+"\n".join(" ".join(str(int(v)) for v in row) for row in E2)+"\n"
+    p=subprocess.run([exe],input=inp,capture_output=True,text=True,check=True)
+    open('units.txt','w').write(p.stdout); n=p.stdout.count("\n")
+    print("units (with ±):",n,"X",X,"[compiled;",p.stderr.strip()+"]"); sys.exit(0)
 out=[]
 def rec(i,z,rem):
     if i<0:

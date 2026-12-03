@@ -13,7 +13,7 @@ Needs: python3, numpy, scipy, sympy, mpmath, `triangle`. Every stage writes a js
 | 1 arithmetic | stage1_arith.py | det, Smith invariants, signature (exact), ramified primes, disc of O_max, e2, e3, area, genus |
 | 2 order | stage2_order.py | an algebra (a,b) with the same ramification, and a maximal order E |
 | 3 index | stage3_maxorder.py, stage3_unitindex.py | [O_max : C0(Q)] as a module; the unit index from residue counts mod p^k |
-| 4 surface | stage4_units.py, stage4_domain.py | norm-1 units, Dirichlet domain, pairings, cycles, area, Euler genus |
+| 4 surface | stage4_units.py (+ units.c, compiled on first use; `--python` forces the old search), stage4_domain.py | norm-1 units, Dirichlet domain, pairings, cycles, area, Euler genus |
 | 5 loops | stage5_loops.py (+ cls.py) | closed geodesics up to L, with multiplicities from narrow class numbers |
 | 6 spectrum | stage6_fem.py | P2 FEM on the glued tile at h, 1.4h and 2h |
 | 7 balance | tf.py | Selberg trace formula with Gaussian tests (σ = 2, 2.5, 3) |
@@ -35,6 +35,8 @@ Each run includes controls (known-bads) that must make noise:
 - **K4** (cone points only): drop the elliptic terms. The balance must break, and the certificate must find B < 0 and refuse (INCONSISTENT).
 
 The certificate refuses any enclosure of B lying entirely below 0. B is a sum of h(r_j) >= 0, so that can only mean a missing or wrong term.
+
+Since H451 the unit search runs in C: Fincke–Pohst over three coordinates, with the fourth solved exactly from nrd = 1 as an integer quadratic. Its cost grows like e^{1.5T}, where the old four-loop search grew like e^{2T}. It gave identical unit sets to the Python search on two surfaces (K6). A failed K3 now stops the run, and T may rise to 16.
 
 Limits:
 

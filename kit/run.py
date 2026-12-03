@@ -78,11 +78,11 @@ while True:
     if os.path.exists(dj): os.remove(dj)
     sh('stage4_units.py', T); X = 2 * math.cosh(T); out = sh('stage4_domain.py', 'units.txt', X)
     if not os.path.exists(dj):          # polygon not yet closed: not enough units, raise the radius
-        if T >= 11: stamp('domain', 'DEAD', f'domain did not close by T={T}'); done()
+        if T >= 16: stamp('domain', 'DEAD', f'domain did not close by T={T}'); done()
         T += 1; continue
     D = J('dom.json')
     if 2 * D['Rmax'] <= T + 1e-9: break
-    if T >= 11: break
+    if T >= 16: break
     T = max(T + 1, math.ceil(2 * D['Rmax']))
 area_pi = D['area'] / math.pi; target = float(Fr(s1['area_over_pi']))
 gen_line = [l for l in out.splitlines() if 'genus' in l]
@@ -90,6 +90,8 @@ R['stage4'] = dict(T=T, Rmax=D['Rmax'], sides=len(D['K']), area_over_pi=area_pi,
 stamp('domain', 'LIT' if 2 * D['Rmax'] <= T + 1e-9 else 'AMBER', f"{len(D['K'])} sides, 2Rmax={2*D['Rmax']:.3f} <= T={T}" + ('' if 2 * D['Rmax'] <= T + 1e-9 else ' (exactness gate NOT met)'))
 R['controls']['K3_area'] = dict(dirichlet=area_pi, gauss_bonnet=target, ok=abs(area_pi - target) < 1e-6)
 stamp('area', 'LIT' if R['controls']['K3_area']['ok'] else 'DEAD', f"Dirichlet {area_pi:.9f}π vs Gauss–Bonnet {target}π")
+if not R['controls']['K3_area']['ok']:
+    stamp('stop', 'DEAD', 'area check failed: the tile is wrong, so nothing downstream is computed on it'); done()
 TORS = bool(e2 or e3)
 if TORS:
     R['notes'].append(f"cone points: e2={e2} of order 2, e3={e3} of order 3; elliptic terms enter stages 7 and 9 (H449). The domain's printed Euler count is not a genus here.")
