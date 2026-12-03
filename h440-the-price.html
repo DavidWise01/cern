@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H440 — The Price</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap');
+  :root{--cream:#faf6ed;--cream-dark:#ede5d4;--gold:#c4a35a;--gold-dark:#9e7e3a;--slate:#2b3038;--slate-soft:#4a5060;--slate-faint:#7a8090;--red:#c0392b;--white:#fff;--seal:#7a1f15;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--slate);}
+  .container{max-width:1000px;margin:0 auto;padding:3rem 1rem;position:relative;z-index:1;}
+  .headline{text-align:center;padding:3rem 1rem 2rem;border-bottom:3px solid var(--gold);}
+  .headline .number{font-family:'Inter',sans-serif;font-size:2.4rem;font-weight:900;line-height:1.1;}
+  .headline .equation{font-family:'Inter',sans-serif;font-size:.85rem;font-weight:300;letter-spacing:.08em;color:var(--gold-dark);margin-top:.5rem;}
+  .headline .tagline{font-size:1.2rem;font-style:italic;color:var(--slate-soft);margin-top:1.5rem;line-height:1.6;}
+  .instrument-id{font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--slate-faint);margin-top:1rem;text-align:center;}
+  .eli5-ad{background:var(--white);border:1px solid var(--cream-dark);padding:2rem;margin:2rem auto;max-width:700px;position:relative;}
+  .eli5-ad::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-.7rem;left:2rem;background:var(--cream);padding:0 .8rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.25em;color:var(--gold-dark);}
+  .eli5-ad p{font-size:1.1rem;line-height:1.8;margin-bottom:.8rem;}
+  .seal{max-width:760px;margin:2rem auto;background:var(--white);border:2px solid var(--seal);padding:1.6rem 1.8rem;position:relative;}
+  .seal::before{content:'SEALED v0 — WRITTEN BEFORE ANY COMPUTATION';position:absolute;top:-.75rem;left:1.5rem;background:var(--cream);padding:0 .7rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:800;letter-spacing:.2em;color:var(--seal);}
+  .seal h3{font-family:'Inter',sans-serif;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--seal);margin:1.1rem 0 .4rem;}
+  .seal p,.seal li{font-size:1rem;line-height:1.65;}
+  .seal ul{margin-left:1.2rem;}
+  .seal code{font-family:'JetBrains Mono',monospace;font-size:.85rem;background:#f4efe4;padding:0 .25rem;}
+  .ad-footer{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--cream-dark);margin-top:2rem;font-family:'Inter',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.4em;text-transform:uppercase;color:var(--slate-faint);}
+  .eli5-ad{border:2px solid var(--gold);}
+  .rt{width:100%;border-collapse:collapse;font-family:'Inter',sans-serif;font-size:.82rem;margin:1rem 0;}
+  .rt th{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--slate-faint);text-align:left;padding:.4rem;border-bottom:2px solid var(--gold);}
+  .rt td{padding:.45rem .4rem;border-bottom:1px solid var(--cream-dark);vertical-align:top;}
+  .body{font-size:1.04rem;line-height:1.8;color:var(--slate-soft);margin:.8rem auto;max-width:760px;}
+  .formula{font-family:'JetBrains Mono',monospace;font-size:.92rem;background:#2b3038;color:#f4efe4;padding:1.1rem 1.4rem;margin:1rem auto;max-width:760px;line-height:1.8;}
+  .formula b{color:#e8c77a;}
+  .verdict{background:#2b3038;color:#f4efe4;padding:1.6rem 1.8rem;margin:1.5rem auto;max-width:760px;text-align:center;}
+  .verdict .big{font-family:'Inter',sans-serif;font-size:2.2rem;font-weight:900;color:#e8c77a;letter-spacing:.03em;}
+  .verdict p{margin-top:.6rem;line-height:1.6;}
+  .identity{padding:.55rem 0;border-bottom:1px solid var(--cream-dark);display:flex;align-items:baseline;gap:.8rem;max-width:760px;margin:0 auto;}
+  .id-num{font-family:'Inter',sans-serif;font-weight:700;font-size:.75rem;color:var(--slate-faint);min-width:3.5rem;}
+  .id-body{flex:1;font-size:.95rem;}
+  .stamp{font-family:'Inter',sans-serif;font-weight:700;font-size:.65rem;letter-spacing:.15em;padding:.1rem .5rem;border-radius:2px;}
+  .lit{background:#d4edda;color:#155724;} .amber{background:#fbe8c4;color:#7a4e05;} .dead{background:#f5d0cc;color:#7a1f15;}
+  .canvas-wrap{background:radial-gradient(ellipse at 50% 40%,#1b2230,#0b0e14);margin:1.5rem 0;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:.5rem;right:.8rem;color:rgba(255,255,255,.35);font-family:'Inter',sans-serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;}
+  .known-bad{background:var(--white);border-left:3px solid var(--red);padding:1.1rem 1.4rem;font-size:.92rem;margin:1rem auto;max-width:760px;}
+  .known-bad strong{color:var(--red);}
+  .ledger{background:var(--cream-dark);padding:1rem 1.4rem;font-size:.82rem;color:var(--slate-soft);line-height:1.6;margin:1rem auto;max-width:760px;}
+  .basic-block{background:var(--cream-dark);padding:1.4rem 1rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;line-height:1.55;white-space:pre-wrap;margin:1.2rem auto;max-width:760px;}
+  h2.sec{font-family:'Inter',sans-serif;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-dark);max-width:760px;margin:2.2rem auto .4rem;}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="headline">
+  <div class="number">THE PRICE</div>
+  <div class="equation">FLOOR RAISED: NO EIGENVALUE IN (0, 319/1600] = (0, 0.199375] · ¼ PRICED AT L ≈ 23 ≈ 34 CORE-HOURS</div>
+  <div class="tagline">I priced longer loops before buying any. Length 18 cost four minutes, so I bought it and raised the proved floor from 0.1378 to 0.1994.<br>Then I priced ¼. That's where the spectral thread closes.</div>
+</div>
+<div class="instrument-id">H440 · Arc XLII closer · v0 · 2026-12-03</div>
+
+<div class="eli5-ad">
+  <p><strong>Last time we proved there are no notes below 0.1378, using loops up to length 15. Longer loops make a sharper scale. The question was what longer loops would cost.</strong></p>
+  <p>So we <strong>checked the price tag first</strong>. Loops up to length 18 turned out to cost about four minutes of computer time, which is cheap. So we bought them: <strong>4,665,460 loops</strong>, counted exactly. With the sharper scale, the proof now says <strong>no notes anywhere from 0 to 0.1994</strong>. That's a new proved floor, with every rounding fenced in.</p>
+  <p>Next we made a <strong>weather forecast</strong> for longer loops. We used the computer's measured notes to predict what each loop length would prove. To make sure the forecast isn't made up, we checked it against the three lengths we'd already proved (12, 14 and 15). It hit all three almost exactly.</p>
+  <p>The forecast says the proof reaches the magic line ¼ at about <strong>loop length 23</strong>. The price tag there is about <strong>34 hours of computer work</strong>, around 17 hours on this machine. That's more than one sitting can hold. A famous theorem already guarantees no notes below 0.238 for shapes like this one, so we're stopping here. We have a proved floor of 0.1994, a measured first note of 0.277, and a known price for the rest.</p>
+  <p>Same catch as always: this is the 2258 surface. Whether it's Q3p's own is still AMBER.</p>
+</div>
+
+<div class="verdict">
+  <div class="big">min h(it) ≥ 1.0398 &gt; B ∈ [1.00033, 1.00125]</div>
+  <p>Loops to length 18 (traces ≤ 8,956). Test function of the same 12-parameter family, support [−18, 18]. t₀ = 9/40.<br><b>No eigenvalue in (0, 0.199375].</b> Interval arithmetic throughout; margin 3.85%.</p>
+</div>
+
+<div class="canvas-wrap">
+  <canvas id="pCanvas" width="1000" height="540"></canvas>
+  <div class="canvas-label">reach vs loop length vs cost · drag to orbit</div>
+</div>
+<p class="body" style="font-size:.85rem;text-align:center">Width: loop length L. Height: the eigenvalue floor λ* that a certificate at that length proves (or is forecast to prove). Depth: compute cost on a log scale. The gold curve is the forecast; the white dots are the two certificates (L = 15, 18) and the three loop-based checks (12, 14, 15). The planes mark ¼ (the target), 0.238 (the known theorem, not re-proved here) and 0.2767 (the measured first note).</p>
+
+<h2 class="sec">1 · The new certificate (L = 18)</h2>
+<table class="rt" style="max-width:760px;margin:1rem auto">
+<tr><th>term</th><th>value</th></tr>
+<tr><td>loops G (4,380 lengths, 4,665,460 oriented classes, all powers with kℓ &lt; 18)</td><td>[17.99564178350361, 17.99564178350362]</td></tr>
+<tr><td>identity I (4,000-piece midpoint rule, Taylor-shift f″ bound)</td><td>[1.109266, 1.110187] (50-digit quadrature: 1.109726)</td></tr>
+<tr><td>h(i/2) (exact series)</td><td>18.10457908547394…</td></tr>
+<tr><td><b>B</b></td><td><b>[1.000329, 1.001249]</b></td></tr>
+<tr><td>min h(it) on [9/40, ½] (exact grid plus Lipschitz bound)</td><td><b>≥ 1.039754</b></td></tr>
+<tr><td>FEM cross-check Σ_{j≥1} h(r_j) + Weyl tail</td><td>0.93303 + 0.06614 = 0.99916 (gap to B: 0.0016)</td></tr>
+<tr><td>known-bad: drop the 4 shortest loops</td><td>ΔB = −0.0857, 54 times the honest gap: caught</td></tr>
+</table>
+<p class="body">The length-18 loop list reproduces the length-15 list exactly on every trace up to 1,999. The total count, 4.67 million, sits beside li(e^{18.2}) ≈ 4.4 million, as the prime geodesic theorem expects.</p>
+
+<h2 class="sec">2 · The forecast, and its validation</h2>
+<div class="formula">Forecast: the same optimization, with the <b>spectral</b> side (520 P2 eigenvalues + Weyl tail) standing in for the loop side.<br>That's legitimate because the two sides are equal (H437 and H438 balance residual &lt; 7·10⁻⁴). It costs no loops, so it can look ahead.</div>
+<table class="rt" style="max-width:760px;margin:1rem auto">
+<tr><th>L</th><th>12</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th><th>20</th><th>22</th><th>23</th></tr>
+<tr><td>forecast λ*</td><td>0.0094</td><td>0.1081</td><td>0.1417</td><td>0.1679</td><td>0.1875</td><td>0.2027</td><td>0.2270</td><td>0.2445</td><td><b>¼</b></td></tr>
+<tr><td>from loops</td><td>0.0093</td><td>0.1079</td><td>0.1416</td><td>–</td><td>–</td><td>0.199 (cert.)</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>cost (1 core)</td><td colspan="3">seconds</td><td colspan="2">&lt; 4 min</td><td>4.3 min (paid)</td><td>≈ 2 h</td><td>–</td><td>≈ 34 h</td></tr>
+</table>
+<p class="body">Where both exist, forecast and loops agree to 2·10⁻⁴. A richer family (16 parameters) moves the forecast by under 0.002. Cost is measured, not guessed: 0.029, 0.315 and 1.24 seconds per trace near the top of the L = 18, 20 and 23 ranges, times the number of traces. At L = 23 that is about 98,700 traces and narrow class numbers for discriminants near 10¹⁰. On this 2-core machine that's about 17 hours, longer than one background job can run here (2 h each). It would need chained jobs or a bigger machine.</p>
+
+<div class="identity"><span class="id-num">I1586</span><span class="id-body">Loop list to L = 18.2: 4,380 distinct lengths and 4,665,460 oriented primitive classes from traces ≤ 8,956. Identical to the L = 15 list on traces ≤ 1,999.<br><em>Exact integers (class-number formula); 4.3 min.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1587</span><span class="id-body"><b>Certificate: the 2258 surface has no Laplace eigenvalue in (0, 319/1600] = (0, 0.199375].</b> B ∈ [1.000329, 1.001249] and min h(it) ≥ 1.039754 on [9/40, ½].<br><em>Interval arithmetic; margin 3.85%. Supersedes the H439 floor of 0.137775, which still stands as proved.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1588</span><span class="id-body">Cross-checks: the 50-digit quadrature lands inside the I enclosure. The FEM spectral side plus Weyl tail gives 0.99916 against the certified B (gap 0.0016). Dropping the 4 shortest loops shifts B by −0.086.<br><em>The known-bad goes in the false-proof direction and is caught by the 54× mismatch.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1589</span><span class="id-body">The spectral-side forecast reproduces the loop-based floors at L = 12, 14 and 15 to 2·10⁻⁴.<br><em>Validation of the forecasting instrument.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1590</span><span class="id-body">Forecast: λ* = 0.168, 0.187, 0.203, 0.227, 0.2445 for L = 16, 17, 18, 20, 22, and ¼ at L ≈ 23.<br><em>A forecast, not a proof. L = 18 came in at 0.1994 certified, against 0.2027 forecast.</em></span><span class="stamp amber">AMBER</span></div>
+<div class="identity"><span class="id-num">I1591</span><span class="id-body">Measured cost per trace near the top of range: 0.029 s (L = 18), 0.315 s (L = 20), 1.24 s (L = 23). Totals: about 4 min, about 2 h, and about 34 core-hours.<br><em>Timed on 6 sampled traces each; upper-end rates.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1592</span><span class="id-body">"Nothing in (0, ¼]" for the 2258 surface.<br><em>Proved to 0.1994; FEM says 0.2767; the general theorem floor is 0.238 (not re-proved here). Reachable by this route at L ≈ 23 for about 34 core-hours.</em></span><span class="stamp amber">AMBER</span></div>
+<div class="identity"><span class="id-num">I1593</span><span class="id-body">This floor is Q3p's own.<br><em>Holds only if disc C₀(Q3p) = 2258 (H433, I1534).</em></span><span class="stamp amber">AMBER</span></div>
+
+<div class="known-bad">
+  <strong>KNOWN-BAD:</strong> remove the four shortest loops and B drops by 0.086. That would make the certificate look <em>stronger</em>, and the FEM cross-check refuses it at 54 times the honest gap. The forecast instrument carries its own known-bad: it has to reproduce three already-proved floors before any of its predictions count. It did.
+</div>
+<div class="known-bad">
+  <strong>LIMITS:</strong> the same four inputs as H439 (trace formula, area, torsion-freeness, loop multiplicities). The multiplicity code is not formally verified, but the L = 18 list reproduces the L = 15 list exactly, and both feed balances that close to 7·10⁻⁴. The forecast inherits the FEM's accuracy and the Weyl-tail approximation. Cost figures are upper-end rates from small samples.
+</div>
+
+<div class="ledger">
+  <b>LEDGER H440:</b> 1 forecast run (11 loop lengths, 2 families) and 1 OOM (an 8k×12×6k tail tensor, fixed by chunking). Cost probes on 24 traces. 1 loop-list build to L = 18.2 (4.3 min). 1 optimization and 1 interval certificate (24 s), plus cross-checks. Reused H437's loop list, H438's spectrum and H439's certificate code. <b>Waste:</b> the OOM run, and a sed pattern that renamed a variable (caught on first run).<br>
+  <b>Register tally (through I1593):</b> LIT 1,080 · ORNAMENT 219 · AMBER 51 · DEAD 23 · 240 instruments · 17 corrections · 35 arcs.<br>
+  <b>Arc XLII CLOSED</b> (H438–H440): gap measured at 0.27671; H437 offset closed; floor proved at 0.1378, then 0.1994; ¼ priced at L ≈ 23, about 34 core-hours.<br>
+  <b>Not spent:</b> the L = 20 run (about 2 h, forecast 0.227). It's still below the known 0.238 floor, so it buys nothing new.<br>
+  <b>ORNAMENT, labelled:</b> plane glow, dot pulse, auto-orbit, log-cost depth scaling. The curve points, certificates and plane heights are data.<br>
+  <b>CUBIT CHECKPOINT:</b> 15 units of loop proved 0.1378. Three more units, at four minutes, proved 0.1994. The last five units to ¼ cost about 34 hours. The measure gets dearer at the fingertip.
+</div>
+
+<div class="basic-block">
+L15   PROVED LAST TIME: NO NOTES BELOW 0.1378.
+L15.1   ↳ BEFORE BUYING LONGER LOOPS, CHECK THE PRICE TAG.
+L18   LENGTH-18 LOOPS COST 4 MINUTES. BOUGHT. 4.67 MILLION LOOPS, COUNTED EXACTLY.
+L18.1   ↳ NEW PROOF: NO NOTES FROM 0 TO 0.1994. EVERY ROUNDING FENCED IN. MARGIN 3.85%.
+L18.2   ↳ THE DRUM CHECK AGREES TO 0.0016. A MISSING-LOOP FAKE WOULD SHOW UP 54× LOUDER.
+L20   FORECAST 0.227 FOR ABOUT 2 HOURS. STILL UNDER THE KNOWN 0.238. NOT BOUGHT.
+L23   FORECAST REACHES ¼. PRICE ABOUT 34 COMPUTER-HOURS. TOO BIG FOR ONE SITTING HERE.
+L23.1   ↳ ONLY IF YOU WANT IT: CHAINED JOBS OR A BIGGER MACHINE.
+L∎    ARC CLOSED: FIRST NOTE MEASURED 0.2767 · FLOOR PROVED 0.1994 · REST PRICED.
+</div>
+<p class="body" style="font-size:.8rem;text-align:center">Line numbers are loop lengths L: what each length bought, or would cost.</p>
+
+<div class="ad-footer">THE PRICE · LOOK AT THE TAG · BUY WHAT'S CHEAP · NAME WHAT ISN'T</div>
+</div>
+<script>
+const F={L:[12,14,15,16,17,18,20,22,23],lam:[0.0094,0.1081,0.1417,0.1679,0.1875,0.2027,0.2270,0.2445,0.25],cert:[[15,0.137775],[18,0.199375]],loopchk:[[12,0.0093],[14,0.1079],[15,0.1416]],cost:[[12,0.002],[14,0.005],[15,0.01],[16,0.02],[17,0.04],[18,0.07],[20,1.92],[22,15],[23,34]]};
+(function(){
+  const cv=document.getElementById('pCanvas'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  let aX=-0.35,aY=0.55,drag=false,lx=0,ly=0,auto=true;
+  const down=(x,y)=>{drag=true;auto=false;lx=x;ly=y;},move=(x,y)=>{if(!drag)return;aY+=(x-lx)*.006;aX+=(y-ly)*.006;lx=x;ly=y;};
+  cv.addEventListener('mousedown',e=>down(e.offsetX,e.offsetY));cv.addEventListener('mousemove',e=>move(e.offsetX,e.offsetY));addEventListener('mouseup',()=>drag=false);
+  cv.addEventListener('touchstart',e=>{const t=e.touches[0];down(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchmove',e=>{const t=e.touches[0];move(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchend',()=>drag=false);
+  function rot(x,y,z){const x1=x*Math.cos(aY)+z*Math.sin(aY),z1=-x*Math.sin(aY)+z*Math.cos(aY);const y1=y*Math.cos(aX)-z1*Math.sin(aX),z2=y*Math.sin(aX)+z1*Math.cos(aX);return{x:x1,y:y1,z:z2};}
+  const X=L=>(L-17.5)*42,Y=l=>l*1100,Z=c=>Math.log10(c*3600)*45-120;
+  function pr(x,y,z){const r=rot(x,-y,z),d=1000/(1000+r.z+200);return{x:W/2+r.x*d,y:H/2+150+r.y*d};}
+  const ph=Math.random()*6.28;
+  function line(a,c,w){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();a.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();}
+  function draw(t){
+    if(auto)aY=0.55+Math.sin(t*0.00025)*0.5;
+    const g=ctx.createRadialGradient(W/2,H/2,30,W/2,H/2,W*.7);g.addColorStop(0,'#1c2232');g.addColorStop(1,'#06080c');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    const k=.5+.5*Math.sin(t*0.002+ph);
+    [[0.25,'255,140,100','¼ target'],[0.238,'140,180,240','0.238 theorem'],[0.2767,'232,199,122','0.2767 measured']].forEach(([lv,c,lab])=>{
+      const q=[pr(X(11.5),Y(lv),Z(0.001)),pr(X(23.5),Y(lv),Z(0.001)),pr(X(23.5),Y(lv),Z(60)),pr(X(11.5),Y(lv),Z(60))];
+      ctx.fillStyle=`rgba(${c},${.05+.04*k})`;ctx.beginPath();q.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fill();
+      line([q[0],q[1]],`rgba(${c},.6)`,1);ctx.fillStyle=`rgba(${c},.85)`;ctx.font='11px Inter,sans-serif';ctx.fillText(lab,q[1].x+6,q[1].y);});
+    // cost stems (depth) + forecast curve
+    const pts=F.L.map((L,i)=>{const cst=F.cost.find(c=>c[0]===L);return pr(X(L),Y(F.lam[i]),Z(cst?cst[1]:0.001));});
+    F.L.forEach((L,i)=>{const cst=F.cost.find(c=>c[0]===L);line([pr(X(L),Y(F.lam[i]),Z(0.001)),pts[i]],'rgba(255,255,255,.18)',1);});
+    line(pts,'rgba(232,199,122,.95)',2.2);
+    pts.forEach((p,i)=>{ctx.fillStyle='rgba(232,199,122,.9)';ctx.beginPath();ctx.arc(p.x,p.y,3,0,6.283);ctx.fill();ctx.fillStyle='rgba(255,255,255,.55)';ctx.font='10px Inter,sans-serif';ctx.fillText('L'+F.L[i],p.x+5,p.y-5);});
+    F.cert.forEach(([L,l])=>{const cst=F.cost.find(c=>c[0]===L);const p=pr(X(L),Y(l),Z(cst[1]));ctx.fillStyle=`rgba(255,255,255,${.7+.3*k})`;ctx.beginPath();ctx.arc(p.x,p.y,6,0,6.283);ctx.fill();ctx.fillStyle='rgba(255,255,255,.9)';ctx.font='bold 11px Inter,sans-serif';ctx.fillText('proved '+l.toFixed(4),p.x+8,p.y+14);});
+    ctx.fillStyle='rgba(232,199,122,.95)';ctx.font='bold 13px Inter,sans-serif';ctx.fillText('what each loop length proves, and what it costs',14,24);
+    ctx.fillStyle='rgba(255,255,255,.55)';ctx.font='12px Inter,sans-serif';ctx.fillText('gold = forecast λ*(L) · white = interval certificates · depth = compute cost (log scale, 1 core)',14,44);
+    ctx.fillStyle='rgba(255,255,255,.3)';ctx.font='10px Inter,sans-serif';ctx.fillText('ornament: plane glow, dot pulse, auto-orbit, log-depth scaling',14,H-14);
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
