@@ -34,7 +34,7 @@ def disc(B):
     return abs(M.det())
 O=[tuple(Fr(int(i==j)) for j in range(4)) for i in range(4)]
 from sympy import factorint as _f
-PR=sorted(set(_f(4*abs(int(json.load(open('stage1.json'))['det'])))))
+PR=sorted(set(_f(int(json.load(open('stage1.json'))['law_4det_over_disc']))))   # only primes where C0 is not already maximal
 d0=disc(O); print("C0(T): sqrt|det trd(x ybar)| =",d0**Fr(1,2) if False else d0)
 cur=O; changed=True
 while changed:

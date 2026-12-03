@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H450 — The Survey</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap');
+  :root{--cream:#faf6ed;--cream-dark:#ede5d4;--gold:#c4a35a;--gold-dark:#9e7e3a;--slate:#2b3038;--slate-soft:#4a5060;--slate-faint:#7a8090;--red:#c0392b;--white:#fff;--seal:#7a1f15;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--slate);}
+  .container{max-width:1000px;margin:0 auto;padding:3rem 1rem;position:relative;z-index:1;}
+  .headline{text-align:center;padding:3rem 1rem 2rem;border-bottom:3px solid var(--gold);}
+  .headline .number{font-family:'Inter',sans-serif;font-size:2.4rem;font-weight:900;line-height:1.1;}
+  .headline .equation{font-family:'Inter',sans-serif;font-size:.85rem;font-weight:300;letter-spacing:.08em;color:var(--gold-dark);margin-top:.5rem;}
+  .headline .tagline{font-size:1.2rem;font-style:italic;color:var(--slate-soft);margin-top:1.5rem;line-height:1.6;}
+  .instrument-id{font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--slate-faint);margin-top:1rem;text-align:center;}
+  .eli5-ad{background:var(--white);border:1px solid var(--cream-dark);padding:2rem;margin:2rem auto;max-width:700px;position:relative;}
+  .eli5-ad::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-.7rem;left:2rem;background:var(--cream);padding:0 .8rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.25em;color:var(--gold-dark);}
+  .eli5-ad p{font-size:1.1rem;line-height:1.8;margin-bottom:.8rem;}
+  .seal{max-width:760px;margin:2rem auto;background:var(--white);border:2px solid var(--seal);padding:1.6rem 1.8rem;position:relative;}
+  .seal::before{content:'SEALED v0 — WRITTEN BEFORE ANY COMPUTATION';position:absolute;top:-.75rem;left:1.5rem;background:var(--cream);padding:0 .7rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:800;letter-spacing:.2em;color:var(--seal);}
+  .seal h3{font-family:'Inter',sans-serif;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--seal);margin:1.1rem 0 .4rem;}
+  .seal p,.seal li{font-size:1rem;line-height:1.65;}
+  .seal ul{margin-left:1.2rem;}
+  .seal code{font-family:'JetBrains Mono',monospace;font-size:.85rem;background:#f4efe4;padding:0 .25rem;}
+  .ad-footer{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--cream-dark);margin-top:2rem;font-family:'Inter',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.4em;text-transform:uppercase;color:var(--slate-faint);}
+  .eli5-ad{border:2px solid var(--gold);}
+  .rt{width:100%;border-collapse:collapse;font-family:'Inter',sans-serif;font-size:.82rem;margin:1rem 0;}
+  .rt th{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--slate-faint);text-align:left;padding:.4rem;border-bottom:2px solid var(--gold);}
+  .rt td{padding:.45rem .4rem;border-bottom:1px solid var(--cream-dark);vertical-align:top;}
+  .body{font-size:1.04rem;line-height:1.8;color:var(--slate-soft);margin:.8rem auto;max-width:760px;}
+  .formula{font-family:'JetBrains Mono',monospace;font-size:.92rem;background:#2b3038;color:#f4efe4;padding:1.1rem 1.4rem;margin:1rem auto;max-width:760px;line-height:1.8;}
+  .formula b{color:#e8c77a;}
+  .verdict{background:#2b3038;color:#f4efe4;padding:1.6rem 1.8rem;margin:1.5rem auto;max-width:760px;text-align:center;}
+  .verdict .big{font-family:'Inter',sans-serif;font-size:2.2rem;font-weight:900;color:#e8c77a;letter-spacing:.03em;}
+  .verdict p{margin-top:.6rem;line-height:1.6;}
+  .identity{padding:.55rem 0;border-bottom:1px solid var(--cream-dark);display:flex;align-items:baseline;gap:.8rem;max-width:760px;margin:0 auto;}
+  .id-num{font-family:'Inter',sans-serif;font-weight:700;font-size:.75rem;color:var(--slate-faint);min-width:3.5rem;}
+  .id-body{flex:1;font-size:.95rem;}
+  .stamp{font-family:'Inter',sans-serif;font-weight:700;font-size:.65rem;letter-spacing:.15em;padding:.1rem .5rem;border-radius:2px;}
+  .lit{background:#d4edda;color:#155724;} .amber{background:#fbe8c4;color:#7a4e05;} .dead{background:#f5d0cc;color:#7a1f15;}
+  .canvas-wrap{background:radial-gradient(ellipse at 50% 40%,#1b2230,#0b0e14);margin:1.5rem 0;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:.5rem;right:.8rem;color:rgba(255,255,255,.35);font-family:'Inter',sans-serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;}
+  .known-bad{background:var(--white);border-left:3px solid var(--red);padding:1.1rem 1.4rem;font-size:.92rem;margin:1rem auto;max-width:760px;}
+  .known-bad strong{color:var(--red);}
+  .ledger{background:var(--cream-dark);padding:1rem 1.4rem;font-size:.82rem;color:var(--slate-soft);line-height:1.6;margin:1rem auto;max-width:760px;}
+  .basic-block{background:var(--cream-dark);padding:1.4rem 1rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;line-height:1.55;white-space:pre-wrap;margin:1.2rem auto;max-width:760px;}
+  h2.sec{font-family:'Inter',sans-serif;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-dark);max-width:760px;margin:2.2rem auto .4rem;}
+</style>
+<body>
+<div class="container">
+
+<div class="headline">
+  <div class="number">THE SURVEY</div>
+  <div class="equation">12 ARITHMETIC SURFACES · AREA 2π/3 TO 24π · <b>EVERY ONE PROVED: NO NOTE IN (0, ¼]</b> · 11 OF 12 PROVED FAR HIGHER · 3 OUT OF REACH</div>
+  <div class="tagline">The kit, run with defaults across every small disc it found.<br>The smallest drum rings at 6.97 and the biggest at 0.40. Bigger drums ring lower, but area alone doesn't set the note.</div>
+</div>
+<div class="instrument-id">H450 · survey · v0 · 2026-12-03</div>
+
+<div class="eli5-ad">
+  <p><strong>We built a drum factory. This time we used it to make a whole row of drums and listened to every one.</strong></p>
+  <p>Twelve drums, from a tiny one (about the size of two-thirds of a circle's worth of skin) up to one 36 times bigger. For each drum the factory measured its <strong>lowest note</strong>, then <strong>proved</strong> that no note hides below a certain line.</p>
+  <p>What we heard: <strong>the little drums squeak and the big drums hum</strong>. The tiny one's lowest note is 6.97. The biggest ones sit around 0.4 to 0.5. And every single drum is proved to stay above ¼, the special line we have been chasing since the big 95-hole drum.</p>
+  <p>But size isn't everything. Two drums can have the <strong>same amount of skin</strong> and still sound different. One pair, both 8π, comes in at 1.16 and 0.75, because their skin is stitched together differently.</p>
+  <p>Three drums were too big for the factory as it is built today. Before it could finish cutting their tiles it would have needed a far larger search, so we stopped and wrote down why, rather than guessing their notes.</p>
+</div>
+
+<div class="verdict">
+  <div class="big">12 for 12 above ¼ — proved</div>
+  <p>Every surface carries an interval certificate for (0, ¼]. Eleven of them also carry a real-arm floor between 0.43 and 1.69.<br>Every trace balance closes to ≤ 9·10⁻⁶. Every control fired. The one miss (disc 95, real arm) is stamped AMBER, not rounded up.</p>
+</div>
+
+<div class="canvas-wrap">
+  <canvas id="sCanvas" width="1000" height="560"></canvas>
+  <div class="canvas-label">first note against area · drag to orbit</div>
+</div>
+<p class="body" style="font-size:.85rem;text-align:center">Across: log area. Up: λ, on a log scale. Depth: genus. Each surface has a <span style="color:#5bbf7a"><b>green stem</b></span> from 0 to its proved floor (nothing lives there) and a <span style="color:#e8c77a"><b>gold bead</b></span> at its FEM λ₁. A <span style="color:#e86a5a"><b>red ring</b></span> marks a cone-point surface. The translucent plane is λ = ¼. The ghost bead far to the right is the old 2258 surface (area 376π, FEM 0.2767, proved floor 0.1994) from Arcs XLI–XLII. It sits on the same downhill trend this survey traces, and it is the only point where ¼ is not yet proved.</p>
+
+<h2 class="sec">1 · The table</h2>
+<table class="rt" style="max-width:760px;margin:1rem auto">
+<tr><th>disc</th><th>area</th><th>genus · cones</th><th>tile · T</th><th>λ₁ (FEM)</th><th>proved empty</th><th>balance</th><th>kit time</th></tr>
+<tr><td>6</td><td>2π/3</td><td>0 · 2,2,3,3</td><td>8 · 7</td><td><b>6.9705</b></td><td>(0, 1.69]</td><td>5·10⁻⁷</td><td>108 s</td></tr>
+<tr><td>10</td><td>4π/3</td><td>0 · 3,3,3,3</td><td>10 · 7</td><td>2.3421</td><td>(0, 1.69]</td><td>7·10⁻⁷</td><td>72 s</td></tr>
+<tr><td>14</td><td>2π</td><td>1 · 2,2</td><td>12 · 7</td><td>3.4691</td><td>(0, 1.69]</td><td>5·10⁻⁷</td><td>41 s</td></tr>
+<tr><td>15</td><td>8π/3</td><td>1 · 3,3</td><td>14 · 7</td><td>2.5557</td><td>(0, 1.69]</td><td>8·10⁻⁸</td><td>63 s</td></tr>
+<tr><td>21</td><td>4π</td><td>1 · 2,2,2,2</td><td>18 · 7</td><td>1.1038</td><td>(0, 0.9389]</td><td>7·10⁻⁷</td><td>66 s</td></tr>
+<tr><td>26</td><td>4π</td><td>2</td><td>18 · 7</td><td>2.1460</td><td>(0, 1.69]</td><td>4·10⁻⁷</td><td>93 s</td></tr>
+<tr><td>35</td><td>8π</td><td>3</td><td>30 · 7</td><td>1.1605</td><td>(0, 0.9896]</td><td>9·10⁻⁷</td><td>44 s</td></tr>
+<tr><td>39</td><td>8π</td><td>3</td><td>30 · 7</td><td>0.7495</td><td>(0, 0.6596]</td><td>2·10⁻⁸</td><td>93 s</td></tr>
+<tr><td>74</td><td>12π</td><td>4</td><td>42 · 8</td><td>0.7718</td><td>(0, 0.6725]</td><td>1·10⁻⁶</td><td>261 s</td></tr>
+<tr><td>65</td><td>16π</td><td>5</td><td>54 · 8</td><td>0.8576</td><td>(0, 0.7400]</td><td>4·10⁻⁶</td><td>76 s</td></tr>
+<tr><td>91</td><td>24π</td><td>7</td><td>78 · 9</td><td>0.4755</td><td>(0, 0.4349]</td><td>7·10⁻⁷</td><td>136 s</td></tr>
+<tr><td>95</td><td>24π</td><td>7</td><td>78 · 10</td><td>0.4008</td><td>(0, ¼] <span class="stamp amber">real arm AMBER</span></td><td>9·10⁻⁶</td><td>657 s</td></tr>
+<tr><td>111 · 119 · 122</td><td>24π · 32π · 20π</td><td>7 · 9 · 6</td><td colspan="5">the Dirichlet tile was not closed by T = 10 (111 and 119) or never reached it (122). Stopped. <span class="stamp amber">NOT COMPUTED</span></td></tr>
+</table>
+<p class="body"><b>What the table says.</b> (1) Every computed surface is proved free of eigenvalues in (0, ¼]. (2) λ₁ falls as the area grows, from 6.97 at 2π/3 to about 0.4 at 24π. The old 2258 surface (376π, 0.2767) continues the same slope. (3) <b>Area does not fix λ₁.</b> At 8π, disc 35 is <em>proved</em> above 0.9896 while disc 39 measures 0.7495. At 4π, disc 26 measures 2.146 and disc 21 measures 1.104. At 24π, disc 91 measures 0.4755 and disc 95 measures 0.4008. How the tile is glued matters as much as how much skin there is.</p>
+<p class="body"><b>A second route to disc 26.</b> A different form, [[5,−2,0],[−2,2,4],[0,4,−4]] with det −104, has its own Clifford arithmetic: module index 16 and unit index 24, where the twin has 1296 and 432. It still lands on the same disc-26 surface, with λ₁ the same to 15 digits. To be clear about how independent that is: stage 2 picked the same algebra (2, −13) both times, so stages 4–9 repeated the same computation. The independent part is stages 1–3, where two different forms reach the same maximal order.</p>
+
+<canvas id="jCanvas" width="1000" height="440" style="background:radial-gradient(ellipse at 50% 40%,#1b2230,#0b0e14);margin:1.5rem 0"></canvas>
+<p class="body" style="font-size:.85rem;text-align:center">The twelve input forms in Jacobi space. Each form's eigenvalue triple (λ₁, λ₂, λ₃), divided by its largest absolute eigenvalue, is one point in the principal-axis frame. Every point sits off the coordinate planes, on the indefinite side, and is coloured by its surface's first note (blue = low, gold = high). The wire cone is |y₁|² = |y₂|² + |y₃|², which splits signature (1,2) from (2,1). The forms are scattered through this space while their surfaces fall in a neat line by area: the input's shape says almost nothing about the note. The disc and the gluing decide it.</p>
+
+<h2 class="sec">2 · Register</h2>
+<div class="identity"><span class="id-num">I1664</span><span class="id-body"><b>All 12 surveyed surfaces (discs 6, 10, 14, 15, 21, 26, 35, 39, 65, 74, 91, 95) have no eigenvalue in (0, ¼].</b><br><em>One interval certificate each, run with kit defaults.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1665</span><span class="id-body">Real-arm floors for 11 of the 12, from 0.4349 (disc 91) to 1.69 (the default ceiling). Disc 95 missed at r* = 0.35 (margin −5%).<br><em>The miss is the default test function at 4,000 pieces, not a found eigenvalue. Not retried.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1666</span><span class="id-body">FEM λ₁ for all 12, falling with area from 6.9705 to 0.4008.<br><em>P2, three meshes each, measured, not certified.</em></span><span class="stamp amber">AMBER</span></div>
+<div class="identity"><span class="id-num">I1667</span><span class="id-body">Every trace balance in the survey closes to ≤ 9·10⁻⁶ at σ = 2. K1 (drop a loop) moves each one by 0.23 to 0.52. K2 (past λ₁) was refused 12 times. K3 (area) matched to 10⁻⁹. K4 fired on all five cone-point surfaces.<br><em>No control stayed silent.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1668</span><span class="id-body">Equal area, different note: at 8π, disc 35 is proved above 0.9896 and disc 39 measures 0.7495. The pairs at 4π and 24π also differ.<br><em>One side of the 8π gap is proved. The other side is FEM.</em></span><span class="stamp amber">AMBER</span></div>
+<div class="identity"><span class="id-num">I1669</span><span class="id-body">The second disc-26 form (det −104, module 16, units 24) reaches the twin's surface, and the spectrum is identical.<br><em>Independent through stage 3 only; same algebra from stage 2 on.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1670</span><span class="id-body">Discs 111 and 119 (genus 7 and 9): the tile was still open at T = 10, after 969 and 685 units. Disc 122 (genus 6) was stopped before stage 4 finished. One try at a better basepoint (scaled by √|b|) did not close disc 111 by T = 10, and I reverted it.<br><em>The pure-Python unit search grows like e^T, and T = 11 ran past 22 minutes.</em></span><span class="stamp amber">AMBER</span></div>
+<div class="identity"><span class="id-num">I1671</span><span class="id-body">Two kit fixes. (a) If the tile has not closed, the driver now raises T instead of crashing; it used to fail on a missing <code>dom.json</code>. (b) The maximal-order stage now enlarges only at primes of 4|det|/disc. Disc 122 had spent over 5 minutes enlarging at p = 61, where C₀ is already maximal.<br><em>Regression on discs 26, 6, 21 and 65: identical module and unit indices.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1672</span><span class="id-body">Pricing error: I quoted "about a minute each". Genus ≥ 4 took 1.3 to 11 minutes, and three surfaces never finished.<br><em>The same kind of under-pricing as H439 and H442. Logged, not hidden.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="known-bad">
+  <strong>KNOWN-BADS, AND THEY MADE NOISE:</strong> K1 broke all 12 balances. K2 was refused 12 out of 12 times. K3 held to 10⁻⁹. K4a and K4b fired on all 5 cone-point surfaces. The second disc-26 form acted as a consistency control: two arithmetic routes, one surface. And the cost wall made noise on three surfaces instead of producing a quiet wrong tile.
+</div>
+<div class="known-bad">
+  <strong>LIMITS:</strong> the FEM values are measured. The floors are capped by the default r* = 1.2. Disc 95's real arm was not retried. Three discs are out of reach until unit enumeration is faster (compiled, or with a smarter basepoint). The survey is small discs only, from one random seed, not a complete list. The trend line through the 2258 point is a description of the data, not a theorem.
+</div>
+
+<div class="ledger">
+  <b>LEDGER H450:</b> 12 surfaces completed in 28.5 min of kit time (40 s to 11 min each). <b>Waste, honestly larger than the useful work:</b> discs 111, 119 and 122 burned about 60 min of compute (T = 10 and T = 11 unit searches, the p = 61 enlargement, and a basepoint experiment that didn't close). The first batch ran 4 jobs on a 2-core box, which slowed everything, and three runs died on the missing-<code>dom.json</code> crash before the fix. Recovered: two kit fixes (I1671) and a regression check.<br>
+  <b>Register tally (through I1672):</b> LIT 1,140 · ORNAMENT 219 · AMBER 68 · DEAD 25 · 250 instruments · 18 corrections · 37 arcs.<br>
+  <b>ORNAMENT, labelled:</b> auto-orbit, bead glow, the plane's shimmer and the ghost's fade. Positions, stem heights, colours by λ₁ and eigenvalue coordinates are data.<br>
+  <b>CUBIT CHECKPOINT:</b> each drum was measured against its own skin. The note falls as the skin grows, but two skins of the same size can still sing apart.
+</div>
+
+<div class="basic-block">
+6.97   THE SMALLEST DRUM (2π/3). HIGHEST NOTE. PROVED SILENT TO 1.69.
+2.15   THE TWIN'S DRUM. REACHED FROM A SECOND FORM. SAME NOTE TO 15 DIGITS.
+1.16   DISC 35 AT 8π, PROVED ABOVE 0.99 ...
+0.75   ... AND DISC 39, ALSO 8π, RINGS AT 0.75. SAME SKIN, DIFFERENT STITCHING.
+0.48   DISC 91 (24π). PROVED ABOVE 0.43.
+0.40   DISC 95 (24π). ¼ PROVED. THE HIGHER FLOOR MISSED BY 5%.
+0.40.1   ↳ RETRY WITH MORE PIECES OR A BETTER TEST FUNCTION. CHEAP. NOT DONE.
+0.28   THE OLD 95-HOLE DRUM, FOR SCALE. ON THE SAME SLOPE. ¼ STILL OPEN THERE.
+---    DISCS 111, 119, 122: THE TILE WOULD NOT CLOSE IN TIME. STOPPED, NOT GUESSED.
+---.1    ↳ THE WALL IS THE UNIT SEARCH (e^T, PURE PYTHON). A COMPILED SEARCH OR A BETTER CENTRE OPENS IT.
+</div>
+<p class="body" style="font-size:.8rem;text-align:center">Line tags are each drum's first note, highest to lowest. "---" marks the drums with no note, because none was measured.</p>
+
+<div class="ad-footer">THE SURVEY · TWELVE DRUMS · TWELVE PROOFS · THREE HONEST BLANKS</div>
+</div>
+<script>
+const V=[{"tag":"d6","disc":6,"A":0.6666666666666666,"g":"0","e2":2,"e3":2,"lam":6.97054,"lam2":11.1985,"floor":1.69,"realok":true,"ev":[-6.669,3.396,9.273],"det":-210,"sides":8,"T":7,"res":4.7176583750641043e-07,"secs":108.0,"Q":[[-3,6,3],[6,5,1],[3,1,4]]},{"tag":"d10","disc":10,"A":1.3333333333333333,"g":"0","e2":0,"e3":4,"lam":2.34208,"lam2":6.7851,"floor":1.69,"realok":true,"ev":[-7.112,0.809,11.303],"det":-65,"sides":10,"T":7,"res":6.740747118261226e-07,"secs":71.6,"Q":[[2,-5,6],[-5,6,-2],[6,-2,-3]]},{"tag":"t14","disc":14,"A":2.0,"g":"1","e2":2,"e3":0,"lam":3.46906,"lam2":5.4948,"floor":1.69,"realok":true,"ev":[-38.639,-3.637,32.276],"det":4536,"sides":12,"T":7,"res":5.04350273322629e-07,"secs":40.8,"Q":[[4,14,6],[14,22,12],[6,12,-36]]},{"tag":"d15","disc":15,"A":2.6666666666666665,"g":"1","e2":0,"e3":2,"lam":2.55565,"lam2":3.5678,"floor":1.69,"realok":true,"ev":[-7.972,-1.554,14.527],"det":180,"sides":14,"T":7,"res":8.327788947326553e-08,"secs":62.9,"Q":[[6,-6,-6],[-6,3,6],[-6,6,-4]]},{"tag":"d21","disc":21,"A":4.0,"g":"1","e2":4,"e3":0,"lam":1.10379,"lam2":1.8732,"floor":0.9389,"realok":true,"ev":[-7.39,3.888,9.501],"det":-273,"sides":18,"T":7,"res":-6.911180852053889e-07,"secs":66.2,"Q":[[1,4,-3],[4,-1,6],[-3,6,6]]},{"tag":"s26","disc":26,"A":4.0,"g":"2","e2":0,"e3":0,"lam":2.146,"lam2":3.312,"floor":1.69,"realok":true,"ev":[-6.074,2.676,6.399],"det":-104,"sides":18,"T":7,"res":4.0065364381725033e-07,"secs":92.6,"Q":[[5,-2,0],[-2,2,4],[0,4,-4]]},{"tag":"s35","disc":35,"A":8.0,"g":"3","e2":0,"e3":0,"lam":1.1605,"lam2":1.4736,"floor":0.9896,"realok":true,"ev":[-7.367,2.972,6.395],"det":-140,"sides":30,"T":7,"res":-9.153020237295806e-07,"secs":43.8,"Q":[[-3,1,6],[1,3,-2],[6,-2,2]]},{"tag":"s39","disc":39,"A":8.0,"g":"3","e2":0,"e3":0,"lam":0.74949,"lam2":1.7928,"floor":0.6596,"realok":true,"ev":[-1.976,3.851,5.125],"det":-39,"sides":30,"T":7,"res":-1.733874110954048e-08,"secs":93.3,"Q":[[4,-1,-2],[-1,4,-1],[-2,-1,-1]]},{"tag":"s74","disc":74,"A":12.0,"g":"4","e2":0,"e3":0,"lam":0.77184,"lam2":1.2928,"floor":0.6725,"realok":true,"ev":[-7.164,5.0,5.164],"det":-185,"sides":42,"T":8,"res":-1.088866619980422e-06,"secs":261.0,"Q":[[-1,-1,6],[-1,5,1],[6,1,-1]]},{"tag":"s65","disc":65,"A":16.0,"g":"5","e2":0,"e3":0,"lam":0.85758,"lam2":0.8859,"floor":0.74,"realok":true,"ev":[-2.552,2.968,8.584],"det":-65,"sides":54,"T":8,"res":-4.084782656565977e-06,"secs":76.4,"Q":[[3,2,-5],[2,2,1],[-5,1,4]]},{"tag":"s91","disc":91,"A":24.0,"g":"7","e2":0,"e3":0,"lam":0.47551,"lam2":0.7039,"floor":0.4349,"realok":true,"ev":[-6.52,7.845,10.674],"det":-546,"sides":78,"T":9,"res":6.867937707433214e-07,"secs":136.1,"Q":[[6,-6,3],[-6,2,6],[3,6,4]]},{"tag":"s95","disc":95,"A":24.0,"g":"7","e2":0,"e3":0,"lam":0.40084,"lam2":0.5948,"floor":0.25,"realok":false,"ev":[-8.089,-1.539,7.629],"det":95,"sides":78,"T":10,"res":-8.514103489787317e-06,"secs":657.1,"Q":[[1,-3,-6],[-3,1,3],[-6,3,-4]]},{"tag":"2258","disc":2258,"A":376,"g":95,"e2":0,"e3":0,"lam":0.27671,"floor":0.1994,"realok":true,"ghost":true}];
+function orbiter(cv,init,draw){const ctx=cv.getContext('2d');let st={aX:init[0],aY:init[1],drag:false,lx:0,ly:0,auto:true};
+  const down=(x,y)=>{st.drag=true;st.auto=false;st.lx=x;st.ly=y;},move=(x,y)=>{if(!st.drag)return;st.aY+=(x-st.lx)*.006;st.aX+=(y-st.ly)*.006;st.lx=x;st.ly=y;};
+  cv.addEventListener('mousedown',e=>down(e.offsetX,e.offsetY));cv.addEventListener('mousemove',e=>move(e.offsetX,e.offsetY));addEventListener('mouseup',()=>st.drag=false);
+  cv.addEventListener('touchstart',e=>{const t=e.touches[0];down(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchmove',e=>{const t=e.touches[0];move(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchend',()=>st.drag=false);
+  const rot=(x,y,z)=>{const x1=x*Math.cos(st.aY)+z*Math.sin(st.aY),z1=-x*Math.sin(st.aY)+z*Math.cos(st.aY);const y1=y*Math.cos(st.aX)-z1*Math.sin(st.aX),z2=y*Math.sin(st.aX)+z1*Math.cos(st.aX);return{x:x1,y:y1,z:z2};};
+  const loop=t=>{draw(ctx,cv.width,cv.height,rot,st,t);requestAnimationFrame(loop);};requestAnimationFrame(loop);}
+const bg=(ctx,W,H)=>{const g=ctx.createRadialGradient(W/2,H/2,30,W/2,H/2,W*.7);g.addColorStop(0,'#1c2232');g.addColorStop(1,'#06080c');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);};
+const col=l=>{const u=Math.max(0,Math.min(1,(Math.log10(l)+0.45)/1.3));return `hsl(${230-190*u},85%,${52+12*u}%)`;};
+// ---- survey scatter ----
+orbiter(document.getElementById('sCanvas'),[-0.25,-0.55],(ctx,W,H,rot,st,t)=>{
+  if(st.auto)st.aY=-0.55+Math.sin(t*0.00025)*0.5;
+  bg(ctx,W,H); const k=.5+.5*Math.sin(t*0.003);
+  const SX=210,SY=165,SZ=16,X=a=>(Math.log10(a)-0.9)*SX,Y=l=>(Math.log10(l)+0.7)*SY,Z=g=>(g-3)*SZ;
+  const pr=(x,y,z)=>{const r=rot(x,-y,z),d=1000/(1000+r.z+300);return{x:W/2-20+r.x*d,y:H/2+170+r.y*d};};
+  const L=(a,b,c,w)=>{ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();};
+  // axes
+  L(pr(X(0.5),0,Z(0)),pr(X(500),0,Z(0)),'rgba(255,255,255,.25)',1);
+  for(const a of [1,10,100]){const p=pr(X(a),0,Z(0));ctx.fillStyle='rgba(255,255,255,.5)';ctx.font='10px JetBrains Mono,monospace';ctx.fillText('A='+a+'π',p.x-14,p.y+14);}
+  for(const l of [0.25,0.5,1,2,4,8]){const p=pr(X(0.5),Y(l),Z(0));ctx.fillStyle='rgba(255,255,255,.45)';ctx.fillText('λ='+l,p.x-48,p.y+3);L(pr(X(0.5),Y(l),Z(0)),pr(X(0.6),Y(l),Z(0)),'rgba(255,255,255,.3)',1);}
+  // quarter plane
+  const q=Y(0.25);ctx.fillStyle=`rgba(140,180,240,${.08+.05*k})`;ctx.beginPath();[pr(X(0.5),q,Z(-4)),pr(X(500),q,Z(-4)),pr(X(500),q,Z(100)),pr(X(0.5),q,Z(100))].forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fill();
+  const lp=pr(X(500),q,Z(-4));ctx.fillStyle='rgba(140,180,240,.8)';ctx.font='11px Inter,sans-serif';ctx.fillText('λ = ¼',lp.x+4,lp.y);
+  const P=V.map(s=>{const g=s.ghost?14:+s.g;return{s,b:pr(X(s.A),Y(s.lam),Z(g)),f:pr(X(s.A),Y(s.floor),Z(g)),o:pr(X(s.A),Y(0.2),Z(g))};}).sort((a,b)=>b.b.y-a.b.y);
+  for(const p of P){const s=p.s;
+    L(p.o,p.f,s.ghost?'rgba(91,191,122,.25)':'rgba(91,191,122,.85)',s.ghost?2:4);
+    L(p.f,p.b,'rgba(255,255,255,.18)',1);
+    ctx.fillStyle=s.ghost?`rgba(232,199,122,${.25+.15*k})`:col(s.lam);ctx.beginPath();ctx.arc(p.b.x,p.b.y,s.ghost?7:6,0,6.283);ctx.fill();
+    if(s.e2||s.e3){ctx.strokeStyle='rgba(232,106,90,.9)';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(p.b.x,p.b.y,9,0,6.283);ctx.stroke();}
+    if(!s.realok){ctx.strokeStyle='rgba(251,200,100,.9)';ctx.setLineDash([3,3]);ctx.beginPath();ctx.arc(p.b.x,p.b.y,12,0,6.283);ctx.stroke();ctx.setLineDash([]);}
+    ctx.fillStyle=s.ghost?'rgba(255,255,255,.45)':'rgba(255,255,255,.85)';ctx.font='11px Inter,sans-serif';ctx.fillText((s.ghost?'2258 (old, AMBER) ':'disc '+s.disc+' ')+s.lam.toFixed(3),p.b.x+10,p.b.y-6);}
+  ctx.fillStyle='rgba(232,199,122,.95)';ctx.font='bold 13px Inter,sans-serif';ctx.fillText('first note vs area: green = proved empty, gold = measured λ₁, red ring = cone points',14,24);
+  ctx.fillStyle='rgba(255,255,255,.55)';ctx.font='12px Inter,sans-serif';ctx.fillText('log–log · depth = genus · dashed amber ring: disc 95, real arm not certified (¼ is)',14,44);
+  ctx.fillStyle='rgba(255,255,255,.3)';ctx.font='10px Inter,sans-serif';ctx.fillText('ornament: auto-orbit, plane shimmer, ghost fade · data: positions, stems, colours',14,H-12);
+});
+// ---- Jacobi eigen-space ----
+orbiter(document.getElementById('jCanvas'),[-0.4,0.6],(ctx,W,H,rot,st,t)=>{
+  if(st.auto)st.aY=0.6+t*0.0002;
+  bg(ctx,W,H);
+  const S=150,pr=(x,y,z)=>{const r=rot(x*S,-y*S,z*S),d=900/(900+r.z+300);return{x:W/2+r.x*d,y:H/2+r.y*d};};
+  const L=(a,b,c)=>{ctx.strokeStyle=c;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();};
+  [[1,0,0,'y₁'],[0,1,0,'y₂'],[0,0,1,'y₃']].forEach(([x,y,z,n])=>{L(pr(-x,-y,-z),pr(x,y,z),'rgba(255,255,255,.3)');const p=pr(1.08*x,1.08*y,1.08*z);ctx.fillStyle='rgba(255,255,255,.6)';ctx.font='11px JetBrains Mono,monospace';ctx.fillText(n,p.x,p.y);});
+  ctx.strokeStyle='rgba(232,199,122,.18)';
+  for(const h of [-1,-.5,.5,1]){ctx.beginPath();for(let j=0;j<=40;j++){const a=j/40*6.283,p=pr(h,h*Math.cos(a)/Math.SQRT2*1.414,h*Math.sin(a));j?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y);}ctx.stroke();}
+  const pts=V.filter(s=>!s.ghost).map(s=>{const m=Math.max(...s.ev.map(Math.abs)),e=s.ev.map(x=>x/m);return{s,p:pr(e[0],e[1],e[2])};});
+  for(const o of pts){ctx.fillStyle=col(o.s.lam);ctx.beginPath();ctx.arc(o.p.x,o.p.y,6,0,6.283);ctx.fill();ctx.fillStyle='rgba(255,255,255,.75)';ctx.font='10px Inter,sans-serif';ctx.fillText(o.s.disc+(o.s.e2||o.s.e3?'°':''),o.p.x+8,o.p.y+3);}
+  ctx.fillStyle='rgba(232,199,122,.95)';ctx.font='bold 13px Inter,sans-serif';ctx.fillText('the inputs in Jacobi space: sorted eigenvalue triple ÷ max |λ|, coloured by the surface\'s first note',14,22);
+  ctx.fillStyle='rgba(255,255,255,.5)';ctx.font='11px Inter,sans-serif';ctx.fillText('° = cone points · scattered inputs, ordered outputs: the form\'s shape does not predict the note',14,40);
+  ctx.fillStyle='rgba(255,255,255,.3)';ctx.font='10px Inter,sans-serif';ctx.fillText('ornament: auto-orbit · data: eigenvalue coordinates, colours',14,H-10);
+});
+</script>
+</body>
+</html>

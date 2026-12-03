@@ -74,10 +74,16 @@ e2, e3 = s1['e2'], s1['e3']
 print("stage 4  units and Dirichlet domain")
 T = A.T
 while True:
-    sh('stage4_units.py', T); X = 2 * math.cosh(T); out = sh('stage4_domain.py', 'units.txt', X); D = J('dom.json')
+    dj = os.path.join(work, 'dom.json')
+    if os.path.exists(dj): os.remove(dj)
+    sh('stage4_units.py', T); X = 2 * math.cosh(T); out = sh('stage4_domain.py', 'units.txt', X)
+    if not os.path.exists(dj):          # polygon not yet closed: not enough units, raise the radius
+        if T >= 11: stamp('domain', 'DEAD', f'domain did not close by T={T}'); done()
+        T += 1; continue
+    D = J('dom.json')
     if 2 * D['Rmax'] <= T + 1e-9: break
     if T >= 11: break
-    T += 1
+    T = max(T + 1, math.ceil(2 * D['Rmax']))
 area_pi = D['area'] / math.pi; target = float(Fr(s1['area_over_pi']))
 gen_line = [l for l in out.splitlines() if 'genus' in l]
 R['stage4'] = dict(T=T, Rmax=D['Rmax'], sides=len(D['K']), area_over_pi=area_pi, units=D['units'], euler=gen_line[-1] if gen_line else None)
