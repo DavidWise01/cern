@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H445 — The Small Twin</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap');
+  :root{--cream:#faf6ed;--cream-dark:#ede5d4;--gold:#c4a35a;--gold-dark:#9e7e3a;--slate:#2b3038;--slate-soft:#4a5060;--slate-faint:#7a8090;--red:#c0392b;--white:#fff;--seal:#7a1f15;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--slate);}
+  .container{max-width:1000px;margin:0 auto;padding:3rem 1rem;position:relative;z-index:1;}
+  .headline{text-align:center;padding:3rem 1rem 2rem;border-bottom:3px solid var(--gold);}
+  .headline .number{font-family:'Inter',sans-serif;font-size:2.4rem;font-weight:900;line-height:1.1;}
+  .headline .equation{font-family:'Inter',sans-serif;font-size:.85rem;font-weight:300;letter-spacing:.08em;color:var(--gold-dark);margin-top:.5rem;}
+  .headline .tagline{font-size:1.2rem;font-style:italic;color:var(--slate-soft);margin-top:1.5rem;line-height:1.6;}
+  .instrument-id{font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--slate-faint);margin-top:1rem;text-align:center;}
+  .eli5-ad{background:var(--white);border:1px solid var(--cream-dark);padding:2rem;margin:2rem auto;max-width:700px;position:relative;}
+  .eli5-ad::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-.7rem;left:2rem;background:var(--cream);padding:0 .8rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.25em;color:var(--gold-dark);}
+  .eli5-ad p{font-size:1.1rem;line-height:1.8;margin-bottom:.8rem;}
+  .seal{max-width:760px;margin:2rem auto;background:var(--white);border:2px solid var(--seal);padding:1.6rem 1.8rem;position:relative;}
+  .seal::before{content:'SEALED v0 — WRITTEN BEFORE ANY COMPUTATION';position:absolute;top:-.75rem;left:1.5rem;background:var(--cream);padding:0 .7rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:800;letter-spacing:.2em;color:var(--seal);}
+  .seal h3{font-family:'Inter',sans-serif;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--seal);margin:1.1rem 0 .4rem;}
+  .seal p,.seal li{font-size:1rem;line-height:1.65;}
+  .seal ul{margin-left:1.2rem;}
+  .seal code{font-family:'JetBrains Mono',monospace;font-size:.85rem;background:#f4efe4;padding:0 .25rem;}
+  .ad-footer{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--cream-dark);margin-top:2rem;font-family:'Inter',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.4em;text-transform:uppercase;color:var(--slate-faint);}
+  .eli5-ad{border:2px solid var(--gold);}
+  .rt{width:100%;border-collapse:collapse;font-family:'Inter',sans-serif;font-size:.82rem;margin:1rem 0;}
+  .rt th{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--slate-faint);text-align:left;padding:.4rem;border-bottom:2px solid var(--gold);}
+  .rt td{padding:.45rem .4rem;border-bottom:1px solid var(--cream-dark);vertical-align:top;}
+  .body{font-size:1.04rem;line-height:1.8;color:var(--slate-soft);margin:.8rem auto;max-width:760px;}
+  .formula{font-family:'JetBrains Mono',monospace;font-size:.92rem;background:#2b3038;color:#f4efe4;padding:1.1rem 1.4rem;margin:1rem auto;max-width:760px;line-height:1.8;}
+  .formula b{color:#e8c77a;}
+  .verdict{background:#2b3038;color:#f4efe4;padding:1.6rem 1.8rem;margin:1.5rem auto;max-width:760px;text-align:center;}
+  .verdict .big{font-family:'Inter',sans-serif;font-size:2.2rem;font-weight:900;color:#e8c77a;letter-spacing:.03em;}
+  .verdict p{margin-top:.6rem;line-height:1.6;}
+  .identity{padding:.55rem 0;border-bottom:1px solid var(--cream-dark);display:flex;align-items:baseline;gap:.8rem;max-width:760px;margin:0 auto;}
+  .id-num{font-family:'Inter',sans-serif;font-weight:700;font-size:.75rem;color:var(--slate-faint);min-width:3.5rem;}
+  .id-body{flex:1;font-size:.95rem;}
+  .stamp{font-family:'Inter',sans-serif;font-weight:700;font-size:.65rem;letter-spacing:.15em;padding:.1rem .5rem;border-radius:2px;}
+  .lit{background:#d4edda;color:#155724;} .amber{background:#fbe8c4;color:#7a4e05;} .dead{background:#f5d0cc;color:#7a1f15;}
+  .canvas-wrap{background:radial-gradient(ellipse at 50% 40%,#1b2230,#0b0e14);margin:1.5rem 0;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:.5rem;right:.8rem;color:rgba(255,255,255,.35);font-family:'Inter',sans-serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;}
+  .known-bad{background:var(--white);border-left:3px solid var(--red);padding:1.1rem 1.4rem;font-size:.92rem;margin:1rem auto;max-width:760px;}
+  .known-bad strong{color:var(--red);}
+  .ledger{background:var(--cream-dark);padding:1rem 1.4rem;font-size:.82rem;color:var(--slate-soft);line-height:1.6;margin:1rem auto;max-width:760px;}
+  .basic-block{background:var(--cream-dark);padding:1.4rem 1rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;line-height:1.55;white-space:pre-wrap;margin:1.2rem auto;max-width:760px;}
+  h2.sec{font-family:'Inter',sans-serif;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-dark);max-width:760px;margin:2.2rem auto .4rem;}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="headline">
+  <div class="number">THE SMALL TWIN</div>
+  <div class="equation">T = [[−38, 16, 8], [16, −38, −10], [8, −10, 4]] · SMITH (2, 18) · det = 2³·3⁴·13 · EVERY "CAN'T BE SHOWN" ON Q3p, SHOWN HERE</div>
+  <div class="tagline">A four-digit sibling with Q3p's template, signature, anisotropy and mod-3 law, but with nothing hidden in its determinant.<br>Run through the same machinery, every wall comes down.</div>
+</div>
+<div class="instrument-id">H445 · Arc XLIV opener · v0 · 2026-12-03 · Q3p stays frozen (F1)</div>
+
+<div class="eli5-ad">
+  <p><strong>Q3p is a giant: its numbers are hundreds of digits long, and one 1,053-digit lump inside it locked six doors. So we built its little twin.</strong></p>
+  <p>The twin, called T, is made the same way: the same "fingerprint" numbers (2 and 18), the same shape (one up-direction, two down), the same rule that it never makes +2, and the same refusal to ever hit zero. The difference: its whole size is just <strong>8,424</strong>, and 8,424 splits cleanly into small primes, <strong>2·2·2·3·3·3·3·13</strong>. No lump, no locked door.</p>
+  <p>Then we went back to every "it exists but we can't show you" from Q3p and <strong>showed it</strong> for the twin. The input that makes exactly −2: <strong>(−3, 0, −5)</strong>. The mirror built from it: a 3×3 grid of whole numbers, checked exactly. A real non-boring symmetry: another 3×3 grid, with numbers up to 8,096 instead of 530 digits. The deed question: <strong>answered</strong>. Its surface has exactly <strong>2 holes</strong>, not 95, and no corners.</p>
+  <p>That's the point of the twin. Nothing about the <em>method</em> was stuck on Q3p. Only the size of one number was. Same machine, small number: everything opens.</p>
+</div>
+
+<div class="verdict">
+  <div class="big">6 of 6 walls down on the twin</div>
+  <p>Explicit −2 vector · explicit reflection · explicit automorphs (76 units in a box, 907 elements counted in a complete ball) · deed decided (disc 26, genus 2) · covolume measured (≈ 500 × 4π) · the quadratic-residue question answered by factoring.</p>
+</div>
+
+<div class="canvas-wrap">
+  <canvas id="tCanvas" width="1000" height="540"></canvas>
+  <div class="canvas-label">the twin's −2 surface, with real points · drag to orbit</div>
+</div>
+<p class="body" style="font-size:.85rem;text-align:center">The twin T in its own Jacobi frame: principal axes with eigenvalues −56.67, −22.06, +6.74, each scaled by √|λ|; the positive axis is vertical. The blue sheet is T = −2. On Q3p's version of this picture (H444) the points were ghosts. Here they are <b>real</b>: v = (−3, 0, −5) (gold) and 186 of its images under the explicit automorphs and their inverses, every one checked exactly to give T = −2. The radius is compressed by asinh (ornament scaling); positions are data.</p>
+
+<h2 class="sec">1 · Twin and original, side by side</h2>
+<table class="rt" style="max-width:760px;margin:1rem auto">
+<tr><th>property</th><th>Q3p</th><th>twin T</th></tr>
+<tr><td>Smith factors d₁, d₂</td><td>2, 18</td><td>2, 18</td></tr>
+<tr><td>det</td><td>2³·3⁴·1129·C (1,059 digits, C unfactored)</td><td><b>2³·3⁴·13 = 8,424</b></td></tr>
+<tr><td>signature</td><td>(1, 2)</td><td>(1, 2)</td></tr>
+<tr><td>anisotropic / ramified</td><td>yes / {2, 1129, ? primes of C}</td><td>yes / <b>{2, 13} exactly</b></td></tr>
+<tr><td>values</td><td>all even; Q ≡ (x+z)² mod 3, never +2</td><td>all even; never +2 (mod 3)</td></tr>
+<tr><td>vector with value −2</td><td>exists (C16), not exhibited</td><td><b>(−3, 0, −5)</b></td></tr>
+<tr><td>integral reflection</td><td>exists, not exhibited</td><td><b>[[−221, −6, 132], [0, 1, 0], [−370, −10, 221]]</b>, det −1, RᵀTR = T exactly</td></tr>
+<tr><td>non-trivial automorph</td><td>≈ 530 digits, not found</td><td><b>[[1657, −324, 468], [−4876, 957, −1376], [8096, −1588, 2285]]</b>, MᵀTM = T exactly</td></tr>
+<tr><td>the deed: disc of the maximal order</td><td>2258·(?) — permanently AMBER</td><td><b>26</b>, decided</td></tr>
+<tr><td>maximal-order surface</td><td>genus 95 or above 9.4·10¹⁵</td><td><b>genus 2</b> (13 ≡ 1 mod 12: no cone points)</td></tr>
+<tr><td>reduced disc of C₀</td><td>4·det = 1296·2258·C (exact)</td><td>4·det = 33,696 = <b>1296·26</b></td></tr>
+<tr><td>symmetry-group covolume</td><td>unknown (local data at C)</td><td><b>≈ 500 × 4π</b> measured (exact local index decidable, not yet computed)</td></tr>
+</table>
+<p class="body"><b>A shared law surfaced:</b> for both forms, the reduced discriminant of the even Clifford order is 4·det, and dividing by the maximal-order discriminant leaves 1296 = 36² = (d₁·d₂)² times whatever is left. For the twin, nothing is left. For Q3p, C is left, if the deed holds. So the template (2, 18) fixes the 1296, and C is exactly the unknown remainder.</p>
+
+<h2 class="sec">2 · The symmetry group, counted</h2>
+<p class="body">The displacement form Φ(x) = B(e, M_x e)/T(e) at a generic timelike base point is <b>positive definite</b> on C₀(T) (eigenvalues 0.49 to 3,217). So "all units with displacement ≤ R" is a finite ellipsoid, and the count is <b>complete</b>, not sampled. Up to R = 14.4: 907 elements (mod ±1). The orbit-counting law N(R) ≈ 2π(cosh R − 1)/Area gives Area ≈ 6,200–7,100, that is about (495–570) × 4π, so the group has index ≈ 500 in the genus-2 group. The shortest element found has |trd| = 70, translation length 2·arccosh(35) = 8.497. Its displacement, 8.501, is consistent with that.</p>
+
+<div class="identity"><span class="id-num">I1620</span><span class="id-body">The twin T has Smith factors (2, 18), det = 2³·3⁴·13, signature (1, 2), is anisotropic, ramifies exactly at {2, 13}, and never takes +2 (mod 3).<br><em>Found by sampling 3·10⁶ forms with Q3p's 2- and 3-parts; T is the one with det 8,424, p ≡ 1 mod 12, Q ≡ +square mod 3, and −2 represented.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1621</span><span class="id-body">T(−3, 0, −5) = −2. The reflection R_v is integral with det −1, and RᵀTR = T exactly.<br><em>Explicit. On Q3p the same object exists but can't be shown.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1622</span><span class="id-body">C₀(T) is built exactly, with norm-form det = det(T)². There are 76 non-scalar norm-1 units with coefficients ≤ 30, and every induced M satisfies MᵀTM = T exactly. The first has trace 4,899 and entries ≤ 8,096.<br><em>The same machine as H443, now with an input it can use.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1623</span><span class="id-body">The deed for T is decided: disc C₀(T)_max = 26, and the maximal-order surface is torsion-free with genus 2.<br><em>det fully factored, so the ramification is known at every prime.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1624</span><span class="id-body">Shared law: d(C₀) = 4·det for both forms. 4·det(T) = 1296·26 and 4·det(Q3p) = 1296·2258·C.<br><em>Exact. The 1296 = (d₁d₂)² comes from the template.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1625</span><span class="id-body">The displacement form Φ is positive definite. A complete count to R = 14.4 finds 907 group elements, and the orbit of v gives 187 points on T = −2, all exact.<br><em>A complete enumeration in an ellipsoid.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1626</span><span class="id-body">Covolume of the twin's symmetry group ≈ (495–570) × 4π, so the index in the genus-2 group is ≈ 500.<br><em>Measured by orbit counting. The exact index (local unit indices at 2 and 3) is decidable but not computed here. A naive Eichler-level guess (648) does not match.</em></span><span class="stamp amber">AMBER</span></div>
+<div class="identity"><span class="id-num">I1627</span><span class="id-body">Known-bad: the mirror sibling found first (det 8,424, Q ≡ −square mod 3) has <b>no</b> −2 vector in a ±12 box, as its mod-3 law forbids. On the twin, the non-unit 1 + e₁e₂ is rejected as a similitude.<br><em>Both controls make noise where they should.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1628</span><span class="id-body">Q3p remains frozen. The twin is a new subject (Arc XLIV), and nothing here is a claim about Q3p, except the shared law I1624, which is exact for both.<br><em>F1 and F3 respected.</em></span><span class="stamp amber">AMBER</span></div>
+
+<div class="known-bad">
+  <strong>KNOWN-BADS, AND THEY MADE NOISE:</strong> the mirror sibling with the opposite mod-3 sign can't hit −2, and the search confirms it. A non-unit fed to the twin's symmetry machine comes back as a similitude, not a symmetry. Every claimed explicit object was checked with exact integer arithmetic.
+</div>
+<div class="known-bad">
+  <strong>LIMITS:</strong> the twin was <em>chosen</em> from about 170 qualifying samples, so it is one sibling, not a typical one. The covolume is an orbit-count estimate with roughly ±10% spread at R = 14.4. "Shortest automorph" means shortest in the enumerated ball, not a proved systole. The shared 1296 law is exact for these two forms. That it holds for every (2, 18) form is plausible but untested here.
+</div>
+
+<div class="ledger">
+  <b>LEDGER H445:</b> 2 sibling searches (3·10⁶ samples, about 40 s), twin facts plus −2 vector plus reflection, C₀(T) and its unit box (±30), 3 group counts (one killed on cost at R = 15.5, about 10 min spent; replaced with R = 14.4, 2.3 min), orbit points. Reused H419's Hilbert code and H443's Clifford code. <b>Waste:</b> the R = 15.5 run (killed), and one variable clash (the global B) fixed on the first error.<br>
+  <b>Register tally (through I1628):</b> LIT 1,104 · ORNAMENT 219 · AMBER 61 · DEAD 24 · 245 instruments · 17 corrections · 36 arcs (XLIV open).<br>
+  <b>ORNAMENT, labelled:</b> asinh radial compression, point glow, auto-orbit. Point positions and the sheet are data.<br>
+  <b>CUBIT CHECKPOINT:</b> the twin's first symmetry is 4 digits long. Q3p's is about 530. That ratio is the whole cost of C.
+</div>
+
+<div class="basic-block">
+d₁=2   THE TWIN HAS Q3P'S FINGERPRINTS (2 AND 18), ITS SHAPE, AND ITS "NEVER +2" RULE.
+d₂=18  BUT ITS SIZE IS 8,424 = 2·2·2·3·3·3·3·13. NO GIANT LUMP.
+−2     THE INPUT THAT MAKES −2: (−3, 0, −5). SHOWN, NOT JUST PROVED.
+R      THE MIRROR FROM IT: WHOLE NUMBERS, CHECKED EXACTLY.
+M      A REAL SYMMETRY: NUMBERS UP TO 8,096. Q3P'S WOULD BE ABOUT 530 DIGITS.
+26     THE DEED: ANSWERED. 2 HOLES, NO CORNERS.
+1296   BOTH FORMS SHARE A HIDDEN FACTOR 1296 = 36². THE FINGERPRINTS MAKE IT. Q3P'S LEFTOVER IS EXACTLY C.
+1296.1   ↳ NEXT: COMPUTE THE TWIN'S EXACT GROUP SIZE, AND TEST THE 1296 LAW ON MANY TWINS.
+</div>
+<p class="body" style="font-size:.8rem;text-align:center">Line tags are the twin's own numbers: d₁, d₂, the −2 value, R (reflection), M (automorph), 26 (the deed), 1296 (the shared law).</p>
+
+<div class="ad-footer">THE SMALL TWIN · SAME MACHINE · SMALL NUMBER · EVERY DOOR OPEN</div>
+</div>
+<script>
+const OR={"lam": [-56.6726090266756, -22.064232439932294, 6.73684146660789], "pts": [[20.3503, -7.6885, -21.7543], [7.2285, 13.5434, -15.3517], [14.3837, -5.4317, -15.3751], [17.7562, 7.0091, -19.0895], [-12.6489, 15.7961, -20.2364], [-12.4379, 15.5047, -19.8771], [-12.1382, 15.1746, -19.432], [19.728, -1.824, -19.8121], [9.6495, 18.081, -20.4948], [19.3617, 7.6629, -20.8229], [18.1385, 7.1745, -19.5058], [22.7056, -2.1067, -22.8031], [19.7469, 7.8107, -21.2356], [21.0525, -1.9533, -21.1429], [-11.3541, 14.1944, -18.1768], [-21.3312, -1.7541, -21.4032], [-13.0994, 16.3535, -20.9531], [10.094, 18.9122, -21.4373], [6.8932, 12.9096, -14.6347], [13.6186, -5.1464, -14.5586], [-19.9274, -1.6386, -19.9947], [10.3127, 19.3237, -21.9034], [9.4344, 17.6528, -20.0157], [20.7879, 8.2204, -22.3543], [17.9105, 7.0843, -19.2607], [18.7827, -1.7366, -18.8628], [19.8016, -7.4783, -21.1667], [-12.3684, 15.4409, -19.7838], [22.6534, -2.1023, -22.7508], [14.6956, 5.8106, -15.8026], [8.2721, 3.27, -8.895], [13.8584, 5.4815, -14.9031], [19.1769, 7.5897, -20.6242], [20.254, -7.6521, -21.6513], [13.6327, -5.1466, -14.5718], [-19.4278, -1.5838, -19.4923], [8.8781, 16.6119, -18.8355], [-20.8763, -1.7149, -20.9466], [-14.6035, -1.2008, -14.6528], [19.41, -7.3349, -20.7496], [20.2062, -7.631, -21.5992], [-13.439, -1.0956, -13.4836], [17.5177, 6.9331, -18.8398], [-19.1194, -1.5672, -19.1835], [9.7137, 18.2014, -20.6312], [-13.7972, -1.1309, -13.8435], [20.3421, 8.0441, -21.8749], [21.5294, -1.9953, -21.6216], [18.3436, -1.696, -18.4219], [-20.3824, -1.6707, -20.4507], [-12.6699, 15.7939, -20.2478], [19.3767, 7.6615, -20.8364], [19.4968, -7.366, -20.8419], [-13.1638, 16.4339, -21.0561], [17.7101, -6.6859, -18.9301], [9.0617, 16.9707, -19.2385], [6.8859, 12.8994, -14.6223], [-20.37, -1.6697, -20.4384], [19.4976, -7.3628, -20.8415], [19.2384, -7.2701, -20.5663], [-8.3147, 10.3559, -13.2808], [-20.6942, -1.6999, -20.7639], [-20.324, -1.6569, -20.3915], [9.4025, 17.6167, -19.9688], [18.6835, 7.3945, -20.0936], [-12.7632, 15.9389, -20.4192], [19.1599, -7.2388, -20.4818], [18.6051, 7.3441, -20.0021], [-18.3052, -1.5273, -18.3689], [-12.4698, 15.5892, -19.9629], [9.6115, 18.0081, -20.4125], [-14.7063, -1.2081, -14.7558], [-12.1592, 15.1573, -19.4317], [17.4209, 6.8767, -18.729], [-12.1671, 15.1672, -19.4443], [-19.3078, -1.586, -19.3728], [-19.751, -1.6102, -19.8165], [8.9903, -0.8349, -9.029], [9.4008, 17.6105, -19.9625], [-11.303, 14.0777, -18.0538], [15.0926, -5.6998, -16.133], [19.0333, -7.1909, -20.3464], [18.6952, 7.3991, -20.1062], [-9.0174, 11.2409, -14.4108], [-8.0189, 10.0249, -12.8374], [20.2082, 7.9912, -21.7309], [15.466, -1.4344, -15.5323], [-5.1414, 6.4137, -8.2201], [-18.7488, -1.5644, -18.814], [-20.0633, -1.6498, -20.131], [18.6001, 7.3553, -20.0016], [19.7788, 7.8205, -21.2687], [21.7273, -2.0136, -21.8204], [-19.8731, -1.6582, -19.9422], [10.1435, 19.0049, -21.5425], [-21.0971, -1.7293, -21.1679], [-12.2834, 15.3348, -19.6478], [3.7776, 7.0825, -8.027], [19.3645, 7.6566, -20.8232], [21.0857, -1.9569, -21.1763], [19.5569, -7.3831, -20.9041], [10.2642, 19.2328, -21.8004], [9.9975, 18.7283, -21.2296], [16.0866, -1.4929, -16.1557], [-12.7765, 15.913, -20.4074], [-8.8935, 11.1064, -14.2284], [19.7522, -1.8306, -19.8368], [-11.7793, 14.7102, -18.8452], [9.6603, 18.0755, -20.495], [-19.7502, -1.6224, -19.8167], [-12.5939, 15.7443, -20.1616], [-12.6973, 15.8566, -20.3139], [10.0575, 18.8438, -21.3599], [13.7445, -1.2708, -13.8031], [7.1344, 13.3683, -15.153], [-8.9437, 11.1654, -14.3058], [-12.057, 15.057, -19.2895], [21.8987, -2.0323, -21.9928], [22.3441, -2.0723, -22.44], [-7.9783, -0.6588, -8.0055], [14.4337, -1.3377, -14.4956], [-18.028, -1.4697, -18.0878], [12.5507, 4.9673, -13.4979], [-17.7805, -1.4495, -17.8395], [-18.3167, -1.5283, -18.3804], [12.3267, 4.8658, -13.2523], [-11.7369, 14.6182, -18.7469], [18.8496, -7.1181, -20.1488], [9.7233, 18.2098, -20.6432], [20.2818, 8.0222, -21.8107], [19.8049, -1.8311, -19.8893], [-12.5934, 15.7219, -20.1438], [21.7715, -2.0191, -21.8649], [9.3666, 17.526, -19.872], [20.6023, -7.78, -22.0223], [20.095, -7.5862, -21.4793], [17.9368, -6.7782, -19.1748], [10.1469, 19.0032, -21.5425], [15.6093, -1.4483, -15.6763], [18.3533, -6.9356, -19.6201], [6.301, 11.7898, -13.3679], [14.0358, -5.3028, -15.0041], [-13.3012, -1.1098, -13.3474], [21.0509, -7.9494, -22.5018], [9.8832, 18.5189, -20.9911], [21.0989, -1.9581, -21.1896], [19.9084, -1.8407, -19.9934], [-12.1458, 15.1842, -19.4443], [-12.3861, 15.4268, -19.7838], [-20.4219, -1.6793, -20.4909], [20.8286, 8.2355, -22.3976], [22.0849, -2.0491, -22.1797], [20.1237, 7.9569, -21.6397], [-13.1442, 16.3851, -21.0057], [21.5293, -1.998, -21.6218], [10.3352, 19.3609, -21.9467], [17.9383, -6.772, -19.174], [21.0134, -1.9475, -21.1035], [-12.4763, 15.5391, -19.9279], [19.2441, 7.6099, -20.6941], [9.9916, 18.7173, -21.2172], [21.001, -1.9463, -21.091], [20.3631, -1.8893, -20.4505], [19.4452, 7.6913, -20.911], [10.2416, 19.1856, -21.748], [18.5093, 7.3064, -19.8992], [19.7895, -7.4737, -21.1537], [20.4676, -7.7291, -21.8783], [9.8761, 18.4959, -20.9675], [-19.1177, -1.5951, -19.1841], [-21.2285, -1.7456, -21.3002], [-20.8991, -1.713, -20.9692], [19.311, -7.2975, -20.6439], [14.1605, 5.5997, -15.2275], [21.2622, -8.0299, -22.728], [17.2966, 6.8277, -18.5954], [1.4738, -2.1269, -2.5736], [22.2282, -2.0624, -22.3237], [20.5532, -7.7621, -21.97], [8.9452, 16.7526, -18.9912], [21.4484, -1.9892, -21.5404], [19.8048, -1.8368, -19.8898], [-20.7714, -1.7063, -20.8414], [8.9227, -3.3702, -9.538], [8.5522, 16.0023, -18.1442], [20.0492, -1.8594, -20.1353], [19.2532, -7.2684, -20.5795]]};
+(function(){
+  const cv=document.getElementById('tCanvas'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  let aX=-0.35,aY=0.6,drag=false,lx=0,ly=0,auto=true;
+  const down=(x,y)=>{drag=true;auto=false;lx=x;ly=y;},move=(x,y)=>{if(!drag)return;aY+=(x-lx)*.006;aX+=(y-ly)*.006;lx=x;ly=y;};
+  cv.addEventListener('mousedown',e=>down(e.offsetX,e.offsetY));cv.addEventListener('mousemove',e=>move(e.offsetX,e.offsetY));addEventListener('mouseup',()=>drag=false);
+  cv.addEventListener('touchstart',e=>{const t=e.touches[0];down(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchmove',e=>{const t=e.touches[0];move(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchend',()=>drag=false);
+  function rot(x,y,z){const x1=x*Math.cos(aY)+z*Math.sin(aY),z1=-x*Math.sin(aY)+z*Math.cos(aY);const y1=y*Math.cos(aX)-z1*Math.sin(aX),z2=y*Math.sin(aX)+z1*Math.cos(aX);return{x:x1,y:y1,z:z2};}
+  const S=6.6;function pr(a,X,b){const r=rot(a*S,-X*S,b*S),d=1000/(1000+r.z+250);return{x:W/2+r.x*d,y:H/2+20+r.y*d,z:r.z};}
+  function line(p,c,w){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();p.forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));ctx.stroke();}
+  const comp=(a,X,b)=>{const r=Math.hypot(a,X,b),s=r?Math.asinh(r)/r:1;return[a*s,X*s,b*s];};
+  const ph=Math.random()*6.28;
+  function draw(t){
+    if(auto)aY=0.6+t*0.00015;
+    const g=ctx.createRadialGradient(W/2,H/2,30,W/2,H/2,W*.7);g.addColorStop(0,'#1c2232');g.addColorStop(1,'#06080c');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    [[[0,-34,0],[0,34,0],'232,199,122','+6.74 axis'],[[-34,0,0],[34,0,0],'140,180,240','−56.67'],[[0,0,-34],[0,0,34],'140,180,240','−22.06']].forEach(([a,b,c,l])=>{const p=pr(...a),q=pr(...b);line([p,q],`rgba(${c},.4)`,1);ctx.fillStyle=`rgba(${c},.8)`;ctx.font='11px Inter,sans-serif';ctx.fillText(l,q.x+4,q.y);});
+    // T=-2 sheet: a^2+b^2 - X^2 = 2 (in Jacobi units), drawn with the same asinh compression
+    for(let kk=-30;kk<=30;kk+=3){const X=Math.sinh(kk),r=Math.sqrt(2+X*X),pts=[];for(let j=0;j<=64;j++){const an=j/64*6.283,c=comp(r*Math.cos(an),X,r*Math.sin(an));pts.push(pr(c[0],c[1],c[2]));}line(pts,'rgba(140,180,240,.22)',1);}
+    const P=OR.pts.map(([n1,n2,p],i)=>{const q=pr(n1,p,n2);q.i=i;return q;});P.sort((a,b)=>b.z-a.z);
+    P.forEach(q=>{const k=.5+.5*Math.sin(t*0.003+q.i+ph);ctx.fillStyle=`rgba(170,210,255,${.45+.4*k})`;ctx.beginPath();ctx.arc(q.x,q.y,2.6,0,6.283);ctx.fill();});
+    // v itself: find point closest to origin
+    let best=null,bd=1e9;OR.pts.forEach(p=>{const d=Math.hypot(...p);if(d<bd){bd=d;best=p;}});
+    if(best){const q=pr(best[0],best[2],best[1]);ctx.fillStyle='#e8c77a';ctx.beginPath();ctx.arc(q.x,q.y,6,0,6.283);ctx.fill();ctx.fillStyle='rgba(232,199,122,.9)';ctx.font='12px Inter,sans-serif';ctx.fillText('v = (−3, 0, −5),  T(v) = −2',q.x+9,q.y-6);}
+    ctx.fillStyle='rgba(232,199,122,.95)';ctx.font='bold 13px Inter,sans-serif';ctx.fillText('the twin T in its Jacobi frame: 187 real integer points on T = −2',14,24);
+    ctx.fillStyle='rgba(255,255,255,.55)';ctx.font='12px Inter,sans-serif';ctx.fillText('v and its images under explicit automorphs (words of length ≤ 3), each checked exactly',14,44);
+    ctx.fillStyle='rgba(255,255,255,.3)';ctx.font='10px Inter,sans-serif';ctx.fillText('ornament: asinh radial compression, twinkle, auto-orbit',14,H-14);
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
