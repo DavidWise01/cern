@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H448 — The Kit</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap');
+  :root{--cream:#faf6ed;--cream-dark:#ede5d4;--gold:#c4a35a;--gold-dark:#9e7e3a;--slate:#2b3038;--slate-soft:#4a5060;--slate-faint:#7a8090;--red:#c0392b;--white:#fff;--seal:#7a1f15;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--slate);}
+  .container{max-width:1000px;margin:0 auto;padding:3rem 1rem;position:relative;z-index:1;}
+  .headline{text-align:center;padding:3rem 1rem 2rem;border-bottom:3px solid var(--gold);}
+  .headline .number{font-family:'Inter',sans-serif;font-size:2.4rem;font-weight:900;line-height:1.1;}
+  .headline .equation{font-family:'Inter',sans-serif;font-size:.85rem;font-weight:300;letter-spacing:.08em;color:var(--gold-dark);margin-top:.5rem;}
+  .headline .tagline{font-size:1.2rem;font-style:italic;color:var(--slate-soft);margin-top:1.5rem;line-height:1.6;}
+  .instrument-id{font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--slate-faint);margin-top:1rem;text-align:center;}
+  .eli5-ad{background:var(--white);border:1px solid var(--cream-dark);padding:2rem;margin:2rem auto;max-width:700px;position:relative;}
+  .eli5-ad::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-.7rem;left:2rem;background:var(--cream);padding:0 .8rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.25em;color:var(--gold-dark);}
+  .eli5-ad p{font-size:1.1rem;line-height:1.8;margin-bottom:.8rem;}
+  .seal{max-width:760px;margin:2rem auto;background:var(--white);border:2px solid var(--seal);padding:1.6rem 1.8rem;position:relative;}
+  .seal::before{content:'SEALED v0 — WRITTEN BEFORE ANY COMPUTATION';position:absolute;top:-.75rem;left:1.5rem;background:var(--cream);padding:0 .7rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:800;letter-spacing:.2em;color:var(--seal);}
+  .seal h3{font-family:'Inter',sans-serif;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--seal);margin:1.1rem 0 .4rem;}
+  .seal p,.seal li{font-size:1rem;line-height:1.65;}
+  .seal ul{margin-left:1.2rem;}
+  .seal code{font-family:'JetBrains Mono',monospace;font-size:.85rem;background:#f4efe4;padding:0 .25rem;}
+  .ad-footer{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--cream-dark);margin-top:2rem;font-family:'Inter',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.4em;text-transform:uppercase;color:var(--slate-faint);}
+  .eli5-ad{border:2px solid var(--gold);}
+  .rt{width:100%;border-collapse:collapse;font-family:'Inter',sans-serif;font-size:.82rem;margin:1rem 0;}
+  .rt th{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--slate-faint);text-align:left;padding:.4rem;border-bottom:2px solid var(--gold);}
+  .rt td{padding:.45rem .4rem;border-bottom:1px solid var(--cream-dark);vertical-align:top;}
+  .body{font-size:1.04rem;line-height:1.8;color:var(--slate-soft);margin:.8rem auto;max-width:760px;}
+  .formula{font-family:'JetBrains Mono',monospace;font-size:.92rem;background:#2b3038;color:#f4efe4;padding:1.1rem 1.4rem;margin:1rem auto;max-width:760px;line-height:1.8;}
+  .formula b{color:#e8c77a;}
+  .verdict{background:#2b3038;color:#f4efe4;padding:1.6rem 1.8rem;margin:1.5rem auto;max-width:760px;text-align:center;}
+  .verdict .big{font-family:'Inter',sans-serif;font-size:2.2rem;font-weight:900;color:#e8c77a;letter-spacing:.03em;}
+  .verdict p{margin-top:.6rem;line-height:1.6;}
+  .identity{padding:.55rem 0;border-bottom:1px solid var(--cream-dark);display:flex;align-items:baseline;gap:.8rem;max-width:760px;margin:0 auto;}
+  .id-num{font-family:'Inter',sans-serif;font-weight:700;font-size:.75rem;color:var(--slate-faint);min-width:3.5rem;}
+  .id-body{flex:1;font-size:.95rem;}
+  .stamp{font-family:'Inter',sans-serif;font-weight:700;font-size:.65rem;letter-spacing:.15em;padding:.1rem .5rem;border-radius:2px;}
+  .lit{background:#d4edda;color:#155724;} .amber{background:#fbe8c4;color:#7a4e05;} .dead{background:#f5d0cc;color:#7a1f15;}
+  .canvas-wrap{background:radial-gradient(ellipse at 50% 40%,#1b2230,#0b0e14);margin:1.5rem 0;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:.5rem;right:.8rem;color:rgba(255,255,255,.35);font-family:'Inter',sans-serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;}
+  .known-bad{background:var(--white);border-left:3px solid var(--red);padding:1.1rem 1.4rem;font-size:.92rem;margin:1rem auto;max-width:760px;}
+  .known-bad strong{color:var(--red);}
+  .ledger{background:var(--cream-dark);padding:1rem 1.4rem;font-size:.82rem;color:var(--slate-soft);line-height:1.6;margin:1rem auto;max-width:760px;}
+  .basic-block{background:var(--cream-dark);padding:1.4rem 1rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;line-height:1.55;white-space:pre-wrap;margin:1.2rem auto;max-width:760px;}
+  h2.sec{font-family:'Inter',sans-serif;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-dark);max-width:760px;margin:2.2rem auto .4rem;}
+</style>
+<body>
+<div class="container">
+
+<div class="headline">
+  <div class="number">THE KIT</div>
+  <div class="equation">ONE FORM IN · NINE STAGES · THREE CONTROLS · ONE REPORT OUT · <b>A STRANGER PROVED IN 86 SECONDS</b></div>
+  <div class="tagline">The pipeline from H433 to H447, in one folder and driven by one command.<br>It reproduced the twin without being told the answers. Then it took a form it had never seen and proved that form's surface has no note below 0.9896.</div>
+</div>
+<div class="instrument-id">H448 · run closer · v0 · 2026-12-03</div>
+
+<div class="eli5-ad">
+  <p><strong>For fifteen instruments we built one drum at a time, by hand: find the drum's shape, cut its tile, glue the edges, count the loops, play it, then prove its lowest note.</strong></p>
+  <p>This instrument is the <strong>drum factory</strong>. You feed it a recipe, three rows of three whole numbers. A conveyor belt passes it through nine machines, and at each one a clerk stamps the result: green for done, yellow for "measured but not proved", red for "refused".</p>
+  <p>The factory has three <strong>alarm bells</strong>, and each one is supposed to ring when we sabotage it on purpose. Hide the shortest loop and the scale tips. Ask it to prove a note-free zone that actually contains a note and it refuses. If the tile's area is wrong, the clerk catches it.</p>
+  <p>Some recipes it <strong>won't touch</strong>. A recipe with a thousand-digit number is turned away at the door, which is where the big Q3p recipe stopped. A recipe that makes a ball instead of a drum is refused, and so is a drum with open ends. A drum with pinch points gets built and measured, but not proved, because the proof machine doesn't know about pinches yet.</p>
+  <p>The test: we gave it the twin's recipe without the answers, and it got all of them right. Then we gave it a <strong>stranger</strong>, picked at random, that nobody had studied. In 86 seconds it built a 3-hole drum and proved it is silent all the way up to 0.9896.</p>
+</div>
+
+<div class="verdict">
+  <div class="big">twin reproduced · stranger proved · Q3p refused at the door</div>
+  <p>disc-35 surface (new): genus 3, 30-gon, area 8π, λ₁ ≈ 1.1605, <b>no eigenvalue in (0, 0.9896] — certified</b>.<br>Every control rang in both full runs. Every refusal happened where it should.</p>
+</div>
+
+<div class="canvas-wrap">
+  <canvas id="tCanvas" width="1000" height="520"></canvas>
+  <div class="canvas-label">three tiles on the hyperboloid · drag to orbit</div>
+</div>
+<p class="body" style="font-size:.85rem;text-align:center">Each Dirichlet tile is drawn from the kit's own <code>dom.json</code>, placed at its true hyperbolic distance ρ from the centre, with height log cosh ρ, the hyperboloid compressed so three tiles fit side by side. Edge colour shows the side pairing, so two edges of the same colour are glued. <b>Left:</b> the twin (disc 26), 18 sides, genus 2. <b>Centre:</b> the stranger (disc 35), 30 sides, genus 3. <b>Right:</b> the torsion form (disc 14), 12 sides. Its two <span style="color:#c0392b">red</span> edges are each glued to themselves. The midpoint of each is an order-2 cone point, e₂ = 2, and that is why the kit stops there.</p>
+
+<div class="canvas-wrap">
+  <canvas id="jCanvas" width="1000" height="420"></canvas>
+  <div class="canvas-label">the inputs, in Jacobi coordinates · drag to orbit</div>
+</div>
+<p class="body" style="font-size:.85rem;text-align:center">Each input form is rotated to its principal axes (Jacobi), so Q = λ₁y₁² + λ₂y₂² + λ₃y₃². Its null cone Q = 0 is drawn there. Each axis is scaled by 1/√|λ|, so the cone is circular, and the axis labels carry the eigenvalues. An indefinite form always has a cone, and the cone is what makes a surface. The fourth plate is Q3p. The kit computed its signature (1, 2) exactly, with no floats, and then refused, because its determinant has 1,059 digits.</p>
+
+<h2 class="sec">1 · The kit</h2>
+<div class="formula"><b>python3 kit/run.py '[[-3,1,6],[1,3,-2],[6,-2,2]]'</b>   [--L 12] [--T 7] [--hfem 0.1] [--rstar 1.2] [--no-cert]<br>
+stage 1  arithmetic   det, Smith, exact signature, ramified primes, disc, e₂, e₃, area, genus<br>
+stage 2  order        an algebra (a, b) with the same ramification, plus a maximal order<br>
+stage 3  index        [O_max : C₀(Q)] as a module, and the unit index from residue counts mod pᵏ<br>
+stage 4  surface      norm-1 units, Dirichlet domain, exactness gate 2R ≤ T (T is raised if it fails)<br>
+stage 5  loops        geodesics to length L, multiplicities from narrow class numbers<br>
+stage 6  spectrum     P2 FEM on the glued tile, at h, 1.4h and 2h<br>
+stage 7  balance      Selberg trace formula, σ = 2, 2.5, 3<br>
+stage 8–9  proof      interval certificate on (0, ¼], then on (0, ¼ + r*²]<br>
+<b>controls</b>  K1 drop shortest loop · K2 certify past λ₁ · K3 Dirichlet vs Gauss–Bonnet area<br>
+<b>refusals</b>  det &gt; 60 digits · definite · split (cusps) · torsion stops after stage 4 (AMBER)</div>
+<p class="body">The kit is 15 scripts plus the driver, each lifted from the instrument that first built it, with every constant that was particular to Q3p or the twin replaced by something read from <code>cfg.json</code> or <code>stage1.json</code>. Those constants were the primes, the area, the loop cutoff, the support of the test function, the identity factor and the mesh size. Each stage writes a json file, and the driver stamps each one and writes <code>report.json</code>.</p>
+
+<h2 class="sec">2 · The runs</h2>
+<table class="rt" style="max-width:760px;margin:1rem auto">
+<tr><th>input</th><th>arithmetic</th><th>surface</th><th>spectrum and proof</th><th>time</th></tr>
+<tr><td><b>twin</b><br>[[−38,16,8],[16,−38,−10],[8,−10,4]]</td><td>det 8,424 · ram {2,13} · disc 26 · module 1296 · units 432</td><td>18 sides · 4.000000000π · genus 2 · 237 loop lengths, <b>identical to H447's list</b></td><td>λ₁ ≈ 2.14600 · balance 4·10⁻⁷ · ¼ <span class="stamp lit">LIT</span> · 1.69 <span class="stamp lit">LIT</span></td><td>97 s</td></tr>
+<tr><td><b>stranger</b><br>[[−3,1,6],[1,3,−2],[6,−2,2]]</td><td>det −140 · ram {5,7} · disc 35 · module 16 · units 12</td><td>30 sides · 8.000000000π · genus 3 · 215 lengths</td><td>λ₁ ≈ 1.1605 · balance 9·10⁻⁷ · ¼ <span class="stamp lit">LIT</span> · 0.9896 <span class="stamp lit">LIT</span></td><td>86 s</td></tr>
+<tr><td><b>torsion</b><br>[[4,14,6],[14,22,12],[6,12,−36]]</td><td>det 4,536 · ram {2,7} · disc 14 · module 1296 · units 432</td><td>12 sides · 2.000000000π · e₂ = 2 (two self-glued sides)</td><td>stopped <span class="stamp amber">AMBER</span>: no elliptic terms in the trace formula</td><td>13 s</td></tr>
+<tr><td><b>Q3p</b></td><td>signature (1,2) exact · det 1,059 digits</td><td colspan="2">refused at stage 1 <span class="stamp dead">DEAD</span>, by design. No new Q3p claim is made (F1, F3).</td><td>&lt;1 s</td></tr>
+<tr><td>I₃ · diag(1,1,−1)</td><td colspan="3">definite → refused · split (isotropic over ℚ) → refused <span class="stamp dead">DEAD</span></td><td>&lt;1 s</td></tr>
+</table>
+<p class="body"><b>Independent check on the twin.</b> Stage 2 chose the algebra (2, −13) where H447 used (2, 13), so the maximal order has a different basis, and the tile and FEM mesh came out differently (5,770 against 5,810 degrees of freedom). λ₁ still agrees to 5·10⁻⁷ (2.145995 against 2.145995), the loop lists are identical entry for entry, and the area is again exactly 4π. The same surface computed from a different starting point is a stronger check than re-running the same code.</p>
+<p class="body"><b>How the stranger was picked.</b> I drew 30,000 random symmetric forms with entries in [−6, 6] (seed 448) and kept those that are indefinite, ramified and torsion-free. In disc order, the first ten are 26, 35, 39, 65, 74, 91, 95, 111, 119 and 122. 26 is the twin's disc. 35 is the first disc that is new here, and it was run with the defaults, untouched.</p>
+
+<h2 class="sec">3 · Register</h2>
+<div class="identity"><span class="id-num">I1646</span><span class="id-body">The kit: one driver plus 15 stage scripts. The input is Q, with optional L, T, h and r*. There is no constant left over from Q3p or the twin.<br><em>kit/ in the repository, with a README.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1647</span><span class="id-body">Twin reproduced blind: disc 26, module 1296, unit index 432, 18 sides, area 4π, genus 2, 237 loop lengths identical to H447's, λ₁ = 2.14600, ¼ certified.<br><em>Different algebra, (2, −13) against (2, 13), so it is an independent route to the same surface.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1648</span><span class="id-body">Stranger [[−3,1,6],[1,3,−2],[6,−2,2]]: det −140, ramified {5, 7}, disc 35, [O_max : C₀] = 16, unit index 12. Surface: 30 sides, exact (2R = 6.13 ≤ 7), area 8π, genus 3.<br><em>Not one parameter tuned.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1649</span><span class="id-body">Stranger spectrum: λ₁ ≈ 1.1605, λ₂ ≈ 1.4736, λ₃ ≈ 1.9077.<br><em>P2 FEM on three meshes; not certified.</em></span><span class="stamp amber">AMBER</span></div>
+<div class="identity"><span class="id-num">I1650</span><span class="id-body"><b>Certificate: the disc-35 surface has no eigenvalue in (0, 0.9896].</b> The trace formula balances to 9·10⁻⁷ at σ = 2.<br><em>Interval arithmetic, 27 s, margin 229%.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1651</span><span class="id-body">Torsion form (det 4,536, disc 14): area 2π, 12 sides, two of them self-glued (e₂ = 2), module 1296 and unit index 432 again. The kit stops before the spectrum, as designed.<br><em>The Euler count the domain stage prints (1.5) is not a genus when there are cone points. The report keeps it but does not stamp it.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1652</span><span class="id-body">Refusals: Q3p at stage 1 (1,059-digit det), I₃ (definite), diag(1, 1, −1) (split).<br><em>Each one is a DEAD stamp with a reason, not a crash.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1653</span><span class="id-body">Controls in both full runs. K1, dropping the shortest loop, moves the balance by −0.47 (twin) and −0.23 (stranger), against residuals below 10⁻⁶. K2, certifying past λ₁, is refused both times. K3: the area matches to 10⁻⁹.<br><em>Every known-bad made noise.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1654</span><span class="id-body">Fault found in my own gate: on Q3p, stage 1 first crashed while turning its entries into floats for the eigenvalues, before reaching its size check. A gate that crashes is not a gate. Fixed: the signature now comes from the exact characteristic polynomial (Descartes' rule is exact for real-rooted polynomials), and floats are used only when the det has at most 300 digits.<br><em>Caught by the Q3p control on its first run.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="known-bad">
+  <strong>KNOWN-BADS, AND THEY MADE NOISE:</strong> K1 and K3 fired as designed on every full run. K2 was refused both times. Q3p, the identity form and the split form were each refused with a stated reason. The first Q3p run also caught a real fault in the kit's own front door (I1654).
+</div>
+<div class="known-bad">
+  <strong>LIMITS:</strong> K2's refusal is necessary but not sufficient. At r* = 1.45 the twin's real-arm grid also has a large Lipschitz slack, so "refused" doesn't by itself show that the eigenvalue was the reason. The unit index is read off once two consecutive k give the same ratio, which is a stabilisation test, not a proof of the conductor. FEM eigenvalues are measured, not proved. The certificates assume the loop list is complete to L, which the balance checks but does not prove. Torsion needs elliptic terms that the kit doesn't have.
+</div>
+
+<div class="ledger">
+  <b>LEDGER H448:</b> stage generalisation (15 scripts patched from H434–H447), 3 bugs fixed during assembly: stage 1 eigenvalues through sympy (PrecisionExhausted), the hardcoded λ₁ and systole in the balance controls, and the Q3p float overflow (I1654). Runs: twin 97 s, stranger 86 s, torsion 13 s, refusals under 1 s each. Scan: 30,000 random forms, a few seconds. <b>Waste:</b> one inverted filter in my scan, which kept the isotropic primes instead of the ramified ones and gave odd-sized ramification sets. The parity of the ramification set flagged it, the filter was fixed, and the check is now an assertion. One partial twin run died on the K2 line match, which only changed how the result was read.<br>
+  <b>Register tally (through I1654):</b> LIT 1,127 · ORNAMENT 219 · AMBER 63 · DEAD 25 · 248 instruments · 18 corrections · 37 arcs.<br>
+  <b>RUN CLOSER:</b> the pipeline is now portable. Q3p stays frozen under F1–F6, and the kit refuses it by construction.<br>
+  <b>ORNAMENT, labelled:</b> auto-orbit, the pulsing self-glued edges, the hyperboloid wire, the Q3p plate's glow. Tile vertices, pairing colours, cone apertures and eigenvalue labels are data.<br>
+  <b>CUBIT CHECKPOINT:</b> one rule set every scale in this kit: measure the thing against its own length. The tile's area against Gauss–Bonnet, the loop count against the balance, the proof against the first note.
+</div>
+
+<div class="basic-block">
+0.56   STAGE 1. THE NUMBER WAS READ. Q3P'S 1,059 DIGITS WERE TURNED AWAY HERE.
+0.56.1   ↳ THE FIRST TIME, THE DOOR CRASHED INSTEAD OF REFUSING. FIXED. A GATE MUST SAY NO, NOT FALL OVER.
+1.06   STAGE 2. AN ALGEBRA WITH THE SAME BAD PRIMES WAS FOUND. A DIFFERENT ONE FROM LAST TIME, SAME ANSWERS.
+2.17   STAGE 3. HOW MANY TIMES THE BIG GROUP HOLDS THE SMALL ONE. TWIN: 432. STRANGER: 12.
+5.32   STAGE 4. THE TILE WAS CUT AND GLUED. THE AREA MATCHED TO 9 DECIMALS.
+7.52   STAGE 5. THE LOOPS WERE COUNTED. THE TWIN'S LIST CAME OUT IDENTICAL.
+1.20   STAGE 6. THE DRUM WAS PLAYED ON THREE MESHES.
+0.49   STAGE 7. THE SCALE BALANCED. HIDE A LOOP AND IT TIPS.
+25.85  STAGE 9. THE PROOF. ASK FOR TOO MUCH AND IT SAYS NO.
+∑97    ONE BUTTON. THE TWIN TOOK 97 SECONDS, AND THE STRANGER WAS PROVED SILENT TO 0.9896 IN 86.
+</div>
+<p class="body" style="font-size:.8rem;text-align:center">Line tags are the seconds each stage took on the twin's run. Stage 4 is units plus domain (5.24 + 0.08), stage 3 is both of its scripts, and the last line is the total. The tags are the spend, written where it was spent.</p>
+
+<div class="ad-footer">THE KIT · ONE FORM IN · ONE REPORT OUT · THE BELLS RING ON CUE</div>
+</div>
+<script>
+const V={"twin":{"K":[[0.49319,-0.83001],[0.87852,-0.38649],[0.91075,-0.32047],[0.94839,-0.18588],[0.94461,0.09775],[0.8338,0.47823],[0.80061,0.53513],[0.3708,0.88681],[-0.02051,0.94943],[-0.57187,0.7708],[-0.91879,0.29663],[-0.93313,0.22457],[-0.88171,-0.35273],[-0.75317,-0.60559],[-0.52623,-0.80649],[-0.46896,-0.83905],[0.07301,-0.96021],[0.36863,-0.89337]],"lab":[254,252,285,288,282,259,257,283,209,255,253,208,289,207,258,256,206,284],"pair":{"0":9,"1":10,"2":17,"3":12,"4":7,"5":14,"6":15,"7":4,"8":11,"9":0,"10":1,"11":8,"12":3,"13":16,"14":5,"15":6,"16":13,"17":2},"ev":[-56.6726,-22.0642,6.7368],"Q":[[-38,16,8],[16,-38,-10],[8,-10,4]],"spec":[-0.0,2.146,3.312,4.1438,4.4636,5.0497]},"s35":{"K":[[0.79206,-0.5935],[0.7152,0.68567],[0.65204,0.75243],[0.59859,0.79417],[0.48873,0.86388],[0.40092,0.90859],[0.16753,0.97663],[0.05777,0.9911],[0.00275,0.99311],[-0.09565,0.98793],[-0.35326,0.9278],[-0.45359,0.88098],[-0.62465,0.7726],[-0.68806,0.71932],[-0.77538,0.61514],[-0.83425,0.54134],[-0.87018,0.48382],[-0.88663,0.45249],[-0.91945,0.37645],[-0.95202,0.27443],[-0.42522,-0.89375],[-0.30095,-0.94884],[-0.2671,-0.95915],[-0.17656,-0.97493],[-0.07069,-0.99101],[0.13161,-0.98211],[0.36734,-0.92268],[0.41778,-0.9006],[0.64065,-0.7581],[0.73566,-0.6692]],"lab":[156,117,129,103,147,115,127,75,146,113,126,81,47,59,111,128,29,46,57,157,58,28,116,56,80,114,74,112,102,110],"pair":{"0":19,"1":22,"2":15,"3":28,"4":8,"5":25,"6":10,"7":26,"8":4,"9":27,"10":6,"11":24,"12":17,"13":20,"14":29,"15":2,"16":21,"17":12,"18":23,"19":0,"20":13,"21":16,"22":1,"23":18,"24":11,"25":5,"26":7,"27":9,"28":3,"29":14},"ev":[-7.3668,2.9716,6.3953],"Q":[[-3,1,6],[1,3,-2],[6,-2,2]],"spec":[-0.0,1.1605,1.4736,1.9077,2.4797,3.1236]},"tors":{"K":[[-0.90071,0.1678],[0.51847,-0.7554],[0.83823,-0.48663],[0.84564,-0.46683],[0.79333,0.56188],[0.78409,0.5747],[0.7359,0.63079],[0.37264,0.83701],[0.12073,0.95836],[0.10036,0.96404],[0.02682,0.97178],[-0.85779,0.44411]],"lab":[545,455,365,495,297,349,456,539,366,350,496,540],"pair":{"0":0,"1":6,"2":8,"3":10,"4":4,"5":9,"6":1,"7":11,"8":2,"9":5,"10":3,"11":7},"ev":[-38.6394,-3.6371,32.2765],"Q":[[4,14,6],[14,22,12],[6,12,-36]],"spec":[]}};
+function orbiter(cv,init,draw){const ctx=cv.getContext('2d');let st={aX:init[0],aY:init[1],drag:false,lx:0,ly:0,auto:true};
+  const down=(x,y)=>{st.drag=true;st.auto=false;st.lx=x;st.ly=y;},move=(x,y)=>{if(!st.drag)return;st.aY+=(x-st.lx)*.006;st.aX+=(y-st.ly)*.006;st.lx=x;st.ly=y;};
+  cv.addEventListener('mousedown',e=>down(e.offsetX,e.offsetY));cv.addEventListener('mousemove',e=>move(e.offsetX,e.offsetY));addEventListener('mouseup',()=>st.drag=false);
+  cv.addEventListener('touchstart',e=>{const t=e.touches[0];down(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchmove',e=>{const t=e.touches[0];move(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchend',()=>st.drag=false);
+  const rot=(x,y,z)=>{const x1=x*Math.cos(st.aY)+z*Math.sin(st.aY),z1=-x*Math.sin(st.aY)+z*Math.cos(st.aY);const y1=y*Math.cos(st.aX)-z1*Math.sin(st.aX),z2=y*Math.sin(st.aX)+z1*Math.cos(st.aX);return{x:x1,y:y1,z:z2};};
+  const loop=t=>{draw(ctx,cv.width,cv.height,rot,st,t);requestAnimationFrame(loop);};requestAnimationFrame(loop);}
+const bg=(ctx,W,H)=>{const g=ctx.createRadialGradient(W/2,H/2,30,W/2,H/2,W*.7);g.addColorStop(0,'#1c2232');g.addColorStop(1,'#06080c');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);};
+// ---- tiles on the hyperboloid ----
+orbiter(document.getElementById('tCanvas'),[-0.62,0.0],(ctx,W,H,rot,st,t)=>{
+  if(st.auto)st.aY=Math.sin(t*0.00022)*0.5;
+  bg(ctx,W,H);
+  const keys=[['twin','twin · disc 26 · 18 sides · g = 2'],['s35','stranger · disc 35 · 30 sides · g = 3'],['tors','torsion · disc 14 · 12 sides · e₂ = 2']];
+  const S=50,lift=(x,y)=>{const r=Math.hypot(x,y),rho=Math.atanh(Math.min(r,0.999999)),c=r>0?rho/r:1;return [x*c,Math.log(Math.cosh(rho)),y*c];};  // true distance from centre, height log cosh
+  const k=.5+.5*Math.sin(t*0.004);
+  keys.forEach(([key,label],ix)=>{
+    const D=V[key],ox=(ix-1)*6.4;
+    const pr=(x,y,z)=>{const r=rot(x*S,-(y-1)*S,z*S),d=1100/(1100+r.z+300);return{x:W/2+ox*S+r.x*d,y:H/2+40+r.y*d};};
+    // hyperboloid wire (ornament)
+    ctx.strokeStyle='rgba(232,199,122,.08)';ctx.lineWidth=1;
+    for(const rr of [0.5,0.8,0.93,0.98]){ctx.beginPath();for(let j=0;j<=48;j++){const a=j/48*6.283,P=lift(rr*Math.cos(a),rr*Math.sin(a)),p=pr(...P);j?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y);}ctx.stroke();}
+    const n=D.K.length;
+    for(let i=0;i<n;i++){
+      const A=D.K[i],B=D.K[(i+1)%n],j=D.pair[i],self=(j===i);
+      const hue=(Math.min(i,j)*137.5)%360;
+      ctx.strokeStyle=self?`rgba(230,70,55,${.6+.4*k})`:`hsla(${hue},70%,62%,.95)`;ctx.lineWidth=self?3.2:2;
+      ctx.beginPath();for(let s=0;s<=16;s++){const u=s/16,x=A[0]+(B[0]-A[0])*u,y=A[1]+(B[1]-A[1])*u,p=pr(...lift(x,y));s?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y);}ctx.stroke();
+      if(self){const m=pr(...lift((A[0]+B[0])/2,(A[1]+B[1])/2));ctx.fillStyle='#ff6a55';ctx.beginPath();ctx.arc(m.x,m.y,4,0,6.283);ctx.fill();}
+    }
+    const c=pr(...lift(0,0));ctx.fillStyle='#e8c77a';ctx.beginPath();ctx.arc(c.x,c.y,3,0,6.283);ctx.fill();
+    const lb=pr(0,-0.4,0);ctx.fillStyle='rgba(255,255,255,.75)';ctx.font='12px Inter,sans-serif';ctx.textAlign='center';ctx.fillText(label,lb.x,H-40);ctx.textAlign='left';
+  });
+  ctx.fillStyle='rgba(232,199,122,.95)';ctx.font='bold 13px Inter,sans-serif';ctx.fillText('three tiles, cut by the same nine machines, on the hyperboloid, drawn at true distance from the centre (height log cosh ρ)',14,24);
+  ctx.fillStyle='rgba(255,255,255,.55)';ctx.font='12px Inter,sans-serif';ctx.fillText('same colour = glued edges · red = edge glued to itself (a cone point: the kit stops)',14,44);
+  ctx.fillStyle='rgba(255,255,255,.3)';ctx.font='10px Inter,sans-serif';ctx.fillText('ornament: auto-orbit, hyperboloid wire, pulsing red · data: vertices, pairings',14,H-14);
+});
+// ---- null cones in Jacobi coordinates ----
+orbiter(document.getElementById('jCanvas'),[-0.45,0.5],(ctx,W,H,rot,st,t)=>{
+  if(st.auto)st.aY=0.5+t*0.00025;
+  bg(ctx,W,H);
+  const keys=[['twin','twin'],['s35','stranger'],['tors','torsion']];
+  keys.forEach(([key,label],ix)=>{
+    const ev=V[key].ev,ox=(ix-1.5)*235;
+    const pr=(x,y,z)=>{const r=rot(x,-y,z),d=900/(900+r.z+250);return{x:W/2+ox+r.x*d*0.9,y:H/2+20+r.y*d};};
+    // odd-sign axis is the cone axis
+    const pos=ev.filter(x=>x>0).length, axis=(pos===1)?ev.findIndex(x=>x>0):ev.findIndex(x=>x<0);
+    const others=[0,1,2].filter(i=>i!==axis);
+    ctx.strokeStyle='rgba(232,199,122,.55)';ctx.lineWidth=1;
+    for(const h of [-1,-.66,-.33,.33,.66,1]){ctx.beginPath();for(let j=0;j<=48;j++){const a=j/48*6.283,p=pr(70*h*Math.cos(a),70*h,70*h*Math.sin(a));j?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y);}ctx.stroke();}
+    for(let j=0;j<12;j++){const a=j/12*6.283,p=pr(70*Math.cos(a),70,70*Math.sin(a)),q=pr(-70*Math.cos(a),-70,-70*Math.sin(a));ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}
+    const ax=[[0,1,0],[1,0,0],[0,0,1]],nm=[axis,others[0],others[1]];
+    ax.forEach((v,i)=>{const a=pr(-95*v[0],-95*v[1],-95*v[2]),b=pr(95*v[0],95*v[1],95*v[2]);ctx.strokeStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+      ctx.fillStyle='rgba(255,255,255,.7)';ctx.font='10px JetBrains Mono,monospace';ctx.fillText('λ='+ev[nm[i]],b.x+3,b.y);});
+    const lb=pr(0,-120,0);ctx.fillStyle='rgba(255,255,255,.8)';ctx.font='12px Inter,sans-serif';ctx.textAlign='center';ctx.fillText(label+' · signature ('+pos+','+(3-pos)+')',W/2+ox,H-36);ctx.textAlign='left';
+  });
+  // Q3p plate
+  const x0=W/2+1.5*235-80,y0=H/2-70,k=.5+.5*Math.sin(t*0.003);
+  ctx.fillStyle=`rgba(122,31,21,${.55+.25*k})`;ctx.fillRect(x0,y0,160,140);ctx.strokeStyle='#e8c77a';ctx.strokeRect(x0,y0,160,140);
+  ctx.fillStyle='#f4efe4';ctx.font='bold 18px Inter,sans-serif';ctx.textAlign='center';ctx.fillText('Q3p',x0+80,y0+34);
+  ctx.font='11px Inter,sans-serif';ctx.fillText('signature (1,2): exact',x0+80,y0+60);ctx.fillText('det: 1,059 digits',x0+80,y0+78);
+  ctx.font='bold 14px Inter,sans-serif';ctx.fillText('REFUSED AT STAGE 1',x0+80,y0+108);ctx.font='10px Inter,sans-serif';ctx.fillText('frozen · F1–F6',x0+80,y0+126);ctx.textAlign='left';
+  ctx.fillStyle='rgba(232,199,122,.95)';ctx.font='bold 13px Inter,sans-serif';ctx.fillText('the inputs, rotated to principal axes: Q = Σ λᵢ yᵢ², null cone Q = 0 (axes scaled by 1/√|λ|)',14,24);
+  ctx.fillStyle='rgba(255,255,255,.3)';ctx.font='10px Inter,sans-serif';ctx.fillText('ornament: auto-orbit, plate glow · data: eigenvalues, signatures, the refusal',14,H-14);
+});
+</script>
+</body>
+</html>
