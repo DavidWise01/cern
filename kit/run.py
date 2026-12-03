@@ -101,7 +101,8 @@ print("stage 5  loops")
 sh('stage5_loops.py', A.L); lp = J('loops.json'); R['stage5'] = dict(L=A.L, classes=len(lp), shortest=min(x[1] for x in lp))
 print("stage 6  spectrum (P2 FEM, 3 meshes)")
 hs = [round(A.hfem * 2, 4), round(A.hfem * 1.4, 4), A.hfem]
-for h in hs: sh('stage6_fem.py', h, 'p2', 40, 'klein')
+NEIG = max(40, math.ceil(12 * float(Fr(s1['area_over_pi'])) / 4) + 20)   # Weyl: enough notes that the sigma=2 tail is < 1e-9 (H452)
+for h in hs: sh('stage6_fem.py', h, 'p2', NEIG, 'klein')
 sp = J(f'spec_klein_p2_{A.hfem}.json'); vals = sorted(sp['vals']); lam1 = vals[1]
 R['stage6'] = dict(meshes=hs, dofs=sp['dofs'], lambda1=lam1, first=vals[:6], fem_area_over_pi=sp['area'] / math.pi)
 print("stage 7  trace formula balance")

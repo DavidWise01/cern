@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H452 — The Last Loose Row</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap');
+  :root{--cream:#faf6ed;--cream-dark:#ede5d4;--gold:#c4a35a;--gold-dark:#9e7e3a;--slate:#2b3038;--slate-soft:#4a5060;--slate-faint:#7a8090;--red:#c0392b;--white:#fff;--seal:#7a1f15;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--slate);}
+  .container{max-width:1000px;margin:0 auto;padding:3rem 1rem;position:relative;z-index:1;}
+  .headline{text-align:center;padding:3rem 1rem 2rem;border-bottom:3px solid var(--gold);}
+  .headline .number{font-family:'Inter',sans-serif;font-size:2.4rem;font-weight:900;line-height:1.1;}
+  .headline .equation{font-family:'Inter',sans-serif;font-size:.85rem;font-weight:300;letter-spacing:.08em;color:var(--gold-dark);margin-top:.5rem;}
+  .headline .tagline{font-size:1.2rem;font-style:italic;color:var(--slate-soft);margin-top:1.5rem;line-height:1.6;}
+  .instrument-id{font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--slate-faint);margin-top:1rem;text-align:center;}
+  .eli5-ad{background:var(--white);border:1px solid var(--cream-dark);padding:2rem;margin:2rem auto;max-width:700px;position:relative;}
+  .eli5-ad::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-.7rem;left:2rem;background:var(--cream);padding:0 .8rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.25em;color:var(--gold-dark);}
+  .eli5-ad p{font-size:1.1rem;line-height:1.8;margin-bottom:.8rem;}
+  .seal{max-width:760px;margin:2rem auto;background:var(--white);border:2px solid var(--seal);padding:1.6rem 1.8rem;position:relative;}
+  .seal::before{content:'SEALED v0 — WRITTEN BEFORE ANY COMPUTATION';position:absolute;top:-.75rem;left:1.5rem;background:var(--cream);padding:0 .7rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:800;letter-spacing:.2em;color:var(--seal);}
+  .seal h3{font-family:'Inter',sans-serif;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--seal);margin:1.1rem 0 .4rem;}
+  .seal p,.seal li{font-size:1rem;line-height:1.65;}
+  .seal ul{margin-left:1.2rem;}
+  .seal code{font-family:'JetBrains Mono',monospace;font-size:.85rem;background:#f4efe4;padding:0 .25rem;}
+  .ad-footer{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--cream-dark);margin-top:2rem;font-family:'Inter',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.4em;text-transform:uppercase;color:var(--slate-faint);}
+  .eli5-ad{border:2px solid var(--gold);}
+  .rt{width:100%;border-collapse:collapse;font-family:'Inter',sans-serif;font-size:.82rem;margin:1rem 0;}
+  .rt th{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--slate-faint);text-align:left;padding:.4rem;border-bottom:2px solid var(--gold);}
+  .rt td{padding:.45rem .4rem;border-bottom:1px solid var(--cream-dark);vertical-align:top;}
+  .body{font-size:1.04rem;line-height:1.8;color:var(--slate-soft);margin:.8rem auto;max-width:760px;}
+  .formula{font-family:'JetBrains Mono',monospace;font-size:.92rem;background:#2b3038;color:#f4efe4;padding:1.1rem 1.4rem;margin:1rem auto;max-width:760px;line-height:1.8;}
+  .formula b{color:#e8c77a;}
+  .verdict{background:#2b3038;color:#f4efe4;padding:1.6rem 1.8rem;margin:1.5rem auto;max-width:760px;text-align:center;}
+  .verdict .big{font-family:'Inter',sans-serif;font-size:2.2rem;font-weight:900;color:#e8c77a;letter-spacing:.03em;}
+  .verdict p{margin-top:.6rem;line-height:1.6;}
+  .identity{padding:.55rem 0;border-bottom:1px solid var(--cream-dark);display:flex;align-items:baseline;gap:.8rem;max-width:760px;margin:0 auto;}
+  .id-num{font-family:'Inter',sans-serif;font-weight:700;font-size:.75rem;color:var(--slate-faint);min-width:3.5rem;}
+  .id-body{flex:1;font-size:.95rem;}
+  .stamp{font-family:'Inter',sans-serif;font-weight:700;font-size:.65rem;letter-spacing:.15em;padding:.1rem .5rem;border-radius:2px;}
+  .lit{background:#d4edda;color:#155724;} .amber{background:#fbe8c4;color:#7a4e05;} .dead{background:#f5d0cc;color:#7a1f15;}
+  .canvas-wrap{background:radial-gradient(ellipse at 50% 40%,#1b2230,#0b0e14);margin:1.5rem 0;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:.5rem;right:.8rem;color:rgba(255,255,255,.35);font-family:'Inter',sans-serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;}
+  .known-bad{background:var(--white);border-left:3px solid var(--red);padding:1.1rem 1.4rem;font-size:.92rem;margin:1rem auto;max-width:760px;}
+  .known-bad strong{color:var(--red);}
+  .ledger{background:var(--cream-dark);padding:1rem 1.4rem;font-size:.82rem;color:var(--slate-soft);line-height:1.6;margin:1rem auto;max-width:760px;}
+  .basic-block{background:var(--cream-dark);padding:1.4rem 1rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;line-height:1.55;white-space:pre-wrap;margin:1.2rem auto;max-width:760px;}
+  h2.sec{font-family:'Inter',sans-serif;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-dark);max-width:760px;margin:2.2rem auto .4rem;}
+</style>
+<body>
+<div class="container">
+
+<div class="headline">
+  <div class="number">THE LAST LOOSE ROW</div>
+  <div class="equation">DISC 119 · A FINER MESH CHANGED NOTHING · <b>THE MISSING PIECE WAS 80 NOTES</b> · RESIDUAL 1.4·10⁻⁴ → 2·10⁻⁶ · SURVEY ARC CLOSED</div>
+  <div class="tagline">I said the loose balance was mesh coarseness. I tested that, and it was wrong.<br>The kit had played the biggest drum's first 40 notes and dropped the rest. Play 120, and the scale closes.</div>
+</div>
+<div class="instrument-id">H452 · survey closer · v0 · 2026-12-03</div>
+
+<div class="eli5-ad">
+  <p><strong>One drum in our table had a scale that was very slightly off.</strong> It was the biggest drum, disc 119. Every other drum balanced to a few millionths; this one was off by a little more than a ten-thousandth.</p>
+  <p>Last turn I guessed the reason: "the ruler we measure the drum with isn't fine enough." So this turn I used a <strong>finer ruler</strong>, twice as many measuring points. The answer didn't change at all. The drum's lowest note stayed at 0.32268 on every ruler. <strong>My guess was wrong.</strong></p>
+  <p>The real reason: the scale weighs <em>all</em> the drum's notes, but the factory only listens to the first 40. A big drum has a lot of notes close together. Forty notes stops around 5.4 on the dial, and the notes above that still add a tiny bit of weight. <strong>Listen to 120 notes instead</strong>, and the scale balances to two millionths.</p>
+  <p>So the factory now listens to more notes on bigger drums. There's a counting rule for how many notes a drum of a given size has below a given pitch, and the factory uses it to decide how many to play. I re-checked the six other big drums the same way, and every one now balances to within four millionths.</p>
+  <p>None of the <strong>proofs</strong> change. The proof never uses the measured notes; it only uses the drum's size and its loops. This was a crack in a check, not in a proof.</p>
+</div>
+
+<div class="verdict">
+  <div class="big">cause found: spectral tail, not mesh</div>
+  <p>Disc 119, σ = 2: with 40 eigenvalues at h = 0.2 → 0.07, the residual is −1.4·10⁻⁴ every time. With 120 eigenvalues at h = 0.1 it is <b>−2.1·10⁻⁶</b>.<br>The kit now sets the eigenvalue count from the area. All 15 rows balance to ≤ 4.1·10⁻⁶. The survey arc is closed.</p>
+</div>
+
+<div class="canvas-wrap">
+  <canvas id="rCanvas" width="1000" height="480"></canvas>
+  <div class="canvas-label">the residual, two ways · drag to orbit</div>
+</div>
+<p class="body" style="font-size:.85rem;text-align:center">Bar height is −log₁₀ |residual|, so taller is better balanced. <b>Back row:</b> disc 119 with 40 eigenvalues at four mesh sizes (<span style="color:#e86a5a">red</span>), flat at 1.4·10⁻⁴, so refining the mesh does nothing. <b>Front row:</b> the seven largest surfaces with 40 eigenvalues (<span style="color:#e86a5a">red</span>) next to the Weyl-sized count (<span style="color:#46b4a0">teal</span>). Disc 119 jumps by nearly two orders of magnitude and disc 95 by one. The rest stay where they were (10⁻⁶ to 10⁻⁷), which is the FEM extrapolation floor. The gold line marks the kit's 10⁻³ gate.</p>
+
+<h2 class="sec">1 · The test, and the diagnosis</h2>
+<div class="formula"><b>Hypothesis H451 (mesh):</b> refine h = 0.2 → 0.14 → 0.1 → 0.07 (11,548 → 94,420 DOFs). λ₁ = 0.322712 → 0.322690 → 0.322685 → 0.322683, so the FEM has converged. The σ = 2 residual stays at <b>−1.4·10⁻⁴</b> on every mesh. <b>Rejected.</b><br>
+<b>Hypothesis (tail):</b> the spectral side Σ h(r_j) was cut at j = 40, where λ₄₀ = 5.38. Weyl's count N(λ) ≈ (A/4π)·λ = 8λ for disc 119, so the notes above 5.38 carry weight of order 8·∫ e^{−2(λ−¼)} dλ ≈ 10⁻⁴. The sign is right too: a missing spectral weight makes the residual negative.<br>
+<b>Test:</b> 120 eigenvalues (λ₁₂₀ = 15.24) at h = 0.2, 0.14, 0.1 → residual <b>−2.1·10⁻⁶</b>. <b>Confirmed.</b> FEM time for 120 notes on three meshes: 27 s.<br>
+<b>Fix in the kit:</b> NEIG = max(40, ⌈3·(A/π)⌉ + 20), so the notes reach λ ≈ 12, where the σ = 2 tail is below 10⁻⁹.</div>
+
+<table class="rt" style="max-width:760px;margin:1rem auto">
+<tr><th>disc</th><th>area</th><th>eigenvalues</th><th>residual (40)</th><th>residual (Weyl count)</th><th>moved?</th></tr>
+<tr style="background:#f6f1e4"><td><b>119</b></td><td>32π</td><td>120</td><td>−1.40·10⁻⁴</td><td><b>−2.1·10⁻⁶</b></td><td>yes, the tail</td></tr>
+<tr style="background:#f6f1e4"><td><b>95</b></td><td>24π</td><td>92</td><td>−8.5·10⁻⁶</td><td><b>−1.0·10⁻⁶</b></td><td>yes, the tail</td></tr>
+<tr><td>111</td><td>24π</td><td>92</td><td>−8.6·10⁻⁷</td><td>+2.1·10⁻⁶</td><td>no (floor)</td></tr>
+<tr><td>91</td><td>24π</td><td>92</td><td>+6.9·10⁻⁷</td><td>+3.9·10⁻⁶</td><td>no (floor)</td></tr>
+<tr><td>122</td><td>20π</td><td>80</td><td>−3.6·10⁻⁶</td><td>−3.3·10⁻⁶</td><td>no</td></tr>
+<tr><td>65</td><td>16π</td><td>68</td><td>−4.1·10⁻⁶</td><td>−4.1·10⁻⁶</td><td>no</td></tr>
+<tr><td>74</td><td>12π</td><td>56</td><td>−1.1·10⁻⁶</td><td>−1.1·10⁻⁶</td><td>no</td></tr>
+</table>
+<p class="body">On discs 91 and 111 the residual got slightly <em>worse</em> (by a few 10⁻⁶) with more eigenvalues. The extra high notes come from the same meshes and are less accurate, so the extrapolation picks up a little noise. That puts the honest floor of this check at a few parts per million. Both values are far inside the 10⁻³ gate. I'm reporting them as they came out, not choosing the better of the two counts row by row.</p>
+
+<canvas id="jCanvas" width="1000" height="440" style="background:radial-gradient(ellipse at 50% 40%,#1b2230,#0b0e14);margin:1.5rem 0"></canvas>
+<p class="body" style="font-size:.85rem;text-align:center">The 15 input forms in Jacobi coordinates: eigenvalue triples divided by their largest |λ| and placed in the principal-axis frame, coloured by each surface's first note. This is the final state of the survey.</p>
+
+<h2 class="sec">2 · Register</h2>
+<div class="identity"><span class="id-num">I1682</span><span class="id-body">On disc 119, refining the mesh (h = 0.2 → 0.07, 4 meshes) leaves the σ = 2 residual at −1.4·10⁻⁴. Moving from 40 to 120 eigenvalues takes it to −2.1·10⁻⁶. The loose balance was the cut-off spectral tail.<br><em>Two hypotheses, one test each.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1683</span><span class="id-body">Correction N30 to H451, which said disc 119's balance "reflects mesh size at h = 0.1 on a 102-sided tile, not a missing term". Wrong: it was a missing term, the eigenvalues above λ₄₀. The certificate (no eigenvalue in (0, 0.2725]) is unaffected, because B is built from area and loops only.<br><em>The stated cause is retracted; the result stands.</em></span><span class="stamp dead">DEAD</span></div>
+<div class="identity"><span class="id-num">I1684</span><span class="id-body">Kit: the eigenvalue count now follows Weyl's law, NEIG = max(40, ⌈3A/π⌉ + 20). Six more large surfaces were re-run: every σ = 2 residual is ≤ 4.1·10⁻⁶, and disc 95 improves eightfold.<br><em>The other rows were already at the extrapolation floor.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1685</span><span class="id-body">Disc 119 λ₁ ≈ 0.32268, converged across four meshes to 3·10⁻⁵ (0.322712 → 0.322683).<br><em>FEM, not certified.</em></span><span class="stamp amber">AMBER</span></div>
+<div class="identity"><span class="id-num">I1686</span><span class="id-body"><b>Survey arc closed (H448–H452):</b> a portable kit, cone-point terms, a compiled unit search, and 15 arithmetic surfaces (area 2π/3 to 32π), all certified free of eigenvalues in (0, ¼], each with a real-arm floor between 0.2725 and 1.69, and all balanced to ≤ 4.1·10⁻⁶.<br><em>Controls K1–K6 all fired. 2 corrections (N29, N30).</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="known-bad">
+  <strong>KNOWN-BADS, AND THEY MADE NOISE:</strong> the hypothesis test was a control in itself. A finer mesh that left the residual unmoved killed the mesh story outright, rather than leaving it standing as a plausible excuse. More eigenvalues on rows that were not tail-limited did <em>not</em> improve them, which is what the tail story predicts. A fix that improved every row equally would have been suspicious.
+</div>
+<div class="known-bad">
+  <strong>LIMITS:</strong> σ = 2.5 and σ = 3 still leave residuals (4·10⁻⁴ and 0.019 on disc 119, and similar on every row since the twin). Those come from the <em>loop</em> side being cut at L = 12, where the wider test functions reach past their support. The kit's gate is σ = 2, where L = 12 suffices; that is unchanged and documented. The FEM eigenvalues are measured, not certified.
+</div>
+
+<div class="ledger">
+  <b>LEDGER H452:</b> 1 FEM at h = 0.07 (18 s, 94k DOFs) plus 1 balance: the hypothesis was rejected. 3 FEMs with 120 eigenvalues (27 s) plus 1 balance: the tail confirmed. 6 rows re-run at the Weyl count (3 meshes each, about 1–2 min in total). One edit to the kit. <b>Waste:</b> none beyond the h = 0.07 run, and that run was the test that rejected the wrong cause.<br>
+  <b>Register tally (through I1686):</b> LIT 1,151 · ORNAMENT 219 · AMBER 70 · DEAD 27 · 252 instruments · 20 corrections · 38 arcs.<br>
+  <b>ORNAMENT, labelled:</b> auto-orbit and the gold gate line's glow. Bar heights, point positions and colours are data.<br>
+  <b>CUBIT CHECKPOINT:</b> the ruler was fine enough. What was missing was the far end of the arm: 80 notes past where the count stopped.
+</div>
+
+<div class="basic-block">
+h=0.07   A FINER RULER. THE NOTE DIDN'T MOVE (0.32268). THE SCALE DIDN'T MOVE EITHER.
+h=0.07.1   ↳ SO THE RULER WAS NEVER THE PROBLEM. MY H451 GUESS RETRACTED (N30).
+N=40     THE FACTORY LISTENED TO 40 NOTES. THE BIG DRUM HAS HUNDREDS CLOSE TOGETHER.
+N=120    LISTEN TO 120: THE SCALE CLOSES TO TWO MILLIONTHS.
+N=3A+20  THE RULE NOW: MORE SKIN, MORE NOTES. WEYL'S COUNT SETS HOW MANY.
+N=3A+20.1  ↳ SIX MORE BIG DRUMS RECHECKED. ALL WITHIN FOUR MILLIONTHS.
+σ=3      THE WIDE TEST STILL LEANS 0.019 ON EVERY DRUM: THE LOOP LIST STOPS AT 12. KNOWN, NOT GATED.
+∎        SURVEY CLOSED: 15 DRUMS, 15 PROOFS ABOVE ¼, ONE KIT.
+</div>
+<p class="body" style="font-size:.8rem;text-align:center">Line tags are the knob each line turned: mesh size h, eigenvalue count N, test width σ. ∎ marks the close.</p>
+
+<div class="ad-footer">THE LAST LOOSE ROW · NOT THE RULER · THE NOTES PAST FORTY</div>
+</div>
+<script>
+const V={"forms":[{"tag":"d6","disc":6,"A":0.6666666666666666,"g":"0","e2":2,"e3":2,"lam":6.97054,"lam2":11.1985,"floor":1.69,"realok":true,"ev":[-6.669,3.396,9.273],"det":-210,"sides":8,"T":7,"res":4.7176583750641043e-07,"secs":108.0,"Q":[[-3,6,3],[6,5,1],[3,1,4]]},{"tag":"d10","disc":10,"A":1.3333333333333333,"g":"0","e2":0,"e3":4,"lam":2.34208,"lam2":6.7851,"floor":1.69,"realok":true,"ev":[-7.112,0.809,11.303],"det":-65,"sides":10,"T":7,"res":6.740747118261226e-07,"secs":71.6,"Q":[[2,-5,6],[-5,6,-2],[6,-2,-3]]},{"tag":"t14","disc":14,"A":2.0,"g":"1","e2":2,"e3":0,"lam":3.46906,"lam2":5.4948,"floor":1.69,"realok":true,"ev":[-38.639,-3.637,32.276],"det":4536,"sides":12,"T":7,"res":5.04350273322629e-07,"secs":40.8,"Q":[[4,14,6],[14,22,12],[6,12,-36]]},{"tag":"d15","disc":15,"A":2.6666666666666665,"g":"1","e2":0,"e3":2,"lam":2.55565,"lam2":3.5678,"floor":1.69,"realok":true,"ev":[-7.972,-1.554,14.527],"det":180,"sides":14,"T":7,"res":8.327788947326553e-08,"secs":62.9,"Q":[[6,-6,-6],[-6,3,6],[-6,6,-4]]},{"tag":"d21","disc":21,"A":4.0,"g":"1","e2":4,"e3":0,"lam":1.10379,"lam2":1.8732,"floor":0.9389,"realok":true,"ev":[-7.39,3.888,9.501],"det":-273,"sides":18,"T":7,"res":-6.911180852053889e-07,"secs":66.2,"Q":[[1,4,-3],[4,-1,6],[-3,6,6]]},{"tag":"s26","disc":26,"A":4.0,"g":"2","e2":0,"e3":0,"lam":2.146,"lam2":3.312,"floor":1.69,"realok":true,"ev":[-6.074,2.676,6.399],"det":-104,"sides":18,"T":7,"res":4.0065364381725033e-07,"secs":92.6,"Q":[[5,-2,0],[-2,2,4],[0,4,-4]]},{"tag":"s35","disc":35,"A":8.0,"g":"3","e2":0,"e3":0,"lam":1.1605,"lam2":1.4736,"floor":0.9896,"realok":true,"ev":[-7.367,2.972,6.395],"det":-140,"sides":30,"T":7,"res":-9.153020237295806e-07,"secs":43.8,"Q":[[-3,1,6],[1,3,-2],[6,-2,2]]},{"tag":"s39","disc":39,"A":8.0,"g":"3","e2":0,"e3":0,"lam":0.74949,"lam2":1.7928,"floor":0.6596,"realok":true,"ev":[-1.976,3.851,5.125],"det":-39,"sides":30,"T":7,"res":-1.733874110954048e-08,"secs":93.3,"Q":[[4,-1,-2],[-1,4,-1],[-2,-1,-1]]},{"tag":"s74","disc":74,"A":12.0,"g":"4","e2":0,"e3":0,"lam":0.77184,"lam2":1.2928,"floor":0.6725,"realok":true,"ev":[-7.164,5.0,5.164],"det":-185,"sides":42,"T":8,"res":-1.088866619980422e-06,"secs":261.0,"Q":[[-1,-1,6],[-1,5,1],[6,1,-1]]},{"tag":"s65","disc":65,"A":16.0,"g":"5","e2":0,"e3":0,"lam":0.85758,"lam2":0.8859,"floor":0.74,"realok":true,"ev":[-2.552,2.968,8.584],"det":-65,"sides":54,"T":8,"res":-4.084782656565977e-06,"secs":76.4,"Q":[[3,2,-5],[2,2,1],[-5,1,4]]},{"tag":"s122","disc":122,"A":20.0,"g":"6","e2":0,"e3":0,"lam":0.85249,"lam2":1.0561,"floor":0.74,"realok":true,"ev":[-9.039,-2.173,6.212],"sides":66,"T":8,"res":-3.604459996253695e-06,"secs":334.3,"Q":[[-5,6,2],[6,3,-1],[2,-1,-3]],"new":true},{"tag":"s91","disc":91,"A":24.0,"g":"7","e2":0,"e3":0,"lam":0.47551,"lam2":0.7039,"floor":0.4349,"realok":true,"ev":[-6.52,7.845,10.674],"det":-546,"sides":78,"T":9,"res":6.867937707433214e-07,"secs":136.1,"Q":[[6,-6,3],[-6,2,6],[3,6,4]]},{"tag":"s95","disc":95,"A":24.0,"g":"7","e2":0,"e3":0,"lam":0.40084,"lam2":0.5948,"floor":0.34,"realok":true,"ev":[-8.089,-1.539,7.629],"det":95,"sides":78,"T":10,"res":-8.514103489787317e-06,"secs":657.1,"Q":[[1,-3,-6],[-3,1,3],[-6,3,-4]]},{"tag":"s111","disc":111,"A":24.0,"g":"7","e2":0,"e3":0,"lam":0.33099,"lam2":0.7919,"floor":0.3176,"realok":true,"ev":[-9.038,4.141,8.897],"sides":78,"T":11,"res":-8.56963174644676e-07,"secs":83.0,"Q":[[2,6,-5],[6,-3,3],[-5,3,5]],"new":true},{"tag":"s119","disc":119,"A":32.0,"g":"9","e2":0,"e3":0,"lam":0.32268,"lam2":0.4875,"floor":0.2725,"realok":true,"ev":[-7.659,6.659,7.0],"sides":102,"T":13,"res":-0.00013961943737861304,"secs":45.3,"Q":[[6,2,3],[2,3,-6],[3,-6,-3]],"new":true},{"tag":"2258","disc":2258,"A":376,"g":95,"e2":0,"e3":0,"lam":0.27671,"floor":0.1994,"realok":true,"ghost":true}],"rows":[{"tag":"s65","disc":65,"A":16,"r40":-4.084782656565977e-06,"rN":-4.083045542557784e-06},{"tag":"s74","disc":74,"A":12,"r40":-1.088866619980422e-06,"rN":-1.0888634256467355e-06},{"tag":"s91","disc":91,"A":24,"r40":6.867937707433214e-07,"rN":3.907456290530575e-06},{"tag":"s95","disc":95,"A":24,"r40":-8.514103489787317e-06,"rN":-1.046753886679852e-06},{"tag":"s111","disc":111,"A":24,"r40":-8.56963174644676e-07,"rN":2.0817755119750814e-06},{"tag":"s122","disc":122,"A":20,"r40":-3.604459996253695e-06,"rN":-3.2968602750038656e-06},{"tag":"s119","disc":119,"A":32,"r40":-0.00013961943737861304,"rN":-2.085432128318132e-06}],"m119":[[0.2,0.322712],[0.14,0.32269],[0.1,0.322685],[0.07,0.322683]]};
+function orbiter(cv,init,draw){const ctx=cv.getContext('2d');let st={aX:init[0],aY:init[1],drag:false,lx:0,ly:0,auto:true};
+  const down=(x,y)=>{st.drag=true;st.auto=false;st.lx=x;st.ly=y;},move=(x,y)=>{if(!st.drag)return;st.aY+=(x-st.lx)*.006;st.aX+=(y-st.ly)*.006;st.lx=x;st.ly=y;};
+  cv.addEventListener('mousedown',e=>down(e.offsetX,e.offsetY));cv.addEventListener('mousemove',e=>move(e.offsetX,e.offsetY));addEventListener('mouseup',()=>st.drag=false);
+  cv.addEventListener('touchstart',e=>{const t=e.touches[0];down(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchmove',e=>{const t=e.touches[0];move(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchend',()=>st.drag=false);
+  const rot=(x,y,z)=>{const x1=x*Math.cos(st.aY)+z*Math.sin(st.aY),z1=-x*Math.sin(st.aY)+z*Math.cos(st.aY);const y1=y*Math.cos(st.aX)-z1*Math.sin(st.aX),z2=y*Math.sin(st.aX)+z1*Math.cos(st.aX);return{x:x1,y:y1,z:z2};};
+  const loop=t=>{draw(ctx,cv.width,cv.height,rot,st,t);requestAnimationFrame(loop);};requestAnimationFrame(loop);}
+const bg=(ctx,W,H)=>{const g=ctx.createRadialGradient(W/2,H/2,30,W/2,H/2,W*.7);g.addColorStop(0,'#1c2232');g.addColorStop(1,'#06080c');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);};
+const col=l=>{const u=Math.max(0,Math.min(1,(Math.log10(l)+0.45)/1.3));return `hsl(${230-190*u},85%,${52+12*u}%)`;};
+
+// ---- residual bars ----
+orbiter(document.getElementById('rCanvas'),[-0.45,-0.55],(ctx,W,H,rot,st,t)=>{
+  if(st.auto)st.aY=-0.55+Math.sin(t*0.00025)*0.45;
+  bg(ctx,W,H); const k=.5+.5*Math.sin(t*0.003);
+  const SY=40,pr=(x,y,z)=>{const r=rot(x,-y,z),d=1000/(1000+r.z+300);return{x:W/2+r.x*d,y:H/2+150+r.y*d};};
+  function box(x0,z0,h,col,wd){const c=[[x0,0,z0],[x0+wd,0,z0],[x0+wd,0,z0+wd],[x0,0,z0+wd],[x0,h,z0],[x0+wd,h,z0],[x0+wd,h,z0+wd],[x0,h,z0+wd]].map(p=>pr(...p));
+    ctx.fillStyle=col;ctx.strokeStyle='rgba(0,0,0,.35)';[[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7],[4,5,6,7]].forEach(f=>{ctx.beginPath();f.forEach((i,j)=>j?ctx.lineTo(c[i].x,c[i].y):ctx.moveTo(c[i].x,c[i].y));ctx.closePath();ctx.fill();ctx.stroke();});}
+  const hh=r=>-Math.log10(Math.abs(r))*SY;
+  // gate plane line at 1e-3
+  const g1=pr(-380,3*SY,-150),g2=pr(380,3*SY,-150),g3=pr(380,3*SY,140),g4=pr(-380,3*SY,140);
+  ctx.fillStyle=`rgba(232,199,122,${.06+.04*k})`;ctx.beginPath();[g1,g2,g3,g4].forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fill();
+  ctx.fillStyle='rgba(232,199,122,.85)';ctx.font='11px Inter,sans-serif';ctx.fillText('gate 10⁻³',g2.x+4,g2.y);
+  // back row: disc 119 by mesh, 40 eigenvalues
+  V.m119.forEach(([h,l],i)=>{const x=-330+i*70;box(x,-130,hh(-1.3961943737861304e-04),'rgba(220,90,75,.9)',30);const p=pr(x+15,-14,-115);ctx.fillStyle='rgba(255,255,255,.6)';ctx.font='10px JetBrains Mono,monospace';ctx.fillText('h='+h,p.x-14,p.y+10);});
+  const bl=pr(-330,hh(1.4e-4)+28,-130);ctx.fillStyle='rgba(255,255,255,.75)';ctx.font='11px Inter,sans-serif';ctx.fillText('disc 119, 40 notes, 4 meshes: flat',bl.x,bl.y);
+  // front row: pairs
+  V.rows.forEach((r,i)=>{const x=-330+i*100;box(x,40,hh(r.r40),'rgba(220,90,75,.9)',26);box(x+32,40,hh(r.rN),'rgba(70,180,160,.92)',26);
+    const p=pr(x+28,-16,70);ctx.fillStyle='rgba(255,255,255,.8)';ctx.font='11px Inter,sans-serif';ctx.textAlign='center';ctx.fillText('disc '+r.disc,p.x,p.y+12);ctx.fillStyle='rgba(255,255,255,.45)';ctx.font='10px JetBrains Mono,monospace';ctx.fillText(r.A+'π',p.x,p.y+25);ctx.textAlign='left';});
+  for(const e of [3,4,5,6,7]){const p=pr(-400,e*SY,40);ctx.fillStyle='rgba(255,255,255,.4)';ctx.font='10px JetBrains Mono,monospace';ctx.fillText('10⁻'+e,p.x-30,p.y+3);}
+  ctx.fillStyle='rgba(232,199,122,.95)';ctx.font='bold 13px Inter,sans-serif';ctx.fillText('bar height = −log₁₀|σ=2 residual| · red: 40 notes · teal: Weyl-sized count',14,24);
+  ctx.fillStyle='rgba(255,255,255,.55)';ctx.font='12px Inter,sans-serif';ctx.fillText('back: a finer mesh does nothing · front: more notes lift disc 119 and disc 95, the rest sit at the FEM floor',14,44);
+  ctx.fillStyle='rgba(255,255,255,.3)';ctx.font='10px Inter,sans-serif';ctx.fillText('ornament: auto-orbit, gate glow · data: every bar height',14,H-12);
+});
+// ---- Jacobi eigen-space ----
+orbiter(document.getElementById('jCanvas'),[-0.4,0.6],(ctx,W,H,rot,st,t)=>{
+  if(st.auto)st.aY=0.6+t*0.0002;
+  bg(ctx,W,H);
+  const S=150,pr=(x,y,z)=>{const r=rot(x*S,-y*S,z*S),d=900/(900+r.z+300);return{x:W/2+r.x*d,y:H/2+r.y*d};};
+  const L=(a,b,c)=>{ctx.strokeStyle=c;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();};
+  [[1,0,0,'y₁'],[0,1,0,'y₂'],[0,0,1,'y₃']].forEach(([x,y,z,n])=>{L(pr(-x,-y,-z),pr(x,y,z),'rgba(255,255,255,.3)');const p=pr(1.08*x,1.08*y,1.08*z);ctx.fillStyle='rgba(255,255,255,.6)';ctx.font='11px JetBrains Mono,monospace';ctx.fillText(n,p.x,p.y);});
+  ctx.strokeStyle='rgba(232,199,122,.18)';
+  for(const h of [-1,-.5,.5,1]){ctx.beginPath();for(let j=0;j<=40;j++){const a=j/40*6.283,p=pr(h,h*Math.cos(a)/Math.SQRT2*1.414,h*Math.sin(a));j?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y);}ctx.stroke();}
+  const pts=V.forms.filter(s=>!s.ghost).map(s=>{const m=Math.max(...s.ev.map(Math.abs)),e=s.ev.map(x=>x/m);return{s,p:pr(e[0],e[1],e[2])};});
+  for(const o of pts){ctx.fillStyle=col(o.s.lam);ctx.beginPath();ctx.arc(o.p.x,o.p.y,6,0,6.283);ctx.fill();ctx.fillStyle='rgba(255,255,255,.75)';ctx.font='10px Inter,sans-serif';ctx.fillText(o.s.disc+(o.s.e2||o.s.e3?'°':''),o.p.x+8,o.p.y+3);}
+  ctx.fillStyle='rgba(232,199,122,.95)';ctx.font='bold 13px Inter,sans-serif';ctx.fillText('the inputs in Jacobi space: sorted eigenvalue triple ÷ max |λ|, coloured by the surface\'s first note',14,22);
+  ctx.fillStyle='rgba(255,255,255,.5)';ctx.font='11px Inter,sans-serif';ctx.fillText('° = cone points · scattered inputs, ordered outputs: the form\'s shape does not predict the note',14,40);
+  ctx.fillStyle='rgba(255,255,255,.3)';ctx.font='10px Inter,sans-serif';ctx.fillText('ornament: auto-orbit · data: eigenvalue coordinates, colours',14,H-10);
+});
+
+</script>
+</body>
+</html>
