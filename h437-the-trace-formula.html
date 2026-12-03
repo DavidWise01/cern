@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H437 — The Trace Formula</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap');
+  :root{--cream:#faf6ed;--cream-dark:#ede5d4;--gold:#c4a35a;--gold-dark:#9e7e3a;--slate:#2b3038;--slate-soft:#4a5060;--slate-faint:#7a8090;--red:#c0392b;--white:#fff;--seal:#7a1f15;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--slate);}
+  .container{max-width:1000px;margin:0 auto;padding:3rem 1rem;position:relative;z-index:1;}
+  .headline{text-align:center;padding:3rem 1rem 2rem;border-bottom:3px solid var(--gold);}
+  .headline .number{font-family:'Inter',sans-serif;font-size:2.4rem;font-weight:900;line-height:1.1;}
+  .headline .equation{font-family:'Inter',sans-serif;font-size:.85rem;font-weight:300;letter-spacing:.08em;color:var(--gold-dark);margin-top:.5rem;}
+  .headline .tagline{font-size:1.2rem;font-style:italic;color:var(--slate-soft);margin-top:1.5rem;line-height:1.6;}
+  .instrument-id{font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--slate-faint);margin-top:1rem;text-align:center;}
+  .eli5-ad{background:var(--white);border:1px solid var(--cream-dark);padding:2rem;margin:2rem auto;max-width:700px;position:relative;}
+  .eli5-ad::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-.7rem;left:2rem;background:var(--cream);padding:0 .8rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.25em;color:var(--gold-dark);}
+  .eli5-ad p{font-size:1.1rem;line-height:1.8;margin-bottom:.8rem;}
+  .seal{max-width:760px;margin:2rem auto;background:var(--white);border:2px solid var(--seal);padding:1.6rem 1.8rem;position:relative;}
+  .seal::before{content:'SEALED v0 — WRITTEN BEFORE ANY COMPUTATION';position:absolute;top:-.75rem;left:1.5rem;background:var(--cream);padding:0 .7rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:800;letter-spacing:.2em;color:var(--seal);}
+  .seal h3{font-family:'Inter',sans-serif;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--seal);margin:1.1rem 0 .4rem;}
+  .seal p,.seal li{font-size:1rem;line-height:1.65;}
+  .seal ul{margin-left:1.2rem;}
+  .seal code{font-family:'JetBrains Mono',monospace;font-size:.85rem;background:#f4efe4;padding:0 .25rem;}
+  .ad-footer{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--cream-dark);margin-top:2rem;font-family:'Inter',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.4em;text-transform:uppercase;color:var(--slate-faint);}
+  .eli5-ad{border:2px solid var(--gold);}
+  .rt{width:100%;border-collapse:collapse;font-family:'Inter',sans-serif;font-size:.82rem;margin:1rem 0;}
+  .rt th{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--slate-faint);text-align:left;padding:.4rem;border-bottom:2px solid var(--gold);}
+  .rt td{padding:.45rem .4rem;border-bottom:1px solid var(--cream-dark);vertical-align:top;}
+  .body{font-size:1.04rem;line-height:1.8;color:var(--slate-soft);margin:.8rem auto;max-width:760px;}
+  .formula{font-family:'JetBrains Mono',monospace;font-size:.92rem;background:#2b3038;color:#f4efe4;padding:1.1rem 1.4rem;margin:1rem auto;max-width:760px;line-height:1.8;}
+  .formula b{color:#e8c77a;}
+  .verdict{background:#2b3038;color:#f4efe4;padding:1.6rem 1.8rem;margin:1.5rem auto;max-width:760px;text-align:center;}
+  .verdict .big{font-family:'Inter',sans-serif;font-size:2.2rem;font-weight:900;color:#e8c77a;letter-spacing:.03em;}
+  .verdict p{margin-top:.6rem;line-height:1.6;}
+  .identity{padding:.55rem 0;border-bottom:1px solid var(--cream-dark);display:flex;align-items:baseline;gap:.8rem;max-width:760px;margin:0 auto;}
+  .id-num{font-family:'Inter',sans-serif;font-weight:700;font-size:.75rem;color:var(--slate-faint);min-width:3.5rem;}
+  .id-body{flex:1;font-size:.95rem;}
+  .stamp{font-family:'Inter',sans-serif;font-weight:700;font-size:.65rem;letter-spacing:.15em;padding:.1rem .5rem;border-radius:2px;}
+  .lit{background:#d4edda;color:#155724;} .amber{background:#fbe8c4;color:#7a4e05;} .dead{background:#f5d0cc;color:#7a1f15;}
+  .canvas-wrap{background:radial-gradient(ellipse at 50% 40%,#1b2230,#0b0e14);margin:1.5rem 0;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:.5rem;right:.8rem;color:rgba(255,255,255,.35);font-family:'Inter',sans-serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;}
+  .known-bad{background:var(--white);border-left:3px solid var(--red);padding:1.1rem 1.4rem;font-size:.92rem;margin:1rem auto;max-width:760px;}
+  .known-bad strong{color:var(--red);}
+  .ledger{background:var(--cream-dark);padding:1rem 1.4rem;font-size:.82rem;color:var(--slate-soft);line-height:1.6;margin:1rem auto;max-width:760px;}
+  .basic-block{background:var(--cream-dark);padding:1.4rem 1rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;line-height:1.55;white-space:pre-wrap;margin:1.2rem auto;max-width:760px;}
+  h2.sec{font-family:'Inter',sans-serif;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-dark);max-width:760px;margin:2.2rem auto .4rem;}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="headline">
+  <div class="number">THE TRACE FORMULA</div>
+  <div class="equation">Σ h(r_j) = (Area/4π)∫ r h(r) tanh(πr) dr + Σ_γ ℓ₀ g(ℓ) / 2 sinh(ℓ/2) · RESIDUAL +0.010 · CHEATS TIP IT 0.18</div>
+  <div class="tagline">The notes on one side, the loops on the other. Both were weighed with the same test function.<br>Arc XLI closes on a balance, and on a statement of what the balance can and can't see.</div>
+</div>
+<div class="instrument-id">H437 · Arc XLI closer · v0 · 2026-12-02</div>
+
+<div class="eli5-ad">
+  <p><strong>We measured two things about the shape: how long its loops are (H436, exact) and what notes it plays (H436, computer estimate). There's a famous balance scale that says those two lists must weigh the same.</strong></p>
+  <p>On one pan go <strong>the notes</strong>. Each note adds a little weight, and low notes weigh more. On the other pan go <strong>the size of the shape</strong> (a big fixed weight) plus <strong>the loops</strong>, where short loops weigh more. The scale doesn't care what the shape is made of. If you've got the right notes and the right loops for the same shape, it balances.</p>
+  <p>We put 520 notes on one pan and 282,200 loops on the other, and weighed them on four increasingly sharp computer meshes. <strong>It balanced to about one part in two thousand: off by 0.01 on a total of 18.</strong></p>
+  <p>Then we cheated on purpose. We nudged the lowest note up a little, and separately we threw away the 4 shortest loops. <strong>Both times the scale tipped by about 0.18</strong>, 18 times bigger than the leftover wobble. So the scale really is sensitive. It isn't balancing because it can't feel anything.</p>
+  <p>Two honest catches. First, the leftover wobble of 0.01 is about three times bigger than our own estimate of the computer's error said it should be. So something small is still off, most likely the computer's estimate of the high notes. We don't know which, and we say so. Second, the usual catch: this is Q3p's surface only if the giant number hides nothing. That stays AMBER.</p>
+</div>
+
+<div class="verdict">
+  <div class="big">17.9556 ≈ 16.1453 + 1.8003</div>
+  <p>σ = 3.0: spectral side (extrapolated over 4 meshes) = identity + loops. Residual +0.0101, which is 0.06% of the total.<br>Known-bads: λ₁ + 0.05 → −0.179 · drop the ℓ = 4.369 loops → −0.184.</p>
+</div>
+
+<div class="canvas-wrap">
+  <canvas id="tCanvas" width="1000" height="560"></canvas>
+  <div class="canvas-label">the two pans · drag to orbit</div>
+</div>
+<p class="body" style="font-size:.85rem;text-align:center">Gold axis: the 520 eigenvalues (h = 0.2 mesh) at r = √(λ − ¼), with stem height h(r) for σ = 2.5. Blue axis: the closed geodesics at length ℓ, with stem height equal to their contribution m·ℓ·g(ℓ)/2 sinh(ℓ/2). Red marks the 4 shortest loops, the ones the known-bad removes. The picture is a balance, not a quadratic form, so it is drawn in (r, ℓ, weight) rather than in Jacobi coordinates.</p>
+
+<h2 class="sec">1 · The two sides</h2>
+<div class="formula">Test function: h(r) = e^{−σ²r²/2},   g(u) = e^{−u²/2σ²} / (σ√(2π)),   σ ∈ {2.0, 2.5, 3.0}<br>Spectral: Σ_j h(r_j), λ_j = ¼ + r_j², with λ₀ = 0 contributing h(i/2) = e^{σ²/8}<br>Identity: (376π/4π) ∫ r h(r) tanh(πr) dr = 94 ∫ …<br>Loops: Σ over oriented primitive classes, all powers k with kℓ &lt; 16, of ℓ₀ g(kℓ₀) / 2 sinh(kℓ₀/2)</div>
+<p class="body"><b>Loops:</b> 970 distinct lengths and 282,200 oriented primitive classes up to ℓ = 15.2, from the class-number formula that H436 checked against geometry on 6 traces. The neglected tail beyond ℓ = 15.2 is below e^{−5} for σ = 3 and far smaller for σ ≤ 2.5. <b>Notes:</b> the lowest 520 eigenvalues on each of four meshes (h = 0.4, 0.28, 0.2, 0.14; up to λ ≈ 6.0–6.6). Missing eigenvalues above that contribute under 10⁻³ by Weyl's law. Mesh dependence is large: under-resolved high eigenvalues come out too big and weigh too little. So the spectral side is extrapolated in h. Three fits are reported: an h² fit on the finest two meshes, an h²+h⁴ fit on the finest three, and the same fit on all four. Their spread is the fit-model uncertainty.</p>
+
+<table class="rt" style="max-width:760px;margin:1rem auto">
+<tr><th>σ</th><th>identity</th><th>loops</th><th>RHS</th><th>spectral h=0.4 / 0.28 / 0.2 / 0.14</th><th>fits: h² (2) · h⁴ (3) · h⁴ (4)</th><th>residual (h⁴, 3)</th></tr>
+<tr><td>2.0</td><td>41.0296</td><td>0.2575</td><td>41.2871</td><td>37.089 / 39.199 / 40.217 / 40.769</td><td>41.2983 · 41.3048 · 41.3008</td><td><b>+0.0176</b> (fits span 0.0065)</td></tr>
+<tr><td>2.5</td><td>24.7477</td><td>0.8092</td><td>25.5569</td><td>22.738 / 24.156 / 24.840 / 25.210</td><td>25.5654 · 25.5696 · 25.5672</td><td><b>+0.0127</b> (span 0.0042)</td></tr>
+<tr><td>3.0</td><td>16.1453</td><td>1.8003</td><td>17.9455</td><td>15.876 / 16.914 / 17.417 / 17.690</td><td>17.9522 · 17.9556 · 17.9540</td><td><b>+0.0101</b> (span 0.0034)</td></tr>
+</table>
+<p class="body"><b>Read honestly:</b> both sides agree to 0.04–0.06% of the total. But the residual is about 3 times the spread between fits, and it has the same sign at every σ. So the fit spread <em>underestimates</em> the true error, and a small systematic offset of 0.010–0.018 remains. It is largest where the test function leans hardest on high eigenvalues (σ = 2), which points at the FEM's high-mode bias rather than at the loops. That reading is AMBER, not shown.</p>
+
+<h2 class="sec">2 · The known-bads</h2>
+<table class="rt" style="max-width:760px;margin:1rem auto">
+<tr><th>σ</th><th>λ₁ shifted +0.05</th><th>drop the ℓ = 4.369 loops (8 oriented)</th><th>actual residual</th><th>bad ÷ residual</th></tr>
+<tr><td>2.0</td><td>−0.090</td><td>−0.073</td><td>+0.018</td><td>4–5×</td></tr>
+<tr><td>2.5</td><td>−0.133</td><td>−0.138</td><td>+0.013</td><td>10–11×</td></tr>
+<tr><td>3.0</td><td>−0.179</td><td>−0.184</td><td>+0.010</td><td><b>18×</b></td></tr>
+</table>
+<p class="body">A wider σ in r puts sharper weight on low notes and short loops, so the known-bads move the scale more and the FEM's high-mode bias matters less. Against the <em>actual</em> residual rather than the optimistic fit spread, every σ still separates honest data from each corruption. <b>Draft note, kept:</b> with three meshes the σ = 2 row looked blind, at about 1×. The fourth mesh cut the extrapolation error by a factor of 10 and changed that verdict.</p>
+
+<div class="identity"><span class="id-num">I1561</span><span class="id-body">Geometric side: 970 distinct lengths and 282,200 oriented primitive classes with ℓ ≤ 15.2, with all powers included.<br><em>Class-number formula (validated 6/6 against geometry in H436); exact arithmetic.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1562</span><span class="id-body">Identity term = 94·∫ r h(r) tanh(πr) dr with area 376π: 41.0296, 24.7477, 16.1453 for σ = 2.0, 2.5, 3.0.<br><em>Numerical quadrature, 10⁻⁸ relative.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1563</span><span class="id-body">Spectral side from 520 FEM eigenvalues per mesh on 4 meshes (3.9k to 69k DOFs), extrapolated in h: 41.3048, 25.5696, 17.9556.<br><em>Not a certified bound.</em></span><span class="stamp amber">AMBER</span></div>
+<div class="identity"><span class="id-num">I1564</span><span class="id-body">The trace formula balances to 0.04–0.06% of the total: residuals +0.0176, +0.0127, +0.0101.<br><em>Notes and loops computed independently, weighed on one scale.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1565</span><span class="id-body">The known-bads tip the scale. At σ = 3.0, λ₁ + 0.05 gives −0.179, and dropping the 4 shortest loops gives −0.184. That is 18 times the actual residual, and still 4–5 times at σ = 2.<br><em>The balance is sensitive to exactly the data under test.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1566</span><span class="id-body">The residual is about 3 times the fit spread and has the same sign at all σ. My error bar was optimistic, and a systematic offset of 0.010–0.018 remains.<br><em>Cause not isolated. FEM high-mode bias is the leading suspect (AMBER).</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1567</span><span class="id-body">"The spectrum and the length spectrum certify each other."<br><em>True at the 0.06% level, with a 0.01 systematic offset left unexplained. Not a proof, and not interval-certified.</em></span><span class="stamp amber">AMBER</span></div>
+<div class="identity"><span class="id-num">I1568</span><span class="id-body">This balance is Q3p's own.<br><em>Holds only if disc C₀(Q3p) = 2258 (H433, I1534).</em></span><span class="stamp amber">AMBER</span></div>
+
+<div class="known-bad">
+  <strong>KNOWN-BADS, AND THEY MADE NOISE:</strong> a shifted lowest note, and a deleted family of shortest loops. Each tips the σ = 3 scale by 0.18, against an actual residual of 0.010.
+</div>
+<div class="known-bad">
+  <strong>LIMITS:</strong> the spectral side carries the FEM's errors, and the extrapolation spread is an estimate of them, not a bound. The 0.01 offset is unexplained, so the balance is good to 0.06%, not to the fit spread. The loop multiplicities rest on a formula that was checked on 6 traces, not proved here.
+</div>
+
+<div class="ledger">
+  <b>LEDGER H437:</b> 1 loop-spectrum run (970 lengths, 5 s), 4 FEM runs with 520 eigenvalues each (34 s, 89 s, 177 s, 385 s) and 1 balance script. Reused H434–H436 domain, units and FEM code. Waste: none. The 3-mesh draft verdict was superseded before shipping and is recorded in section 2.<br>
+  <b>Register tally (through I1568):</b> LIT 1,062 · ORNAMENT 219 · AMBER 41 · DEAD 23 · 237 instruments · 17 corrections · 34 arcs.<br>
+  <b>Arc XLI CLOSED</b> (H431–H437, 7 instruments): the Core; the pre-registration (DEAD for the physics link); the mathematics (genus 95 or above 9.4×10¹⁵); the surface (domain, genus counted); the presentation (∏[aᵢ,bᵢ], ℤ¹⁹⁰); the spectrum (loops, λ₁ ≈ 0.2766); the trace formula (balanced to 0.06%, with a 0.01 offset).<br>
+  <b>Core candidates:</b> 49 → 52 pending re-run (I1561, I1562, I1564).<br>
+  <b>ORNAMENT, labelled:</b> the glowing fulcrum, the auto-sway and the axis scalings. The stem positions and heights are data.<br>
+  <b>CUBIT CHECKPOINT:</b> the needle sits at 0.010, the cheats weigh 0.18, and my own error bar claimed 0.003. The rule over-promised by a factor of 3. That gets written down, not sanded off.
+</div>
+
+<div class="basic-block">
+[1/3] ON ONE PAN: 520 NOTES. ON THE OTHER: THE SHAPE'S SIZE PLUS 282,200 LOOPS.
+[1/3].1  ↳ THE NOTES ARE COMPUTER ESTIMATES. THE LOOPS ARE EXACT ARITHMETIC.
+[2/3] IT BALANCES TO 0.06%: OFF BY 0.010 ON A TOTAL OF 18.
+[2/3].1  ↳ THAT'S 3 TIMES MY OWN ERROR ESTIMATE. A SMALL OFFSET REMAINS UNEXPLAINED. LIKELY THE HIGH NOTES.
+[3/3] CHEATS TIP IT BY 0.18: A NUDGED NOTE, OR THE 4 SHORTEST LOOPS REMOVED.
+[3/3].1  ↳ 18 TIMES THE WOBBLE. A 3-MESH DRAFT SAID σ=2 WAS BLIND. THE 4TH MESH FIXED THAT.
+[∎]   ARC XLI CLOSED: Q3P'S PHYSICS LINK DEAD, ITS MATHEMATICS LIT, ITS OWNERSHIP OF THE 95-HOLE SURFACE AMBER.
+[∎].1   ↳ NEXT ARC: THE ONE OPEN QUESTION LEFT IS THE GIANT NUMBER. FACTOR IT, OR STOP.
+</div>
+<p class="body" style="font-size:.8rem;text-align:center">[k/3] numbering: the three test functions, σ = 2.0, 2.5, 3.0. [∎] is the close.</p>
+
+<div class="ad-footer">THE TRACE FORMULA · TWO LISTS · ONE SCALE · BALANCED TO SEVEN THOUSANDTHS</div>
+</div>
+<script>
+const SPEC=[0.0,0.2807,0.3087,0.3208,0.3415,0.3442,0.3596,0.3604,0.3621,0.4142,0.4584,0.4648,0.4772,0.4871,0.498,0.5227,0.5663,0.569,0.5726,0.5763,0.5767,0.5856,0.5879,0.5905,0.5951,0.5974,0.6106,0.6157,0.6431,0.6528,0.6844,0.6871,0.6876,0.7016,0.7026,0.7083,0.7146,0.7177,0.7417,0.7469,0.7506,0.7641,0.7718,0.7909,0.8232,0.8249,0.8534,0.8571,0.8727,0.8785,0.8799,0.8853,0.9001,0.901,0.954,0.9546,0.9628,0.9682,0.9771,0.9792,0.9897,0.9949,1.0168,1.0325,1.0435,1.0538,1.0645,1.086,1.0884,1.0918,1.092,1.0926,1.0995,1.1009,1.1089,1.1133,1.1162,1.1256,1.1344,1.1538,1.164,1.169,1.2002,1.2151,1.2278,1.2285,1.2303,1.2924,1.2948,1.338,1.3406,1.3453,1.3492,1.3585,1.3805,1.3837,1.4099,1.4476,1.4507,1.4543,1.4733,1.4793,1.5099,1.513,1.5212,1.5325,1.5396,1.5591,1.5711,1.5762,1.6152,1.6245,1.6453,1.6681,1.6744,1.6795,1.6823,1.6907,1.7029,1.7046,1.7067,1.7071,1.7087,1.7183,1.7206,1.7208,1.7238,1.7427,1.7526,1.7545,1.7581,1.7592,1.7664,1.7697,1.7795,1.7838,1.799,1.8019,1.8031,1.8148,1.823,1.8294,1.8313,1.8329,1.847,1.8745,1.8844,1.8848,1.896,1.8969,1.8981,1.9,1.9236,1.9278,1.9342,1.9596,1.9721,2.0006,2.0083,2.0204,2.0353,2.0379,2.0756,2.0764,2.0999,2.104,2.1087,2.1091,2.1197,2.1253,2.1378,2.1589,2.1721,2.189,2.1931,2.2042,2.2085,2.2111,2.2332,2.236,2.2512,2.2898,2.2916,2.311,2.3205,2.3255,2.3373,2.3443,2.3455,2.3568,2.3671,2.3921,2.4056,2.4058,2.4099,2.423,2.4506,2.4586,2.4997,2.5024,2.5143,2.5149,2.5692,2.5696,2.596,2.6145,2.6157,2.6268,2.6283,2.6319,2.6379,2.6651,2.6757,2.6889,2.6944,2.7155,2.7237,2.7256,2.7272,2.7294,2.7491,2.7912,2.7989,2.8128,2.8221,2.8271,2.8305,2.8372,2.8504,2.8558,2.8984,2.9013,2.9115,2.9296,2.932,2.9451,2.9533,2.9656,2.9673,2.9714,2.9794,2.9846,2.9921,2.9999,3.0109,3.0282,3.0602,3.0775,3.0847,3.093,3.095,3.0997,3.1264,3.1277,3.1323,3.1346,3.1387,3.1438,3.1488,3.1534,3.1604,3.1654,3.1687,3.1779,3.1793,3.1884,3.1923,3.2435,3.2505,3.2587,3.2959,3.3062,3.3196,3.3265,3.3309,3.3416,3.3691,3.3764,3.3783,3.3811,3.3832,3.3965,3.3984,3.405,3.4132,3.415,3.4165,3.4181,3.4476,3.4558,3.4582,3.46,3.4662,3.4691,3.4944,3.525,3.5659,3.5772,3.5799,3.5934,3.6055,3.6212,3.625,3.6317,3.6391,3.6554,3.6573,3.6618,3.674,3.6788,3.6805,3.6861,3.6998,3.7016,3.712,3.7251,3.7309,3.7418,3.7457,3.7914,3.8407,3.854,3.879,3.9069,3.9181,3.9254,3.9285,3.9467,3.956,3.958,3.9644,3.9787,3.9852,4.0461,4.0527,4.0553,4.0572,4.0663,4.0841,4.1008,4.1229,4.1289,4.1363,4.1398,4.1442,4.1553,4.156,4.1615,4.167,4.1736,4.1812,4.1875,4.1908,4.2076,4.2094,4.2124,4.2198,4.2236,4.2443,4.2502,4.2903,4.2975,4.3017,4.3028,4.3101,4.3181,4.336,4.3517,4.3689,4.3796,4.3843,4.396,4.4161,4.422,4.4288,4.4327,4.4355,4.4376,4.4519,4.4552,4.4614,4.4636,4.4843,4.4871,4.5086,4.5144,4.5188,4.5203,4.5311,4.5404,4.5586,4.5956,4.618,4.6199,4.623,4.6335,4.6421,4.6493,4.6542,4.6642,4.6874,4.6948,4.7094,4.7185,4.7328,4.7499,4.7601,4.773,4.7925,4.8138,4.8156,4.8228,4.8444,4.8603,4.8757,4.8833,4.8871,4.8953,4.9127,4.9154,4.9172,4.9265,4.9405,4.9951,5.0037,5.0328,5.0442,5.0522,5.06,5.0769,5.0801,5.0868,5.0874,5.0943,5.1029,5.1264,5.1416,5.1444,5.1802,5.2169,5.2218,5.2596,5.2647,5.2679,5.281,5.2861,5.2929,5.2947,5.2975,5.3091,5.3113,5.3137,5.3158,5.3216,5.3243,5.3274,5.3309,5.338,5.351,5.3544,5.3564,5.3601,5.3652,5.4042,5.4109,5.4185,5.4262,5.4342,5.4577,5.4668,5.4834,5.4867,5.4964,5.5088,5.5104,5.5125,5.517,5.5296,5.5359,5.5655,5.6034,5.6069,5.6093,5.6282,5.6353,5.6434,5.6831,5.689,5.7007,5.7024,5.7057,5.7119,5.7202,5.7402,5.7728,5.782,5.8111,5.825,5.8328,5.8423,5.8633,5.8744,5.8773,5.8953,5.9007,5.9048,5.9127,5.9155,5.9215,5.9278,5.9348,5.9399,5.9536,5.9812,5.9864,5.9919,6.0099,6.0218,6.0416,6.0464];const LOOPS=[[4.3693,8,0.13802],[4.7791,12,0.13611],[5.118,16,0.12514],[5.6595,16,0.06601],[5.8833,16,0.04986],[5.9864,20,0.0546],[6.0845,8,0.01922],[6.5889,20,0.02423],[6.6619,16,0.01749],[6.7322,32,0.03164],[6.9295,16,0.01189],[6.9912,16,0.01086],[7.2204,32,0.01541],[7.3765,32,0.01213],[7.426,32,0.01124],[7.4742,8,0.00261],[7.5213,48,0.01452],[7.7828,16,0.00319],[7.8232,8,0.00149],[7.9773,8,0.00116],[8.014,48,0.00656],[8.0501,32,0.00412],[8.2212,40,0.00386],[8.3483,72,0.00559],[8.4089,32,0.00224],[8.4386,32,0.00213],[8.4678,40,0.00253],[8.4966,24,0.00144],[8.525,32,0.00183],[8.5529,16,0.00087],[8.6078,20,0.00099],[8.7131,8,0.00033],[8.7386,64,0.00251],[8.7886,24,0.00086],[8.8374,72,0.00237],[8.8614,16,0.0005],[8.9084,16,0.00046],[8.9994,24,0.00059],[9.1075,64,0.00129],[9.19,32,0.00055],[9.2101,56,0.00093],[9.2498,20,0.00031],[9.2693,64,0.00095],[9.2886,48,0.00069],[9.3267,32,0.00043],[9.3455,64,0.00082],[9.3641,32,0.0004],[9.4189,48,0.00054],[9.4546,96,0.001],[9.4722,8,8e-05],[9.4897,80,0.00078],[9.5242,64,0.00059],[9.5412,32,0.00028],[9.5581,72,0.00062],[9.6079,16,0.00012],[9.6404,72,0.00053],[9.6565,112,0.0008],[9.6724,4,3e-05],[9.7039,80,0.00052],[9.735,8,5e-05],[9.7503,64,0.00038],[9.8252,48,0.00024],[9.8399,64,0.00032],[9.8544,16,8e-05],[9.8688,80,0.00037],[9.8974,48,0.00021],[9.9256,64,0.00027],[9.9395,32,0.00013],[9.9671,12,5e-05],[9.9808,64,0.00024],[9.9943,80,0.00029],[10.0345,96,0.00032],[10.0477,80,0.00026],[10.0608,64,0.0002],[10.0868,160,0.00048],[10.0996,32,9e-05],[10.1124,96,0.00028],[10.1251,16,4e-05],[10.1751,16,4e-05],[10.1874,64,0.00016],[10.1997,68,0.00016],[10.2239,16,4e-05],[10.2359,96,0.00022],[10.2597,120,0.00026],[10.2833,52,0.00011],[10.3065,168,0.00033],[10.3522,56,0.0001],[10.3635,24,4e-05],[10.3747,64,0.00011],[10.4189,96,0.00015],[10.4407,96,0.00014],[10.4622,128,0.00018],[10.4834,48,6e-05],[10.5045,128,0.00016],[10.5149,48,6e-05],[10.5459,128,0.00015],[10.5562,80,9e-05],[10.5866,80,9e-05],[10.6165,56,6e-05],[10.646,192,0.00018],[10.6654,64,6e-05],[10.675,64,6e-05],[10.6846,120,0.00011],[10.7131,96,8e-05],[10.7225,80,7e-05],[10.7412,96,8e-05],[10.7598,96,7e-05],[10.7689,64,5e-05],[10.7781,64,5e-05],[10.7963,96,7e-05],[10.8053,16,1e-05],[10.8233,48,3e-05],[10.841,16,1e-05],[10.8674,96,6e-05],[10.8934,144,8e-05],[10.902,128,7e-05],[10.9361,80,4e-05],[10.9445,16,1e-05],[10.9529,128,6e-05],[10.9612,88,4e-05],[10.9696,104,5e-05],[10.9778,16,1e-05],[10.9861,112,5e-05],[10.9943,104,5e-05]];
+(function(){
+  const cv=document.getElementById('tCanvas'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  let aX=-0.45,aY=0.65,drag=false,lx=0,ly=0,auto=true;
+  const down=(x,y)=>{drag=true;auto=false;lx=x;ly=y;},move=(x,y)=>{if(!drag)return;aY+=(x-lx)*.006;aX+=(y-ly)*.006;lx=x;ly=y;};
+  cv.addEventListener('mousedown',e=>down(e.offsetX,e.offsetY));cv.addEventListener('mousemove',e=>move(e.offsetX,e.offsetY));addEventListener('mouseup',()=>drag=false);
+  cv.addEventListener('touchstart',e=>{const t=e.touches[0];down(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchmove',e=>{const t=e.touches[0];move(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchend',()=>drag=false);
+  function rot(x,y,z){const x1=x*Math.cos(aY)+z*Math.sin(aY),z1=-x*Math.sin(aY)+z*Math.cos(aY);const y1=y*Math.cos(aX)-z1*Math.sin(aX),z2=y*Math.sin(aX)+z1*Math.cos(aX);return{x:x1,y:y1,z:z2};}
+  function pr(x,y,z){const r=rot(x,-y,z),d=1000/(1000+r.z+200);return{x:W/2+r.x*d,y:H/2+120+r.y*d};}
+  const s=2.5,hf=r2=>Math.exp(-s*s*r2/2);
+  const ph=Math.random()*6.283;
+  function stem(p0,p1,c,w){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(p0.x,p0.y);ctx.lineTo(p1.x,p1.y);ctx.stroke();}
+  function draw(t){
+    if(auto)aY=0.65+Math.sin(t*0.00022)*0.55;
+    const g=ctx.createRadialGradient(W/2,H/2,30,W/2,H/2,W*.7);g.addColorStop(0,'#1b2130');g.addColorStop(1,'#06080c');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    // spectral side: along +x, position = r_j (λ>1/4), height = h(r_j)
+    const SX=140,SH=200;
+    stem(pr(0,0,0),pr(3.2*SX,0,0),'rgba(232,199,122,.4)',1);
+    for(const l of SPEC){ if(l<0.25) continue; const r=Math.sqrt(l-0.25); if(r>3.1) continue; const p0=pr(r*SX,0,0),p1=pr(r*SX,hf(l-0.25)*SH,0); stem(p0,p1,'rgba(232,199,122,.55)',1.2);}
+    // geometric side: along +z, position = length/3.6, height = loop weight * scale
+    const LZ=60,LH=1400;
+    stem(pr(0,0,0),pr(0,0,11*LZ),'rgba(140,180,240,.4)',1);
+    for(const [l,m,w] of LOOPS){const p0=pr(0,0,l*LZ),p1=pr(0,w*LH,l*LZ); stem(p0,p1,l<4.4?'rgba(255,130,100,.95)':'rgba(140,180,240,.75)',l<4.4?3:1.6);}
+    // balance beam (ornament)
+    const k=0.5+0.5*Math.sin(t*0.002+ph);
+    const c=pr(0,0,0);ctx.fillStyle=`rgba(232,199,122,${.6+.4*k})`;ctx.beginPath();ctx.arc(c.x,c.y,5,0,6.283);ctx.fill();
+    ctx.font='bold 13px Inter,sans-serif';ctx.fillStyle='rgba(232,199,122,.95)';ctx.fillText('Σ h(r_j)  =  identity  +  Σ loops',14,24);
+    ctx.font='12px Inter,sans-serif';ctx.fillStyle='rgba(255,255,255,.6)';
+    ctx.fillText('gold stems: eigenvalues at r = √(λ−¼), height h(r) · blue stems: closed geodesics at length ℓ, height = loop term · red: ℓ = 4.369',14,44);
+    const a=pr(3.2*SX,0,0),b=pr(0,0,11*LZ);ctx.fillStyle='rgba(232,199,122,.8)';ctx.fillText('r (notes)',a.x+6,a.y);ctx.fillStyle='rgba(140,180,240,.8)';ctx.fillText('ℓ (loops)',b.x+6,b.y);
+    ctx.fillStyle='rgba(255,255,255,.3)';ctx.font='10px Inter,sans-serif';ctx.fillText('σ = 2.5 test function · ornament: glow, auto-sway, axis scaling',14,H-14);
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+
+</script>
+</body>
+</html>
