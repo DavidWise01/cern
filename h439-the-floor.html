@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H439 — The Floor</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap');
+  :root{--cream:#faf6ed;--cream-dark:#ede5d4;--gold:#c4a35a;--gold-dark:#9e7e3a;--slate:#2b3038;--slate-soft:#4a5060;--slate-faint:#7a8090;--red:#c0392b;--white:#fff;--seal:#7a1f15;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--slate);}
+  .container{max-width:1000px;margin:0 auto;padding:3rem 1rem;position:relative;z-index:1;}
+  .headline{text-align:center;padding:3rem 1rem 2rem;border-bottom:3px solid var(--gold);}
+  .headline .number{font-family:'Inter',sans-serif;font-size:2.4rem;font-weight:900;line-height:1.1;}
+  .headline .equation{font-family:'Inter',sans-serif;font-size:.85rem;font-weight:300;letter-spacing:.08em;color:var(--gold-dark);margin-top:.5rem;}
+  .headline .tagline{font-size:1.2rem;font-style:italic;color:var(--slate-soft);margin-top:1.5rem;line-height:1.6;}
+  .instrument-id{font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--slate-faint);margin-top:1rem;text-align:center;}
+  .eli5-ad{background:var(--white);border:1px solid var(--cream-dark);padding:2rem;margin:2rem auto;max-width:700px;position:relative;}
+  .eli5-ad::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-.7rem;left:2rem;background:var(--cream);padding:0 .8rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.25em;color:var(--gold-dark);}
+  .eli5-ad p{font-size:1.1rem;line-height:1.8;margin-bottom:.8rem;}
+  .seal{max-width:760px;margin:2rem auto;background:var(--white);border:2px solid var(--seal);padding:1.6rem 1.8rem;position:relative;}
+  .seal::before{content:'SEALED v0 — WRITTEN BEFORE ANY COMPUTATION';position:absolute;top:-.75rem;left:1.5rem;background:var(--cream);padding:0 .7rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:800;letter-spacing:.2em;color:var(--seal);}
+  .seal h3{font-family:'Inter',sans-serif;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--seal);margin:1.1rem 0 .4rem;}
+  .seal p,.seal li{font-size:1rem;line-height:1.65;}
+  .seal ul{margin-left:1.2rem;}
+  .seal code{font-family:'JetBrains Mono',monospace;font-size:.85rem;background:#f4efe4;padding:0 .25rem;}
+  .ad-footer{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--cream-dark);margin-top:2rem;font-family:'Inter',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.4em;text-transform:uppercase;color:var(--slate-faint);}
+  .eli5-ad{border:2px solid var(--gold);}
+  .rt{width:100%;border-collapse:collapse;font-family:'Inter',sans-serif;font-size:.82rem;margin:1rem 0;}
+  .rt th{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--slate-faint);text-align:left;padding:.4rem;border-bottom:2px solid var(--gold);}
+  .rt td{padding:.45rem .4rem;border-bottom:1px solid var(--cream-dark);vertical-align:top;}
+  .body{font-size:1.04rem;line-height:1.8;color:var(--slate-soft);margin:.8rem auto;max-width:760px;}
+  .formula{font-family:'JetBrains Mono',monospace;font-size:.92rem;background:#2b3038;color:#f4efe4;padding:1.1rem 1.4rem;margin:1rem auto;max-width:760px;line-height:1.8;}
+  .formula b{color:#e8c77a;}
+  .verdict{background:#2b3038;color:#f4efe4;padding:1.6rem 1.8rem;margin:1.5rem auto;max-width:760px;text-align:center;}
+  .verdict .big{font-family:'Inter',sans-serif;font-size:2.2rem;font-weight:900;color:#e8c77a;letter-spacing:.03em;}
+  .verdict p{margin-top:.6rem;line-height:1.6;}
+  .identity{padding:.55rem 0;border-bottom:1px solid var(--cream-dark);display:flex;align-items:baseline;gap:.8rem;max-width:760px;margin:0 auto;}
+  .id-num{font-family:'Inter',sans-serif;font-weight:700;font-size:.75rem;color:var(--slate-faint);min-width:3.5rem;}
+  .id-body{flex:1;font-size:.95rem;}
+  .stamp{font-family:'Inter',sans-serif;font-weight:700;font-size:.65rem;letter-spacing:.15em;padding:.1rem .5rem;border-radius:2px;}
+  .lit{background:#d4edda;color:#155724;} .amber{background:#fbe8c4;color:#7a4e05;} .dead{background:#f5d0cc;color:#7a1f15;}
+  .canvas-wrap{background:radial-gradient(ellipse at 50% 40%,#1b2230,#0b0e14);margin:1.5rem 0;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:.5rem;right:.8rem;color:rgba(255,255,255,.35);font-family:'Inter',sans-serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;}
+  .known-bad{background:var(--white);border-left:3px solid var(--red);padding:1.1rem 1.4rem;font-size:.92rem;margin:1rem auto;max-width:760px;}
+  .known-bad strong{color:var(--red);}
+  .ledger{background:var(--cream-dark);padding:1rem 1.4rem;font-size:.82rem;color:var(--slate-soft);line-height:1.6;margin:1rem auto;max-width:760px;}
+  .basic-block{background:var(--cream-dark);padding:1.4rem 1rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;line-height:1.55;white-space:pre-wrap;margin:1.2rem auto;max-width:760px;}
+  h2.sec{font-family:'Inter',sans-serif;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-dark);max-width:760px;margin:2.2rem auto .4rem;}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="headline">
+  <div class="number">THE FLOOR</div>
+  <div class="equation">PROVED: NO EIGENVALUE IN (0, 5511/40000] = (0, 0.137775] · TARGET ¼ NOT REACHED · MARGIN 3.9%</div>
+  <div class="tagline">An estimate says the first note is 0.2767. A proof says no note sits below 0.1378.<br>The stretch between them is still estimate, and this page says exactly why.</div>
+</div>
+<div class="instrument-id">H439 · Arc XLII · v0 · 2026-12-03</div>
+
+<div class="eli5-ad">
+  <p><strong>Last time the computer <em>measured</em> the shape's lowest note at about 0.277. A measurement can be a tiny bit wrong. A proof can't. Today we tried to <em>prove</em> there are no notes below ¼.</strong></p>
+  <p>We used the balance scale from before: notes on one side, loops on the other. But this time we built a special scale. On this scale, every real note weighs <em>a little</em>, and any note that dared to hide <em>below</em> a certain line would weigh a <em>lot</em>. Then we added up the loop side exactly, with every rounding error fenced in. It came out to about <strong>1.0</strong>.</p>
+  <p>Here's the trick. If a hidden low note existed, it alone would weigh <strong>more than 1.04</strong>. But the whole pan only holds 1.0. A note that heavy can't fit, so it doesn't exist. That rules out every note from 0 up to <strong>0.1378</strong>. That part is proved, not guessed.</p>
+  <p>It didn't reach ¼. To rule out notes all the way up to ¼, the scale has to tell apart notes that are very close together. That takes much longer loops than the ones we've counted, which go up to length 15. The table on this page shows how fast the proof's reach grows as the loops get longer. So the honest picture is three bands. <strong>0 to 0.1378: proved empty.</strong> 0.1378 to 0.25: empty according to the computer, not proved. And the first real note sits at 0.277.</p>
+  <p>Same catch as always: all of this is about the 2258 surface. Whether that surface is Q3p's own is still AMBER.</p>
+</div>
+
+<div class="verdict">
+  <div class="big">min h(it) ≥ 1.0407 &gt; B ∈ [1.0002, 1.0015]</div>
+  <p>Any eigenvalue λ = ¼ − t² with t ∈ [0.335, ½) would by itself push the spectral side above what the geometric side allows.<br>Therefore there is <b>no eigenvalue in (0, 0.137775]</b>. Interval arithmetic throughout; margin 3.9%.</p>
+</div>
+
+<div class="canvas-wrap">
+  <canvas id="fCanvas" width="1000" height="560"></canvas>
+  <div class="canvas-label">the certificate · drag to orbit</div>
+</div>
+<p class="body" style="font-size:.85rem;text-align:center">Two arms of the spectral parameter. The <b>real arm</b> (r ≥ 0, λ = ¼ + r²) carries the curve h(r) and the stems at the first 199 FEM eigenvalues, each weighing h(r_j). The <b>imaginary arm</b> (r = it, λ = ¼ − t²) carries the curve h(it), which is where a hidden low note would sit. The translucent plane is B, the certified total weight of all notes except λ₀. Where h(it) rises through B, at t ≥ 0.335, a hidden note cannot fit. That is the proved-empty band, shown in red.</p>
+
+<h2 class="sec">1 · The certificate</h2>
+<div class="formula">Trace formula (compact, torsion-free, area 376π):  Σ_j h(r_j) = −188 ∫₀^∞ g′(u)/sinh(u/2) du + Σ_γ ℓ₀ g(ℓ) / 2 sinh(ℓ/2)<br>Choose h = φ̂², g = φ ∗ φ, supp g ⊂ [−15, 15].  Then h ≥ 0 on the real arm and on i[0, ½]. With h(r₀) = h(i/2) for λ₀ = 0:<br><b>B := identity + loops − h(i/2) = Σ_{j≥1} h(r_j) ≥ h(r_k) for every k.</b><br>An eigenvalue at r = it would force h(it) ≤ B. If h(it) &gt; B on [t₀, ½), there is no eigenvalue with ¼ − t² ≤ ¼ − t₀².</div>
+<p class="body"><b>Test function:</b> φ(u) = Σ_{k=0}^{11} c_k (1 − (u/7.5)²)³ (u/7.5)^{2k}, with the c_k rounded to rationals (denominators ≤ 10⁹). The coefficients were chosen by maximizing h(it₀)/B over the 12-dimensional family, which is a ratio of quadratic forms. The proof then uses exactly the rounded φ. g = φ∗φ is computed as an <b>exact rational polynomial</b> (degree 57 on [0, 15]). g ∈ C⁵, so h(r) = O(r⁻⁶) and the trace formula applies.</p>
+<table class="rt" style="max-width:760px;margin:1rem auto">
+<tr><th>term</th><th>how it was enclosed</th><th>interval</th></tr>
+<tr><td>loops G</td><td>all 970 distinct lengths ℓ &lt; 15 (all traces ≤ 1999) and their powers, 40-digit interval arithmetic</td><td>[4.317791238009325, 4.317791238009326]</td></tr>
+<tr><td>identity I</td><td>3,000-piece midpoint rule; the error bound uses a 60-digit Taylor shift of g′/u plus interval bounds on u/sinh(u/2) and its derivatives</td><td>[1.087271, 1.088551]</td></tr>
+<tr><td>h(i/2)</td><td>exact rational moment series, tail &lt; 10⁻¹⁹⁶</td><td>4.404838517344071…</td></tr>
+<tr><td><b>B</b></td><td>I + G − h(i/2)</td><td><b>[1.000224, 1.001503]</b></td></tr>
+<tr><td>h(i·0.335)</td><td>exact rational series</td><td>1.044973044…</td></tr>
+<tr><td>min over t ∈ [0.335, ½]</td><td>401-point exact grid plus an exact derivative (Lipschitz) bound</td><td><b>≥ 1.040731</b></td></tr>
+</table>
+<p class="body">Cross-checks: an independent 50/70-digit adaptive quadrature gives I = 1.087911, inside the enclosure. The FEM spectral side (520 P2 eigenvalues, plus a Weyl tail of 0.0963) gives Σ_{j≥1} h(r_j) ≈ 0.9986, against the certified B = 1.0009. The single note λ₁ already contributes h(r₁) = 0.169 of that.</p>
+
+<h2 class="sec">2 · Why it stops at 0.1378, and what ¼ would cost</h2>
+<table class="rt" style="max-width:760px;margin:1rem auto">
+<tr><th>loop lengths used (L = supp g)</th><th>8</th><th>10</th><th>12</th><th>14</th><th>15</th></tr>
+<tr><td>best excluded floor λ* (float optimization, same 12-parameter family)</td><td>none</td><td>none</td><td>0.009</td><td>0.108</td><td>0.142 (certified 0.1378)</td></tr>
+</table>
+<p class="body">To exclude up to ¼, h must be large at t → 0 and still small at r₁ = 0.163, λ₂ (r = 0.234), λ₃ (r = 0.257), and the dense crowd of about 94 notes per unit λ beyond. Telling r = 0.163 apart from r = 0 takes resolution finer than 1/L, so it needs loops well past length 15. Extrapolating the table puts L somewhere around 17 to 20 (AMBER, uncertain). Each extra unit of length roughly triples the loop count (e^L/L), and the class-number work grows with it. <b>Correction to my own H438 pitch:</b> I priced "domain decomposition with interval FEM, two turns, target ¼". Building it, I found the side-pairings are not affine in any chart where triangles are exact. That leaves the standard rigorous lower-bound elements nonconforming across the glued edges. It's a solvable problem, but it's research-grade work, not two turns. So this turn used the trace-formula certificate instead. It is fully rigorous, it costs one turn, and it is limited by loop length.</p>
+
+<div class="identity"><span class="id-num">I1577</span><span class="id-body">The test function is explicit: φ is a rational combination of (1 − x²)³x^{2k}, k ≤ 11, x = u/7.5. g = φ∗φ is an exact rational polynomial of degree 57 on [0, 15]. h = φ̂² ≥ 0 on the real and imaginary arms.<br><em>Exact rational arithmetic.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1578</span><span class="id-body">B = I + G − h(i/2) ∈ [1.000224, 1.001503].<br><em>Interval arithmetic: G over 970 lengths, I by a bounded-error midpoint rule, h(i/2) by an exact series with a tail bound.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1579</span><span class="id-body"><b>Certificate: the 2258 surface has no Laplace eigenvalue in (0, 5511/40000] = (0, 0.137775].</b> min h(it) on [0.335, ½] ≥ 1.040731 &gt; B.<br><em>Margin 3.9%. Depends on the trace formula, area 376π, torsion-freeness, and the loop multiplicities. See LIMITS.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1580</span><span class="id-body">FEM cross-check: Σ_{j≥1} h(r_j) ≈ 0.9023 (520 eigenvalues) + 0.0963 (Weyl tail) = 0.9986, against the certified B = 1.0009.<br><em>The two independent routes agree to 0.002.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1581</span><span class="id-body">Known-bads. Dropping the 4 shortest loops lowers B to 0.9455, which would <em>flatter</em> the certificate. The FEM cross-check catches it with a 0.053 mismatch, 25 times the honest difference. Using the genus-94 area moves B to 0.9893 (mismatch 0.009). Asking the same φ to exclude up to 0.20 fails (0.49 &lt; B).<br><em>Corrupted data makes noise, but only through the cross-check, so the cross-check is part of the instrument.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1582</span><span class="id-body">Reach versus loop length: L = 12 → λ* 0.009, L = 14 → 0.108, L = 15 → 0.142. Below L ≈ 11 there is no exclusion at all.<br><em>Float optimization over the same family; the certified point is L = 15.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1583</span><span class="id-body">"No eigenvalue in (0, ¼]" for the 2258 surface.<br><em>Proved only up to 0.1378. The band (0.1378, ¼] is covered by FEM (λ₁ ≈ 0.2767) and by the general floor 0.238 known for this arithmetic class. That floor is not re-proved here.</em></span><span class="stamp amber">AMBER</span></div>
+<div class="identity"><span class="id-num">I1584</span><span class="id-body">Reaching ¼ by this route needs loops to about L ≈ 17–20.<br><em>An extrapolation of I1582, not computed.</em></span><span class="stamp amber">AMBER</span></div>
+<div class="identity"><span class="id-num">I1585</span><span class="id-body">This floor is Q3p's own.<br><em>Holds only if disc C₀(Q3p) = 2258 (H433, I1534).</em></span><span class="stamp amber">AMBER</span></div>
+
+<div class="known-bad">
+  <strong>KNOWN-BAD, AND THE DANGEROUS DIRECTION:</strong> missing loops make B smaller, and a smaller B makes a certificate <em>easier</em> to pass. So a bug in the loop list would produce a false proof, not a failed one. That's why the FEM cross-check is mandatory here and not decoration. Dropping the 4 shortest loops shows up as a 0.053 disagreement against a 0.002 honest gap.
+</div>
+<div class="known-bad">
+  <strong>LIMITS:</strong> the certificate is rigorous <em>given</em> four inputs. (1) The Selberg trace formula. (2) Area 376π. (3) Torsion-freeness. (4) The loop multiplicities m(t) from the class-number formula. Input (4) is computed with exact integers from a standard theorem. It was checked against geometry on 11 traces and against the P2 trace-formula balance (residual under 0.0007), but my reduced-form class-number code is not formally verified. The coefficient rounding is part of the definition of φ, not an error. The FEM cross-check is numerical.
+</div>
+
+<div class="ledger">
+  <b>LEDGER H439:</b> exploration (quadratic-form optimization at K = 3–12, a scan over L = 8–15), exact rational construction of g (degree 57), 1 interval certificate (18 s) after 1 failed attempt, plus cross-checks and known-bads. Reused H437's loop list and H438's P2 spectrum. <b>Waste:</b> the first interval attempt used naive interval Horner on a degree-56 polynomial and blew up to ±5.7·10⁶. It was replaced by a Taylor-shift bound. <b>Pivot:</b> the FEM lower-bound route was dropped as underpriced (see section 2).<br>
+  <b>Register tally (through I1585):</b> LIT 1,075 · ORNAMENT 219 · AMBER 48 · DEAD 23 · 239 instruments · 17 corrections · 34 arcs (XLII open).<br>
+  <b>Next-turn cost if pursued:</b> extending the loop list to L ≈ 18–20 means traces up to 8,100–22,000 and narrow class numbers for discriminants up to 6.6·10⁷–4.9·10⁸. That is a background job of unknown length (probably long in pure Python). Say so before starting.<br>
+  <b>ORNAMENT, labelled:</b> the red glow on the proved band, the plane shimmer and the auto-orbit. Curves, stems and the plane height are data.<br>
+  <b>CUBIT CHECKPOINT:</b> 15 units of loop length buys 0.1378 of proved floor. The last cubit, from 0.1378 to ¼, costs more loop length than the first fifteen.
+</div>
+
+<div class="basic-block">
+0.0093  WITH LOOPS UP TO LENGTH 12, THE PROOF COULD BARELY RULE OUT ANYTHING.
+0.0093.1  ↳ SHORT LOOPS CAN'T TELL NEARBY NOTES APART. THE PROOF NEEDS LENGTH.
+0.1079  AT LENGTH 14 IT RULES OUT NOTES BELOW 0.108.
+0.1378  AT LENGTH 15, PROVED: NO NOTES FROM 0 TO 0.1378. EVERY ROUNDING FENCED IN.
+0.1378.1  ↳ A MISSING LOOP WOULD MAKE A FAKE PROOF. THE DRUM CROSS-CHECK GUARDS AGAINST THAT.
+0.2380  KNOWN THEOREM FOR THIS KIND OF SURFACE: NO NOTES BELOW 0.238. NOT RE-PROVED HERE.
+0.2500  THE TARGET. NOT REACHED. NEEDS LOOPS TO ABOUT LENGTH 17–20.
+0.2500.1  ↳ MY OWN TWO-TURN PRICE FOR THE DRUM-PROOF ROUTE WAS TOO LOW. CORRECTED ON THE PAGE.
+0.2767  THE ACTUAL FIRST NOTE, MEASURED. BETWEEN 0.1378 AND HERE IS STILL AMBER.
+0.2767.1  ↳ NEXT: LONGER LOOPS (EXPENSIVE), OR STOP HERE AND KEEP THE PROVED FLOOR.
+</div>
+<p class="body" style="font-size:.8rem;text-align:center">Line numbers are the floor's ladder: each line sits at the eigenvalue level it reports.</p>
+
+<div class="ad-footer">THE FLOOR · PROVED TO 0.1378 · MEASURED TO 0.2767 · THE DIFFERENCE, STATED</div>
+</div>
+<script>
+const V={"R":[0.0,0.0125,0.025,0.0375,0.05,0.0625,0.075,0.0875,0.1,0.1125,0.125,0.1375,0.15,0.1625,0.175,0.1875,0.2,0.2125,0.225,0.2375,0.25,0.2625,0.275,0.2875,0.3,0.3125,0.325,0.3375,0.35,0.3625,0.375,0.3875,0.4,0.4125,0.425,0.4375,0.45,0.4625,0.475,0.4875,0.5,0.5125,0.525,0.5375,0.55,0.5625,0.575,0.5875,0.6,0.6125,0.625,0.6375,0.65,0.6625,0.675,0.6875,0.7,0.7125,0.725,0.7375,0.75,0.7625,0.775,0.7875,0.8,0.8125,0.825,0.8375,0.85,0.8625,0.875,0.8875,0.9,0.9125,0.925,0.9375,0.95,0.9625,0.975,0.9875,1.0,1.0125,1.025,1.0375,1.05,1.0625,1.075,1.0875,1.1,1.1125,1.125,1.1375,1.15,1.1625,1.175,1.1875,1.2,1.2125,1.225,1.2375,1.25,1.2625,1.275,1.2875,1.3,1.3125,1.325,1.3375,1.35,1.3625,1.375,1.3875,1.4,1.4125,1.425,1.4375,1.45,1.4625,1.475,1.4875,1.5,1.5125,1.525,1.5375,1.55,1.5625,1.575,1.5875,1.6,1.6125,1.625,1.6375,1.65,1.6625,1.675,1.6875,1.7,1.7125,1.725,1.7375,1.75,1.7625,1.775,1.7875,1.8,1.8125,1.825,1.8375,1.85,1.8625,1.875,1.8875,1.9,1.9125,1.925,1.9375,1.95,1.9625,1.975,1.9875,2.0,2.0125,2.025,2.0375,2.05,2.0625,2.075,2.0875,2.1,2.1125,2.125,2.1375,2.15,2.1625,2.175,2.1875,2.2,2.2125,2.225,2.2375,2.25,2.2625,2.275,2.2875,2.3,2.3125,2.325,2.3375,2.35,2.3625,2.375,2.3875,2.4,2.4125,2.425,2.4375,2.45,2.4625,2.475,2.4875,2.5,2.5125,2.525,2.5375,2.55,2.5625,2.575,2.5875,2.6,2.6125,2.625,2.6375,2.65,2.6625,2.675,2.6875,2.7,2.7125,2.725,2.7375,2.75,2.7625,2.775,2.7875,2.8,2.8125,2.825,2.8375,2.85,2.8625,2.875,2.8875,2.9,2.9125,2.925,2.9375,2.95,2.9625,2.975,2.9875,3.0],"hR":[0.25125,0.250691,0.249021,0.246259,0.242433,0.237588,0.231774,0.225056,0.217505,0.209201,0.200231,0.190688,0.180667,0.170269,0.159593,0.148742,0.137814,0.126905,0.116109,0.105514,0.095199,0.085241,0.075704,0.066648,0.058121,0.050163,0.042805,0.036067,0.029962,0.024491,0.01965,0.015426,0.011797,0.008737,0.006213,0.004187,0.002618,0.001463,0.000675,0.000207,1.2e-05,4.4e-05,0.000258,0.000611,0.001063,0.001577,0.002119,0.002662,0.003179,0.003649,0.004057,0.00439,0.00464,0.004802,0.004875,0.004861,0.004765,0.004594,0.004357,0.004065,0.003728,0.00336,0.002971,0.002574,0.00218,0.001798,0.00144,0.001111,0.000819,0.000568,0.000362,0.000203,9.1e-05,2.4e-05,0.0,1.6e-05,6.7e-05,0.000148,0.000252,0.000375,0.000509,0.000649,0.000789,0.000923,0.001047,0.001155,0.001245,0.001314,0.001361,0.001384,0.001383,0.001359,0.001314,0.001249,0.001167,0.001071,0.000964,0.000851,0.000734,0.000617,0.000503,0.000396,0.000298,0.000212,0.000139,8e-05,3.8e-05,1.1e-05,0.0,5e-06,2.3e-05,5.3e-05,9.5e-05,0.000144,0.0002,0.000261,0.000322,0.000383,0.000442,0.000495,0.000542,0.000581,0.000611,0.00063,0.00064,0.000639,0.000628,0.000607,0.000577,0.00054,0.000496,0.000447,0.000395,0.000342,0.000288,0.000235,0.000186,0.00014,0.0001,6.6e-05,3.8e-05,1.8e-05,5e-06,0.0,2e-06,1.1e-05,2.5e-05,4.5e-05,6.8e-05,9.5e-05,0.000124,0.000153,0.000183,0.000211,0.000236,0.000259,0.000277,0.000291,0.000301,0.000305,0.000304,0.000298,0.000287,0.000272,0.000254,0.000232,0.000208,0.000182,0.000156,0.00013,0.000104,8.1e-05,5.9e-05,4e-05,2.5e-05,1.3e-05,5e-06,1e-06,0.0,3e-06,1e-05,2e-05,3.2e-05,4.5e-05,6.1e-05,7.7e-05,9.3e-05,0.000109,0.000124,0.000137,0.000148,0.000157,0.000163,0.000167,0.000168,0.000166,0.000161,0.000154,0.000144,0.000133,0.00012,0.000106,9.1e-05,7.6e-05,6.2e-05,4.8e-05,3.6e-05,2.5e-05,1.6e-05,8e-06,3e-06,1e-06,0.0,2e-06,5e-06,1.1e-05,1.8e-05,2.7e-05,3.6e-05,4.6e-05,5.6e-05,6.6e-05,7.5e-05,8.4e-05,9.1e-05,9.7e-05,0.000101,0.000104,0.000105,0.000104,0.000102,9.8e-05,9.2e-05,8.5e-05,7.7e-05,6.9e-05,6e-05,5e-05,4.1e-05,3.2e-05,2.4e-05],"T":[0.0,0.005,0.01,0.015,0.02,0.025,0.03,0.035,0.04,0.045,0.05,0.055,0.06,0.065,0.07,0.075,0.08,0.085,0.09,0.095,0.1,0.105,0.11,0.115,0.12,0.125,0.13,0.135,0.14,0.145,0.15,0.155,0.16,0.165,0.17,0.175,0.18,0.185,0.19,0.195,0.2,0.205,0.21,0.215,0.22,0.225,0.23,0.235,0.24,0.245,0.25,0.255,0.26,0.265,0.27,0.275,0.28,0.285,0.29,0.295,0.3,0.305,0.31,0.315,0.32,0.325,0.33,0.335,0.34,0.345,0.35,0.355,0.36,0.365,0.37,0.375,0.38,0.385,0.39,0.395,0.4,0.405,0.41,0.415,0.42,0.425,0.43,0.435,0.44,0.445,0.45,0.455,0.46,0.465,0.47,0.475,0.48,0.485,0.49,0.495,0.5],"hT":[0.25125,0.25134,0.25161,0.25206,0.25269,0.2535,0.25449,0.25567,0.25703,0.25858,0.26033,0.26227,0.26441,0.26675,0.2693,0.27206,0.27504,0.27824,0.28167,0.28533,0.28923,0.29337,0.29778,0.30245,0.30739,0.31261,0.31812,0.32394,0.33007,0.33652,0.34331,0.35045,0.35796,0.36585,0.37413,0.38282,0.39194,0.4015,0.41154,0.42206,0.43308,0.44464,0.45675,0.46945,0.48275,0.49668,0.51127,0.52657,0.54259,0.55937,0.57695,0.59537,0.61466,0.63488,0.65606,0.67826,0.70152,0.72589,0.75144,0.77822,0.80629,0.83572,0.86658,0.89894,0.93287,0.96846,1.0058,1.04497,1.08607,1.12921,1.17447,1.22199,1.27187,1.32425,1.37924,1.43701,1.49768,1.56142,1.62839,1.69876,1.77272,1.85046,1.93219,2.01812,2.10849,2.20352,2.30349,2.40866,2.51931,2.63575,2.7583,2.8873,3.0231,3.16608,3.31665,3.47522,3.64225,3.81821,4.0036,4.19896,4.40484],"stems":[[0.1638,0.16914],[0.2341,0.10834],[0.2576,0.08909],[0.2942,0.06198],[0.2986,0.05908],[0.3244,0.04316],[0.3246,0.04302],[0.3274,0.04148],[0.3981,0.01231],[0.4491,0.00271],[0.4564,0.00198],[0.47,0.00095],[0.4799,0.00045],[0.4908,0.00013],[0.5146,7e-05],[0.5549,0.00126],[0.5571,0.00135],[0.5606,0.0015],[0.5633,0.00161],[0.5644,0.00166],[0.5714,0.00196],[0.5745,0.0021],[0.5768,0.0022],[0.5804,0.00236],[0.5819,0.00242],[0.5923,0.00287],[0.5974,0.00307],[0.6202,0.00391],[0.627,0.00412],[0.6512,0.00466],[0.653,0.00469],[0.6543,0.00471],[0.6636,0.00481],[0.665,0.00482],[0.6696,0.00485],[0.6738,0.00487],[0.6761,0.00488],[0.6935,0.00482],[0.6968,0.0048],[0.7001,0.00476],[0.71,0.00463],[0.7147,0.00456],[0.7272,0.00431],[0.7489,0.00376],[0.7501,0.00373],[0.7681,0.00319],[0.7707,0.00311],[0.7808,0.00279],[0.7848,0.00266],[0.7856,0.00263],[0.7889,0.00253],[0.7979,0.00224],[0.7982,0.00224],[0.8298,0.00131],[0.8309,0.00128],[0.8353,0.00117],[0.839,0.00107],[0.844,0.00095],[0.8449,0.00093],[0.8512,0.00079],[0.8537,0.00074],[0.8666,0.0005],[0.8751,0.00036],[0.8811,0.00028],[0.8878,0.0002],[0.8928,0.00015],[0.9056,6e-05],[0.9064,5e-05],[0.9081,4e-05],[0.9087,4e-05],[0.9088,4e-05],[0.9117,3e-05],[0.9135,2e-05],[0.9176,1e-05],[0.9199,0.0],[0.922,0.0],[0.9264,0.0],[0.9307,0.0],[0.9406,3e-05],[0.9462,5e-05],[0.949,6e-05],[0.9644,0.00016],[0.9728,0.00023],[0.9789,0.00029],[0.9793,0.00029],[0.9801,0.0003],[1.0101,0.00062],[1.0115,0.00064],[1.0336,0.00088],[1.0336,0.00088],[1.0347,0.00089],[1.0382,0.00093],[1.0417,0.00097],[1.0528,0.00107],[1.0549,0.00109],[1.0658,0.00118],[1.0825,0.00129],[1.0846,0.0013],[1.086,0.00131],[1.0952,0.00135],[1.097,0.00135],[1.1111,0.00138],[1.1128,0.00138],[1.1166,0.00139],[1.1215,0.00139],[1.1236,0.00138],[1.1333,0.00137],[1.1372,0.00136],[1.1397,0.00135],[1.1563,0.00128],[1.1601,0.00126],[1.169,0.00121],[1.1796,0.00113],[1.1809,0.00112],[1.1839,0.0011],[1.1845,0.00109],[1.1885,0.00106],[1.1938,0.00102],[1.1944,0.00101],[1.1944,0.00101],[1.1951,0.00101],[1.1956,0.001],[1.1992,0.00097],[1.2001,0.00096],[1.2008,0.00096],[1.201,0.00096],[1.2094,0.00088],[1.2132,0.00084],[1.2145,0.00083],[1.2156,0.00082],[1.2157,0.00082],[1.2192,0.00079],[1.2206,0.00078],[1.2253,0.00073],[1.2253,0.00073],[1.2323,0.00067],[1.2326,0.00066],[1.2336,0.00065],[1.239,0.0006],[1.2412,0.00058],[1.2435,0.00056],[1.2441,0.00056],[1.2447,0.00055],[1.2509,0.00049],[1.2623,0.0004],[1.2641,0.00038],[1.2655,0.00037],[1.2694,0.00034],[1.2697,0.00034],[1.2699,0.00034],[1.2704,0.00033],[1.2793,0.00027],[1.2819,0.00025],[1.2848,0.00023],[1.2938,0.00017],[1.2983,0.00015],[1.3099,9e-05],[1.311,9e-05],[1.316,7e-05],[1.3215,5e-05],[1.3226,4e-05],[1.3365,1e-05],[1.3374,1e-05],[1.3467,0.0],[1.3472,0.0],[1.3485,0.0],[1.3496,0.0],[1.353,0.0],[1.3545,0.0],[1.3587,0.0],[1.3677,1e-05],[1.3718,2e-05],[1.3782,3e-05],[1.3792,3e-05],[1.383,4e-05],[1.3839,4e-05],[1.3856,5e-05],[1.3932,7e-05],[1.3951,8e-05],[1.3998,9e-05],[1.4139,0.00015],[1.4143,0.00015],[1.4205,0.00018],[1.4233,0.00019],[1.4254,0.0002],[1.4292,0.00022],[1.4323,0.00024],[1.4329,0.00024],[1.4356,0.00025],[1.4396,0.00027],[1.4474,0.00031],[1.4524,0.00033],[1.4525,0.00033],[1.4527,0.00034],[1.4588,0.00037],[1.4682,0.00041],[1.47,0.00042],[1.4841,0.00048],[1.4858,0.00049]],"B":1.0015,"t0":0.335,"phiu":[-7.5,-7.35,-7.2,-7.05,-6.9,-6.75,-6.6,-6.45,-6.3,-6.15,-6.0,-5.85,-5.7,-5.55,-5.4,-5.25,-5.1,-4.95,-4.8,-4.65,-4.5,-4.35,-4.2,-4.05,-3.9,-3.75,-3.6,-3.45,-3.3,-3.15,-3.0,-2.85,-2.7,-2.55,-2.4,-2.25,-2.1,-1.95,-1.8,-1.65,-1.5,-1.35,-1.2,-1.05,-0.9,-0.75,-0.6,-0.45,-0.3,-0.15,0.0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.35,1.5,1.65,1.8,1.95,2.1,2.25,2.4,2.55,2.7,2.85,3.0,3.15,3.3,3.45,3.6,3.75,3.9,4.05,4.2,4.35,4.5,4.65,4.8,4.95,5.1,5.25,5.4,5.55,5.7,5.85,6.0,6.15,6.3,6.45,6.6,6.75,6.9,7.05,7.2,7.35,7.5],"phi":[0.0,0.00359,0.01172,0.01654,0.01816,0.01947,0.02157,0.02386,0.02554,0.02645,0.02696,0.02755,0.02844,0.02955,0.03064,0.03148,0.032,0.03231,0.03258,0.03296,0.03354,0.03427,0.03506,0.03577,0.03631,0.03669,0.03694,0.03716,0.03744,0.03783,0.03834,0.03892,0.03949,0.03997,0.04032,0.04051,0.0406,0.04063,0.04067,0.04079,0.04099,0.04127,0.04158,0.04186,0.04205,0.04213,0.04209,0.04197,0.04182,0.0417,0.04166,0.0417,0.04182,0.04197,0.04209,0.04213,0.04205,0.04186,0.04158,0.04127,0.04099,0.04079,0.04067,0.04063,0.0406,0.04051,0.04032,0.03997,0.03949,0.03892,0.03834,0.03783,0.03744,0.03716,0.03694,0.03669,0.03631,0.03577,0.03506,0.03427,0.03354,0.03296,0.03258,0.03231,0.032,0.03148,0.03064,0.02955,0.02844,0.02755,0.02696,0.02645,0.02554,0.02386,0.02157,0.01947,0.01816,0.01654,0.01172,0.00359,0.0]};
+(function(){
+  const cv=document.getElementById('fCanvas'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  let aX=-0.42,aY=-0.75,drag=false,lx=0,ly=0,auto=true;
+  const down=(x,y)=>{drag=true;auto=false;lx=x;ly=y;},move=(x,y)=>{if(!drag)return;aY+=(x-lx)*.006;aX+=(y-ly)*.006;lx=x;ly=y;};
+  cv.addEventListener('mousedown',e=>down(e.offsetX,e.offsetY));cv.addEventListener('mousemove',e=>move(e.offsetX,e.offsetY));addEventListener('mouseup',()=>drag=false);
+  cv.addEventListener('touchstart',e=>{const t=e.touches[0];down(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchmove',e=>{const t=e.touches[0];move(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchend',()=>drag=false);
+  function rot(x,y,z){const x1=x*Math.cos(aY)+z*Math.sin(aY),z1=-x*Math.sin(aY)+z*Math.cos(aY);const y1=y*Math.cos(aX)-z1*Math.sin(aX),z2=y*Math.sin(aX)+z1*Math.cos(aX);return{x:x1,y:y1,z:z2};}
+  const SR=150,ST=900,SH=140;  // real arm along +x (r*SR), imaginary arm along +z (t*ST), height h*SH
+  function pr(x,y,z){const r=rot(x,-y,z),d=1000/(1000+r.z+250);return{x:W/2-80+r.x*d,y:H/2+40+r.y*d};}
+  const ph=Math.random()*6.28;
+  function line(pts,c,w){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();}
+  function draw(t){
+    if(auto)aY=-0.75+Math.sin(t*0.00025)*0.45;
+    const g=ctx.createRadialGradient(W/2,H/2,30,W/2,H/2,W*.7);g.addColorStop(0,'#1c2232');g.addColorStop(1,'#06080c');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    // axes
+    line([pr(0,0,0),pr(3*SR,0,0)],'rgba(232,199,122,.5)',1);line([pr(0,0,0),pr(0,0,0.5*ST)],'rgba(255,120,100,.5)',1);
+    // B plane (over both arms)
+    const k=.5+.5*Math.sin(t*0.002+ph),Bh=V.B*SH;
+    ctx.fillStyle=`rgba(140,180,240,${.10+.05*k})`;ctx.beginPath();[pr(0,Bh,0),pr(3*SR,Bh,0),pr(3*SR,Bh,0.5*ST),pr(0,Bh,0.5*ST)].forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fill();
+    line([pr(0,Bh,0),pr(3*SR,Bh,0)],'rgba(140,180,240,.7)',1.2);line([pr(0,Bh,0),pr(0,Bh,0.5*ST)],'rgba(140,180,240,.7)',1.2);
+    // proved band on imaginary arm
+    const pb=[];for(let i=0;i<V.T.length;i++){if(V.T[i]>=V.t0) pb.push(pr(0,0,V.T[i]*ST));}
+    ctx.strokeStyle=`rgba(255,90,70,${.5+.4*k})`;ctx.lineWidth=7;ctx.beginPath();pb.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();
+    // stems on real arm
+    for(const [r,h] of V.stems){ if(r>3) continue; line([pr(r*SR,0,0),pr(r*SR,Math.max(h*SH*6,2),0)],'rgba(232,199,122,.6)',1.2);}
+    // curves
+    line(V.R.map((r,i)=>pr(r*SR,V.hR[i]*SH,0)),'rgba(232,199,122,.95)',2);
+    line(V.T.map((tt,i)=>pr(0,Math.min(V.hT[i],2.6)*SH,tt*ST)),'rgba(255,120,100,.95)',2.4);
+    const p0=pr(0,0,V.t0*ST),p1=pr(0,V.B*SH*1.04,V.t0*ST);line([p0,p1],'rgba(255,255,255,.6)',1);
+    ctx.font='11px Inter,sans-serif';ctx.fillStyle='rgba(255,255,255,.8)';ctx.fillText('t₀=0.335 ↔ λ*=0.1378',p1.x+6,p1.y);
+    const ra=pr(3*SR,0,0),ia=pr(0,0,0.5*ST);ctx.fillStyle='rgba(232,199,122,.9)';ctx.fillText('real arm r: λ = ¼ + r² (the notes that exist)',ra.x-120,ra.y+18);
+    ctx.fillStyle='rgba(255,140,120,.9)';ctx.fillText('imaginary arm t: λ = ¼ − t² (where a hidden low note would sit)',ia.x-150,ia.y+18);
+    ctx.fillStyle='rgba(232,199,122,.95)';ctx.font='bold 13px Inter,sans-serif';ctx.fillText('h(it) clears the certified plane B for t ≥ 0.335 → no eigenvalue in (0, 0.1378]',14,24);
+    ctx.fillStyle='rgba(255,255,255,.55)';ctx.font='12px Inter,sans-serif';ctx.fillText('blue plane = B ∈ [1.0002, 1.0015] (all real notes together) · gold stems = FEM notes, height 6×h(r_j) · h(it) clipped at 2.6',14,44);
+    ctx.fillStyle='rgba(255,255,255,.3)';ctx.font='10px Inter,sans-serif';ctx.fillText('ornament: red glow on the proved band, plane shimmer, auto-orbit',14,H-14);
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+
+</script>
+</body>
+</html>
