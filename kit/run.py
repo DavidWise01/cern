@@ -18,7 +18,8 @@ Controls (known-bads that must make noise):
   K1 drop the shortest loop from the geometric side   -> balance must break
   K2 certify past the computed lambda_1                -> certificate must FAIL
   K3 orbit/area: Dirichlet area must equal Gauss-Bonnet area to 1e-6
-  Refusals: det > 60 digits, definite forms, split (isotropic) algebras; torsion skips stages 7-9.
+  K4 (cone points only) drop the elliptic terms -> balance breaks AND certificate flags B<0
+  Refusals: det > 60 digits, definite forms, split (isotropic) algebras.
 """
 import json, os, sys, subprocess, math, argparse, time, shutil
 from fractions import Fraction as Fr
@@ -83,9 +84,10 @@ R['stage4'] = dict(T=T, Rmax=D['Rmax'], sides=len(D['K']), area_over_pi=area_pi,
 stamp('domain', 'LIT' if 2 * D['Rmax'] <= T + 1e-9 else 'AMBER', f"{len(D['K'])} sides, 2Rmax={2*D['Rmax']:.3f} <= T={T}" + ('' if 2 * D['Rmax'] <= T + 1e-9 else ' (exactness gate NOT met)'))
 R['controls']['K3_area'] = dict(dirichlet=area_pi, gauss_bonnet=target, ok=abs(area_pi - target) < 1e-6)
 stamp('area', 'LIT' if R['controls']['K3_area']['ok'] else 'DEAD', f"Dirichlet {area_pi:.9f}π vs Gauss–Bonnet {target}π")
-if e2 or e3:
-    stamp('spectrum', 'AMBER', f"torsion present (e2={e2}, e3={e3}): the kit's trace formula has no elliptic terms, so stages 5-9 are skipped, not faked")
-    done()
+TORS = bool(e2 or e3)
+if TORS:
+    R['notes'].append(f"cone points: e2={e2} of order 2, e3={e3} of order 3; elliptic terms enter stages 7 and 9 (H449). The domain's printed Euler count is not a genus here.")
+    stamp('cones', 'LIT', f"e2={e2}, e3={e3}: elliptic terms switched on")
 
 print("stage 5  loops")
 sh('stage5_loops.py', A.L); lp = J('loops.json'); R['stage5'] = dict(L=A.L, classes=len(lp), shortest=min(x[1] for x in lp))
@@ -99,11 +101,15 @@ sh('tf.py'); tf = J('tf.json'); bal = tf['2.0']; R['stage7'] = {k: dict(resid=v[
 ok7 = abs(bal['resid']) < 1e-3; R['controls']['K1_drop_loop'] = dict(resid=bal['resid'], drop=bal['drop_loop'], ok=abs(bal['drop_loop']) > 100 * abs(bal['resid']) + 1e-3)
 stamp('balance', 'LIT' if ok7 else 'AMBER', f"σ=2 residual {bal['resid']:+.2e} (λ1 ≈ {lam1:.5f})")
 stamp('K1', 'LIT' if R['controls']['K1_drop_loop']['ok'] else 'DEAD', f"drop shortest loop → {bal['drop_loop']:+.4f} (must dwarf the residual)")
+if TORS:
+    sh('tf.py', '--no-elliptic'); r4 = J('tf.json')['2.0']['resid']; sh('tf.py')
+    R['controls']['K4_drop_elliptic_balance'] = dict(resid=r4, ok=abs(r4) > 100 * abs(bal['resid']) + 1e-3)
+    stamp('K4a', 'LIT' if R['controls']['K4_drop_elliptic_balance']['ok'] else 'DEAD', f"drop the cone-point terms → balance off by {r4:+.4f}")
 if A.no_cert: done()
 
 print("stage 8-9  certificates (interval arithmetic)")
-rs = min(A.rstar, math.sqrt(max(lam1 - 0.25, 0)) * 0.9)
-rbad = math.sqrt(lam1 - 0.25) * 1.05
+rs = round(min(A.rstar, math.sqrt(max(lam1 - 0.25, 0)) * 0.9), 2)
+rbad = round(math.sqrt(lam1 - 0.25) * 1.05, 2)
 sh('stage8_opt.py', A.L / 2, 0, f"{rs:.2f}", f"{rbad:.2f}")
 def cert(cf, r):
     args = ['stage9_certify.py', cf, 0, 4000] + ([f"{r:.2f}", 2000] if r > 0 else [])
@@ -113,5 +119,9 @@ c1 = cert(f"c_{float(f'{rs:.2f}')}.npy", rs); stamp('cert_real', 'LIT' if c1['ok
 cb = cert(f"c_{float(f'{rbad:.2f}')}.npy", rbad)
 R['controls']['K2_past_lambda1'] = dict(r=rbad, lam=0.25 + rbad ** 2, certified=cb['ok'], ok=not cb['ok'])
 stamp('K2', 'LIT' if not cb['ok'] else 'DEAD', f"certify past λ1 (to {0.25+rbad**2:.3f}) → {'refused, as it must' if not cb['ok'] else 'CERTIFIED — the gate is broken'}")
+if TORS:
+    out = sh('stage9_certify.py', 'c_0.0.npy', 0, 4000, '--no-elliptic'); c4 = J('cert.json')
+    R['controls']['K4_drop_elliptic_cert'] = dict(consistent=c4['consistent'], certified=c4['ok'], ok=(not c4['ok']) and (not c4['consistent']))
+    stamp('K4b', 'LIT' if R['controls']['K4_drop_elliptic_cert']['ok'] else 'DEAD', "certify without cone-point terms → " + ('B < 0, flagged INCONSISTENT and refused' if R['controls']['K4_drop_elliptic_cert']['ok'] else 'NOT caught'))
 R['stage9'] = dict(quarter=c0['ok'], real=dict(r=rs, lam=0.25 + rs ** 2, ok=c1['ok']))
 done()

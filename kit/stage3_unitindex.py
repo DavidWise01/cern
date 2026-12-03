@@ -52,7 +52,7 @@ mi=Fr(json.load(open('stage3a.json'))['module_index'])
 for p in sorted(_f(int(mi))):
     prev=None; k=1; ratio=None
     while True:
-        if p**(4*k)>4*10**7: out[str(p)]=dict(ratio=ratio,stable=False,note="precision cap reached"); break
+        if p**(4*k)>4*10**7: out[str(p)]=dict(ratio=(str(ratio) if ratio is not None else None),stable=False,k=k-1,note="precision cap reached: ratio read at the last k only"); break
         A=count_all(p,k); B,size=count_sub(p,k); ratio=Fr(A,B)
         print(p,k,"Omax:",A,"C0:",B,"ratio",ratio,flush=True)
         if prev is not None and ratio==prev and k>=2: out[str(p)]=dict(ratio=str(ratio),stable=True,k=k); break

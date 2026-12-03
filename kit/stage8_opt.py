@@ -11,7 +11,7 @@ F=V(rj); QB=F.T@F
 rs=np.linspace(rj[-1],80,8000); Ft=V(rs); from fractions import Fraction as _F
 A4=float(_F(json.load(open('stage1.json'))['area_over_pi'])/4)
 Q2=(Ft*(np.gradient(rs)*rs*2*A4)[:,None]).T@Ft; QB+=Q2   # Weyl density 2r (A/4π=1)
-QB=(QB+QB.T)/2; print("QB eig min/max",np.linalg.eigvalsh(QB)[[0,-1]])
+QB=(QB+QB.T)/2; QB+=1e-12*np.trace(QB)*np.eye(len(QB)); print("QB eig min/max",np.linalg.eigvalsh(QB)[[0,-1]])
 def vt(t): return (np.cosh(t*u)*W8)@psi.T
 for rstar in [float(s) for s in sys.argv[2:]]:
     rr=np.linspace(0,rstar,80) if rstar>0 else np.array([0.0])

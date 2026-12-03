@@ -25,16 +25,19 @@ The kit refuses some inputs:
 - definite forms: the unit group is finite.
 - split algebras: the surface has cusps.
 
-Torsion (e2 or e3 > 0) stops after stage 4 with an AMBER stamp, because the trace formula here has no elliptic terms.
+Cone points (e2 or e3 > 0) are handled since H449: the balance and the certificate both carry the elliptic terms, per cone point of order m, sum over k=1..m-1 of 1/(4m sin(pi k/m)) * integral of h(r) cosh(pi(1-2k/m) r)/cosh(pi r) dr (in u-space: g against 2cos(pi a/2)cosh(u/2)/(cosh u + cos pi a)). A self-glued side in the tile is an order-2 point; a vertex cycle summing to 2pi/3 is an order-3 point.
 
-Each run includes three controls (known-bads) that must make noise:
+Each run includes controls (known-bads) that must make noise:
 
 - **K1:** drop the shortest loop. The balance must break.
 - **K2:** try to certify past the computed λ₁. The certificate must be refused.
 - **K3:** the Dirichlet area must equal the Gauss–Bonnet area.
+- **K4** (cone points only): drop the elliptic terms. The balance must break, and the certificate must find B < 0 and refuse (INCONSISTENT).
+
+The certificate refuses any enclosure of B lying entirely below 0. B is a sum of h(r_j) >= 0, so that can only mean a missing or wrong term.
 
 Limits:
 
 - FEM eigenvalues are not certified.
 - The certificates assume the loop list is complete to length L and the multiplicities are right. Both are checked by the balance, not proved.
-- The unit index is read off once two consecutive k give the same ratio. That is a stabilisation test, not a proof of the conductor.
+- The unit index is read off once two consecutive k give the same ratio. That is a stabilisation test, not a proof of the conductor. For a prime p with p^8 > 4·10^7 only k = 1 fits, and the index is stamped AMBER.

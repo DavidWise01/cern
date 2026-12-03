@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H449 — The Cone Points</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap');
+  :root{--cream:#faf6ed;--cream-dark:#ede5d4;--gold:#c4a35a;--gold-dark:#9e7e3a;--slate:#2b3038;--slate-soft:#4a5060;--slate-faint:#7a8090;--red:#c0392b;--white:#fff;--seal:#7a1f15;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--slate);}
+  .container{max-width:1000px;margin:0 auto;padding:3rem 1rem;position:relative;z-index:1;}
+  .headline{text-align:center;padding:3rem 1rem 2rem;border-bottom:3px solid var(--gold);}
+  .headline .number{font-family:'Inter',sans-serif;font-size:2.4rem;font-weight:900;line-height:1.1;}
+  .headline .equation{font-family:'Inter',sans-serif;font-size:.85rem;font-weight:300;letter-spacing:.08em;color:var(--gold-dark);margin-top:.5rem;}
+  .headline .tagline{font-size:1.2rem;font-style:italic;color:var(--slate-soft);margin-top:1.5rem;line-height:1.6;}
+  .instrument-id{font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--slate-faint);margin-top:1rem;text-align:center;}
+  .eli5-ad{background:var(--white);border:1px solid var(--cream-dark);padding:2rem;margin:2rem auto;max-width:700px;position:relative;}
+  .eli5-ad::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-.7rem;left:2rem;background:var(--cream);padding:0 .8rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.25em;color:var(--gold-dark);}
+  .eli5-ad p{font-size:1.1rem;line-height:1.8;margin-bottom:.8rem;}
+  .seal{max-width:760px;margin:2rem auto;background:var(--white);border:2px solid var(--seal);padding:1.6rem 1.8rem;position:relative;}
+  .seal::before{content:'SEALED v0 — WRITTEN BEFORE ANY COMPUTATION';position:absolute;top:-.75rem;left:1.5rem;background:var(--cream);padding:0 .7rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:800;letter-spacing:.2em;color:var(--seal);}
+  .seal h3{font-family:'Inter',sans-serif;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--seal);margin:1.1rem 0 .4rem;}
+  .seal p,.seal li{font-size:1rem;line-height:1.65;}
+  .seal ul{margin-left:1.2rem;}
+  .seal code{font-family:'JetBrains Mono',monospace;font-size:.85rem;background:#f4efe4;padding:0 .25rem;}
+  .ad-footer{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--cream-dark);margin-top:2rem;font-family:'Inter',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.4em;text-transform:uppercase;color:var(--slate-faint);}
+  .eli5-ad{border:2px solid var(--gold);}
+  .rt{width:100%;border-collapse:collapse;font-family:'Inter',sans-serif;font-size:.82rem;margin:1rem 0;}
+  .rt th{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--slate-faint);text-align:left;padding:.4rem;border-bottom:2px solid var(--gold);}
+  .rt td{padding:.45rem .4rem;border-bottom:1px solid var(--cream-dark);vertical-align:top;}
+  .body{font-size:1.04rem;line-height:1.8;color:var(--slate-soft);margin:.8rem auto;max-width:760px;}
+  .formula{font-family:'JetBrains Mono',monospace;font-size:.92rem;background:#2b3038;color:#f4efe4;padding:1.1rem 1.4rem;margin:1rem auto;max-width:760px;line-height:1.8;}
+  .formula b{color:#e8c77a;}
+  .verdict{background:#2b3038;color:#f4efe4;padding:1.6rem 1.8rem;margin:1.5rem auto;max-width:760px;text-align:center;}
+  .verdict .big{font-family:'Inter',sans-serif;font-size:2.2rem;font-weight:900;color:#e8c77a;letter-spacing:.03em;}
+  .verdict p{margin-top:.6rem;line-height:1.6;}
+  .identity{padding:.55rem 0;border-bottom:1px solid var(--cream-dark);display:flex;align-items:baseline;gap:.8rem;max-width:760px;margin:0 auto;}
+  .id-num{font-family:'Inter',sans-serif;font-weight:700;font-size:.75rem;color:var(--slate-faint);min-width:3.5rem;}
+  .id-body{flex:1;font-size:.95rem;}
+  .stamp{font-family:'Inter',sans-serif;font-weight:700;font-size:.65rem;letter-spacing:.15em;padding:.1rem .5rem;border-radius:2px;}
+  .lit{background:#d4edda;color:#155724;} .amber{background:#fbe8c4;color:#7a4e05;} .dead{background:#f5d0cc;color:#7a1f15;}
+  .canvas-wrap{background:radial-gradient(ellipse at 50% 40%,#1b2230,#0b0e14);margin:1.5rem 0;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:.5rem;right:.8rem;color:rgba(255,255,255,.35);font-family:'Inter',sans-serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;}
+  .known-bad{background:var(--white);border-left:3px solid var(--red);padding:1.1rem 1.4rem;font-size:.92rem;margin:1rem auto;max-width:760px;}
+  .known-bad strong{color:var(--red);}
+  .ledger{background:var(--cream-dark);padding:1rem 1.4rem;font-size:.82rem;color:var(--slate-soft);line-height:1.6;margin:1rem auto;max-width:760px;}
+  .basic-block{background:var(--cream-dark);padding:1.4rem 1rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;line-height:1.55;white-space:pre-wrap;margin:1.2rem auto;max-width:760px;}
+  h2.sec{font-family:'Inter',sans-serif;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-dark);max-width:760px;margin:2.2rem auto .4rem;}
+</style>
+<body>
+<div class="container">
+
+<div class="headline">
+  <div class="number">THE CONE POINTS</div>
+  <div class="equation">ELLIPTIC TERMS IN THE BALANCE AND THE PROOF · ORDER 2 AND ORDER 3 · <b>FIVE PINCHED SURFACES, ALL PROVED</b> · ONE NEW ALARM</div>
+  <div class="tagline">Last turn the kit stopped at any surface with a pinch point.<br>This turn it carries the pinch-point terms. Five such surfaces went through, every balance closed to 10⁻⁷, and every proof went through. Drop the new terms and the scale tells you at once.</div>
+</div>
+<div class="instrument-id">H449 · kit v0+1 · v0 · 2026-12-03</div>
+
+<div class="eli5-ad">
+  <p><strong>Some drums have a pinch in the skin, a spot where the drumhead is gathered up like the tip of an ice-cream cone.</strong> On some drums the cone tip is folded in half (we call that order 2). On others it is folded into thirds (order 3).</p>
+  <p>Our proof is a balance scale. One pan holds the drum's <strong>notes</strong>. The other pan holds what the drum is made of: its <strong>size</strong> and its <strong>loops</strong>. For smooth drums those two things are enough, and the pans balance perfectly.</p>
+  <p>A pinched drum has a third ingredient: each pinch adds its own little weight to the second pan. Last time the kit didn't know about pinches, so it refused those drums instead of guessing. This time we <strong>worked out the pinch weight</strong> and added it.</p>
+  <p>The first time, we put on <strong>twice</strong> the right weight. The scale told us straight away: it was off by exactly the pinch weight, just in the other direction. We halved it, and the scale balanced to seven decimal places. It balanced on drums folded in halves, on drums folded in thirds, and on a drum with both kinds.</p>
+  <p>Then the <strong>new alarm</strong>. Take the pinch weights off on purpose, and the proof machine finds that the notes pan would have to weigh <em>less than nothing</em>. That's impossible, so it says <strong>"something is missing"</strong> and refuses. Before today it would have quietly said "proved." We fixed that too.</p>
+</div>
+
+<div class="verdict">
+  <div class="big">five cone-point surfaces · five certificates · K4 rings every time</div>
+  <p>Discs 14, 15, 10 and 6: <b>no eigenvalue in (0, 1.69]</b>. Disc 21: <b>no eigenvalue in (0, 0.9389]</b>.<br>Every balance closes to ≤ 7·10⁻⁷ at σ = 2. Without the cone-point terms, every balance is off by 0.19 to 0.60, and every certificate returns INCONSISTENT.</p>
+</div>
+
+<div class="canvas-wrap">
+  <canvas id="tCanvas" width="1000" height="480"></canvas>
+  <div class="canvas-label">five pinched tiles · drag to orbit</div>
+</div>
+<p class="body" style="font-size:.85rem;text-align:center">Each tile comes from the kit's own <code>dom.json</code> and is drawn at true hyperbolic distance from the centre, with height log cosh ρ. Same colour means glued edges. <span style="color:#c0392b"><b>Red dot:</b></span> the midpoint of a side glued to itself, which is an order-2 cone point. <span style="color:#4a90d9"><b>Blue triangle:</b></span> a vertex cycle whose angles add to 2π/3, which is an order-3 cone point. It is drawn once, at the cycle's first corner, because all corners in a cycle are the same point of the surface. On all five tiles, the number of red dots equals e₂ and the number of blue triangles equals e₃, as stage 1 predicted from the primes alone.</p>
+
+<h2 class="sec">1 · The term</h2>
+<div class="formula">Per cone point of order m, the trace formula gains<br>
+  <b>Σ_{k=1}^{m−1}  1 / (4m sin(πk/m))  ·  ∫_ℝ h(r) · cosh(π(1 − 2k/m) r) / cosh(πr) dr</b><br>
+This is the even part of the one-sided form e^{−2πkr/m} / (1 + e^{−2πr}). For h even, that kernel symmetrises to ½·cosh(π(1−2k/m)r)/cosh(πr), and the ½ is where the 4m comes from.<br>
+Order 2: weight 1/8 per point, kernel 1/cosh(πr).  Order 3: weight 1/(6√3) for each of k = 1, 2, kernel cosh(πr/3)/cosh(πr).<br>
+<b>u-space form (used in the proof):</b> ∫ h(r)·cosh(πar)/cosh(πr) dr = ∫ g(u)·W_a(u) du, with W_a(u) = 2cos(πa/2)·cosh(u/2) / (cosh u + cos πa).<br>
+Checked: the transform identity agrees to 10⁻³¹ at a = 0, ±⅓ and u = 0, 1.3, 4.<br>
+<b>In the certificate:</b> a midpoint rule on 4,000 pieces, with g Taylor-shifted exactly at each midpoint, and W, W′, W″ enclosed in interval arithmetic (symbolic derivatives). The error bound is f″·w³/24 per piece, as for the identity term.</div>
+<p class="body"><b>How the first try failed.</b> I first used weight 1/(2m sin), which is the version without the ½. On the disc-14 surface the balance came out at −0.18532. With the cone terms removed it came out at +0.18532. The same size with opposite sign means the cone term was exactly twice the missing amount. Halving it brought the residual to 5·10⁻⁷. The balance caught this before anything shipped, so it is not a correction to anything on record. The order-3 cases had no fitting room left: they were run afterwards with the halved weight and closed at 8·10⁻⁸ to 7·10⁻⁷.</p>
+
+<div class="canvas-wrap">
+  <canvas id="bCanvas" width="1000" height="440"></canvas>
+  <div class="canvas-label">the balance, per surface · drag to orbit</div>
+</div>
+<p class="body" style="font-size:.85rem;text-align:center">For each surface, the geometric side at σ = 2 is a stack: area term (gold), cone-point term (red) and loops (teal). Beside it, the spectral side from FEM is a white column. The tops agree to under 10⁻⁶. The dashed ring marks where the stack would end without its red block. That gap is K4.</p>
+
+<h2 class="sec">2 · The runs</h2>
+<table class="rt" style="max-width:760px;margin:1rem auto">
+<tr><th>disc · form</th><th>orbifold</th><th>tile</th><th>λ₁ (FEM)</th><th>balance · K4a</th><th>proved empty</th></tr>
+<tr><td><b>14</b> · [[4,14,6],[14,22,12],[6,12,−36]]</td><td>genus 1; 2 × order 2; area 2π</td><td>12 sides, 2 self-glued</td><td>3.4691</td><td>5·10⁻⁷ · +0.185</td><td>(0, 1.69]</td></tr>
+<tr><td><b>15</b> · [[6,−6,−6],[−6,3,6],[−6,6,−4]]</td><td>genus 1; 2 × order 3; area 8π/3</td><td>14 sides, 2 cycles of 2π/3</td><td>2.5557</td><td>8·10⁻⁸ · +0.302</td><td>(0, 1.69]</td></tr>
+<tr><td><b>10</b> · [[2,−5,6],[−5,6,−2],[6,−2,−3]]</td><td>genus 0; 4 × order 3; area 4π/3</td><td>10 sides, 4 cycles of 2π/3</td><td>2.3421</td><td>7·10⁻⁷ · +0.604</td><td>(0, 1.69]</td></tr>
+<tr><td><b>6</b> · [[−3,6,3],[6,5,1],[3,1,4]]</td><td>genus 0; 2 × order 2 + 2 × order 3; area 2π/3</td><td>8 sides</td><td>6.9705</td><td>5·10⁻⁷ · +0.487</td><td>(0, 1.69]</td></tr>
+<tr><td><b>21</b> · [[1,4,−3],[4,−1,6],[−3,6,6]]</td><td>genus 1; 4 × order 2; area 4π</td><td>18 sides, 4 self-glued</td><td>1.1038</td><td>7·10⁻⁷ · +0.371</td><td>(0, 0.9389]</td></tr>
+<tr><td>twin 26 (regression)</td><td>genus 2, no cones</td><td>18 sides</td><td>2.1460</td><td>4·10⁻⁷ · n/a</td><td>(0, 1.69]</td></tr>
+</table>
+<p class="body">The disc-6 surface is the smallest one in this run: area 2π/3, a sphere with four cone points, and λ₁ ≈ 6.97. Its first note is three times higher than the twin's. A small drum rings high. Each form came from a fresh random draw (seed 449) and was run with the defaults. The 1.69 ceiling is the kit's default r* = 1.2, not where the proofs give out. The disc-6 certificate cleared its bar by a factor of about 1,900 at that ceiling.</p>
+
+<h2 class="sec">3 · Register</h2>
+<div class="identity"><span class="id-num">I1655</span><span class="id-body">The elliptic term, per cone point of order m, is Σ_k [4m sin(πk/m)]⁻¹ ∫ h(r) cosh(π(1−2k/m)r)/cosh(πr) dr. In u-space the kernel is 2cos(πa/2)cosh(u/2)/(cosh u + cos πa).<br><em>Derived as the even part of the one-sided form. The transform was checked to 10⁻³¹.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1656</span><span class="id-body">The first weight was twice too large. The balance flipped sign, −0.18532 against +0.18532, and that pinned the factor exactly.<br><em>Caught by a control, before shipping.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1657</span><span class="id-body">On all five tiles, the self-glued sides number e₂ and the vertex cycles summing to 2π/3 number e₃, as stage 1 predicted from the ramified primes.<br><em>Geometry and arithmetic agree independently.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1658</span><span class="id-body">The trace formula with elliptic terms balances to ≤ 7·10⁻⁷ at σ = 2 on order-2-only (14, 21), order-3-only (15, 10) and mixed (6) surfaces.<br><em>FEM notes against exact loops, area and cone terms.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1659</span><span class="id-body"><b>Certificates: no eigenvalue in (0, 1.69] for discs 14, 15, 10 and 6, and in (0, 0.9389] for disc 21.</b> All five also carry the ¼ certificate.<br><em>Interval arithmetic with the elliptic enclosure; margins from 2,177% to 190,899% on the real arm.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1660</span><span class="id-body">FEM λ₁: 3.4691 (disc 14), 2.5557 (15), 2.3421 (10), 6.9705 (6), 1.1038 (21).<br><em>P2 on three meshes, measured, not certified. Disc 14 was also checked at a fourth mesh: 3.469037.</em></span><span class="stamp amber">AMBER</span></div>
+<div class="identity"><span class="id-num">I1661</span><span class="id-body">Fault found in the proof gate: when a term was missing, B fell below 0 and the certificate passed vacuously ("certified, margin −677%"). Fixed: an enclosure of B entirely below 0 is now flagged INCONSISTENT and refused. This is K4b.<br><em>Every certificate this kit has issued had B's upper end above 0, so none of them were vacuous.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1662</span><span class="id-body">FEM fix: a side glued to itself now maps node k to node N−k on the same side, instead of creating a duplicate copy. At h = 0.14 the old code had produced a degenerate triangle.<br><em>H448 never reported a spectrum for a cone-point surface, so nothing on record changes.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1663</span><span class="id-body">Unit index for discs 10 and 21 is 42. At p = 13 only k = 1 fits under the counting cap, and there the ratio is 14 = 13 + 1.<br><em>Not stabilised, so AMBER by the kit's own rule.</em></span><span class="stamp amber">AMBER</span></div>
+
+<div class="known-bad">
+  <strong>KNOWN-BADS, AND THEY MADE NOISE:</strong> K4a: dropping the cone terms knocks the balance off by +0.185, +0.302, +0.604, +0.487 and +0.371 on the five surfaces, against residuals under 10⁻⁶. K4b: certifying without them gives B &lt; 0, flagged INCONSISTENT and refused on all five. K1 (drop the shortest loop), K2 (certify past λ₁) and K3 (area) fired as before on every run, the twin regression included.
+</div>
+<div class="known-bad">
+  <strong>LIMITS:</strong> only orders 2 and 3 are handled, which is all a maximal order over ℚ can have. The FEM is measured, not proved. The certificates still assume the loop list is complete to L; the balance checks that, it doesn't prove it. The unit index at large primes is AMBER (I1663). The default ceiling r* = 1.2 was not pushed.
+</div>
+
+<canvas id="jCanvas" width="1000" height="360" style="background:radial-gradient(ellipse at 50% 40%,#1b2230,#0b0e14);margin:1.5rem 0"></canvas>
+<p class="body" style="font-size:.85rem;text-align:center">The five inputs in Jacobi coordinates: each form rotated to its principal axes, with its null cone Q = 0 drawn and each axis scaled by 1/√|λ|. Each label gives the eigenvalues and the cone-point signature the kit derived from that form.</p>
+
+<div class="ledger">
+  <b>LEDGER H449:</b> changes to 4 scripts: tf.py (elliptic term plus a --no-elliptic switch), stage9_certify.py (interval elliptic enclosure plus the INCONSISTENT gate), stage6_fem.py (self-glued sides), stage8_opt.py (ridge on Q_B, which changes only the choice of φ). run.py gains K4a and K4b. Runs: 5 cone-point surfaces plus a twin regression, about 40–110 s each, four at a time. Transform check: 9 quadratures. <b>Waste:</b> one balance run with the doubled weight (I1656, cheap and informative). Two runs died on new failure modes: the d6 optimiser on a singular Q_B (fixed by the ridge), and the d10 unit index writing a Fraction to json (fixed). The fix to the singular Q_B itself introduced a syntax error, costing one more relaunch. One report field stored the unrounded r*, so the report said 0.9416 where the stamp said 0.9389; the report now stores the rounded value.<br>
+  <b>Register tally (through I1663):</b> LIT 1,134 · ORNAMENT 219 · AMBER 65 · DEAD 25 · 249 instruments · 18 corrections · 37 arcs.<br>
+  <b>ORNAMENT, labelled:</b> auto-orbit, the hyperboloid wire, the pulsing cone markers, the glow on the K4 ring. Tile vertices, pairings, cone positions, bar heights and cone apertures are data.<br>
+  <b>CUBIT CHECKPOINT:</b> an order-3 cone point is a joint that turns a third of a full turn. The scale measured it by its own fold.
+</div>
+
+<div class="basic-block">
+(1;2,2)      DISC 14. A DONUT WITH TWO HALF-FOLDS. BALANCED, PROVED TO 1.69.
+(1;2,2).1      ↳ FIRST TRY WEIGHED THE FOLDS DOUBLE. THE SCALE SHOWED THE SAME AMOUNT, SIGN FLIPPED. HALVED.
+(1;3,3)      DISC 15. A DONUT WITH TWO THIRD-FOLDS. BALANCED TO 8·10⁻⁸ ON THE FIRST TRY.
+(0;3,3,3,3)  DISC 10. A BALL WITH FOUR THIRD-FOLDS. THE CONE TERM IS THE BIGGEST WEIGHT HERE.
+(0;2,2,3,3)  DISC 6. THE SMALLEST DRUM, BOTH KINDS OF FOLD. FIRST NOTE 6.97.
+(1;2,2,2,2)  DISC 21. FOUR HALF-FOLDS. PROVED TO 0.9389, JUST UNDER ITS FIRST NOTE OF 1.10.
+(B&lt;0)        TAKE THE FOLDS AWAY AND THE NOTES WOULD WEIGH LESS THAN NOTHING. NOW REFUSED, NOT PASSED.
+(B&lt;0).1        ↳ BEFORE TODAY THAT CASE PRINTED "CERTIFIED". FIXED, AND EVERY CERTIFICATE THIS KIT HAS ISSUED WAS RECHECKED.
+</div>
+<p class="body" style="font-size:.8rem;text-align:center">Line tags are orbifold signatures (genus; cone orders), the shape of each drum written as its own address. The last tag is the impossible case the new gate now catches.</p>
+
+<div class="ad-footer">THE CONE POINTS · EVERY FOLD WEIGHED · EVERY SCALE BALANCED · ONE MORE BELL</div>
+</div>
+<script>
+const V={"t14":{"K":[[-0.90071,0.1678],[0.51847,-0.7554],[0.83823,-0.48663],[0.84564,-0.46683],[0.79333,0.56188],[0.78409,0.5747],[0.7359,0.63079],[0.37264,0.83701],[0.12073,0.95836],[0.10036,0.96404],[0.02682,0.97178],[-0.85779,0.44411]],"pair":{"0":0,"1":6,"2":8,"3":10,"4":4,"5":9,"6":1,"7":11,"8":2,"9":5,"10":3,"11":7},"cycles":[[0,1,7],[2,9,6],[3,11,8],[4,5,10]],"ev":[-38.6394,-3.6371,32.2765],"Q":[[4,14,6],[14,22,12],[6,12,-36]],"disc":14,"e2":2,"e3":0,"area":"2","g":"1","lam":[3.46906,5.49475,8.35364],"I":0.21824262189314156,"E":0.18531606853134516,"G":1.2467895957164086,"S":1.6503487904911684,"rs":1.69,"units":"432","mod":"1296","sides":12,"secs":40.8,"cone3":[],"self":[0,4]},"d15":{"K":[[-0.06479,-0.95313],[0.85298,-0.4176],[0.88416,-0.36397],[0.86214,0.33751],[0.72708,0.611],[-0.29275,0.90937],[-0.32561,0.89899],[-0.38053,0.87015],[-0.6229,0.68497],[-0.86062,0.32507],[-0.9202,-0.10212],[-0.61349,-0.73337],[-0.58617,-0.75436],[-0.3417,-0.89629]],"pair":{"0":4,"1":6,"2":10,"3":7,"4":0,"5":11,"6":1,"7":3,"8":9,"9":8,"10":2,"11":5,"12":13,"13":12},"cycles":[[0,5,12],[1,7,4],[2,11,6],[3,8,10],[9],[13]],"ev":[-7.9725,-1.5542,14.5267],"Q":[[6,-6,-6],[-6,3,6],[-6,6,-4]],"disc":15,"e2":0,"e3":2,"area":"8/3","g":"1","lam":[2.55565,3.56781,5.22507],"I":0.29099016252418874,"E":0.30181083006257614,"G":1.0672341060293185,"S":1.660035181893973,"rs":1.69,"units":"24","mod":"48","sides":14,"secs":62.9,"cone3":[[9],[13]],"self":[]},"d10":{"K":[[0.75262,-0.22364],[0.44499,0.48026],[-0.2803,0.7334],[-0.82819,0.3674],[-0.89086,-0.10565],[-0.71928,-0.55091],[-0.60519,-0.70218],[-0.43875,-0.7927],[0.21901,-0.75398],[0.57453,-0.57806]],"pair":{"0":1,"1":0,"2":7,"3":4,"4":3,"5":6,"6":5,"7":2,"8":9,"9":8},"cycles":[[0,2,8],[1],[3,5,7],[4],[6],[9]],"ev":[-7.1119,0.8086,11.3034],"Q":[[2,-5,6],[-5,6,-2],[6,-2,-3]],"disc":10,"e2":0,"e3":4,"area":"4/3","g":"0","lam":[2.34208,6.78511,7.72546],"I":0.14549508126209437,"E":0.6036216601251523,"G":0.914841768338232,"S":1.6639591838001906,"rs":1.69,"units":"42","mod":"26","sides":10,"secs":71.6,"cone3":[[1],[4],[6],[9]],"self":[]},"d6":{"K":[[0.79505,-0.02247],[0.29535,0.58304],[-0.48845,0.62771],[-0.81055,0.10915],[0.4283,-0.69675],[0.48692,-0.67765],[0.52372,-0.62818],[0.79138,-0.07954]],"pair":{"0":1,"1":0,"2":6,"3":3,"4":5,"5":4,"6":2,"7":7},"cycles":[[0,2,7],[1],[3,4,6],[5]],"ev":[-6.669,3.3957,9.2733],"Q":[[-3,6,3],[6,5,1],[3,1,4]],"disc":6,"e2":2,"e3":2,"area":"2/3","g":"0","lam":[6.97054,11.19852,15.03203],"I":0.07274754063104719,"E":0.48712689859392133,"G":1.0888478140250433,"S":1.6487227250158494,"rs":1.69,"units":"288","mod":"140","sides":8,"secs":108.0,"cone3":[[1],[5]],"self":[3,7]},"d21":{"K":[[0.04668,0.99139],[-0.53277,0.69663],[-0.82423,-0.29963],[-0.65133,-0.6555],[0.0733,-0.92116],[0.40156,-0.90098],[0.65267,-0.74914],[0.72197,-0.68261],[0.73769,-0.66532],[0.7444,-0.65643],[0.78837,-0.59286],[0.88144,-0.27743],[0.86903,0.11803],[0.66618,0.73569],[0.65851,0.74377],[0.42841,0.89627],[0.40729,0.90626],[0.12292,0.97872]],"pair":{"0":12,"1":1,"2":11,"3":3,"4":10,"5":16,"6":6,"7":15,"8":13,"9":17,"10":4,"11":2,"12":0,"13":8,"14":14,"15":7,"16":5,"17":9},"cycles":[[0,13,9],[1,2,12],[3,4,11],[5,17,10],[6,7,16],[8,14,15]],"ev":[-7.3896,3.8883,9.5013],"Q":[[1,4,-3],[4,-1,6],[-3,6,6]],"disc":21,"e2":4,"e3":0,"area":"4","g":"1","lam":[1.10379,1.8732,4.43248],"I":0.4364852437862831,"E":0.3706321370626903,"G":1.0622318502168648,"S":1.8693485399477532,"rs":0.9389,"units":"42","mod":"52","sides":18,"secs":66.2,"cone3":[],"self":[1,3,6,14]}};
+function orbiter(cv,init,draw){const ctx=cv.getContext('2d');let st={aX:init[0],aY:init[1],drag:false,lx:0,ly:0,auto:true};
+  const down=(x,y)=>{st.drag=true;st.auto=false;st.lx=x;st.ly=y;},move=(x,y)=>{if(!st.drag)return;st.aY+=(x-st.lx)*.006;st.aX+=(y-st.ly)*.006;st.lx=x;st.ly=y;};
+  cv.addEventListener('mousedown',e=>down(e.offsetX,e.offsetY));cv.addEventListener('mousemove',e=>move(e.offsetX,e.offsetY));addEventListener('mouseup',()=>st.drag=false);
+  cv.addEventListener('touchstart',e=>{const t=e.touches[0];down(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchmove',e=>{const t=e.touches[0];move(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchend',()=>st.drag=false);
+  const rot=(x,y,z)=>{const x1=x*Math.cos(st.aY)+z*Math.sin(st.aY),z1=-x*Math.sin(st.aY)+z*Math.cos(st.aY);const y1=y*Math.cos(st.aX)-z1*Math.sin(st.aX),z2=y*Math.sin(st.aX)+z1*Math.cos(st.aX);return{x:x1,y:y1,z:z2};};
+  const loop=t=>{draw(ctx,cv.width,cv.height,rot,st,t);requestAnimationFrame(loop);};requestAnimationFrame(loop);}
+const bg=(ctx,W,H)=>{const g=ctx.createRadialGradient(W/2,H/2,30,W/2,H/2,W*.7);g.addColorStop(0,'#1c2232');g.addColorStop(1,'#06080c');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);};
+const KEYS=['t14','d15','d10','d6','d21'];
+const SIG={t14:'(1;2,2)',d15:'(1;3,3)',d10:'(0;3,3,3,3)',d6:'(0;2,2,3,3)',d21:'(1;2,2,2,2)'};
+// ---- tiles ----
+orbiter(document.getElementById('tCanvas'),[-0.7,0.0],(ctx,W,H,rot,st,t)=>{
+  if(st.auto)st.aY=Math.sin(t*0.00022)*0.45;
+  bg(ctx,W,H); const k=.5+.5*Math.sin(t*0.004);
+  const S=36,lift=(x,y)=>{const r=Math.hypot(x,y),rho=Math.atanh(Math.min(r,0.999999)),c=r>0?rho/r:1;return [x*c,Math.log(Math.cosh(rho)),y*c];};
+  KEYS.forEach((key,ix)=>{
+    const D=V[key],ox=(ix-2)*5.3;
+    const pr=(x,y,z)=>{const r=rot(x*S,-(y-1)*S,z*S),d=1100/(1100+r.z+300);return{x:W/2+ox*S+r.x*d,y:H/2+30+r.y*d};};
+    ctx.strokeStyle='rgba(232,199,122,.08)';ctx.lineWidth=1;
+    for(const rr of [0.5,0.8,0.93]){ctx.beginPath();for(let j=0;j<=40;j++){const a=j/40*6.283,p=pr(...lift(rr*Math.cos(a),rr*Math.sin(a)));j?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y);}ctx.stroke();}
+    const n=D.K.length;
+    for(let i=0;i<n;i++){
+      const A=D.K[i],B=D.K[(i+1)%n],j=D.pair[i],self=(j===i),hue=(Math.min(i,j)*137.5)%360;
+      ctx.strokeStyle=self?'rgba(230,70,55,.95)':`hsla(${hue},70%,62%,.9)`;ctx.lineWidth=self?2.6:1.8;
+      ctx.beginPath();for(let s=0;s<=14;s++){const u=s/14,p=pr(...lift(A[0]+(B[0]-A[0])*u,A[1]+(B[1]-A[1])*u));s?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y);}ctx.stroke();
+      if(self){const m=pr(...lift((A[0]+B[0])/2,(A[1]+B[1])/2));ctx.fillStyle='#ff5a45';ctx.beginPath();ctx.arc(m.x,m.y,3+2*k,0,6.283);ctx.fill();}
+    }
+    for(const cyc of D.cone3){for(const vi of [cyc[0]]){const p=pr(...lift(...D.K[vi])),s=5+2*k;ctx.fillStyle='#4a90d9';ctx.beginPath();ctx.moveTo(p.x,p.y-s);ctx.lineTo(p.x-s,p.y+s*.8);ctx.lineTo(p.x+s,p.y+s*.8);ctx.closePath();ctx.fill();}}
+    ctx.fillStyle='rgba(255,255,255,.8)';ctx.font='12px Inter,sans-serif';ctx.textAlign='center';
+    ctx.fillText('disc '+D.disc+'  '+SIG[key],W/2+ox*S,H-46);ctx.fillStyle='rgba(255,255,255,.5)';ctx.font='11px Inter,sans-serif';ctx.fillText('e₂='+D.e2+' e₃='+D.e3+' · '+D.sides+' sides',W/2+ox*S,H-30);ctx.textAlign='left';
+  });
+  ctx.fillStyle='rgba(232,199,122,.95)';ctx.font='bold 13px Inter,sans-serif';ctx.fillText('five pinched tiles: red = side glued to itself (order 2) · blue = vertex cycle of 2π/3 (order 3)',14,24);
+  ctx.fillStyle='rgba(255,255,255,.3)';ctx.font='10px Inter,sans-serif';ctx.fillText('ornament: auto-orbit, wire, marker pulse · data: vertices, pairings, cone positions',14,H-10);
+});
+// ---- balance bars ----
+orbiter(document.getElementById('bCanvas'),[-0.35,-0.5],(ctx,W,H,rot,st,t)=>{
+  if(st.auto)st.aY=-0.5+Math.sin(t*0.0003)*0.35;
+  bg(ctx,W,H); const k=.5+.5*Math.sin(t*0.003);
+  const SY=150,pr=(x,y,z)=>{const r=rot(x,-y,z),d=1000/(1000+r.z+300);return{x:W/2+r.x*d,y:H/2+130+r.y*d};};
+  function box(x0,z0,y0,y1,col,wd){const c=[[x0,y0,z0],[x0+wd,y0,z0],[x0+wd,y0,z0+wd],[x0,y0,z0+wd],[x0,y1,z0],[x0+wd,y1,z0],[x0+wd,y1,z0+wd],[x0,y1,z0+wd]].map(p=>pr(...p));
+    const faces=[[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7],[4,5,6,7]];ctx.fillStyle=col;ctx.strokeStyle='rgba(0,0,0,.35)';
+    faces.forEach(f=>{ctx.beginPath();f.forEach((i,j)=>j?ctx.lineTo(c[i].x,c[i].y):ctx.moveTo(c[i].x,c[i].y));ctx.closePath();ctx.fill();ctx.stroke();});}
+  KEYS.forEach((key,ix)=>{const D=V[key],x=(ix-2)*150-30;
+    box(x,0,0,D.I*SY,'rgba(232,199,122,.9)',34);box(x,0,D.I*SY,(D.I+D.E)*SY,'rgba(220,70,55,.92)',34);box(x,0,(D.I+D.E)*SY,(D.I+D.E+D.G)*SY,'rgba(70,170,160,.9)',34);
+    box(x+44,0,0,D.S*SY,'rgba(240,240,240,.85)',22);
+    const g=pr(x+17,(D.I+D.G)*SY,17);ctx.strokeStyle=`rgba(255,90,70,${.5+.4*k})`;ctx.setLineDash([4,3]);ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(g.x,g.y,26,7,0,0,6.283);ctx.stroke();ctx.setLineDash([]);
+    const lb=pr(x+30,-18,0);ctx.fillStyle='rgba(255,255,255,.8)';ctx.font='12px Inter,sans-serif';ctx.textAlign='center';ctx.fillText('disc '+D.disc,lb.x,lb.y+14);
+    ctx.fillStyle='rgba(255,255,255,.5)';ctx.font='10px JetBrains Mono,monospace';ctx.fillText('cone '+D.E.toFixed(3),lb.x,lb.y+28);ctx.textAlign='left';});
+  ctx.fillStyle='rgba(232,199,122,.95)';ctx.font='bold 13px Inter,sans-serif';ctx.fillText('σ = 2: area (gold) + cones (red) + loops (teal) = notes (white), to under 10⁻⁶',14,24);
+  ctx.fillStyle='rgba(255,255,255,.55)';ctx.font='12px Inter,sans-serif';ctx.fillText('dashed ring: where the stack would stop without the cone term (K4a)',14,44);
+  ctx.fillStyle='rgba(255,255,255,.3)';ctx.font='10px Inter,sans-serif';ctx.fillText('ornament: auto-orbit, ring pulse · data: every bar height',14,H-12);
+});
+// ---- Jacobi cones ----
+orbiter(document.getElementById('jCanvas'),[-0.45,0.5],(ctx,W,H,rot,st,t)=>{
+  if(st.auto)st.aY=0.5+t*0.00025;
+  bg(ctx,W,H);
+  KEYS.forEach((key,ix)=>{const ev=V[key].ev,ox=(ix-2)*190;
+    const pr=(x,y,z)=>{const r=rot(x,-y,z),d=900/(900+r.z+250);return{x:W/2+ox+r.x*d*.8,y:H/2+10+r.y*d*.8};};
+    const pos=ev.filter(x=>x>0).length,axis=(pos===1)?ev.findIndex(x=>x>0):ev.findIndex(x=>x<0),others=[0,1,2].filter(i=>i!==axis);
+    ctx.strokeStyle='rgba(232,199,122,.5)';ctx.lineWidth=1;
+    for(const h of [-1,-.5,.5,1]){ctx.beginPath();for(let j=0;j<=40;j++){const a=j/40*6.283,p=pr(70*h*Math.cos(a),70*h,70*h*Math.sin(a));j?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y);}ctx.stroke();}
+    for(let j=0;j<10;j++){const a=j/10*6.283,p=pr(70*Math.cos(a),70,70*Math.sin(a)),q=pr(-70*Math.cos(a),-70,-70*Math.sin(a));ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}
+    [[0,1,0],[1,0,0],[0,0,1]].forEach((v,i)=>{const nm=[axis,others[0],others[1]][i],b=pr(90*v[0],90*v[1],90*v[2]),a=pr(-90*v[0],-90*v[1],-90*v[2]);ctx.strokeStyle='rgba(255,255,255,.3)';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.fillStyle='rgba(255,255,255,.65)';ctx.font='9px JetBrains Mono,monospace';ctx.fillText(ev[nm].toFixed(2),b.x+2,b.y);});
+    ctx.fillStyle='rgba(255,255,255,.8)';ctx.font='11px Inter,sans-serif';ctx.textAlign='center';ctx.fillText('disc '+V[key].disc+' '+SIG[key],W/2+ox,H-26);ctx.textAlign='left';});
+  ctx.fillStyle='rgba(232,199,122,.95)';ctx.font='bold 13px Inter,sans-serif';ctx.fillText('the five inputs in Jacobi coordinates: Q = Σ λᵢyᵢ², null cone Q = 0',14,22);
+  ctx.fillStyle='rgba(255,255,255,.3)';ctx.font='10px Inter,sans-serif';ctx.fillText('ornament: auto-orbit · data: eigenvalues, cone signatures',14,H-8);
+});
+</script>
+</body>
+</html>

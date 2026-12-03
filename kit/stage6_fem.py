@@ -51,8 +51,12 @@ for e in range(n):
     # images run along side f from V_{f+1} to V_f
     err=max(np.linalg.norm(h2poin(imgs[0])-h2poin(VX[(f+1)%n])),np.linalg.norm(h2poin(imgs[-1])-h2poin(VX[f])))
     maxmaperr=max(maxmaperr,err)
-    ids_f=[corner[(f+1)%n]]+[addnode(I) for I in imgs[1:-1]]+[corner[f]]
-    side_nodes[e]=ids_e; side_nodes[f]=ids_f[::-1]
+    if f==e:   # side glued to itself (order-2 cone point at its midpoint): the image of node k is node N-k
+        err2=max(np.linalg.norm(h2poin(imgs[k])-h2poin(nodes[ids_e[N-k]])) for k in range(N+1)); maxmaperr=max(maxmaperr,err2)
+        ids_f=ids_e[::-1]; side_nodes[e]=ids_e
+    else:
+        ids_f=[corner[(f+1)%n]]+[addnode(I) for I in imgs[1:-1]]+[corner[f]]
+        side_nodes[e]=ids_e; side_nodes[f]=ids_f[::-1]
     for u,v in zip(ids_e,ids_f): ident.append((u,v))
 print(f"boundary nodes {len(nodes)}  max corner map error (Poincaré) {maxmaperr:.2e}")
 seg=[];bnd_ids=[]
