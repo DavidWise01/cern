@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H444 — The Boundary</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap');
+  :root{--cream:#faf6ed;--cream-dark:#ede5d4;--gold:#c4a35a;--gold-dark:#9e7e3a;--slate:#2b3038;--slate-soft:#4a5060;--slate-faint:#7a8090;--red:#c0392b;--white:#fff;--seal:#7a1f15;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--slate);}
+  .container{max-width:1000px;margin:0 auto;padding:3rem 1rem;position:relative;z-index:1;}
+  .headline{text-align:center;padding:3rem 1rem 2rem;border-bottom:3px solid var(--gold);}
+  .headline .number{font-family:'Inter',sans-serif;font-size:2.4rem;font-weight:900;line-height:1.1;}
+  .headline .equation{font-family:'Inter',sans-serif;font-size:.85rem;font-weight:300;letter-spacing:.08em;color:var(--gold-dark);margin-top:.5rem;}
+  .headline .tagline{font-size:1.2rem;font-style:italic;color:var(--slate-soft);margin-top:1.5rem;line-height:1.6;}
+  .instrument-id{font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--slate-faint);margin-top:1rem;text-align:center;}
+  .eli5-ad{background:var(--white);border:1px solid var(--cream-dark);padding:2rem;margin:2rem auto;max-width:700px;position:relative;}
+  .eli5-ad::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-.7rem;left:2rem;background:var(--cream);padding:0 .8rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.25em;color:var(--gold-dark);}
+  .eli5-ad p{font-size:1.1rem;line-height:1.8;margin-bottom:.8rem;}
+  .seal{max-width:760px;margin:2rem auto;background:var(--white);border:2px solid var(--seal);padding:1.6rem 1.8rem;position:relative;}
+  .seal::before{content:'SEALED v0 — WRITTEN BEFORE ANY COMPUTATION';position:absolute;top:-.75rem;left:1.5rem;background:var(--cream);padding:0 .7rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:800;letter-spacing:.2em;color:var(--seal);}
+  .seal h3{font-family:'Inter',sans-serif;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--seal);margin:1.1rem 0 .4rem;}
+  .seal p,.seal li{font-size:1rem;line-height:1.65;}
+  .seal ul{margin-left:1.2rem;}
+  .seal code{font-family:'JetBrains Mono',monospace;font-size:.85rem;background:#f4efe4;padding:0 .25rem;}
+  .ad-footer{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--cream-dark);margin-top:2rem;font-family:'Inter',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.4em;text-transform:uppercase;color:var(--slate-faint);}
+  .eli5-ad{border:2px solid var(--gold);}
+  .rt{width:100%;border-collapse:collapse;font-family:'Inter',sans-serif;font-size:.82rem;margin:1rem 0;}
+  .rt th{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--slate-faint);text-align:left;padding:.4rem;border-bottom:2px solid var(--gold);}
+  .rt td{padding:.45rem .4rem;border-bottom:1px solid var(--cream-dark);vertical-align:top;}
+  .body{font-size:1.04rem;line-height:1.8;color:var(--slate-soft);margin:.8rem auto;max-width:760px;}
+  .formula{font-family:'JetBrains Mono',monospace;font-size:.92rem;background:#2b3038;color:#f4efe4;padding:1.1rem 1.4rem;margin:1rem auto;max-width:760px;line-height:1.8;}
+  .formula b{color:#e8c77a;}
+  .verdict{background:#2b3038;color:#f4efe4;padding:1.6rem 1.8rem;margin:1.5rem auto;max-width:760px;text-align:center;}
+  .verdict .big{font-family:'Inter',sans-serif;font-size:2.2rem;font-weight:900;color:#e8c77a;letter-spacing:.03em;}
+  .verdict p{margin-top:.6rem;line-height:1.6;}
+  .identity{padding:.55rem 0;border-bottom:1px solid var(--cream-dark);display:flex;align-items:baseline;gap:.8rem;max-width:760px;margin:0 auto;}
+  .id-num{font-family:'Inter',sans-serif;font-weight:700;font-size:.75rem;color:var(--slate-faint);min-width:3.5rem;}
+  .id-body{flex:1;font-size:.95rem;}
+  .stamp{font-family:'Inter',sans-serif;font-weight:700;font-size:.65rem;letter-spacing:.15em;padding:.1rem .5rem;border-radius:2px;}
+  .lit{background:#d4edda;color:#155724;} .amber{background:#fbe8c4;color:#7a4e05;} .dead{background:#f5d0cc;color:#7a1f15;}
+  .canvas-wrap{background:radial-gradient(ellipse at 50% 40%,#1b2230,#0b0e14);margin:1.5rem 0;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:.5rem;right:.8rem;color:rgba(255,255,255,.35);font-family:'Inter',sans-serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;}
+  .known-bad{background:var(--white);border-left:3px solid var(--red);padding:1.1rem 1.4rem;font-size:.92rem;margin:1rem auto;max-width:760px;}
+  .known-bad strong{color:var(--red);}
+  .ledger{background:var(--cream-dark);padding:1rem 1.4rem;font-size:.82rem;color:var(--slate-soft);line-height:1.6;margin:1rem auto;max-width:760px;}
+  .basic-block{background:var(--cream-dark);padding:1.4rem 1rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;line-height:1.55;white-space:pre-wrap;margin:1.2rem auto;max-width:760px;}
+  h2.sec{font-family:'Inter',sans-serif;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-dark);max-width:760px;margin:2.2rem auto .4rem;}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="headline">
+  <div class="number">THE BOUNDARY</div>
+  <div class="equation">24 PROVED · 6 EXIST BUT CAN'T BE SHOWN · 6 UNDECIDABLE HERE · ALL 6 RUN THROUGH THE PRIMES OF C · CORE 44/44 · FROZEN</div>
+  <div class="tagline">The last map of the investigation: what is known about Q3p, what is known only to exist, and what waits behind one 1,053-digit number.<br>Then the freeze, with its rules written down.</div>
+</div>
+<div class="instrument-id">H444 · Arc XLIII closer · INVESTIGATION FROZEN · v0 · 2026-12-03</div>
+
+<div class="eli5-ad">
+  <p><strong>We've studied one big recipe, Q3p, for a long time. Before putting it away, we drew a map of everything we learned, with a fence around it.</strong></p>
+  <p><strong>Inside the fence: 24 things we know for sure.</strong> How big Q3p is, its shape, which numbers it can and can't make, its four-direction number system, which special primes trouble it, and more. We re-checked every one of them today. All passed.</p>
+  <p><strong>On the fence: 6 things we know exist but can't show you.</strong> It's like knowing there's a key somewhere in a huge field. We proved the key is there (for example, an input that makes Q3p give exactly −2, and an infinite family of symmetries), but the field is so big we can't dig it up.</p>
+  <p><strong>Outside the fence: 6 questions we can't answer here at all</strong>, such as "is the 95-hole surface really Q3p's?" Every one of them leads back to the same locked door: the secret prime pieces of the giant number C. Nobody can open that door for a number that size.</p>
+  <p>So we're <strong>freezing the investigation</strong>. Everything stays exactly as it is, the rules for opening it again are written down, and if anyone ever finds a piece of C, one short script tells you what changes.</p>
+</div>
+
+<div class="verdict">
+  <div class="big">inside: 24 · on the fence: 6 · beyond C: 6</div>
+  <p>Final Core re-run: 44/44 PASS (42 findings + 2 known-bads) in 114 s. Every question beyond the fence reduces to local data at the primes of C.</p>
+</div>
+
+<div class="canvas-wrap">
+  <canvas id="bCanvas" width="1000" height="560"></canvas>
+  <div class="canvas-label">the boundary, in Q3p's Jacobi frame · drag to orbit</div>
+</div>
+<p class="body" style="font-size:.85rem;text-align:center">Q3p's own principal axes (Jacobi frame), each scaled by √|λ| so the form reads X² − Y² − Z². The grey cone is Q3p = 0. It has no rational points (anisotropic, C13), so it is a wall nothing integral touches. The blue one-sheet surface is Q3p = −2. Some integer vector lies on it (C16), but no one can say where; the drifting ghost points mark that, and their positions are ornament, random each load. The gold core is the proved set. The amber pane at the edge is C: everything beyond it waits on its primes.</p>
+
+<h2 class="sec">1 · Inside the fence: proved about Q3p (24, re-run today)</h2>
+<table class="rt" style="max-width:760px;margin:1rem auto">
+<tr><th>id</th><th>finding</th></tr>
+<tr><td>C01–C04</td><td>symmetric integral 3×3; Smith factors 2, 18; det &gt; 0 with 1,059 digits; det = 2³·3⁴·1129·C, C composite (1,053 digits)</td></tr>
+<tr><td>C05–C12</td><td>signature (1, 2); eigenvalues ±10⁴⁰⁷/10³²⁸/10³²²; the Q[0,1] gatekeeper and its mechanism; normalized couplings; the scale-free knife edge 9.19·10⁻⁶; 36 | det A; mixing angle 29.347°</td></tr>
+<tr><td>C13–C16</td><td>anisotropic over ℚ; Q ≡ (x+z)² mod 3 (never +2); all values even; represents −2, floor |Q| = 2 attained only as −2</td></tr>
+<tr><td>C17–C19</td><td>C₀(Q3p) ramified at 2 and 1129, split at ℝ and 3; the 1129 kernel and (−738|1129) = −1; cofactor digit levels 736/693/651</td></tr>
+<tr><td>D01–D04</td><td>(−A_ii | C) = +1 (even number of C-primes ramify); criterion reproduces 1129; no prime of C below 10⁷; e₂ = e₃ = 0 unconditionally, genus = 1 + 94·∏(p − 1)</td></tr>
+<tr><td>D15–D16</td><td>C₀(Q3p) built exactly with norm-form det = det(Q3p)²; the automorph machine (norm-1 ↦ symmetry) verified</td></tr>
+</table>
+
+<h2 class="sec">2 · On the fence: exists, can't be exhibited (6)</h2>
+<table class="rt" style="max-width:760px;margin:1rem auto">
+<tr><th>object</th><th>why it exists</th><th>why it can't be shown</th></tr>
+<tr><td>a vector v with Q3p(v) = −2</td><td>local-global plus spinor argument (C16, H421)</td><td>believed about as hard as factoring C (H421)</td></tr>
+<tr><td>integral reflections in such v</td><td>Q(v) = −2 ⇒ the reflection is integral (H443)</td><td>needs v</td></tr>
+<tr><td>infinitely many proper symmetries SO(Q3p, ℤ)</td><td>anisotropic and indefinite ⇒ cocompact lattice (H443)</td><td>the first one is about 530 digits; the search is about 10¹⁰⁵⁹ (H443)</td></tr>
+<tr><td>norm-1 units of C₀(Q3p)</td><td>the same group, read in the order</td><td>no |N| below 10⁶⁵⁴ off the scalars (H443)</td></tr>
+<tr><td>at least two prime factors of C</td><td>C is composite (C04)</td><td>none below 10⁷ (proved); none found up to about 3·10²³ (ECM, H442)</td></tr>
+<tr><td>the ramified primes of C, an even number (possibly 0)</td><td>Jacobi parity +1 (D01) plus reciprocity</td><td>whether there are 0 or ≥ 2 is the next table</td></tr>
+</table>
+
+<h2 class="sec">3 · Beyond the fence: undecidable here (6)</h2>
+<table class="rt" style="max-width:760px;margin:1rem auto">
+<tr><th>question</th><th>what would settle it</th></tr>
+<tr><td>disc C₀(Q3p) = 2258?</td><td>NO: one prime p | C with odd exponent and (−A₀₀|p) = −1. YES: all of them, which means full factorization.</td></tr>
+<tr><td>Q3p's maximal-order surface: genus 95, or above 9.4·10¹⁵?</td><td>the same</td></tr>
+<tr><td>is the 2258 surface (Arcs XLI–XLII) Q3p's own?</td><td>the same</td></tr>
+<tr><td>covolume of SO(Q3p, ℤ)</td><td>local densities at every prime of C</td></tr>
+<tr><td>explicit generators and systole of SO(Q3p, ℤ)</td><td>the covolume plus a search scaled to it</td></tr>
+<tr><td>is −A₀₀ a square mod every odd-exponent prime of C?</td><td>quadratic residuosity mod C, equivalent in practice to factoring C</td></tr>
+</table>
+<p class="body">All six are the same question in six coats: the local behaviour of Q3p at the unknown primes of C. "Undecidable here" is a statement about this session's tools and every method known to me. It is <em>not</em> a claim that the questions are undecidable in principle. A factorization of C settles all six at once.</p>
+
+<h2 class="sec">4 · Separate subjects, kept apart</h2>
+<table class="rt" style="max-width:760px;margin:1rem auto">
+<tr><th>subject</th><th>status</th></tr>
+<tr><td>the 2258 surface (maximal order of (11, −1129))</td><td>41 LIT rows, Core D05–D14: genus 95, presentation, loops, balance, gap ≈ 0.2767, proved floor 0.1994. True about <i>that</i> surface.</td></tr>
+<tr><td>the (2, 18) chain template</td><td>Core C20–C26: exact arithmetic, not specific to Q3p; small-number readings are ornament (N25)</td></tr>
+<tr><td>a physics link through the chain</td><td><b>DEAD</b> under the sealed pre-registration (H432)</td></tr>
+</table>
+
+<h2 class="sec">5 · The freeze: standing rules</h2>
+<div class="formula">F1 · The investigation is frozen at H444. New material arrives only as a dated v0+n block appended here, or as a new arc opened by you.<br>F2 · "disc C₀(Q3p) = 2258" stays permanently AMBER. It reopens only on a found prime of C: run decide.py (H442), which settles it in one line.<br>F3 · Results about the 2258 surface are stated as results about that surface, never about Q3p (I1605).<br>F4 · The physics link stays DEAD under the sealed recipe (H432). It reopens only by a new pre-registration, sealed before any look.<br>F5 · The Core is the 42-finding set plus 2 known-bads; core3.py re-runs it in about 2 minutes. Any future claim about Q3p must pass it.<br>F6 · Chain and small-number spellings are ornament unless they pass a sibling test (N25, R2).</div>
+
+<div class="identity"><span class="id-num">I1614</span><span class="id-body">Final Core re-run: 44/44 PASS (42 findings + 2 known-bads), every item recomputed, 114 s.<br><em>core3.py = core2.py + D15, D16, K02.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1615</span><span class="id-body">The boundary map: 24 findings proved about Q3p, 6 objects that exist but can't be exhibited, and 6 questions undecidable here. Each is listed in sections 1–3.<br><em>Assignment is mine and auditable row by row.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1616</span><span class="id-body">All 6 undecidable questions reduce to the local behaviour of Q3p at the primes of C.<br><em>Structural (I1528, H443 scope); one factorization settles all of them.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1617</span><span class="id-body">"Undecidable here" means for this session and for known methods short of factoring C, not undecidable in principle.<br><em>No forecast of when, or whether, C will be factored.</em></span><span class="stamp amber">AMBER</span></div>
+<div class="identity"><span class="id-num">I1618</span><span class="id-body">Freeze rules F1–F6 are recorded in this instrument.<br><em>They supersede nothing; they collect standing decisions from H431–H443.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1619</span><span class="id-body">Arc XLIII is closed (H441–H444), and the Q3p investigation is frozen.<br><em>244 instruments.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="known-bad">
+  <strong>KNOWN-BADS, STILL MAKING NOISE:</strong> K01 (a proof asked to reach past its own reach) refused. K02 (a non-unit fed to the symmetry machine) was rejected as a similitude. If a future change breaks either control, core3.py says so before any claim ships.
+</div>
+<div class="known-bad">
+  <strong>LIMITS:</strong> the tier assignment is a judgment, laid out in full so it can be challenged. "Exists" rests on standard theorems (local-global, spinor genus, Borel–Harish-Chandra for cocompactness) as applied in H421 and H443. The freeze is a decision, not a proof that nothing remains: a found prime of C reopens the deed in one line.
+</div>
+
+<div class="ledger">
+  <b>LEDGER H444:</b> 1 Core run (114 s, 44 checks) and 1 page. Reused every script from H431–H443. Waste: none.<br>
+  <b>Register tally (through I1619):</b> LIT 1,097 · ORNAMENT 219 · AMBER 59 · DEAD 24 · 244 instruments · 17 corrections · 36 arcs.<br>
+  <b>Spend from here on Q3p: zero</b>, unless you reopen it under F1.<br>
+  <b>ORNAMENT, labelled:</b> ghost points on the −2 surface (random each load), cone haze, pane glow, auto-orbit. The axes, surfaces and the gold core count are data.<br>
+  <b>CUBIT CHECKPOINT:</b> the investigation measured Q3p from its first entry to its last provable fact. The final cubit is the 1,053-digit one, and it is recorded rather than crossed.
+</div>
+
+<div class="basic-block">
+⊙24    INSIDE THE FENCE: 24 FACTS ABOUT Q3P, ALL RE-CHECKED TODAY. ALL PASS.
+◌6     ON THE FENCE: 6 THINGS PROVED TO EXIST, NONE CAN BE SHOWN (THE −2 INPUT, THE SYMMETRIES …).
+◌6.1     ↳ THE FIELD IS TOO BIG TO DIG. SAID PLAINLY, NOT HIDDEN.
+✕6     BEYOND THE FENCE: 6 QUESTIONS, ALL BEHIND ONE LOCKED DOOR: THE PRIMES OF C.
+✕6.1     ↳ ONE FOUND PRIME COULD ANSWER "NO" IN ONE LINE (decide.py). "YES" NEEDS ALL OF THEM.
+⊘      PHYSICS LINK: DEAD UNDER ITS SEALED TEST.
+∎      FROZEN. SIX RULES WRITTEN DOWN. SPEND FROM HERE: ZERO.
+∎.1      ↳ NEXT IS YOUR CALL: A NEW SUBJECT, OR REOPEN UNDER F1.
+</div>
+<p class="body" style="font-size:.8rem;text-align:center">Line glyphs are the tiers: ⊙ proved, ◌ exists but not shown, ✕ beyond C, ⊘ dead, ∎ frozen.</p>
+
+<div class="ad-footer">THE BOUNDARY · WHAT WE KNOW · WHAT EXISTS · WHAT WAITS · FROZEN WITH THE RULES IN THE WINDOW</div>
+</div>
+<script>
+(function(){
+  const cv=document.getElementById('bCanvas'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  let aX=-0.35,aY=0.6,drag=false,lx=0,ly=0,auto=true;
+  const down=(x,y)=>{drag=true;auto=false;lx=x;ly=y;},move=(x,y)=>{if(!drag)return;aY+=(x-lx)*.006;aX+=(y-ly)*.006;lx=x;ly=y;};
+  cv.addEventListener('mousedown',e=>down(e.offsetX,e.offsetY));cv.addEventListener('mousemove',e=>move(e.offsetX,e.offsetY));addEventListener('mouseup',()=>drag=false);
+  cv.addEventListener('touchstart',e=>{const t=e.touches[0];down(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchmove',e=>{const t=e.touches[0];move(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchend',()=>drag=false);
+  function rot(x,y,z){const x1=x*Math.cos(aY)+z*Math.sin(aY),z1=-x*Math.sin(aY)+z*Math.cos(aY);const y1=y*Math.cos(aX)-z1*Math.sin(aX),z2=y*Math.sin(aX)+z1*Math.cos(aX);return{x:x1,y:y1,z:z2};}
+  const S=70;function pr(Y,X,Z){const r=rot(Y*S,-X*S,Z*S),d=1000/(1000+r.z+250);return{x:W/2+r.x*d,y:H/2+20+r.y*d,z:r.z};}
+  function line(p,c,w){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();p.forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));ctx.stroke();}
+  const ghosts=[];for(let i=0;i<40;i++){ghosts.push([Math.random()*1.6-0.8,Math.random()*6.283,Math.random()*6.283]);}
+  const core=[];for(let i=0;i<24;i++){const a=i/24*6.283;core.push([0.35*Math.cos(a),0.15*Math.sin(3*a),0.35*Math.sin(a)]);}
+  function draw(t){
+    if(auto)aY=0.6+t*0.00014;
+    const g=ctx.createRadialGradient(W/2,H/2,30,W/2,H/2,W*.7);g.addColorStop(0,'#1c2232');g.addColorStop(1,'#06080c');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    const k=.5+.5*Math.sin(t*0.002);
+    // axes (Jacobi frame: X positive axis vertical)
+    [[[0,-3,0],[0,3,0],'232,199,122','X (λ>0)'],[[-3,0,0],[3,0,0],'140,180,240','Y (λ<0)'],[[0,0,-3],[0,0,3],'140,180,240','Z (λ<0)']].forEach(([a,b,c,l])=>{const p=pr(...a),q=pr(...b);line([p,q],`rgba(${c},.45)`,1);ctx.fillStyle=`rgba(${c},.8)`;ctx.font='11px Inter,sans-serif';ctx.fillText(l,q.x+4,q.y);});
+    // null cone X^2=Y^2+Z^2
+    for(let i=0;i<28;i++){const a=i/28*6.283;for(const s of[1,-1])line([pr(0,0,0),pr(2.6*Math.cos(a),s*2.6,2.6*Math.sin(a))],'rgba(255,255,255,.07)',1);}
+    // Q=-2 one-sheet hyperboloid: Y^2+Z^2 - X^2 = 2 (scaled units): r=sqrt(2+X^2)
+    for(let X=-2.2;X<=2.21;X+=0.4){const r=Math.sqrt(2+X*X)*0.75,pts=[];for(let j=0;j<=64;j++){const a=j/64*6.283;pts.push(pr(r*Math.cos(a),X*0.75,r*Math.sin(a)));}line(pts,'rgba(140,180,240,.28)',1);}
+    // ghosts on Q=-2 (ornament)
+    ghosts.forEach(([X,a,ph])=>{const XX=X+0.2*Math.sin(t*0.0005+ph),r=Math.sqrt(2+XX*XX)*0.75,aa=a+t*0.0002;const p=pr(r*Math.cos(aa),XX*0.75,r*Math.sin(aa));ctx.fillStyle=`rgba(170,200,255,${.15+.25*(.5+.5*Math.sin(t*0.003+ph))})`;ctx.beginPath();ctx.arc(p.x,p.y,3,0,6.283);ctx.fill();});
+    // gold core: 24 proved
+    core.forEach(([x,y,z],i)=>{const p=pr(x,y,z);ctx.fillStyle='rgba(232,199,122,.95)';ctx.beginPath();ctx.arc(p.x,p.y,4,0,6.283);ctx.fill();});
+    // pane C at the edge
+    const q=[pr(2.9,-2.2,-2.2),pr(2.9,2.2,-2.2),pr(2.9,2.2,2.2),pr(2.9,-2.2,2.2)];ctx.fillStyle=`rgba(230,170,60,${.08+.06*k})`;ctx.beginPath();q.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fill();line([...q,q[0]],'rgba(230,170,60,.6)',1.2);
+    const lc=pr(2.9,2.4,0);ctx.fillStyle='rgba(230,170,60,.9)';ctx.font='12px Inter,sans-serif';ctx.fillText('C · 1,053 digits · 6 questions wait here',lc.x-120,lc.y);
+    ctx.fillStyle='rgba(232,199,122,.95)';ctx.font='bold 13px Inter,sans-serif';ctx.fillText('Q3p in its own Jacobi frame: 24 proved (gold) · Q3p = −2 surface holds an unseen integer point (blue)',14,24);
+    ctx.fillStyle='rgba(255,255,255,.55)';ctx.font='12px Inter,sans-serif';ctx.fillText('grey cone Q3p = 0 holds no rational point (anisotropic) · amber pane = the primes of C',14,44);
+    ctx.fillStyle='rgba(255,255,255,.3)';ctx.font='10px Inter,sans-serif';ctx.fillText('ornament: ghost-point positions (random each load), cone haze, pane glow, gold-core arrangement',14,H-14);
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
