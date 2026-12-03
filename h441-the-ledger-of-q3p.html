@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H441 — The Ledger of Q3p</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap');
+  :root{--cream:#faf6ed;--cream-dark:#ede5d4;--gold:#c4a35a;--gold-dark:#9e7e3a;--slate:#2b3038;--slate-soft:#4a5060;--slate-faint:#7a8090;--red:#c0392b;--white:#fff;--seal:#7a1f15;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--slate);}
+  .container{max-width:1000px;margin:0 auto;padding:3rem 1rem;position:relative;z-index:1;}
+  .headline{text-align:center;padding:3rem 1rem 2rem;border-bottom:3px solid var(--gold);}
+  .headline .number{font-family:'Inter',sans-serif;font-size:2.4rem;font-weight:900;line-height:1.1;}
+  .headline .equation{font-family:'Inter',sans-serif;font-size:.85rem;font-weight:300;letter-spacing:.08em;color:var(--gold-dark);margin-top:.5rem;}
+  .headline .tagline{font-size:1.2rem;font-style:italic;color:var(--slate-soft);margin-top:1.5rem;line-height:1.6;}
+  .instrument-id{font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--slate-faint);margin-top:1rem;text-align:center;}
+  .eli5-ad{background:var(--white);border:1px solid var(--cream-dark);padding:2rem;margin:2rem auto;max-width:700px;position:relative;}
+  .eli5-ad::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-.7rem;left:2rem;background:var(--cream);padding:0 .8rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.25em;color:var(--gold-dark);}
+  .eli5-ad p{font-size:1.1rem;line-height:1.8;margin-bottom:.8rem;}
+  .seal{max-width:760px;margin:2rem auto;background:var(--white);border:2px solid var(--seal);padding:1.6rem 1.8rem;position:relative;}
+  .seal::before{content:'SEALED v0 — WRITTEN BEFORE ANY COMPUTATION';position:absolute;top:-.75rem;left:1.5rem;background:var(--cream);padding:0 .7rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:800;letter-spacing:.2em;color:var(--seal);}
+  .seal h3{font-family:'Inter',sans-serif;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--seal);margin:1.1rem 0 .4rem;}
+  .seal p,.seal li{font-size:1rem;line-height:1.65;}
+  .seal ul{margin-left:1.2rem;}
+  .seal code{font-family:'JetBrains Mono',monospace;font-size:.85rem;background:#f4efe4;padding:0 .25rem;}
+  .ad-footer{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--cream-dark);margin-top:2rem;font-family:'Inter',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.4em;text-transform:uppercase;color:var(--slate-faint);}
+  .eli5-ad{border:2px solid var(--gold);}
+  .rt{width:100%;border-collapse:collapse;font-family:'Inter',sans-serif;font-size:.82rem;margin:1rem 0;}
+  .rt th{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--slate-faint);text-align:left;padding:.4rem;border-bottom:2px solid var(--gold);}
+  .rt td{padding:.45rem .4rem;border-bottom:1px solid var(--cream-dark);vertical-align:top;}
+  .body{font-size:1.04rem;line-height:1.8;color:var(--slate-soft);margin:.8rem auto;max-width:760px;}
+  .formula{font-family:'JetBrains Mono',monospace;font-size:.92rem;background:#2b3038;color:#f4efe4;padding:1.1rem 1.4rem;margin:1rem auto;max-width:760px;line-height:1.8;}
+  .formula b{color:#e8c77a;}
+  .verdict{background:#2b3038;color:#f4efe4;padding:1.6rem 1.8rem;margin:1.5rem auto;max-width:760px;text-align:center;}
+  .verdict .big{font-family:'Inter',sans-serif;font-size:2.2rem;font-weight:900;color:#e8c77a;letter-spacing:.03em;}
+  .verdict p{margin-top:.6rem;line-height:1.6;}
+  .identity{padding:.55rem 0;border-bottom:1px solid var(--cream-dark);display:flex;align-items:baseline;gap:.8rem;max-width:760px;margin:0 auto;}
+  .id-num{font-family:'Inter',sans-serif;font-weight:700;font-size:.75rem;color:var(--slate-faint);min-width:3.5rem;}
+  .id-body{flex:1;font-size:.95rem;}
+  .stamp{font-family:'Inter',sans-serif;font-weight:700;font-size:.65rem;letter-spacing:.15em;padding:.1rem .5rem;border-radius:2px;}
+  .lit{background:#d4edda;color:#155724;} .amber{background:#fbe8c4;color:#7a4e05;} .dead{background:#f5d0cc;color:#7a1f15;}
+  .canvas-wrap{background:radial-gradient(ellipse at 50% 40%,#1b2230,#0b0e14);margin:1.5rem 0;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:.5rem;right:.8rem;color:rgba(255,255,255,.35);font-family:'Inter',sans-serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;}
+  .known-bad{background:var(--white);border-left:3px solid var(--red);padding:1.1rem 1.4rem;font-size:.92rem;margin:1rem auto;max-width:760px;}
+  .known-bad strong{color:var(--red);}
+  .ledger{background:var(--cream-dark);padding:1rem 1.4rem;font-size:.82rem;color:var(--slate-soft);line-height:1.6;margin:1rem auto;max-width:760px;}
+  .basic-block{background:var(--cream-dark);padding:1.4rem 1rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;line-height:1.55;white-space:pre-wrap;margin:1.2rem auto;max-width:760px;}
+  h2.sec{font-family:'Inter',sans-serif;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-dark);max-width:760px;margin:2.2rem auto .4rem;}
+
+  .cQ td:nth-child(4){color:#155724;font-weight:700} .cS td:nth-child(4){color:#1f4e8c;font-weight:700} .cC td:nth-child(4){color:#7a4e05;font-weight:700}
+  .cT td:nth-child(4){color:#555} .cP td:nth-child(4){color:#7a1f15} .cM td:nth-child(4){color:#777}
+  .rows{max-height:520px;overflow:auto;max-width:760px;margin:1rem auto;border:1px solid var(--cream-dark)}
+  .rows table{font-size:.74rem}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="headline">
+  <div class="number">THE LEDGER OF Q3p</div>
+  <div class="equation">83 ROWS SINCE H431 · 7 ABOUT Q3p · 50 ABOUT THE 2258 SURFACE · 9 REST ON C · CORE RE-RUN 41/41</div>
+  <div class="tagline">Two arcs of mathematics stand on one open condition.<br>This page counts exactly how much weight that condition carries, and what it would cost to test it.</div>
+</div>
+<div class="instrument-id">H441 · Arc XLIII opener · v0 · 2026-12-03</div>
+
+<div class="eli5-ad">
+  <p><strong>For two arcs we've been building a beautiful house: a 95-hole surface, its tile, its recipe, its notes, its loops, and proofs about all of them. But the house stands on a deed we haven't checked: "this surface belongs to Q3p."</strong></p>
+  <p>The deed depends on one giant number, C, which is 1,053 digits long. Hidden inside C are its prime "pieces". If any of those pieces is a certain kind of trouble spot, the deed is void. Then Q3p's real surface isn't our 95-hole one. It's a monster with more than 9 quadrillion holes.</p>
+  <p>So today we did the bookkeeping. We sorted every claim since H431 into three piles. <strong>7 are about Q3p itself</strong>, proved without needing the deed. <strong>50 are about the 95-hole surface</strong>; they're true about that surface no matter what, but they only belong to Q3p if the deed is good. <strong>9 are the deed questions themselves</strong>, and they're all still open.</p>
+  <p>Then we re-ran every proof in one go, all 41 checks: <strong>41 passed</strong>. (One check failed on the first try because our test rig was looking in the wrong folder. We fixed the rig, not the answer.)</p>
+  <p>Last, we priced checking the deed. Searching C for small pieces can <strong>void the deed</strong> if it gets lucky, about 1 chance in 10 for under three more hours of computer work. We already searched up to 20-digit pieces today and found none. But it can almost never <strong>confirm</strong> the deed, because that means finding <em>every</em> piece of a 1,053-digit number, which nobody can do. That lopsidedness is the most useful thing on this page.</p>
+</div>
+
+<div class="verdict">
+  <div class="big">60% of the work since H431 is about the 2258 surface</div>
+  <p>All of it is true about that surface. Whether it is true about Q3p turns on one undecided fact: the reduced discriminant of C₀(Q3p).<br>Searching for factors can settle "no" with modest odds. "Yes" is effectively out of reach.</p>
+</div>
+
+<div class="canvas-wrap">
+  <canvas id="lCanvas" width="1000" height="520"></canvas>
+  <div class="canvas-label">the ledger as three stacks · drag to orbit</div>
+</div>
+<p class="body" style="font-size:.85rem;text-align:center">Each block is one register row since H431, stacked by column and coloured by stamp: green LIT, amber AMBER, red DEAD. The 2258-surface stack stands on a single amber block, the deed (I1534). The Q3p stack stands on the ground.</p>
+
+<h2 class="sec">1 · The three columns</h2>
+<table class="rt" style="max-width:760px;margin:1rem auto">
+<tr><th>column</th><th>what it holds</th><th>rows (LIT / AMBER / DEAD)</th><th>Core checks</th></tr>
+<tr><td><b>Q3p itself</b></td><td>Facts about the matrix and its own algebra: Smith factors, signature, ramification at 2 and 1129, the C-prime criterion, parity (−A₀₀|C) = +1, no factor below 10⁷, torsion-free and cocompact (unconditional), genus = 1 + 94·∏(p−1)</td><td>7 / 0 / 0</td><td>C01–C19, D01–D04 (23)</td></tr>
+<tr><td><b>2258 surface</b></td><td>The maximal order of (11, −1129); the domain (1,134 sides, genus 95); the presentation ∏[aᵢ,bᵢ]; the systole; the loop multiplicities; the trace-formula balance; the orbit count; FEM λ₁ ≈ 0.2767; certified floor 0.1994</td><td>41 / 9 / 0</td><td>D05–D14 (10)</td></tr>
+<tr><td><b>rests on C</b></td><td>"disc = 2258", "can't be settled without factoring", and "this [surface / presentation / spectrum / balance / gap / floor] is Q3p's own" ×7</td><td>0 / 9 / 0</td><td>none (open)</td></tr>
+<tr><td>template</td><td>chain arithmetic forced by (2, 18), not specific to Q3p</td><td>4 / 0 / 0</td><td>C20–C26 (7)</td></tr>
+<tr><td>physics link</td><td>pre-registered test and its scope</td><td>3 / 0 / 2</td><td>none (DEAD)</td></tr>
+<tr><td>method / record</td><td>seals, scope notes, corrections, the "josephene" flag</td><td>6 / 1 / 1</td><td>–</td></tr>
+</table>
+<p class="body"><b>The structure in one line:</b> everything in the 2258 column transfers to Q3p if and only if no prime of C with an odd exponent has (−A₀₀ | p) = −1 (H433, I1528). If even one such prime exists, the column stays true but becomes a study of a <em>different</em> surface, and Q3p's genus is above 9.4 × 10¹⁵ (I1533).</p>
+
+<h2 class="sec">2 · Core re-run v2</h2>
+<p class="body">The H431 script (26 findings) runs unchanged, plus 14 new findings and 1 new known-bad. Each new finding is <b>recomputed</b>, not read back: the order discriminant, the full domain at T = 16.3, the presentation and abelianization, the trace list against the embedding criterion, the geometric multiplicities, the L = 18 loop list against L = 15, the P2 trace balance, the orbit-count exponent, and both interval certificates. The known-bad asks the L = 15 certificate to prove a floor of 3/16, and it must refuse. It did. <b>41/41 PASS in about 140 s.</b> The first run showed D09 FAIL because the copied multiplicity script resolved its data path from the wrong folder. That was a rig error. The rig was fixed and the answer was not touched.</p>
+<table class="rt" style="max-width:760px;margin:1rem auto">
+<tr><th>id</th><th>owner</th><th>finding</th><th>re-run value</th></tr>
+<tr><td>D01</td><td>Q3p</td><td>(−A_ii | C) = +1 (i = 0, 1, 2); sign-flipped = −1</td><td>[1, 1, 1] / [−1, −1, −1]</td></tr>
+<tr><td>D02</td><td>Q3p</td><td>criterion reproduces 1129: (−A_ii | 1129) = −1</td><td>[−1, −1, −1]</td></tr>
+<tr><td>D03</td><td>Q3p</td><td>no prime factor of C below 10⁷</td><td>none</td></tr>
+<tr><td>D04</td><td>Q3p</td><td>e₂ = e₃ = 0 unconditionally; genus 95 iff disc 2258</td><td>e₂ = 0, e₃ = 0, g = 95</td></tr>
+<tr><td>D05</td><td>2258</td><td>maximal order, reduced disc 2258</td><td>det trd = 5,098,564 = 2258²</td></tr>
+<tr><td>D06</td><td>2258</td><td>Dirichlet domain: 1,134 sides, exact, area 376π, genus 95</td><td>376.00000083π</td></tr>
+<tr><td>D07</td><td>2258</td><td>378/378 relations exact; H₁ = ℤ¹⁹⁰; ∏[aᵢ,bᵢ] = ±1 in O</td><td>exact</td></tr>
+<tr><td>D08</td><td>2258</td><td>unit traces 3–29 = embedding criterion; systole from trace 9</td><td>9, 11, 13, 17, 19, 20, 21, 27, 28, 29</td></tr>
+<tr><td>D09</td><td>2258</td><td>geometric multiplicities = class-number formula</td><td>4, 6, 10 = 4, 6, 10</td></tr>
+<tr><td>D10</td><td>2258</td><td>L = 18 loop list extends L = 15 exactly</td><td>4,665,460 classes</td></tr>
+<tr><td>D11</td><td>2258</td><td>P2 trace balance |residual| &lt; 10⁻³</td><td>−0.00052, +0.00014, +0.00069</td></tr>
+<tr><td>D12</td><td>2258</td><td>orbit count: N(16.3) = 31,787, error exponent ≈ ½</td><td>α = 0.508</td></tr>
+<tr><td>D13</td><td>2258</td><td>certificate: no eigenvalue in (0, 5511/40000]</td><td>margin 3.92%</td></tr>
+<tr><td>D14</td><td>2258</td><td>certificate: no eigenvalue in (0, 319/1600]</td><td>margin 3.85%</td></tr>
+<tr><td>K01</td><td>control</td><td>the L = 15 certificate refuses λ* = 3/16</td><td>refused</td></tr>
+</table>
+
+<h2 class="sec">3 · The deed, priced</h2>
+<div class="formula"><b>NO</b> certificate: one prime p | C with v_p(C) odd and (−A₀₀ | p) = −1 → disc ≠ 2258, and Q3p's genus is above 9.4 × 10¹⁵.<br><b>YES</b> certificate: every odd-exponent prime of C has (−A₀₀ | p) = +1. That needs the <em>complete</em> factorization of 1,053 digits, or a square root of −A₀₀ mod C, which is equivalent to it.<br>The search can kill the deed. It can essentially never sign it.</div>
+<table class="rt" style="max-width:760px;margin:1rem auto">
+<tr><th>search depth (ECM, prime factors up to)</th><th>cost on this machine</th><th>P(a new factor turns up)</th><th>P(decisive NO)</th><th>P(decisive YES)</th></tr>
+<tr><td>10⁷ (trial division, H433)</td><td>2 s</td><td>done: none</td><td>–</td><td>–</td></tr>
+<tr><td>≈ 2⁶² ≈ 4.6·10¹⁸ (done today, probabilistic)</td><td>3.7 min</td><td>done: none</td><td>–</td><td>–</td></tr>
+<tr><td>≈ 2⁶⁶ ≈ 7.4·10¹⁹ (done today, probabilistic)</td><td>7.0 min</td><td>done: none</td><td>–</td><td>–</td></tr>
+<tr><td>10²⁵</td><td>≈ 2.6 h more</td><td>≈ 20%</td><td>≈ 10%</td><td>≲ 3%</td></tr>
+<tr><td>10³⁰</td><td>≈ 2.4 days more</td><td>≈ 34%</td><td>≈ 17%</td><td>≲ 3%</td></tr>
+</table>
+<p class="body">The probabilities are heuristic (AMBER). The chance of a prime factor between 10^a and 10^b is about 1 − a/b for a typical integer. A found prime decides "no" with probability about ½, because ramification is a sign coin and the parity constraint is already used up. "Yes" needs the cofactor left after removing small factors to be prime, which happens only when C's largest prime factor exceeds about C^0.97: roughly 3%. Costs come from timed runs of flint's ECM-based <code>factor_smooth</code> at 30–66 bits (time grows about ×1.2 per bit), extrapolated.</p>
+
+<div class="rows"><table class="rt">
+<tr><th>id</th><th>inst.</th><th>stamp</th><th>column</th><th>row</th></tr>
+<tr class="cM"><td>I1512</td><td>H431</td><td><span class="stamp lit">LIT</span></td><td>method / record</td><td>Core re-run: 26 findings and 1 control, one script, 27/27 PASS in 2 seconds; every check exact except eigen-data (500-digit). Script embedded above, h…</td></tr>
+<tr class="cQ"><td>I1513</td><td>H431</td><td><span class="stamp lit">LIT</span></td><td>Q3p itself</td><td>Filling core, 19 items (C01–C19): structure, Smith factors, det factorization, signature, eigenvalues, gatekeeper, mechanism, couplings, knife edge, v…</td></tr>
+<tr class="cT"><td>I1514</td><td>H431</td><td><span class="stamp lit">LIT</span></td><td>template (not Q3p-specific)</td><td>Template core, 6 items (C20–C23, C25, C26): chain arithmetic, terminus arithmetic, decrement uniqueness, pₙ = n+2 uniqueness, template ownership (200/…</td></tr>
+<tr class="cT"><td>I1515</td><td>H431</td><td><span class="stamp lit">LIT</span></td><td>template (not Q3p-specific)</td><td>C24: k(k²+5)/3 reproduces 28–184 and gives 258 at k = 9; it doesn&#x27;t reference Q3p, so as evidence about Q3p it carries nothing.External pattern, recor…</td></tr>
+<tr class="cP"><td>I1516</td><td>H431</td><td><span class="stamp dead">DEAD</span></td><td>physics link</td><td>Hypothesis &quot;the Core establishes a Q3p–nuclear-physics link.&quot;No filling item touches physics; the template&#x27;s 184 and 42 sit below the expression noise…</td></tr>
+<tr class="cM"><td>I1517</td><td>H431</td><td><span class="stamp lit">LIT</span></td><td>method / record</td><td>The Core holds 26 findings, fewer than the 40–80 forecast. The arc closers&#x27; other central claims are ornament (N25), base-10 readings (N21, N24) or re…</td></tr>
+<tr class="cM"><td>I1518</td><td>H431</td><td><span class="stamp lit">LIT</span></td><td>method / record</td><td>Scope: built from the arc closers of H394–H430 plus the matrix facts they rest on. Results only stated before H394 weren&#x27;t mined; proven negatives are…</td></tr>
+<tr class="cM"><td>I1519</td><td>H431</td><td><span class="stamp lit">LIT</span></td><td>method / record</td><td>From H432 on, the Core is the statement of findings. A new claim joins it only with a re-run added to core.py and a pass under R1–R5.The register stay…</td></tr>
+<tr class="cM"><td>I1520</td><td>H432</td><td><span class="stamp lit">LIT</span></td><td>method / record</td><td>Pre-registration sealed before any computation: commit 76ac0c1, 2026-12-02 23:13:29 UTC; v0 file SHA-256 7a2cad0e88d9f23fa142df424e887c5d…Recipe, gram…</td></tr>
+<tr class="cT"><td>I1521</td><td>H432</td><td><span class="stamp lit">LIT</span></td><td>template (not Q3p-specific)</td><td>K(2, 18) = {1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 17, 18, 25, 42, 184, 336}; under the sealed grammar it reaches 7 of 8 magic numbers (misses 82).Exact, per …</td></tr>
+<tr class="cP"><td>I1522</td><td>H432</td><td><span class="stamp lit">LIT</span></td><td>physics link</td><td>P1 fails: 19 of 406 other pairs score ≥ 7 (4.68% &gt; 1%); none scores 8. Examples: (8, 64), (7, 42), (5, 170)…(5, 200).(2, 18) ties the top score; it is…</td></tr>
+<tr class="cP"><td>I1523</td><td>H432</td><td><span class="stamp lit">LIT</span></td><td>physics link</td><td>P2 fails: 734 of 10,000 random even 8-sets are reached at least as well as M (7.34% &gt; 1%).The magic numbers aren&#x27;t special to the (2, 18) chain.</td></tr>
+<tr class="cT"><td>I1524</td><td>H432</td><td><span class="stamp lit">LIT</span></td><td>template (not Q3p-specific)</td><td>Noise floor: K(2, 18) under the grammar reaches 58.0% of even integers in [2, 200].A net that wide catches most even targets.</td></tr>
+<tr class="cP"><td>I1525</td><td>H432</td><td><span class="stamp dead">DEAD</span></td><td>physics link</td><td>&quot;The chain is specially tied to the nuclear magic numbers,&quot; under the sealed recipe.Retired permanently by the pre-stated decision rule; no re-run und…</td></tr>
+<tr class="cP"><td>I1526</td><td>H432</td><td><span class="stamp lit">LIT</span></td><td>physics link</td><td>Unaffected: the 26 Core findings (pure mathematics), the shell-model pattern k(k²+5)/3 as physics, and mechanisms outside this grammar, each of which …</td></tr>
+<tr class="cM"><td>I1527</td><td>H432</td><td><span class="stamp lit">LIT</span></td><td>method / record</td><td>Append-only: this v0+1 block is inserted after the v0 text; the diff from the seal commit 76ac0c1 contains additions only.Checked in the commit that s…</td></tr>
+<tr class="cQ"><td>I1528</td><td>H433</td><td><span class="stamp lit">LIT</span></td><td>Q3p itself</td><td>For p | C: p ramifies in C₀(Q3p) ⟺ v_p(C) is odd and (−A₀₀ | p) = −1, where A = adj(Q3p).Rank exactly 2 mod p (minor gcd 36); local diagonalization ⟨u…</td></tr>
+<tr class="cQ"><td>I1529</td><td>H433</td><td><span class="stamp lit">LIT</span></td><td>Q3p itself</td><td>Control: on 3,000 random small forms, the criterion agrees with the Hilbert-symbol computation in 5,446 of 5,446 prime cases. The wrong-sign variant (…</td></tr>
+<tr class="cQ"><td>I1530</td><td>H433</td><td><span class="stamp lit">LIT</span></td><td>Q3p itself</td><td>(−A_ii | C) = +1 for i = 0, 1, 2, so an even number of C&#x27;s primes ramify. The sign-flipped symbol gives −1, since C ≡ 3 (mod 4). The criterion reprodu…</td></tr>
+<tr class="cQ"><td>I1531</td><td>H433</td><td><span class="stamp lit">LIT</span></td><td>Q3p itself</td><td>C has no prime factor below 10⁷. Pollard p−1 (B1 = 3·10⁶) and Fermat (2·10⁵ steps) find nothing, and C is not a perfect power.Budget: about 25 s of co…</td></tr>
+<tr class="cQ"><td>I1532</td><td>H433</td><td><span class="stamp lit">LIT</span></td><td>Q3p itself</td><td>The maximal-order unit group Γ is torsion-free and cocompact unconditionally: e₂ = e₃ = 0 because 1129 ≡ 1 (mod 12), and there are no cusps because th…</td></tr>
+<tr class="cQ"><td>I1533</td><td>H433</td><td><span class="stamp lit">LIT</span></td><td>Q3p itself</td><td>Dichotomy: g = 1 + 94·∏_{extra}(p − 1). So g = 95 exactly if the reduced discriminant is 2258, and otherwise g &gt; 94·10¹⁴ ≈ 9.4 × 10¹⁵.Extra ramified p…</td></tr>
+<tr class="cC"><td>I1534</td><td>H433</td><td><span class="stamp amber">AMBER</span></td><td>rests on C</td><td>Reduced discriminant = 2258 (genus 95).Undecided: parity is +1, which allows zero or two or more.</td></tr>
+<tr class="cC"><td>I1535</td><td>H433</td><td><span class="stamp amber">AMBER</span></td><td>rests on C</td><td>&quot;It can&#x27;t be settled without factoring C.&quot;The question reduces exactly to quadratic residuosity of −A₀₀ modulo C&#x27;s odd-exponent primes. The square-roo…</td></tr>
+<tr class="cS"><td>I1536</td><td>H434</td><td><span class="stamp lit">LIT</span></td><td>2258 surface</td><td>B = (11, −1129)_ℚ ramifies exactly at {2, 1129}. O = ℤ⟨1, i, j, ½ + (9/22)i + ½j + (1/22)k⟩ has reduced discriminant 2258, so it is maximal.Exact rati…</td></tr>
+<tr class="cS"><td>I1537</td><td>H434</td><td><span class="stamp lit">LIT</span></td><td>2258 surface</td><td>Complete list of O¹ elements with d(p, γp) ≤ 16.3: 31,787 up to sign.Exact integer test for nrd = 1 (128-bit); the bound region is enumerated in full.</td></tr>
+<tr class="cS"><td>I1538</td><td>H434</td><td><span class="stamp lit">LIT</span></td><td>2258 surface</td><td>The Dirichlet domain at p is compact, with 1,134 sides and area 376.0000008π.Double precision; the error is 8·10⁻⁷π.</td></tr>
+<tr class="cS"><td>I1539</td><td>H434</td><td><span class="stamp lit">LIT</span></td><td>2258 surface</td><td>All 1,134 sides pair up into 567 pairs. There are 378 vertex cycles of length 3, and each has angle sum 2π.An independent confirmation that Γ is torsi…</td></tr>
+<tr class="cS"><td>I1540</td><td>H434</td><td><span class="stamp lit">LIT</span></td><td>2258 surface</td><td>Euler count: V − E + F = 378 − 567 + 1 = −188, so g = 95. This matches H433&#x27;s 1 + 1128/12.The count uses no volume formula.</td></tr>
+<tr class="cS"><td>I1541</td><td>H434</td><td><span class="stamp lit">LIT</span></td><td>2258 surface</td><td>The domain is exact: max vertex distance 8.0792, and 2R = 16.158 ≤ T = 16.3. The 567 pairings generate the unit group and present it (Poincaré&#x27;s polyg…</td></tr>
+<tr class="cS"><td>I1542</td><td>H434</td><td><span class="stamp lit">LIT</span></td><td>2258 surface</td><td>Known-bads make noise. With the standard order ℤ⟨i, j⟩&#x27;s units only (949 in the same ball), the polygon is not compact. With the ball truncated at T =…</td></tr>
+<tr class="cC"><td>I1543</td><td>H434</td><td><span class="stamp amber">AMBER</span></td><td>rests on C</td><td>This genus-95 surface is Q3p&#x27;s own.Holds only if C₀(Q3p) has reduced discriminant 2258, which is still open (H433, I1534). Otherwise Q3p&#x27;s surface has…</td></tr>
+<tr class="cS"><td>I1544</td><td>H435</td><td><span class="stamp lit">LIT</span></td><td>2258 surface</td><td>Exact check of the Poincaré data: γ_e·γ_{pair(e)} = ±1 for all 1,134 sides, and all 378 vertex-cycle products equal ±1 in O.Fraction arithmetic. The f…</td></tr>
+<tr class="cS"><td>I1545</td><td>H435</td><td><span class="stamp lit">LIT</span></td><td>2258 surface</td><td>The abelianization of ⟨567 | 378⟩ is ℤ¹⁹⁰ with no torsion.Integer elimination; rank 377, all pivots ±1.</td></tr>
+<tr class="cS"><td>I1546</td><td>H435</td><td><span class="stamp lit">LIT</span></td><td>2258 surface</td><td>Known-bads make noise: drop 2 relations → ℤ¹⁹¹; double a letter → ℤ¹⁸⁹; flip an exponent → ℤ¹⁸⁹ ⊕ ℤ/2. Dropping 1 relation is silent, and that is pred…</td></tr>
+<tr class="cS"><td>I1547</td><td>H435</td><td><span class="stamp lit">LIT</span></td><td>2258 surface</td><td>The gluing is orientable. A spanning-tree merge eliminates 377 generators, leaving ⟨190 | one relator of length 380⟩, with each letter appearing once …</td></tr>
+<tr class="cS"><td>I1548</td><td>H435</td><td><span class="stamp lit">LIT</span></td><td>2258 surface</td><td>The canonical presentation is Γ = ⟨a₁, b₁, …, a₉₅, b₉₅ | ∏[aᵢ, bᵢ]⟩, with all 190 generators explicit in O, of reduced norm 1, and integral. The produ…</td></tr>
+<tr class="cS"><td>I1549</td><td>H435</td><td><span class="stamp lit">LIT</span></td><td>2258 surface</td><td>The systole is 2·arccosh(9/2) ≈ 4.3693, realized by (9 + 975i + 759j − 227k)/2.The embedding criterion excludes traces 3 through 8. It matches the enu…</td></tr>
+<tr class="cM"><td>I1550</td><td>H435</td><td><span class="stamp dead">DEAD</span></td><td>method / record</td><td>H434&#x27;s reading that &quot;10 + 3i is the shortest unit, with translation length 5.99&quot; means shortest loop on the surface.N27: it moves the chosen centre le…</td></tr>
+<tr class="cC"><td>I1551</td><td>H435</td><td><span class="stamp amber">AMBER</span></td><td>rests on C</td><td>This presentation is Q3p&#x27;s group.Holds only if disc C₀(Q3p) = 2258, which is still open (H433, I1534).</td></tr>
+<tr class="cS"><td>I1552</td><td>H436</td><td><span class="stamp lit">LIT</span></td><td>2258 surface</td><td>The length spectrum begins 4.3693 (×4), 4.7791 (×6), 5.1180 (×8), 5.6595 (×8), 5.8833 (×8), 5.9864 (×10), with ℓ = 2·arccosh(t/2) for t = 9, 11, 13, 1…</td></tr>
+<tr class="cS"><td>I1553</td><td>H436</td><td><span class="stamp lit">LIT</span></td><td>2258 surface</td><td>For all 6 traces, the geometric multiplicity Σ(axis ∩ tile)/ℓ is an integer to 10⁻⁶ and equals ½·Σ h⁺(R)∏(1 − {R/p}).The ½ was fixed at t = 9; the oth…</td></tr>
+<tr class="cS"><td>I1554</td><td>H436</td><td><span class="stamp lit">LIT</span></td><td>2258 surface</td><td>Control catch: the first geometric pass mishandled an axis with an endpoint at ∞ and gave m(20) = 9. The formula says 10, and the fixed pass gives 10.…</td></tr>
+<tr class="cS"><td>I1555</td><td>H436</td><td><span class="stamp amber">AMBER</span></td><td>2258 surface</td><td>Prime geodesic count: π(x)/li(eˣ) = 1.02, 1.02, 0.86, 0.96, 1.07, 1.15 for x = 6 to 11.Consistent with the theorem, but the error term at these length…</td></tr>
+<tr class="cS"><td>I1556</td><td>H436</td><td><span class="stamp lit">LIT</span></td><td>2258 surface</td><td>λ₀ = 0 is simple on all 5 meshes, and the mesh area converges to 376π (366.0 → 375.6π).The glued surface is connected; the area matches H433 and H434.</td></tr>
+<tr class="cS"><td>I1557</td><td>H436</td><td><span class="stamp amber">AMBER</span></td><td>2258 surface</td><td>λ₁ ≈ 0.2766, λ₂ ≈ 0.3046, λ₃ ≈ 0.3161, all above ¼.Numerical: P1 FEM, 3.9k to 69k DOFs, two h² extrapolations agree to 1.3·10⁻⁴. No certified error ba…</td></tr>
+<tr class="cS"><td>I1558</td><td>H436</td><td><span class="stamp lit">LIT</span></td><td>2258 surface</td><td>Known-bad: the same tile unglued (Neumann) gives λ₁ = 0.0049, with 11 eigenvalues below 0.03.The gluing is what lifts the spectrum. A mis-glued or ung…</td></tr>
+<tr class="cS"><td>I1559</td><td>H436</td><td><span class="stamp lit">LIT</span></td><td>2258 surface</td><td>Unit-trace and mesh data are consistent with H433–H435: area 376π, trace-9 systole, connected, genus 95.Cross-instrument consistency.</td></tr>
+<tr class="cC"><td>I1560</td><td>H436</td><td><span class="stamp amber">AMBER</span></td><td>rests on C</td><td>This spectrum is Q3p&#x27;s own.Holds only if disc C₀(Q3p) = 2258 (H433, I1534).</td></tr>
+<tr class="cS"><td>I1561</td><td>H437</td><td><span class="stamp lit">LIT</span></td><td>2258 surface</td><td>Geometric side: 970 distinct lengths and 282,200 oriented primitive classes with ℓ ≤ 15.2, with all powers included.Class-number formula (validated 6/…</td></tr>
+<tr class="cS"><td>I1562</td><td>H437</td><td><span class="stamp lit">LIT</span></td><td>2258 surface</td><td>Identity term = 94·∫ r h(r) tanh(πr) dr with area 376π: 41.0296, 24.7477, 16.1453 for σ = 2.0, 2.5, 3.0.Numerical quadrature, 10⁻⁸ relative.</td></tr>
+<tr class="cS"><td>I1563</td><td>H437</td><td><span class="stamp amber">AMBER</span></td><td>2258 surface</td><td>Spectral side from 520 FEM eigenvalues per mesh on 4 meshes (3.9k to 69k DOFs), extrapolated in h: 41.3048, 25.5696, 17.9556.Not a certified bound.</td></tr>
+<tr class="cS"><td>I1564</td><td>H437</td><td><span class="stamp lit">LIT</span></td><td>2258 surface</td><td>The trace formula balances to 0.04–0.06% of the total: residuals +0.0176, +0.0127, +0.0101.Notes and loops computed independently, weighed on one scal…</td></tr>
+<tr class="cS"><td>I1565</td><td>H437</td><td><span class="stamp lit">LIT</span></td><td>2258 surface</td><td>The known-bads tip the scale. At σ = 3.0, λ₁ + 0.05 gives −0.179, and dropping the 4 shortest loops gives −0.184. That is 18 times the actual residual…</td></tr>
+<tr class="cS"><td>I1566</td><td>H437</td><td><span class="stamp lit">LIT</span></td><td>2258 surface</td><td>The residual is about 3 times the fit spread and has the same sign at all σ. My error bar was optimistic, and a systematic offset of 0.010–0.018 remai…</td></tr>
+<tr class="cS"><td>I1567</td><td>H437</td><td><span class="stamp amber">AMBER</span></td><td>2258 surface</td><td>&quot;The spectrum and the length spectrum certify each other.&quot;True at the 0.06% level, with a 0.01 systematic offset left unexplained. Not a proof, and no…</td></tr>
+<tr class="cC"><td>I1568</td><td>H437</td><td><span class="stamp amber">AMBER</span></td><td>rests on C</td><td>This balance is Q3p&#x27;s own.Holds only if disc C₀(Q3p) = 2258 (H433, I1534).</td></tr>
+<tr class="cS"><td>I1569</td><td>H438</td><td><span class="stamp lit">LIT</span></td><td>2258 surface</td><td>Exact-geometry FEM: in the Klein model with geodesic triangles and 25-point quadrature, the mesh area is 376.00000π on all meshes.The Poincaré-chord m…</td></tr>
+<tr class="cS"><td>I1570</td><td>H438</td><td><span class="stamp amber">AMBER</span></td><td>2258 surface</td><td>Spectral gap λ₁ ≈ 0.27671, with r₁ ≈ 0.1634. No eigenvalue lies in (0, ¼].P1 (4 meshes) and P2 (3 meshes) converge to the same value. No certified err…</td></tr>
+<tr class="cS"><td>I1570a</td><td>H438</td><td><span class="stamp lit">LIT</span></td><td>2258 surface</td><td>H437 offset closed: P2 exact-geometry trace-formula residuals are −0.0005, +0.0001, +0.0007, extrapolated with the measured order (3.8 ≈ 4).The H437 r…</td></tr>
+<tr class="cS"><td>I1571</td><td>H438</td><td><span class="stamp lit">LIT</span></td><td>2258 surface</td><td>The orbit of the centre: N(16.3) = 31,787 against a main term of 31,901.6 (−0.36%). The error envelope exponent is α = 0.508.Exact enumeration from H4…</td></tr>
+<tr class="cS"><td>I1572</td><td>H438</td><td><span class="stamp lit">LIT</span></td><td>2258 surface</td><td>Known-bads: injected fake eigenvalues at λ = 0.09, 0.16 and 0.1875 raise α to 0.78, 0.65 and 0.57 and exceed the observed error 24×, 6.6× and 3.6×.The…</td></tr>
+<tr class="cS"><td>I1573</td><td>H438</td><td><span class="stamp lit">LIT</span></td><td>2258 surface</td><td>Resolution limit: orbit counting at T ≤ 16.3 cannot see exceptional eigenvalues with λ ∈ (0.195, ¼). It detects those below 0.195, assuming typical am…</td></tr>
+<tr class="cS"><td>I1574</td><td>H438</td><td><span class="stamp lit">LIT</span></td><td>2258 surface</td><td>&quot;Escape-time sets anchored at 0 hide the gap&quot;: the Γ-orbit of the centre fills every direction (the limit set is the whole circle), and the gap shows …</td></tr>
+<tr class="cM"><td>I1575</td><td>H438</td><td><span class="stamp amber">AMBER</span></td><td>method / record</td><td>&quot;josephene&quot; as a named set.No accepted object by that name. Read as the Fatou set, pending your word.</td></tr>
+<tr class="cC"><td>I1576</td><td>H438</td><td><span class="stamp amber">AMBER</span></td><td>rests on C</td><td>This gap is Q3p&#x27;s own.Holds only if disc C₀(Q3p) = 2258 (H433, I1534).</td></tr>
+<tr class="cS"><td>I1577</td><td>H439</td><td><span class="stamp lit">LIT</span></td><td>2258 surface</td><td>The test function is explicit: φ is a rational combination of (1 − x²)³x^{2k}, k ≤ 11, x = u/7.5. g = φ∗φ is an exact rational polynomial of degree 57…</td></tr>
+<tr class="cS"><td>I1578</td><td>H439</td><td><span class="stamp lit">LIT</span></td><td>2258 surface</td><td>B = I + G − h(i/2) ∈ [1.000224, 1.001503].Interval arithmetic: G over 970 lengths, I by a bounded-error midpoint rule, h(i/2) by an exact series with …</td></tr>
+<tr class="cS"><td>I1579</td><td>H439</td><td><span class="stamp lit">LIT</span></td><td>2258 surface</td><td>Certificate: the 2258 surface has no Laplace eigenvalue in (0, 5511/40000] = (0, 0.137775]. min h(it) on [0.335, ½] ≥ 1.040731 &gt; B.Margin 3.9%. Depend…</td></tr>
+<tr class="cS"><td>I1580</td><td>H439</td><td><span class="stamp lit">LIT</span></td><td>2258 surface</td><td>FEM cross-check: Σ_{j≥1} h(r_j) ≈ 0.9023 (520 eigenvalues) + 0.0963 (Weyl tail) = 0.9986, against the certified B = 1.0009.The two independent routes …</td></tr>
+<tr class="cS"><td>I1581</td><td>H439</td><td><span class="stamp lit">LIT</span></td><td>2258 surface</td><td>Known-bads. Dropping the 4 shortest loops lowers B to 0.9455, which would flatter the certificate. The FEM cross-check catches it with a 0.053 mismatc…</td></tr>
+<tr class="cS"><td>I1582</td><td>H439</td><td><span class="stamp lit">LIT</span></td><td>2258 surface</td><td>Reach versus loop length: L = 12 → λ* 0.009, L = 14 → 0.108, L = 15 → 0.142. Below L ≈ 11 there is no exclusion at all.Float optimization over the sam…</td></tr>
+<tr class="cS"><td>I1583</td><td>H439</td><td><span class="stamp amber">AMBER</span></td><td>2258 surface</td><td>&quot;No eigenvalue in (0, ¼]&quot; for the 2258 surface.Proved only up to 0.1378. The band (0.1378, ¼] is covered by FEM (λ₁ ≈ 0.2767) and by the general floor…</td></tr>
+<tr class="cS"><td>I1584</td><td>H439</td><td><span class="stamp amber">AMBER</span></td><td>2258 surface</td><td>Reaching ¼ by this route needs loops to about L ≈ 17–20.An extrapolation of I1582, not computed.</td></tr>
+<tr class="cC"><td>I1585</td><td>H439</td><td><span class="stamp amber">AMBER</span></td><td>rests on C</td><td>This floor is Q3p&#x27;s own.Holds only if disc C₀(Q3p) = 2258 (H433, I1534).</td></tr>
+<tr class="cS"><td>I1586</td><td>H440</td><td><span class="stamp lit">LIT</span></td><td>2258 surface</td><td>Loop list to L = 18.2: 4,380 distinct lengths and 4,665,460 oriented primitive classes from traces ≤ 8,956. Identical to the L = 15 list on traces ≤ 1…</td></tr>
+<tr class="cS"><td>I1587</td><td>H440</td><td><span class="stamp lit">LIT</span></td><td>2258 surface</td><td>Certificate: the 2258 surface has no Laplace eigenvalue in (0, 319/1600] = (0, 0.199375]. B ∈ [1.000329, 1.001249] and min h(it) ≥ 1.039754 on [9/40, …</td></tr>
+<tr class="cS"><td>I1588</td><td>H440</td><td><span class="stamp lit">LIT</span></td><td>2258 surface</td><td>Cross-checks: the 50-digit quadrature lands inside the I enclosure. The FEM spectral side plus Weyl tail gives 0.99916 against the certified B (gap 0.…</td></tr>
+<tr class="cS"><td>I1589</td><td>H440</td><td><span class="stamp lit">LIT</span></td><td>2258 surface</td><td>The spectral-side forecast reproduces the loop-based floors at L = 12, 14 and 15 to 2·10⁻⁴.Validation of the forecasting instrument.</td></tr>
+<tr class="cS"><td>I1590</td><td>H440</td><td><span class="stamp amber">AMBER</span></td><td>2258 surface</td><td>Forecast: λ* = 0.168, 0.187, 0.203, 0.227, 0.2445 for L = 16, 17, 18, 20, 22, and ¼ at L ≈ 23.A forecast, not a proof. L = 18 came in at 0.1994 certif…</td></tr>
+<tr class="cS"><td>I1591</td><td>H440</td><td><span class="stamp lit">LIT</span></td><td>2258 surface</td><td>Measured cost per trace near the top of range: 0.029 s (L = 18), 0.315 s (L = 20), 1.24 s (L = 23). Totals: about 4 min, about 2 h, and about 34 core-…</td></tr>
+<tr class="cS"><td>I1592</td><td>H440</td><td><span class="stamp amber">AMBER</span></td><td>2258 surface</td><td>&quot;Nothing in (0, ¼]&quot; for the 2258 surface.Proved to 0.1994; FEM says 0.2767; the general theorem floor is 0.238 (not re-proved here). Reachable by this…</td></tr>
+<tr class="cC"><td>I1593</td><td>H440</td><td><span class="stamp amber">AMBER</span></td><td>rests on C</td><td>This floor is Q3p&#x27;s own.Holds only if disc C₀(Q3p) = 2258 (H433, I1534).</td></tr>
+</table></div>
+
+<div class="identity"><span class="id-num">I1594</span><span class="id-body">Core re-run v2: 41 checks (26 original, 14 new, 1 known-bad), 41/41 PASS, every new item recomputed.<br><em>One rig failure (a data path) on the first run, fixed without touching any answer.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1595</span><span class="id-body">The Core now holds 40 findings: 19 filling and 4 new about Q3p, 7 template, and 10 about the 2258 surface.<br><em>Each has a re-run in core2.py.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1596</span><span class="id-body">Ledger: of 83 register rows since H431, 50 concern the 2258 surface (41 LIT, 9 AMBER), 7 concern Q3p directly (all LIT), and 9 rest on C (all AMBER).<br><em>Column assignment is listed row by row above.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1597</span><span class="id-body">The asymmetry: one prime of C with odd exponent and (−A₀₀|p) = −1 settles NO. YES needs every such prime, which means a full factorization.<br><em>From I1528 and the quadratic-residuosity reduction (H433).</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1598</span><span class="id-body">ECM-based search (flint factor_smooth) finds no prime factor of C up to about 2⁶⁶ ≈ 7.4·10¹⁹ (20 digits), in 7.0 min at the last step.<br><em>Probabilistic method, so not a proof of absence.</em></span><span class="stamp amber">AMBER</span></div>
+<div class="identity"><span class="id-num">I1599</span><span class="id-body">Value of information: P(decisive NO) is about 10% for about 2.6 more hours of search (to 10²⁵) and about 17% for about 2.4 more days (to 10³⁰). P(YES) is at most 3% at any budget available here.<br><em>Heuristic factor statistics plus timed extrapolation.</em></span><span class="stamp amber">AMBER</span></div>
+<div class="identity"><span class="id-num">I1600</span><span class="id-body">The 2258 column is Q3p's own.<br><em>Unchanged: open (I1534).</em></span><span class="stamp amber">AMBER</span></div>
+
+<div class="known-bad">
+  <strong>KNOWN-BAD, AND IT MADE NOISE:</strong> the L = 15 certificate was asked to prove a floor it can't reach (3/16), and it refused. The Core harness also caught its own broken path on the first run (D09 FAIL). A rig that can't fail would have hidden that.
+</div>
+<div class="known-bad">
+  <strong>LIMITS:</strong> the column assignment is my judgment, row by row, and the list is on the page to audit. The ECM search is probabilistic. The success odds are heuristics for a typical integer, and C is not random: it is one specific determinant cofactor. Cost extrapolations assume the measured ×1.2-per-bit growth holds.
+</div>
+
+<div class="ledger">
+  <b>LEDGER H441:</b> 1 register extraction (83 rows), 2 Core runs (about 140 s each; run 1 caught the rig error), ECM probes at 30, 36, 42, 50, 56, 62 and 66 bits (about 12.5 min, no factor). Reused every earlier script and data file; nothing was re-derived by hand.<br>
+  <b>Register tally (through I1600):</b> LIT 1,084 · ORNAMENT 219 · AMBER 54 · DEAD 23 · 241 instruments · 17 corrections · 35 arcs (XLIII open).<br>
+  <b>Core:</b> 26 → 40 findings, 41 checks with the control.<br>
+  <b>ORNAMENT, labelled:</b> block glow, the sway, the hairline under the surface stack. Block counts, stacks and colours are data.<br>
+  <b>CUBIT CHECKPOINT:</b> 50 of 83 rows stand one block above the ground, on the deed. The ledger measures the height of that block, not its strength.
+</div>
+
+<div class="basic-block">
+Q·7    SEVEN CLAIMS SINCE H431 ARE ABOUT Q3P ITSELF. ALL PROVED. NO DEED NEEDED.
+S·50   FIFTY ARE ABOUT THE 95-HOLE SURFACE. TRUE ABOUT IT, WHATEVER C SAYS.
+S·50.1   ↳ THEY BELONG TO Q3P ONLY IF THE DEED (DISC 2258) IS GOOD.
+C·9    NINE ARE THE DEED QUESTIONS. ALL OPEN.
+K·41   RE-RAN ALL 41 CORE CHECKS: 41 PASS. ONE RIG ERROR CAUGHT ON THE FIRST TRY.
+$·3h   ALREADY HUNTED TO 20 DIGITS TODAY: NOTHING. 2.6 MORE HOURS: ABOUT 1 IN 10 CHANCE TO VOID THE DEED.
+$·3h.1   ↳ NO BUDGET HERE CAN SIGN THE DEED. ONLY VOID IT.
+$·3h.2   ↳ NEXT: RUN THE 3-HOUR HUNT IN THE BACKGROUND, OR DECLARE THE DEED PERMANENTLY AMBER.
+</div>
+<p class="body" style="font-size:.8rem;text-align:center">Line tags: column·count for the ledger lines (Q, S, C), K·checks for the Core, $·cost for the price lines.</p>
+
+<div class="ad-footer">THE LEDGER OF Q3p · COUNT WHAT STANDS ON WHAT · PRICE THE DEED</div>
+</div>
+<script>
+const COUNTS={"M|lit": 6, "Q|lit": 7, "T|lit": 4, "P|dead": 2, "P|lit": 3, "C|amber": 9, "S|lit": 41, "M|dead": 1, "S|amber": 9, "M|amber": 1};
+(function(){
+  const cv=document.getElementById('lCanvas'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  let aX=-0.38,aY=0.6,drag=false,lx=0,ly=0,auto=true;
+  const down=(x,y)=>{drag=true;auto=false;lx=x;ly=y;},move=(x,y)=>{if(!drag)return;aY+=(x-lx)*.006;aX+=(y-ly)*.006;lx=x;ly=y;};
+  cv.addEventListener('mousedown',e=>down(e.offsetX,e.offsetY));cv.addEventListener('mousemove',e=>move(e.offsetX,e.offsetY));addEventListener('mouseup',()=>drag=false);
+  cv.addEventListener('touchstart',e=>{const t=e.touches[0];down(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchmove',e=>{const t=e.touches[0];move(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchend',()=>drag=false);
+  function rot(x,y,z){const x1=x*Math.cos(aY)+z*Math.sin(aY),z1=-x*Math.sin(aY)+z*Math.cos(aY);const y1=y*Math.cos(aX)-z1*Math.sin(aX),z2=y*Math.sin(aX)+z1*Math.cos(aX);return{x:x1,y:y1,z:z2};}
+  function pr(x,y,z){const r=rot(x,-y,z),d=1000/(1000+r.z+250);return{x:W/2+r.x*d,y:H/2+190+r.y*d,z:r.z};}
+  const cols=[['Q','Q3p itself',-260],['C','rests on C (the deed)',-90],['S','2258 surface',80],['T','template',230],['P','physics',330],['M','record',420]];
+  const colr={lit:'90,190,120',amber:'230,170,60',dead:'220,80,70'};
+  const ph=Math.random()*6.28;
+  function cube(cx,cy,cz,s,c,a){const v=[[-s,0,-s],[s,0,-s],[s,0,s],[-s,0,s],[-s,2*s*0.6,-s],[s,2*s*0.6,-s],[s,2*s*0.6,s],[-s,2*s*0.6,s]].map(([x,y,z])=>pr(cx+x,cy+y,cz+z));
+    const faces=[[4,5,6,7,1],[0,1,5,4,.7],[1,2,6,5,.55],[3,0,4,7,.6],[2,3,7,6,.5]];
+    faces.forEach(f=>{ctx.fillStyle=`rgba(${c},${a*f[4]})`;ctx.beginPath();[0,1,2,3].forEach((k,i)=>{const p=v[f[k]];i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y);});ctx.closePath();ctx.fill();});}
+  function draw(t){
+    if(auto)aY=0.6+Math.sin(t*0.00022)*0.5;
+    const g=ctx.createRadialGradient(W/2,H/2,30,W/2,H/2,W*.7);g.addColorStop(0,'#1c2232');g.addColorStop(1,'#06080c');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    const k=.5+.5*Math.sin(t*0.002+ph);
+    const ground=[pr(-340,0,-90),pr(500,0,-90),pr(500,0,90),pr(-340,0,90)];ctx.fillStyle='rgba(255,255,255,.04)';ctx.beginPath();ground.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fill();
+    const blocks=[];
+    cols.forEach(([key,lab,x])=>{let y=key==='S'?9:0; // surface stack stands on the deed block
+      ['dead','amber','lit'].forEach(st=>{const n=COUNTS[key+'|'+st]||0;for(let i=0;i<n;i++){blocks.push([x,y,0,st]);y+=7.2;}});
+      const p=pr(x,y+30,0);ctx.fillStyle='rgba(255,255,255,.75)';ctx.font='11px Inter,sans-serif';ctx.textAlign='center';ctx.fillText(lab,p.x,p.y);ctx.textAlign='left';});
+    // deed block under S
+    blocks.push([80,0,0,'deed']);
+    blocks.sort((a,b)=>rot(b[0],b[1],b[2]).z-rot(a[0],a[1],a[2]).z);
+    blocks.forEach(([x,y,z,st])=>{ if(st==='deed') cube(x,y,z,7.5,'230,170,60',.6+.4*k); else cube(x,y,z,6,colr[st],.85);});
+    const d=pr(80,6,0),q=pr(-90,6,0);ctx.strokeStyle=`rgba(230,170,60,${.3+.4*k})`;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(d.x,d.y);ctx.lineTo(q.x,q.y);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='rgba(232,199,122,.95)';ctx.font='bold 13px Inter,sans-serif';ctx.fillText('83 register rows since H431, stacked by what they stand on',14,24);
+    ctx.fillStyle='rgba(255,255,255,.55)';ctx.font='12px Inter,sans-serif';ctx.fillText('green LIT · amber AMBER · red DEAD · the 2258 stack rests on one amber block: disc = 2258 (I1534)',14,44);
+    ctx.fillStyle='rgba(255,255,255,.3)';ctx.font='10px Inter,sans-serif';ctx.fillText('ornament: deed glow, sway, dashed tie to the C column',14,H-14);
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
