@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H453 — The Last Lean</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap');
+  :root{--cream:#faf6ed;--cream-dark:#ede5d4;--gold:#c4a35a;--gold-dark:#9e7e3a;--slate:#2b3038;--slate-soft:#4a5060;--slate-faint:#7a8090;--red:#c0392b;--white:#fff;--seal:#7a1f15;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--slate);}
+  .container{max-width:1000px;margin:0 auto;padding:3rem 1rem;position:relative;z-index:1;}
+  .headline{text-align:center;padding:3rem 1rem 2rem;border-bottom:3px solid var(--gold);}
+  .headline .number{font-family:'Inter',sans-serif;font-size:2.4rem;font-weight:900;line-height:1.1;}
+  .headline .equation{font-family:'Inter',sans-serif;font-size:.85rem;font-weight:300;letter-spacing:.08em;color:var(--gold-dark);margin-top:.5rem;}
+  .headline .tagline{font-size:1.2rem;font-style:italic;color:var(--slate-soft);margin-top:1.5rem;line-height:1.6;}
+  .instrument-id{font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--slate-faint);margin-top:1rem;text-align:center;}
+  .eli5-ad{background:var(--white);border:1px solid var(--cream-dark);padding:2rem;margin:2rem auto;max-width:700px;position:relative;}
+  .eli5-ad::before{content:'EXPLAIN LIKE I\'M 5';position:absolute;top:-.7rem;left:2rem;background:var(--cream);padding:0 .8rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.25em;color:var(--gold-dark);}
+  .eli5-ad p{font-size:1.1rem;line-height:1.8;margin-bottom:.8rem;}
+  .seal{max-width:760px;margin:2rem auto;background:var(--white);border:2px solid var(--seal);padding:1.6rem 1.8rem;position:relative;}
+  .seal::before{content:'SEALED v0 — WRITTEN BEFORE ANY COMPUTATION';position:absolute;top:-.75rem;left:1.5rem;background:var(--cream);padding:0 .7rem;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:800;letter-spacing:.2em;color:var(--seal);}
+  .seal h3{font-family:'Inter',sans-serif;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--seal);margin:1.1rem 0 .4rem;}
+  .seal p,.seal li{font-size:1rem;line-height:1.65;}
+  .seal ul{margin-left:1.2rem;}
+  .seal code{font-family:'JetBrains Mono',monospace;font-size:.85rem;background:#f4efe4;padding:0 .25rem;}
+  .ad-footer{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--cream-dark);margin-top:2rem;font-family:'Inter',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.4em;text-transform:uppercase;color:var(--slate-faint);}
+  .eli5-ad{border:2px solid var(--gold);}
+  .rt{width:100%;border-collapse:collapse;font-family:'Inter',sans-serif;font-size:.82rem;margin:1rem 0;}
+  .rt th{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--slate-faint);text-align:left;padding:.4rem;border-bottom:2px solid var(--gold);}
+  .rt td{padding:.45rem .4rem;border-bottom:1px solid var(--cream-dark);vertical-align:top;}
+  .body{font-size:1.04rem;line-height:1.8;color:var(--slate-soft);margin:.8rem auto;max-width:760px;}
+  .formula{font-family:'JetBrains Mono',monospace;font-size:.92rem;background:#2b3038;color:#f4efe4;padding:1.1rem 1.4rem;margin:1rem auto;max-width:760px;line-height:1.8;}
+  .formula b{color:#e8c77a;}
+  .verdict{background:#2b3038;color:#f4efe4;padding:1.6rem 1.8rem;margin:1.5rem auto;max-width:760px;text-align:center;}
+  .verdict .big{font-family:'Inter',sans-serif;font-size:2.2rem;font-weight:900;color:#e8c77a;letter-spacing:.03em;}
+  .verdict p{margin-top:.6rem;line-height:1.6;}
+  .identity{padding:.55rem 0;border-bottom:1px solid var(--cream-dark);display:flex;align-items:baseline;gap:.8rem;max-width:760px;margin:0 auto;}
+  .id-num{font-family:'Inter',sans-serif;font-weight:700;font-size:.75rem;color:var(--slate-faint);min-width:3.5rem;}
+  .id-body{flex:1;font-size:.95rem;}
+  .stamp{font-family:'Inter',sans-serif;font-weight:700;font-size:.65rem;letter-spacing:.15em;padding:.1rem .5rem;border-radius:2px;}
+  .lit{background:#d4edda;color:#155724;} .amber{background:#fbe8c4;color:#7a4e05;} .dead{background:#f5d0cc;color:#7a1f15;}
+  .canvas-wrap{background:radial-gradient(ellipse at 50% 40%,#1b2230,#0b0e14);margin:1.5rem 0;position:relative;}
+  canvas{display:block;width:100%;}
+  .canvas-label{position:absolute;bottom:.5rem;right:.8rem;color:rgba(255,255,255,.35);font-family:'Inter',sans-serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;}
+  .known-bad{background:var(--white);border-left:3px solid var(--red);padding:1.1rem 1.4rem;font-size:.92rem;margin:1rem auto;max-width:760px;}
+  .known-bad strong{color:var(--red);}
+  .ledger{background:var(--cream-dark);padding:1rem 1.4rem;font-size:.82rem;color:var(--slate-soft);line-height:1.6;margin:1rem auto;max-width:760px;}
+  .basic-block{background:var(--cream-dark);padding:1.4rem 1rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;line-height:1.55;white-space:pre-wrap;margin:1.2rem auto;max-width:760px;}
+  h2.sec{font-family:'Inter',sans-serif;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-dark);max-width:760px;margin:2.2rem auto .4rem;}
+</style>
+<body>
+<div class="container">
+
+<div class="headline">
+  <div class="number">THE LAST LEAN</div>
+  <div class="equation">TWIN · LOOP CUTOFF L = 12 → 14 · σ = 3 RESIDUAL 0.019 → 0.0024 · σ = 2.5 RESIDUAL 4·10⁻⁴ → 1.5·10⁻⁵ · <b>THE LINE CLOSES</b></div>
+  <div class="tagline">The last documented gap in the balance was the loop list stopping at length 12.<br>I counted loops to length 14 and the gap fell eightfold at σ = 3 and about twenty-eightfold at σ = 2.5. The cause is confirmed. The kit stands as built.</div>
+</div>
+<div class="instrument-id">H453 · line closer · v0 · 2026-12-03</div>
+
+<div class="eli5-ad">
+  <p><strong>Our balance scale has a heavy pan (the drum's notes) and a light pan (its size plus its loops).</strong> At the normal setting they balance to within a millionth. At two wider settings the scale leaned a little, every time, on every drum.</p>
+  <p>The guess: the wider settings "reach" for longer loops, and we only ever counted loops up to length 12. So I counted the loops up to <strong>length 14</strong>. The list went from 237 loop lengths to 650.</p>
+  <p>The lean shrank: from 0.019 to 0.0024 at the widest setting, and from 0.0004 to 0.000015 at the middle one. The normal setting got even better too. <strong>The guess was right</strong>: the lean was just the loops we hadn't counted yet.</p>
+  <p>One catch I'm owning. I said this would take about a minute. Counting to 14 took <strong>six and a quarter minutes</strong>, forty-seven times longer than counting to 12. I started counting to 16 as well, saw that the cost was growing too fast, and stopped it. The answer was already clear.</p>
+  <p>So this line of work is done. We have a factory that turns a small recipe into a proved drum in minutes, fifteen proved drums, and a scale whose every lean has a named cause.</p>
+</div>
+
+<div class="verdict">
+  <div class="big">the lean was the loops · confirmed · closed</div>
+  <p>Twin, L = 14: residual −6.1·10⁻⁸ (σ = 2), +1.5·10⁻⁵ (σ = 2.5), +2.4·10⁻³ (σ = 3).<br>Every residual in the kit's balance now has a cause that has been tested: the mesh (ruled out), the spectral tail (H452) and the loop cutoff (here).</p>
+</div>
+
+<div class="canvas-wrap">
+  <canvas id="rCanvas" width="1000" height="460"></canvas>
+  <div class="canvas-label">residual by σ and L · drag to orbit</div>
+</div>
+<p class="body" style="font-size:.85rem;text-align:center">Bar height is −log₁₀ |residual|, so taller is better balanced. There are three σ values across and two loop cutoffs in depth (<span style="color:#e86a5a">L = 12</span> in red, <span style="color:#46b4a0">L = 14</span> in teal). Every σ improves with the longer list, and the widest σ improves most, as it should if the lean comes from the cutoff. The gold plane is the kit's 10⁻³ gate. σ = 3 at L = 12 fell far short of it; at L = 14 it is 2.4·10⁻³, just short, and the trend says L ≈ 15 would clear it.</p>
+
+<h2 class="sec">1 · The numbers</h2>
+<table class="rt" style="max-width:760px;margin:1rem auto">
+<tr><th>loop cutoff</th><th>loop lengths</th><th>stage-5 time</th><th>σ = 2</th><th>σ = 2.5</th><th>σ = 3</th></tr>
+<tr><td>L = 12</td><td>237</td><td>8 s</td><td>+4.0·10⁻⁷</td><td>+4.2·10⁻⁴</td><td>+1.9·10⁻²</td></tr>
+<tr><td><b>L = 14</b></td><td>650</td><td>375 s</td><td><b>−6.1·10⁻⁸</b></td><td><b>+1.5·10⁻⁵</b></td><td><b>+2.4·10⁻³</b></td></tr>
+<tr><td>L = 16</td><td colspan="5">stopped; the cost per +2 in L was already ×47</td></tr>
+</table>
+<div class="formula">Why the wide σ leans: the Gaussian test g(u) = e^{−u²/2σ²}/(σ√2π) has no hard edge. The loop sum Σ ℓ·g(kℓ)/(2 sinh(kℓ/2)) is cut at kℓ &lt; L, so the dropped tail is roughly g(L)·(number of loops near L)·e^{−L/2}. At σ = 3, g(12)/g(0) = e^{−8} ≈ 3·10⁻⁴, and the loop count near 12 grows like e^{L}/L, so the tail is visible. At σ = 2, g(12)/g(0) = e^{−18}, so it is not.<br>
+Measured shrinkage from L = 12 to 14: ×7.9 at σ = 3, ×28 at σ = 2.5. The narrower σ shrinks more, as e^{−L²/2σ²} predicts.</div>
+
+<canvas id="jCanvas" width="1000" height="380" style="background:radial-gradient(ellipse at 50% 40%,#1b2230,#0b0e14);margin:1.5rem 0"></canvas>
+<p class="body" style="font-size:.85rem;text-align:center">The twin's form in Jacobi coordinates: Q = −56.67·y₁² − 22.06·y₂² + 6.74·y₃², with the null cone drawn and each axis scaled by 1/√|λ|. This is the input the whole line started from, and the one this last check ran on.</p>
+
+<h2 class="sec">2 · Register</h2>
+<div class="identity"><span class="id-num">I1687</span><span class="id-body">Twin, L = 12 → 14 (237 → 650 loop lengths): residual σ = 2 goes from +4.0·10⁻⁷ to −6.1·10⁻⁸, σ = 2.5 from +4.2·10⁻⁴ to +1.5·10⁻⁵, and σ = 3 from +1.9·10⁻² to +2.4·10⁻³. The wide-σ lean is the loop cutoff.<br><em>Shrinkage ×28 at σ = 2.5 and ×7.9 at σ = 3, in the order the Gaussian tail predicts.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1688</span><span class="id-body">Pricing error: I quoted "about a minute". Stage 5 to L = 14 took 375 s, 47× the 8 s for L = 12. The L = 16 run was stopped.<br><em>The class-number loop count grows much faster than the unit search did.</em></span><span class="stamp lit">LIT</span></div>
+<div class="identity"><span class="id-num">I1689</span><span class="id-body"><b>Line closed.</b> The kit is final as of commit a2f3d17, plus this page. It has nine stages and six controls (K1–K6), refuses three input classes, handles cone points of order 2 and 3, uses a compiled unit search and a Weyl-sized spectrum, and has proved 15 surfaces above ¼. Each documented residual source has been tested and named.<br><em>Q3p stays frozen under F1–F6, and the kit refuses it by construction.</em></span><span class="stamp lit">LIT</span></div>
+
+<div class="known-bad">
+  <strong>KNOWN-BADS, AND THEY MADE NOISE:</strong> the test could have failed: if a longer loop list had left σ = 3 unmoved, the lean would have had some other cause. It moved, and by the most at the narrowest σ, which is the pattern the Gaussian tail predicts. K1 (dropping the shortest loop) still breaks the balance at every L.
+</div>
+<div class="known-bad">
+  <strong>LIMITS:</strong> σ = 3 at L = 14 is 2.4·10⁻³, still just outside the 10⁻³ gate. The kit's gate stays σ = 2 at L = 12, which every row passes. Pushing the wide σ under the gate needs L ≈ 15–16 and a faster loop count, which is the same build the 2258 surface would need, and I am not recommending it.
+</div>
+
+<div class="ledger">
+  <b>LEDGER H453:</b> stage 5 at L = 12 (8 s, a rerun for a same-session baseline) and L = 14 (375 s), plus 2 balances. L = 16 was started and stopped. No kit code changed. <b>Waste:</b> the L = 16 start. I also priced this "about a minute", and the real cost was six times that (I1688).<br>
+  <b>Register tally (through I1689):</b> LIT 1,154 · ORNAMENT 219 · AMBER 70 · DEAD 27 · 253 instruments · 20 corrections · 38 arcs.<br>
+  <b>ORNAMENT, labelled:</b> auto-orbit and the gate plane's shimmer. Bar heights, cone axes and eigenvalue labels are data.<br>
+  <b>CUBIT CHECKPOINT:</b> the scale only reaches as far as the arm. Two more units of length and the lean folds back toward true.
+</div>
+
+<div class="basic-block">
+L=12   LOOPS COUNTED TO 12. THE WIDE TEST LEANED 0.019.
+L=14   LOOPS COUNTED TO 14. THE LEAN FELL TO 0.0024. CAUSE CONFIRMED.
+L=14.1   ↳ PRICED AT A MINUTE, TOOK SIX. LOGGED.
+L=16   STARTED, THEN STOPPED. THE COST WAS CLIMBING TOO FAST, AND THE ANSWER WAS ALREADY IN.
+L=16.1   ↳ A FASTER LOOP COUNT WOULD OPEN THIS, AND THE BIG DRUM TOO. NOT RECOMMENDED.
+∎      THE LINE CLOSES: ONE KIT, FIFTEEN PROVED DRUMS, EVERY LEAN NAMED.
+</div>
+<p class="body" style="font-size:.8rem;text-align:center">Line tags are loop cutoffs, the arm's length. ∎ marks the close.</p>
+
+<div class="ad-footer">THE LAST LEAN · TWO MORE UNITS OF LOOP · THE SCALE FOLDS BACK TO TRUE</div>
+</div>
+<script>
+const R={"s":[2,2.5,3],"L12":[4.006536435952057e-07,4.16e-04,1.90e-02],"L14":[6.06e-08,1.50e-05,2.38e-03]};
+const EV=[-56.6726,-22.0642,6.7368];
+function orbiter(cv,init,draw){const ctx=cv.getContext('2d');let st={aX:init[0],aY:init[1],drag:false,lx:0,ly:0,auto:true};
+  const down=(x,y)=>{st.drag=true;st.auto=false;st.lx=x;st.ly=y;},move=(x,y)=>{if(!st.drag)return;st.aY+=(x-st.lx)*.006;st.aX+=(y-st.ly)*.006;st.lx=x;st.ly=y;};
+  cv.addEventListener('mousedown',e=>down(e.offsetX,e.offsetY));cv.addEventListener('mousemove',e=>move(e.offsetX,e.offsetY));addEventListener('mouseup',()=>st.drag=false);
+  cv.addEventListener('touchstart',e=>{const t=e.touches[0];down(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchmove',e=>{const t=e.touches[0];move(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  cv.addEventListener('touchend',()=>st.drag=false);
+  const rot=(x,y,z)=>{const x1=x*Math.cos(st.aY)+z*Math.sin(st.aY),z1=-x*Math.sin(st.aY)+z*Math.cos(st.aY);const y1=y*Math.cos(st.aX)-z1*Math.sin(st.aX),z2=y*Math.sin(st.aX)+z1*Math.cos(st.aX);return{x:x1,y:y1,z:z2};};
+  const loop=t=>{draw(ctx,cv.width,cv.height,rot,st,t);requestAnimationFrame(loop);};requestAnimationFrame(loop);}
+const bg=(ctx,W,H)=>{const g=ctx.createRadialGradient(W/2,H/2,30,W/2,H/2,W*.7);g.addColorStop(0,'#1c2232');g.addColorStop(1,'#06080c');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);};
+orbiter(document.getElementById('rCanvas'),[-0.4,-0.6],(ctx,W,H,rot,st,t)=>{
+  if(st.auto)st.aY=-0.6+Math.sin(t*0.00025)*0.45;
+  bg(ctx,W,H); const k=.5+.5*Math.sin(t*0.003), SY=34;
+  const pr=(x,y,z)=>{const r=rot(x,-y,z),d=1000/(1000+r.z+300);return{x:W/2+r.x*d,y:H/2+140+r.y*d};};
+  function box(x0,z0,h,col,wd){const c=[[x0,0,z0],[x0+wd,0,z0],[x0+wd,0,z0+wd],[x0,0,z0+wd],[x0,h,z0],[x0+wd,h,z0],[x0+wd,h,z0+wd],[x0,h,z0+wd]].map(p=>pr(...p));
+    ctx.fillStyle=col;ctx.strokeStyle='rgba(0,0,0,.35)';[[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7],[4,5,6,7]].forEach(f=>{ctx.beginPath();f.forEach((i,j)=>j?ctx.lineTo(c[i].x,c[i].y):ctx.moveTo(c[i].x,c[i].y));ctx.closePath();ctx.fill();ctx.stroke();});}
+  const hh=r=>-Math.log10(Math.abs(r))*SY;
+  const g=[pr(-260,3*SY,-120),pr(260,3*SY,-120),pr(260,3*SY,120),pr(-260,3*SY,120)];
+  ctx.fillStyle=`rgba(232,199,122,${.07+.05*k})`;ctx.beginPath();g.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fill();
+  ctx.fillStyle='rgba(232,199,122,.85)';ctx.font='11px Inter,sans-serif';ctx.fillText('gate 10⁻³',g[1].x+4,g[1].y);
+  R.s.forEach((s,i)=>{const x=-200+i*150;box(x,-60,hh(R.L12[i]),'rgba(220,90,75,.9)',40);box(x,30,hh(R.L14[i]),'rgba(70,180,160,.92)',40);
+    const p=pr(x+20,-18,100);ctx.fillStyle='rgba(255,255,255,.85)';ctx.font='12px Inter,sans-serif';ctx.textAlign='center';ctx.fillText('σ = '+s,p.x,p.y+12);ctx.textAlign='left';});
+  for(const e of [1,2,3,4,5,6,7]){const p=pr(-260,e*SY,-60);ctx.fillStyle='rgba(255,255,255,.4)';ctx.font='10px JetBrains Mono,monospace';ctx.fillText('10⁻'+e,p.x-30,p.y+3);}
+  ctx.fillStyle='rgba(232,199,122,.95)';ctx.font='bold 13px Inter,sans-serif';ctx.fillText('twin: −log₁₀|residual| by test width σ · red L = 12 · teal L = 14',14,24);
+  ctx.fillStyle='rgba(255,255,255,.55)';ctx.font='12px Inter,sans-serif';ctx.fillText('every σ improves with the longer loop list; the wide σ leaned because the list stopped at 12',14,44);
+  ctx.fillStyle='rgba(255,255,255,.3)';ctx.font='10px Inter,sans-serif';ctx.fillText('ornament: auto-orbit, gate shimmer · data: bar heights',14,H-12);
+});
+orbiter(document.getElementById('jCanvas'),[-0.45,0.5],(ctx,W,H,rot,st,t)=>{
+  if(st.auto)st.aY=0.5+t*0.00025;
+  bg(ctx,W,H);
+  const pr=(x,y,z)=>{const r=rot(x,-y,z),d=900/(900+r.z+250);return{x:W/2+r.x*d*1.4,y:H/2+10+r.y*d*1.4};};
+  ctx.strokeStyle='rgba(232,199,122,.55)';ctx.lineWidth=1;
+  for(const h of [-1,-.66,-.33,.33,.66,1]){ctx.beginPath();for(let j=0;j<=48;j++){const a=j/48*6.283,p=pr(80*h*Math.cos(a),80*h,80*h*Math.sin(a));j?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y);}ctx.stroke();}
+  for(let j=0;j<12;j++){const a=j/12*6.283,p=pr(80*Math.cos(a),80,80*Math.sin(a)),q=pr(-80*Math.cos(a),-80,-80*Math.sin(a));ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}
+  [[[0,1,0],EV[2]],[[1,0,0],EV[0]],[[0,0,1],EV[1]]].forEach(([v,l])=>{const a=pr(-105*v[0],-105*v[1],-105*v[2]),b=pr(105*v[0],105*v[1],105*v[2]);ctx.strokeStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.fillStyle='rgba(255,255,255,.75)';ctx.font='11px JetBrains Mono,monospace';ctx.fillText('λ = '+l,b.x+4,b.y);});
+  ctx.fillStyle='rgba(232,199,122,.95)';ctx.font='bold 13px Inter,sans-serif';ctx.fillText('the twin in Jacobi coordinates: Q = −56.67 y₁² − 22.06 y₂² + 6.74 y₃², null cone Q = 0',14,22);
+  ctx.fillStyle='rgba(255,255,255,.3)';ctx.font='10px Inter,sans-serif';ctx.fillText('ornament: auto-orbit · data: eigenvalues, cone',14,H-10);
+});
+</script>
+</body>
+</html>
